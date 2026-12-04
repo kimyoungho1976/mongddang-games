@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#140E24" />
+    <meta
+      name="description"
+      content="황금 동전 쌓기 — 좌우로 흔들리는 황금 동전을 탭해서 한 층씩 쌓는 원터치 타이밍 게임. 딱 맞추면 폭이 줄지 않고 퍼펙트 보너스가 붙어요. 10층 동전 지갑, 30층 미니 금고, 50층 황금 빌딩, 100층 재벌 타워에 도전하고 최고 층수를 카톡·문자로 자랑해 보세요."
+    />
+    <meta
+      name="keywords"
+      content="황금 동전 쌓기, 동전쌓기, 타이밍게임, 원터치게임, 캐주얼게임, 킬링타임, 기록도전, 토스 미니앱"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="황금 동전 쌓기" />
+    <meta
+      property="og:description"
+      content="탭 한 번으로 황금 동전을 한 층씩. 퍼펙트로 쌓으면 폭이 줄지 않아요. 최고 층수에 도전하고 친구에게 자랑해 보세요."
+    />
+    <title>황금 동전 쌓기</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23140E24'/><rect x='14' y='40' width='36' height='11' rx='4' fill='%23F7C948'/><rect x='19' y='29' width='26' height='11' rx='4' fill='%23E8A21D'/><circle cx='32' cy='18' r='10' fill='%23FFD75E'/><circle cx='32' cy='18' r='6' fill='%23E8A21D'/></svg>"
+    />
+    <script type="module" crossorigin src="./assets/index-0YyWxNDB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9B0ZVrz.css">
+      <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="application-name" content="황금 동전 쌓기" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="동전 쌓기" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  </head>
+  <body>
+    <div id="app"></div>
+      <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+            console.warn('[pwa] 서비스 워커 등록 실패', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

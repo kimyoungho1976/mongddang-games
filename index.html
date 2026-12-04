@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>몽땅 게임 — 설치형 웹 게임 5종</title>
+<meta name="theme-color" content="#0B0F1C" />
+<link rel="icon" href="gold-coin-tower/icons/icon-192.png" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px 72px; background: #0B0F1C; color: #EAF0FF;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  header p { color: #9AA7C7; margin: 0 0 28px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  a.card {
+    display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 18px;
+    background: #141B2E; border: 1px solid #22304F; text-decoration: none; color: inherit;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  a.card:hover { transform: translateY(-2px); border-color: #3C5A96; }
+  a.card img { width: 64px; height: 64px; border-radius: 14px; flex: 0 0 auto; }
+  a.card b { display: block; font-size: 17px; }
+  a.card span { display: block; font-size: 13px; color: #9AA7C7; margin-top: 2px; }
+  footer { margin-top: 34px; font-size: 13px; color: #7C89A8; }
+  footer a { color: #8FB4FF; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>몽땅 게임</h1>
+    <p>브라우저에서 바로 플레이하고, Windows·모바일에서는 앱처럼 설치해서 즐기는 게임 5종입니다.
+      설치 파일 없이 열리고, 한 번 열면 인터넷이 없어도 플레이할 수 있어요.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="wasd-strategy-arcade/">
+      <img src="wasd-strategy-arcade/icons/icon-192.png" alt="" />
+      <div><b>손끝의 왕국</b><span>WASD 전략·전술·시나리오 오락실</span></div>
+    </a>
+    <a class="card" href="chadonya-heart-rush/">
+      <img src="chadonya-heart-rush/icons/icon-192.png" alt="" />
+      <div><b>차도녀 마음 열기 챌린지</b><span>30초 하트 리액션 아케이드</span></div>
+    </a>
+    <a class="card" href="gold-coin-tower/">
+      <img src="gold-coin-tower/icons/icon-192.png" alt="" />
+      <div><b>황금 동전 쌓기</b><span>탭 한 번, 타이밍 타워 쌓기</span></div>
+    </a>
+    <a class="card" href="animal-pilot-mission/">
+      <img src="animal-pilot-mission/icons/icon-192.png" alt="" />
+      <div><b>동물 비행기 임무</b><span>동물 파일럿 비행 아케이드</span></div>
+    </a>
+    <a class="card" href="scissors-king-cut/">
+      <img src="scissors-king-cut/icons/icon-192.png" alt="" />
+      <div><b>가위왕</b><span>황금 점선을 노리는 정밀 컷</span></div>
+    </a>
+  </div>
+
+  <footer>
+    <p>계정·회원가입·개인정보 수집이 없습니다. 기록은 기기에만 저장됩니다.<br />
+      개인정보 처리방침: <a href="gold-coin-tower/privacy.html">공통 안내</a> ·
+      <a href="wasd-strategy-arcade/privacy.html">손끝의 왕국</a> ·
+      <a href="chadonya-heart-rush/privacy.html">차도녀 마음 열기</a> ·
+      <a href="animal-pilot-mission/privacy.html">동물 비행기</a> ·
+      <a href="scissors-king-cut/privacy.html">가위왕</a></p>
+  </footer>
+</div>
+</body>
+</html>

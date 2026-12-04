@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#120E22" />
+    <meta
+      name="description"
+      content="가위왕 — 화면을 지나가는 리본·종이·선물끈의 황금 점선에 가위를 딱 맞춰 싹둑 자르는 원터치 타이밍 게임. 정밀 컷은 콤보 +2, 10콤보마다 황금 가위 피버(2배 점수). 폭탄 테이프와 쇠사슬은 자르면 하트가 줄어요. 최고 기록 TOP 5와 라이벌 가위왕 순위에 도전하고 카톡·문자로 자랑해 보세요."
+    />
+    <meta
+      name="keywords"
+      content="가위왕, 가위질게임, 타이밍게임, 원터치게임, 캐주얼게임, 아케이드, 킬링타임, 콤보, 토스 미니앱"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="가위왕 — 황금 점선에 싹둑" />
+    <meta
+      property="og:description"
+      content="점선에 가위를 맞추면 콤보 +2, 10콤보면 황금 가위 피버. 폭탄 테이프는 자르지 마세요."
+    />
+    <title>가위왕</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23120E22'/><path d='M20 12l20 28' stroke='%23FFC94A' stroke-width='5' stroke-linecap='round'/><path d='M44 12L24 40' stroke='%23FFE9A8' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='48' r='7' fill='none' stroke='%23FFC94A' stroke-width='4'/><circle cx='44' cy='48' r='7' fill='none' stroke='%23FF5F6D' stroke-width='4'/></svg>"
+    />
+    <script type="module" crossorigin src="./assets/index-voZeAElc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B6YKQ8kx.css">
+      <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="application-name" content="가위왕" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="가위왕" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  </head>
+  <body>
+    <div id="app"></div>
+      <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+            console.warn('[pwa] 서비스 워커 등록 실패', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

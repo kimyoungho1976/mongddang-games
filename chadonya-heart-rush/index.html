@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#171129" />
+    <meta
+      name="description"
+      content="30초 안에 차도녀의 마음을 여는 순발력 리액션 게임. 톡톡 튀어 오르는 진심 하트와 선물만 누르고, 바빠요·읽씹·다음에요 같은 차가운 말풍선은 피하세요. 콤보와 피버 타임, 얼음왕국부터 마음 무장해제까지 6단계 등급, 최고 기록 도전."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>차도녀 마음 열기 챌린지</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23171129'/><path d='M50 82C26 66 20 50 26 41c5-7 17-7 24 3 7-10 19-10 24-3 6 9 0 25-24 41z' fill='%23FF4D8D'/></svg>"
+    />
+    <script type="module" crossorigin src="./assets/index-CeMPYHCb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D-8Ob3Rs.css">
+      <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="application-name" content="차도녀 마음 열기 챌린지" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="마음 열기" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="screen"></main>
+
+      <section id="play" class="play is-hidden" aria-label="게임 화면">
+        <header class="hud">
+          <div class="hud-top">
+            <button id="btn-pause" class="icon-btn" aria-label="일시정지">
+              <span></span><span></span>
+            </button>
+            <div class="hud-score">
+              <b id="hud-score">0</b>
+              <span id="hud-stage" class="hud-stage">❄️ 얼음왕국</span>
+            </div>
+            <div class="hud-time" id="hud-time">30.0</div>
+          </div>
+          <div class="hud-bar"><i id="hud-bar-fill"></i></div>
+          <div class="hud-chips">
+            <span class="combo-chip is-off" id="hud-combo"><b>×1</b> 콤보 0</span>
+            <span class="fever-chip is-off" id="hud-fever">FEVER ×2</span>
+          </div>
+        </header>
+
+        <div class="field" id="field"></div>
+      </section>
+
+      <div id="overlay" class="overlay is-hidden" role="dialog" aria-modal="true"></div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+      <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+            console.warn('[pwa] 서비스 워커 등록 실패', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

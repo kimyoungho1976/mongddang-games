@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0F2C55" />
+    <meta
+      name="description"
+      content="귀여운 동물 파일럿이 되어 황금 별을 모으고 길 잃은 아기 동물을 구조하는 원터치 아케이드 비행 게임. 먹구름·종이비행기·번개를 피해 구름 숲부터 별빛 야간 비행까지 임무를 완수하세요. 최고 기록과 모은 별은 기기에만 저장됩니다."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>동물 비행기 임무</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232E7BFF'/><path d='M50 20l7 17 18 2-13 13 4 18-16-9-16 9 4-18-13-13 18-2z' fill='%23FFD95E'/></svg>"
+    />
+    <script type="module" crossorigin src="./assets/index-BrqAAyda.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Syy5OAPh.css">
+      <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="application-name" content="동물 비행기 임무" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="동물 비행기" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="screen"></main>
+
+      <section id="play" class="play is-hidden" aria-label="게임 화면">
+        <header class="hud">
+          <div class="hud-top">
+            <button id="btn-pause" class="icon-btn" aria-label="일시정지">
+              <span></span><span></span>
+            </button>
+            <div class="hud-score">
+              <b id="hud-score">0</b>
+              <span id="hud-stage" class="hud-stage">☁️ 구름 숲</span>
+            </div>
+            <div class="hud-fuel" id="hud-fuel" aria-label="연료">
+              <span class="fuel-ic">연료</span>
+              <div class="fuel-track"><i id="hud-fuel-fill"></i></div>
+            </div>
+          </div>
+          <div class="hud-chips">
+            <span class="mission-chip" id="hud-stars">★ 0/8</span>
+            <span class="mission-chip" id="hud-rescue">🐾 0/2</span>
+            <span class="fever-chip is-off" id="hud-fever">FEVER ×2</span>
+          </div>
+        </header>
+
+        <div class="field" id="field"><canvas id="cv"></canvas></div>
+
+        <div id="stage-banner" class="stage-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <div id="overlay" class="overlay is-hidden" role="dialog" aria-modal="true"></div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+      <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+            console.warn('[pwa] 서비스 워커 등록 실패', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
