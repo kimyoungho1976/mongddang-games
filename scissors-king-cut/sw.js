@@ -2,9 +2,9 @@
  * 전략: 설치 시 핵심 자산 프리캐시 → 자산은 캐시 우선, 문서는 네트워크 우선.
  * 외부 요청은 건드리지 않습니다(이 앱은 외부 리소스를 쓰지 않습니다).
  */
-const VERSION = 'scissors-king-cut-ca59421d';
+const VERSION = 'scissors-king-cut-0d860e12';
 const CACHE = 'gamestore-' + VERSION;
-const CORE = ["./index.html", "./manifest.webmanifest", "./assets/dist-BFRBqsZ9.js", "./assets/index-B6YKQ8kx.css", "./assets/index-voZeAElc.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png"];
+const CORE = ["./index.html", "./manifest.webmanifest", "./assets/dist-BFRBqsZ9.js", "./assets/index-B6YKQ8kx.css", "./assets/index-voZeAElc.js", "./icons/icon-1024.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

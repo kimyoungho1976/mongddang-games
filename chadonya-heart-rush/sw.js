@@ -2,9 +2,9 @@
  * 전략: 설치 시 핵심 자산 프리캐시 → 자산은 캐시 우선, 문서는 네트워크 우선.
  * 외부 요청은 건드리지 않습니다(이 앱은 외부 리소스를 쓰지 않습니다).
  */
-const VERSION = 'chadonya-heart-rush-9522c78f';
+const VERSION = 'chadonya-heart-rush-6971e2da';
 const CACHE = 'gamestore-' + VERSION;
-const CORE = ["./index.html", "./manifest.webmanifest", "./assets/dist-BFRBqsZ9.js", "./assets/index-CeMPYHCb.js", "./assets/index-D-8Ob3Rs.css", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png"];
+const CORE = ["./index.html", "./manifest.webmanifest", "./assets/dist-BFRBqsZ9.js", "./assets/index-CeMPYHCb.js", "./assets/index-D-8Ob3Rs.css", "./icons/icon-1024.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
