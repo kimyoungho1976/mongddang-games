@@ -3,7 +3,7 @@
  * · fetch: 같은 범위의 페이지·스크립트를 캐시 우선으로 응답, 없으면 네트워크 후 저장
  * · message cache-all: 페이지에서 게임 목록을 받아 전부 저장(오프라인 전체 저장 버튼)
  */
-const VERSION = 'hub-v1';
+const VERSION = 'hub-1ae52298';
 const CACHE = 'mongddang-' + VERSION;
 const SHELL = ["./", "index.html", "hub.css", "hub.js", "data/index.json", "manifest.webmanifest", "offline.html", "icons/icon-192.png", "icons/icon-512.png", "core/engine.js", "core/input.js", "core/audio.js", "core/mech.js", "core/webboot.js", "core/style.css", "core/growth.js", "core/ads.js", "k/putt.js", "k/colormix.js", "k/landing.js", "k/mole.js", "k/cannon.js", "k/maze.js", "k/sokoban.js", "k/crane.js", "k/memory.js", "k/tower.js", "k/ice.js", "k/gravityflip.js", "k/slide15.js", "k/climb.js", "k/lift.js", "k/traffic.js", "k/sorter.js", "k/grapple.js", "k/mirror.js", "k/lightsout.js", "k/water.js", "k/ant.js", "k/sonar.js", "k/gravity.js", "k/farm.js", "k/simon.js", "k/stack.js", "k/parry.js", "k/pipe.js", "k/archery.js", "k/fish.js", "k/runner.js", "k/snake.js", "k/falldodge.js", "k/mining.js", "k/drone.js", "k/reel.js", "k/recipe.js", "k/bomb.js", "k/match3.js", "k/escort.js", "k/surf.js", "k/bee.js", "k/keeper.js", "k/parking.js", "k/lava.js", "k/curling.js", "k/shooter.js", "k/cardduel.js", "k/sumo.js"];
 
