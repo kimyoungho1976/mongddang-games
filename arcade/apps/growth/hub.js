@@ -47,7 +47,10 @@
     return BEST[slug];
   }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function hookFor(g) { return HOOKS[(g.ci * 7 + g.i * 3) % HOOKS.length]; }
+  function hookFor(g) {
+    if (g.fam === 2) return '한 판 3분, 손끝으로 하는 퍼즐';
+    return HOOKS[Math.abs(g.ci * 7 + g.i * 3) % HOOKS.length];
+  }
   function meta(g) {
     var s = g.s;
     if (g.fam === 2) return '한 판 퍼즐 · WASD';
@@ -72,7 +75,10 @@
     FEAT = ALL.filter(function (g) { return g.fam === 2 || (g.fam === 1 && g.i === 1); });
     VARIANTS = ALL.filter(function (g) { return FEAT.indexOf(g) < 0; });
     $('#total').textContent = ALL.length.toLocaleString('ko-KR');
-    $('#corecnt').textContent = String(CORE.filter(function (c) { return !APP || APP.cats.indexOf(c.cat) >= 0; }).length);
+    var usedCores = {};
+    ALL.forEach(function (g) { usedCores[g.c.id] = 1; });
+    var nc = Object.keys(usedCores).length;
+    $('#corecnt').textContent = String(nc);
     buildChips(data.cats);
     buildGenres();
     bind();
@@ -89,6 +95,7 @@
     var html = '<button class="chip on" data-cat="all">전체<span class="n">' + ALL.length + '</span></button>';
     cats.forEach(function (c) {
       if (APP && APP.cats && APP.cats.indexOf(c.id) < 0) return;
+      if (!counts[c.id]) return;
       html += '<button class="chip" data-cat="' + c.id + '">' + c.emoji + ' ' + c.name +
         '<span class="n">' + (counts[c.id] || 0) + '</span></button>';
     });
