@@ -24,10 +24,6 @@ on:
 permissions:
   contents: write
 
-defaults:
-  run:
-    working-directory: shorts-studio
-
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -41,7 +37,8 @@ jobs:
           import json, os
           s = int(os.environ["S"]); e = int(os.environ["E"])
           s = max(1, min(30, s)); e = max(s, min(30, e))
-          print("matrix=" + json.dumps({"ep": list(range(s, e + 1))}))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("matrix=" + json.dumps({"ep": list(range(s, e + 1))}) + "\n")
           PY
         env:
           S: ${{ inputs.start_ep }}
@@ -51,6 +48,9 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: shorts-studio
     strategy:
       fail-fast: false
       max-parallel: 10
