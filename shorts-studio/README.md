@@ -21,6 +21,23 @@
 | PPL | 화당 3종 (2.25~5.95s / 10.25~13.95s / 24.25~27.95s) |
 | 파일 | epNN.mp4 · epNN.srt · epNN_thumb.png |
 
+
+## 최초 1회만: 워크플로 파일 등록
+
+GitHub 연결 권한에 `workflows` 쓰기 권한이 없으면 이 파일은 자동으로 올릴 수 없습니다.
+아래 둘 중 하나만 하면 됩니다.
+
+**A. 브라우저에서 1분 (권장)**
+1. https://github.com/kimyoungho1976/mongddang-games/new/main/.github/workflows
+2. 파일 이름에 `generate-30-episodes.yml` 입력
+3. 아래 원본을 복사해 붙여넣기 → `Commit changes`
+   - https://github.com/kimyoungho1976/mongddang-games/blob/main/shorts-studio/workflow/generate-30-episodes.yml
+   - (또는 `shorts-studio/workflow/generate-30-episodes.yml` 파일 내용 전체)
+
+**B. 피클 GitHub 앱 권한에 Workflows 추가**
+https://github.com/apps/pickle/installations/new → 저장소 선택에서 `mongddang-games` +
+`Workflows: Read and write` 허용 → 그 뒤 알려주면 자동으로 올리고 실행까지 해 둡니다.
+
 ## 3단계 사용법 (웹에서 버튼만)
 
 1. **저장소의 Actions 탭 열기** → https://github.com/kimyoungho1976/mongddang-games/actions/workflows/generate-30-episodes.yml
