@@ -253,7 +253,16 @@ def wall_brick(d, cam, wl, t):
 
 def wall_rock(d, cam, wl, t):
     c1, c2, hi = c3(wl["c1"]), c3(wl.get("c2", wl["c1"])), c3(wl.get("rim", (140, 120, 150)))
-    q(d, cam, [(-2400, -1200), (2400, -1200), (2400, 0), (-2400, 0)], fill=c1)
+    q(d, cam, [(-2400, -1200), (2400, -1200), (2400, 0), (-2400, 0)], fill=shade(c1, 0.7))
+    for i in range(14):                              # big rock masses for contrast
+        x = rnd_range(82, i, -2200, 2200)
+        y = rnd_range(82, i, -1000, -100, 1)
+        r = rnd_range(82, i, 220, 420, 2)
+        pts = []
+        for k in range(6):
+            a = k / 6 * math.tau
+            pts.append((x + math.cos(a) * r * (0.7 + 0.5 * rnd(82, i, k)), y + math.sin(a) * r * 0.7))
+        q(d, cam, pts, fill=mixc(c1, c2, 0.4 + 0.4 * rnd(82, i, 7)), outline=alpha(shade(c1, 0.45), 230), width=4)
     for i in range(24):
         x = rnd_range(81, i, -2200, 2200)
         y = rnd_range(81, i, -1000, -60, 1)
@@ -269,15 +278,18 @@ def wall_rock(d, cam, wl, t):
 
 def wall_stone(d, cam, wl, t):
     c1, c2, hi = c3(wl["c1"]), c3(wl.get("c2", wl["c1"])), c3(wl.get("rim", (210, 180, 120)))
-    q(d, cam, [(-2400, -1100), (2400, -1100), (2400, 0), (-2400, 0)], fill=c1)
+    q(d, cam, [(-2400, -1100), (2400, -1100), (2400, 0), (-2400, 0)], fill=shade(c1, 0.55))
     for row in range(0, 8):
         y = -50 - row * 130
         off = (row % 2) * 110
         for i in range(-9, 10):
             x = i * 240 + off
+            k = 0.25 + 0.75 * rnd(91, i, row)
             q(d, cam, [(x - 112, y), (x + 112, y), (x + 112, y - 110), (x - 112, y - 110)],
-              fill=mixc(c1, c2, rnd(91, i, row) * 0.8))
-            ln(d, cam, (x - 112, y - 110), (x + 112, y - 110), alpha(hi, 40), 2)
+              fill=mixc(c2, c1, 1 - k), outline=alpha(shade(c1, 0.4), 220), width=3)
+            ln(d, cam, (x - 100, y - 102), (x + 100, y - 102), alpha(hi, 110), 3)
+            if rnd(91, i, row + 9) > 0.6:
+                ln(d, cam, (x - 60, y - 20), (x - 20, y - 70), alpha(shade(c1, 0.45), 200), 3)
             if (i + row) % 3 == 0:                     # carved glyph strip
                 for k in range(3):
                     gx = x - 60 + k * 46
