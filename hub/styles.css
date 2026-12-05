@@ -269,7 +269,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 
 .empty{
   display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px;
-  padding:38px 22px; border-radius:18px; border:1px dashed var(--line-strong);
+  padding:30px 20px; border-radius:18px; border:1px dashed var(--line-strong);
   background:radial-gradient(120% 120% at 50% 0%,rgba(158,140,255,.08),transparent 70%);
   color:var(--muted);
 }
@@ -346,6 +346,8 @@ h1,h2,h3,p,dl,dd{margin:0}
   .searchbox{height:48px; margin-top:16px; border-radius:14px}
   .searchbox input{font-size:14px}
   .stats{margin-top:14px; font-size:11.5px; gap:4px 14px}
+  .tabs{ mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%);
+         -webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%); }
   .sec-title h2{font-size:17.5px}
   .sec-more{margin-left:0; flex-basis:100%; margin-top:4px; font-size:12px}
   .sec-desc{font-size:12.5px}
