@@ -1,0 +1,11 @@
+{
+  "app": "sangkwon360",
+  "name": "AI 상권분석 360 PRO",
+  "version": "1.1.0",
+  "date": "2026-12-05",
+  "file": "sangkwon360-1.1.0.zip",
+  "size": 61757,
+  "sha256": "07b686d74a4b73d0971f62b08bbc217c0d129bac6562af70bf486e165f6fa981",
+  "notes": "자동 업데이트 기능이 추가되었습니다. 시작.bat 을 누르면 새 버전을 스스로 확인하고, API 키(api_keys.json)와 분석 자료는 그대로 둔 채 프로그램 파일만 바꿉니다. 화면 오른쪽 위에 [최신 업데이트 확인] 버튼이 생겼습니다.",
+  "home": "https://kimyoungho1976.github.io/mongddang-games/updates/sangkwon360/"
+}
