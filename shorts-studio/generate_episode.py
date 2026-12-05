@@ -72,7 +72,12 @@ def main():
         print(f"[ep{a.ep:02d}] tts: reusing {adir}/tts.json", flush=True)
     print(f"[ep{a.ep:02d}] tts done {time.time() - t0:.1f}s", flush=True)
 
-    rows, problems = A.fit(ep, lang, adir, srt_path if lang == "en" else None)
+    rows, problems = A.fit(ep, lang, adir, srt_path)
+    S["srt"] = R._parse_srt(srt_path)          # frames must use the SRT just written
+    if lang != "en":
+        # keep the active-language subtitle next to the video, plus an explicit copy
+        import shutil as _sh
+        _sh.copy(srt_path, os.path.join(outdir, f"ep{a.ep:02d}_{lang}.srt"))
     over = [p for p in problems]
     print(f"[ep{a.ep:02d}] srt: {len(rows)} lines, longest speech {max(r['speech'] for r in rows):.2f}s, "
           f"max frame error {max(abs(r['frame_err_ms']) for r in rows):.1f}ms, overruns {len(over)}",
