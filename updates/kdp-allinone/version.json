@@ -4,8 +4,8 @@
   "version": "1.2.0",
   "date": "2026-12-05",
   "file": "kdp-allinone-1.2.0.zip",
-  "size": 446827,
-  "sha256": "574cf8623084094ad4faad22eab18d64e9d8e3bc1499ce97dd7ee4b4d676ed24",
+  "size": 447679,
+  "sha256": "414ad34c16b5bf34f5eda5fd604b2e9d42ebe21600e657774afe248c6dc5a14d",
   "notes": "시리즈 12권 원클릭 일괄 생성 + 이어하기(resume) · 뒷표지/마지막 페이지에 1~12권 예고 자동 통일 · 컬러링북 자동 색칠 타임랩스·페이지 넘김 쇼츠 엔진 · install.sh/start.sh로 Linux·Codespaces 실행 (전부 0원)",
   "home": "https://kimyoungho1976.github.io/mongddang-games/updates/kdp-allinone/"
 }
