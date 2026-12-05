@@ -5,6 +5,7 @@
 
 | 프로그램 | 주소 |
 | --- | --- |
+| KDP 올인원 책·홍보 자동화 | https://kimyoungho1976.github.io/mongddang-games/updates/kdp-allinone/ |
 | AI 상권분석 360 PRO | https://kimyoungho1976.github.io/mongddang-games/updates/sangkwon360/ |
 | 쿠팡 쇼츠 올인원 | https://kimyoungho1976.github.io/mongddang-games/updates/coupang-shorts/ |
 
