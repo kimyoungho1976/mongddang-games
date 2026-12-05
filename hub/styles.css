@@ -327,6 +327,9 @@ h1,h2,h3,p,dl,dd{margin:0}
 .load-error code{background:rgba(0,0,0,.4); padding:1px 6px; border-radius:6px; font-size:12px}
 
 /* 반응형 ───────────────────────────────────────────────── */
+@media (min-width:1024px){
+  .sec--game .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 @media (max-width:820px){
   .nav a{padding:8px 9px; font-size:12.5px}
   .hero{padding-top:40px}
