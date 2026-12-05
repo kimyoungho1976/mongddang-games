@@ -1,11 +1,11 @@
 {
   "app": "kdp-allinone",
   "name": "KDP 올인원 책·홍보 자동화",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "date": "2026-12-05",
-  "file": "kdp-allinone-1.1.0.zip",
-  "size": 416105,
-  "sha256": "7936406bec598689faf78f30d5c4b0c651f7f221e775679379c6a7860bae59c9",
-  "notes": "그림동화(시리즈 14)에 원어민 영어 낭독 MP3 · 유튜브 16:9 낭독 영상 · 18초 쇼츠 자동 생성 추가 (edge-tts+ffmpeg, 0원) · 동화 표지·표제지·등록가이드 수정",
+  "file": "kdp-allinone-1.2.0.zip",
+  "size": 446827,
+  "sha256": "574cf8623084094ad4faad22eab18d64e9d8e3bc1499ce97dd7ee4b4d676ed24",
+  "notes": "시리즈 12권 원클릭 일괄 생성 + 이어하기(resume) · 뒷표지/마지막 페이지에 1~12권 예고 자동 통일 · 컬러링북 자동 색칠 타임랩스·페이지 넘김 쇼츠 엔진 · install.sh/start.sh로 Linux·Codespaces 실행 (전부 0원)",
   "home": "https://kimyoungho1976.github.io/mongddang-games/updates/kdp-allinone/"
 }
