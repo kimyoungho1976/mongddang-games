@@ -1,0 +1,776 @@
+{
+  "updated": "2026-12-05",
+  "site": {
+    "brand": "몽땅 라이프",
+    "mark": "몽",
+    "eyebrow": "MONGDDANG LIFE",
+    "headline": "무료 게임부터 알뜰 추천템까지,\n한 페이지에서 바로",
+    "lead": "AI·생활꿀팁 채널 <b>몽땅 라이프</b>가 직접 골라 모은 링크 모음입니다. 설치도 회원가입도 없이, 카드를 누르면 바로 이동합니다.",
+    "chips": [
+      "AI·생활꿀팁",
+      "무료 게임",
+      "알뜰 쇼핑"
+    ],
+    "nav": [
+      {
+        "name": "무료 게임",
+        "href": "#game"
+      },
+      {
+        "name": "토스 미니앱",
+        "href": "#toss"
+      },
+      {
+        "name": "추천템",
+        "href": "#coupang"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "toss",
+      "name": "토스 미니앱",
+      "emoji": "🪙",
+      "limit": 4,
+      "desc": "토스 앱 안에서 바로 쓰는 미니앱. 설치 없이 3초면 열립니다.",
+      "empty": ""
+    },
+    {
+      "id": "game",
+      "name": "무료 게임",
+      "emoji": "🎮",
+      "limit": 5,
+      "desc": "설치 없이 브라우저에서 바로. PC는 WASD 키, 모바일은 화면 방향패드로 조작합니다.",
+      "more": {
+        "name": "게임 모아 보기",
+        "url": "https://kimyoungho1976.github.io/mongddang-games/"
+      }
+    },
+    {
+      "id": "coupang",
+      "name": "쿠팡 추천템",
+      "emoji": "🛒",
+      "limit": 8,
+      "desc": "직접 골라 본 생활·식품·패션·뷰티 아이템. 가격은 링크에서 실시간으로 확인하세요.",
+      "notice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    },
+    {
+      "id": "tossdeal",
+      "name": "토스 특가",
+      "emoji": "⚡",
+      "limit": 8,
+      "desc": "토스쇼핑에서 직접 고른 특가 상품을 쉐어링크로 공유합니다.",
+      "notice": "이 콘텐츠는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 발생하면 일정 수수료를 지급받습니다.",
+      "empty": "쉐어링크 상품을 고르는 대로 이 자리에 카드로 올라갑니다."
+    }
+  ],
+  "notices": {
+    "coupang": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "sharelink": "이 콘텐츠는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 발생하면 일정 수수료를 지급받습니다.",
+    "price": "상품 가격·할인율은 2026-11-30 수집 기준입니다. 실제 판매가와 재고는 링크에서 확인하세요."
+  },
+  "items": [
+    {
+      "id": "cp-6902113163",
+      "section": "coupang",
+      "title": "르무통 메이트 메리노울 운동화",
+      "sub": "패션",
+      "emoji": "👟",
+      "price": 104900,
+      "url": "https://link.coupang.com/a/i4SplsySkK",
+      "tags": [
+        "운동화",
+        "신발",
+        "발편한",
+        "메리노울",
+        "겨울"
+      ],
+      "featured": true,
+      "pid": "6902113163",
+      "originalPrice": 149000,
+      "discount": 29,
+      "shorts": 1
+    },
+    {
+      "id": "cp-8276935584",
+      "section": "coupang",
+      "title": "다우니 호텔 컬렉션 섬유유연제 4.1L",
+      "sub": "생활",
+      "emoji": "🧺",
+      "price": 17900,
+      "url": "https://link.coupang.com/a/i4StumZFiS",
+      "tags": [
+        "섬유유연제",
+        "다우니",
+        "대용량",
+        "빨래",
+        "호텔향"
+      ],
+      "featured": true,
+      "pid": "8276935584",
+      "originalPrice": 22860,
+      "discount": 21,
+      "shorts": 2
+    },
+    {
+      "id": "cp-8032753967",
+      "section": "coupang",
+      "title": "한끼통살 소스 닭가슴살 14종 세트",
+      "sub": "식품",
+      "emoji": "🍗",
+      "price": 26620,
+      "url": "https://link.coupang.com/a/i4SuDT1xDw",
+      "tags": [
+        "닭가슴살",
+        "다이어트",
+        "식단",
+        "단백질",
+        "한끼"
+      ],
+      "featured": true,
+      "pid": "8032753967",
+      "originalPrice": 32630,
+      "discount": 18,
+      "shorts": 3
+    },
+    {
+      "id": "cp-9737629849",
+      "section": "coupang",
+      "title": "밀레 덕다운 후드 탈부착 패딩",
+      "sub": "패션",
+      "emoji": "🧥",
+      "price": 149440,
+      "url": "https://link.coupang.com/a/i4SQrQKvKu",
+      "tags": [
+        "패딩",
+        "덕다운",
+        "겨울",
+        "밀레",
+        "점퍼"
+      ],
+      "featured": true,
+      "pid": "9737629849",
+      "originalPrice": 429000,
+      "discount": 65,
+      "shorts": 4
+    },
+    {
+      "id": "cp-9612806766",
+      "section": "coupang",
+      "title": "헤어센틱 무매듭 머리끈 500개",
+      "sub": "패션",
+      "emoji": "🎀",
+      "price": 8900,
+      "url": "https://link.coupang.com/a/i4SRyupYOa",
+      "tags": [
+        "머리끈",
+        "헤어",
+        "무매듭",
+        "가성비"
+      ],
+      "featured": true,
+      "pid": "9612806766",
+      "originalPrice": 50000,
+      "discount": 82,
+      "shorts": 5
+    },
+    {
+      "id": "cp-101915115",
+      "section": "coupang",
+      "title": "글라스락 도어포켓 밀폐용기 12개",
+      "sub": "생활",
+      "emoji": "🍱",
+      "price": 99890,
+      "url": "https://link.coupang.com/a/i4SwsAemey",
+      "tags": [
+        "밀폐용기",
+        "반찬통",
+        "주방",
+        "글라스락"
+      ],
+      "featured": false,
+      "pid": "101915115",
+      "originalPrice": 143250,
+      "discount": 30
+    },
+    {
+      "id": "cp-8943272317",
+      "section": "coupang",
+      "title": "서건푸드 실속 진미채 400g",
+      "sub": "식품",
+      "emoji": "🐟",
+      "price": 11060,
+      "url": "https://link.coupang.com/a/i4SypCSsUu",
+      "tags": [
+        "진미채",
+        "안주",
+        "반찬",
+        "대용량"
+      ],
+      "featured": false,
+      "pid": "8943272317",
+      "originalPrice": 21800,
+      "discount": 49
+    },
+    {
+      "id": "cp-8538186683",
+      "section": "coupang",
+      "title": "미국산 삼겹살 구이용 1kg",
+      "sub": "식품",
+      "emoji": "🥓",
+      "price": 11990,
+      "url": "https://link.coupang.com/a/i4Sz5w3leu",
+      "tags": [
+        "삼겹살",
+        "고기",
+        "구이",
+        "캠핑"
+      ],
+      "featured": false,
+      "pid": "8538186683",
+      "originalPrice": 22900,
+      "discount": 47
+    },
+    {
+      "id": "cp-8597796870",
+      "section": "coupang",
+      "title": "설화수 윤조에센스 크림 EX 75ml",
+      "sub": "뷰티",
+      "emoji": "✨",
+      "price": 98410,
+      "url": "https://link.coupang.com/a/i4SBcthMCO",
+      "tags": [
+        "설화수",
+        "크림",
+        "스킨케어",
+        "선물"
+      ],
+      "featured": false,
+      "pid": "8597796870",
+      "originalPrice": 135000,
+      "discount": 27
+    },
+    {
+      "id": "cp-7217231257",
+      "section": "coupang",
+      "title": "광식이농장 완숙 토마토 1kg",
+      "sub": "식품",
+      "emoji": "🍅",
+      "price": 3290,
+      "url": "https://link.coupang.com/a/i4SCjKgjK0",
+      "tags": [
+        "토마토",
+        "과일",
+        "샐러드"
+      ],
+      "featured": false,
+      "pid": "7217231257",
+      "originalPrice": 4090,
+      "discount": 19
+    },
+    {
+      "id": "cp-8243658480",
+      "section": "coupang",
+      "title": "광천김 곱창 캔김 30g 4개",
+      "sub": "식품",
+      "emoji": "🥫",
+      "price": 13990,
+      "url": "https://link.coupang.com/a/i4SDuiMCoC",
+      "tags": [
+        "김",
+        "캔김",
+        "반찬",
+        "선물"
+      ],
+      "featured": false,
+      "pid": "8243658480",
+      "originalPrice": 24000,
+      "discount": 41
+    },
+    {
+      "id": "cp-1316129216",
+      "section": "coupang",
+      "title": "양키캔들 클린코튼 라지 자 623g",
+      "sub": "생활",
+      "emoji": "🕯️",
+      "price": 14020,
+      "url": "https://link.coupang.com/a/i4SEPEiH7Y",
+      "tags": [
+        "양키캔들",
+        "캔들",
+        "방향",
+        "인테리어"
+      ],
+      "featured": false,
+      "pid": "1316129216",
+      "originalPrice": 18700,
+      "discount": 25
+    },
+    {
+      "id": "cp-5237526108",
+      "section": "coupang",
+      "title": "휘슬러 모던 커트러리 2인 세트",
+      "sub": "생활",
+      "emoji": "🍽️",
+      "price": 21900,
+      "url": "https://link.coupang.com/a/i4SFURIfMy",
+      "tags": [
+        "수저",
+        "커트러리",
+        "휘슬러",
+        "식기"
+      ],
+      "featured": false,
+      "pid": "5237526108",
+      "originalPrice": 27290,
+      "discount": 19
+    },
+    {
+      "id": "cp-9544700772",
+      "section": "coupang",
+      "title": "키루에 이동식 스탠드 행거",
+      "sub": "생활",
+      "emoji": "🪝",
+      "price": 31300,
+      "url": "https://link.coupang.com/a/i4SG9dwD0u",
+      "tags": [
+        "행거",
+        "옷장",
+        "수납",
+        "원룸"
+      ],
+      "featured": false,
+      "pid": "9544700772",
+      "originalPrice": 75000,
+      "discount": 58
+    },
+    {
+      "id": "cp-7655845941",
+      "section": "coupang",
+      "title": "듀이트리 울트라S4 스네일 크림 80ml",
+      "sub": "뷰티",
+      "emoji": "🐌",
+      "price": 9530,
+      "url": "https://link.coupang.com/a/i4SJE2i8d2",
+      "tags": [
+        "크림",
+        "스네일",
+        "수분",
+        "기초"
+      ],
+      "featured": false,
+      "pid": "7655845941",
+      "originalPrice": 38000,
+      "discount": 74
+    },
+    {
+      "id": "cp-7925691039",
+      "section": "coupang",
+      "title": "완전두유 검은콩 17곡 190ml 60개",
+      "sub": "식품",
+      "emoji": "🥛",
+      "price": 18800,
+      "url": "https://link.coupang.com/a/i4SKVeEZGe",
+      "tags": [
+        "두유",
+        "검은콩",
+        "아침",
+        "대용량"
+      ],
+      "featured": false,
+      "pid": "7925691039",
+      "originalPrice": 38400,
+      "discount": 51
+    },
+    {
+      "id": "cp-8370947658",
+      "section": "coupang",
+      "title": "마녀공장 퓨어 클렌징 오일 200ml",
+      "sub": "뷰티",
+      "emoji": "🧴",
+      "price": 11900,
+      "url": "https://link.coupang.com/a/i4SLYyOaSy",
+      "tags": [
+        "클렌징오일",
+        "세안",
+        "마녀공장"
+      ],
+      "featured": false,
+      "pid": "8370947658",
+      "originalPrice": 29000,
+      "discount": 58
+    },
+    {
+      "id": "cp-8814763846",
+      "section": "coupang",
+      "title": "비트 라벤더 캡슐 세제 42개입",
+      "sub": "생활",
+      "emoji": "🫧",
+      "price": 11920,
+      "url": "https://link.coupang.com/a/i4SN9OFECy",
+      "tags": [
+        "세제",
+        "캡슐세제",
+        "빨래",
+        "라벤더"
+      ],
+      "featured": false,
+      "pid": "8814763846",
+      "originalPrice": 23900,
+      "discount": 50
+    },
+    {
+      "id": "cp-8409323754",
+      "section": "coupang",
+      "title": "타이탄워크 김서림 방지 방한마스크",
+      "sub": "패션",
+      "emoji": "😷",
+      "price": 20500,
+      "url": "https://link.coupang.com/a/i4SSCAhNAW",
+      "tags": [
+        "방한마스크",
+        "김서림",
+        "겨울",
+        "기모"
+      ],
+      "featured": false,
+      "pid": "8409323754",
+      "originalPrice": 42900,
+      "discount": 52
+    },
+    {
+      "id": "cp-8260852238",
+      "section": "coupang",
+      "title": "이노벨런스 기능성 아치 쿠션 깔창",
+      "sub": "패션",
+      "emoji": "🦶",
+      "price": 9800,
+      "url": "https://link.coupang.com/a/i4STDTNHrM",
+      "tags": [
+        "깔창",
+        "아치",
+        "신발",
+        "쿠션"
+      ],
+      "featured": false,
+      "pid": "8260852238",
+      "originalPrice": 60000,
+      "discount": 84
+    },
+    {
+      "id": "cp-8409693636",
+      "section": "coupang",
+      "title": "르포스 남성 기모 레깅스 2p",
+      "sub": "패션",
+      "emoji": "🩳",
+      "price": 16900,
+      "url": "https://link.coupang.com/a/i4SUGH9KSG",
+      "tags": [
+        "레깅스",
+        "내복",
+        "기모",
+        "겨울"
+      ],
+      "featured": false,
+      "pid": "8409693636",
+      "originalPrice": 49900,
+      "discount": 66
+    },
+    {
+      "id": "cp-9670479674",
+      "section": "coupang",
+      "title": "온페이스 경량 데일리 백팩",
+      "sub": "패션",
+      "emoji": "🎒",
+      "price": 9800,
+      "url": "https://link.coupang.com/a/i4SVFRTzki",
+      "tags": [
+        "백팩",
+        "가방",
+        "여행",
+        "학생"
+      ],
+      "featured": false,
+      "pid": "9670479674",
+      "originalPrice": 29000,
+      "discount": 66
+    },
+    {
+      "id": "cp-8354359389",
+      "section": "coupang",
+      "title": "라세르 스마트폰 터치 방한 장갑",
+      "sub": "패션",
+      "emoji": "🧤",
+      "price": 8900,
+      "url": "https://link.coupang.com/a/i4SXWoArRc",
+      "tags": [
+        "장갑",
+        "방한",
+        "터치",
+        "겨울"
+      ],
+      "featured": false,
+      "pid": "8354359389",
+      "originalPrice": 40000,
+      "discount": 78
+    },
+    {
+      "id": "cp-7863347721",
+      "section": "coupang",
+      "title": "유랑캐리어 기내용 20·24·28인치",
+      "sub": "패션",
+      "emoji": "🧳",
+      "price": 139980,
+      "url": "https://link.coupang.com/a/i4S1UXu5aS",
+      "tags": [
+        "캐리어",
+        "여행",
+        "기내용"
+      ],
+      "featured": false,
+      "pid": "7863347721",
+      "originalPrice": 189000,
+      "discount": 26
+    },
+    {
+      "id": "cp-9769599435",
+      "section": "coupang",
+      "title": "블랙야크 P-CG 롱패딩",
+      "sub": "패션",
+      "emoji": "🧥",
+      "price": 159000,
+      "url": "https://link.coupang.com/a/i4TcpRoyD6",
+      "tags": [
+        "롱패딩",
+        "블랙야크",
+        "겨울",
+        "패딩"
+      ],
+      "featured": false,
+      "pid": "9769599435",
+      "originalPrice": 318000,
+      "discount": 50
+    },
+    {
+      "id": "gm-wasd-strategy-arcade",
+      "section": "game",
+      "title": "손끝의 왕국",
+      "desc": "WASD 하나로 즐기는 전략·전술·시나리오·아케이드 4종",
+      "emoji": "🎮",
+      "image": "img/game-wasd-strategy-arcade.jpg",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/",
+      "tags": [
+        "전략",
+        "시뮬레이션",
+        "WASD",
+        "키보드"
+      ],
+      "featured": true,
+      "badge": "무료",
+      "cta": "바로 플레이",
+      "meta": "설치·회원가입 없이 바로"
+    },
+    {
+      "id": "gm-chadonya-heart-rush",
+      "section": "game",
+      "title": "차도녀 마음 열기 챌린지",
+      "desc": "30초 안에 진심 하트만 골라 잡는 리액션 아케이드",
+      "emoji": "🎮",
+      "image": "img/game-chadonya-heart-rush.jpg",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/",
+      "tags": [
+        "아케이드",
+        "리액션",
+        "순발력",
+        "30초"
+      ],
+      "featured": true,
+      "badge": "무료",
+      "cta": "바로 플레이",
+      "meta": "설치·회원가입 없이 바로"
+    },
+    {
+      "id": "gm-gold-coin-tower",
+      "section": "game",
+      "title": "황금 동전 쌓기",
+      "desc": "탭 한 번으로 한 층씩 쌓는 타이밍 타워",
+      "emoji": "🎮",
+      "image": "img/game-gold-coin-tower.jpg",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/gold-coin-tower/",
+      "tags": [
+        "타이밍",
+        "타워",
+        "한손",
+        "기록"
+      ],
+      "featured": false,
+      "badge": "무료",
+      "cta": "바로 플레이",
+      "meta": "설치·회원가입 없이 바로"
+    },
+    {
+      "id": "gm-animal-pilot-mission",
+      "section": "game",
+      "title": "동물 비행기 임무",
+      "desc": "동물 파일럿이 되어 별을 모으고 아기를 구조하는 비행 게임",
+      "emoji": "🎮",
+      "image": "img/game-animal-pilot-mission.jpg",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/animal-pilot-mission/",
+      "tags": [
+        "비행",
+        "슈팅",
+        "아케이드",
+        "동물"
+      ],
+      "featured": false,
+      "badge": "무료",
+      "cta": "바로 플레이",
+      "meta": "설치·회원가입 없이 바로"
+    },
+    {
+      "id": "gm-scissors-king-cut",
+      "section": "game",
+      "title": "가위왕",
+      "desc": "황금 점선에 가위가 닿는 순간 탭하는 정밀 컷 게임",
+      "emoji": "🎮",
+      "image": "img/game-scissors-king-cut.jpg",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/scissors-king-cut/",
+      "tags": [
+        "정밀",
+        "컷",
+        "타이밍",
+        "집중"
+      ],
+      "featured": false,
+      "badge": "무료",
+      "cta": "바로 플레이",
+      "meta": "설치·회원가입 없이 바로"
+    },
+    {
+      "id": "ts-오늘-한-장-운세",
+      "section": "toss",
+      "title": "오늘 한 장 운세",
+      "desc": "세 장 중 한 장을 골라 보는 오늘의 운 카드",
+      "emoji": "🔮",
+      "tags": [
+        "운세",
+        "타로",
+        "오늘의운세",
+        "카드"
+      ],
+      "featured": true,
+      "badge": "LIVE",
+      "cta": "토스에서 열기",
+      "meta": "토스 미니앱",
+      "url": "https://minion.toss.im/ZV4UQiyo"
+    },
+    {
+      "id": "ts-마음-케어",
+      "section": "toss",
+      "title": "마음 케어",
+      "desc": "하루 한 번 마음을 살피는 셀프 케어 루틴",
+      "emoji": "🌿",
+      "tags": [
+        "마음",
+        "멘탈",
+        "기록",
+        "루틴"
+      ],
+      "featured": false,
+      "badge": "토스 앱에서 검색",
+      "cta": "",
+      "meta": "토스 앱 → 검색창에 이름 입력",
+      "searchOnly": true
+    },
+    {
+      "id": "ts-건강-루틴",
+      "section": "toss",
+      "title": "건강 루틴",
+      "desc": "매일 이어가는 작은 건강 습관 체크",
+      "emoji": "💪",
+      "tags": [
+        "건강",
+        "습관",
+        "운동",
+        "체크"
+      ],
+      "featured": false,
+      "badge": "토스 앱에서 검색",
+      "cta": "",
+      "meta": "토스 앱 → 검색창에 이름 입력",
+      "searchOnly": true
+    },
+    {
+      "id": "ts-한-달-살기-절약왕",
+      "section": "toss",
+      "title": "한 달 살기 절약왕",
+      "desc": "한 달 생활비를 게임처럼 줄여 보는 절약 챌린지",
+      "emoji": "💰",
+      "tags": [
+        "절약",
+        "가계부",
+        "생활비",
+        "챌린지"
+      ],
+      "featured": false,
+      "badge": "토스 앱에서 검색",
+      "cta": "",
+      "meta": "토스 앱 → 검색창에 이름 입력",
+      "searchOnly": true
+    },
+    {
+      "id": "ts-가족-수첩",
+      "section": "toss",
+      "title": "가족 수첩",
+      "desc": "가족 일정과 준비물을 한 장에 모아 두는 수첩",
+      "emoji": "📒",
+      "tags": [
+        "가족",
+        "일정",
+        "메모",
+        "수첩"
+      ],
+      "featured": false,
+      "badge": "토스 앱에서 검색",
+      "cta": "",
+      "meta": "토스 앱 → 검색창에 이름 입력",
+      "searchOnly": true
+    },
+    {
+      "id": "ts-살림-루틴",
+      "section": "toss",
+      "title": "살림 루틴",
+      "desc": "집안일을 순서대로 따라 하는 살림 체크리스트",
+      "emoji": "🧹",
+      "tags": [
+        "살림",
+        "집안일",
+        "청소",
+        "루틴"
+      ],
+      "featured": false,
+      "badge": "토스 앱에서 검색",
+      "cta": "",
+      "meta": "토스 앱 → 검색창에 이름 입력",
+      "searchOnly": true
+    },
+    {
+      "id": "ts-힐링-토이",
+      "section": "toss",
+      "title": "힐링 토이",
+      "desc": "손으로 만지작거리며 쉬어 가는 힐링 미니 토이",
+      "emoji": "🧸",
+      "tags": [
+        "힐링",
+        "토이",
+        "스트레스",
+        "터치"
+      ],
+      "featured": false,
+      "badge": "토스 앱에서 검색",
+      "cta": "",
+      "meta": "토스 앱 → 검색창에 이름 입력",
+      "searchOnly": true
+    }
+  ]
+}
