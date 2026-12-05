@@ -124,10 +124,10 @@
     transition:transform .22s ease, box-shadow .22s ease;
   }
   .book:hover{transform:translateY(-3px); box-shadow:0 26px 50px -32px rgba(60,44,30,.5)}
-  .book .art{position:relative; background:linear-gradient(160deg,#FDF7EE,#F7EFE4); padding:20px 20px 0; display:flex; gap:10px; align-items:flex-end}
+  .book .art{position:relative; background:linear-gradient(160deg,#FDF7EE,#F7EFE4); padding:26px 20px 0; height:320px; display:flex; gap:12px; align-items:flex-end; justify-content:center}
   .book .art img{
-    width:50%; border-radius:10px 10px 0 0; box-shadow:0 10px 22px -14px rgba(60,44,30,.6);
-    border:1px solid #fff; background:#fff;
+    width:47%; height:100%; object-fit:contain; object-position:50% 100%; border-radius:10px 10px 0 0;
+    box-shadow:0 10px 22px -14px rgba(60,44,30,.6); border:1px solid #fff; background:#fff;
   }
   .book .art img:first-child{transform:translateY(8px) rotate(-1.6deg)}
   .book .art img:last-child{transform:rotate(1.4deg)}
@@ -167,7 +167,7 @@
   .step p{font-size:.9rem; color:var(--muted)}
 
   /* faq */
-  .faq{max-width:820px}
+  .faq details{max-width:820px}
   details{border-bottom:1px solid var(--line); padding:6px 0}
   summary{
     cursor:pointer; list-style:none; font-weight:500; font-size:1rem; padding:16px 34px 16px 0; position:relative;
@@ -283,8 +283,8 @@
         <article class="book">
           <div class="art">
             <span class="badge">Travel &amp; make-believe</span>
-            <img src="img/europe-1.jpg" width="900" height="900" alt="Sample coloring page: the Eiffel Tower in a flower-filled Paris garden with a flying fairy" loading="lazy" />
-            <img src="img/europe-2.jpg" width="900" height="900" alt="Sample coloring page: a fairy waving beside a turreted storybook castle, with tulips and a stone bridge in the foreground" loading="lazy" />
+            <img src="img/europe-1.jpg" width="900" height="1072" alt="Sample coloring page: the Eiffel Tower in a flower-filled Paris garden with a flying fairy" loading="lazy" />
+            <img src="img/europe-2.jpg" width="900" height="1054" alt="Sample coloring page: a fairy waving beside a turreted storybook castle, with tulips and a stone bridge in the foreground" loading="lazy" />
           </div>
           <div class="body">
             <h3>Magical Europe Coloring Book</h3>
@@ -306,8 +306,8 @@
         <article class="book">
           <div class="art">
             <span class="badge">Asia &amp; wonder</span>
-            <img src="img/asia-1.jpg" width="900" height="900" alt="Sample coloring page: a riverside pavilion with a lotus pond, a small bridge and a guardian fairy under cherry blossom" loading="lazy" />
-            <img src="img/asia-2.jpg" width="900" height="900" alt="Sample coloring page: a friendly dragon and a fairy in traditional Korean dress before a palace gate with hanging lanterns and plum blossom" loading="lazy" />
+            <img src="img/asia-1.jpg" width="900" height="755" alt="Sample coloring page: a riverside pavilion with a lotus pond, a small bridge and a guardian fairy under cherry blossom" loading="lazy" />
+            <img src="img/asia-2.jpg" width="900" height="720" alt="Sample coloring page: a friendly dragon and a fairy in traditional Korean dress before a palace gate with hanging lanterns and plum blossom" loading="lazy" />
           </div>
           <div class="body">
             <h3>Wonderful Asia Coloring Book</h3>
@@ -329,7 +329,7 @@
         <article class="book">
           <div class="art">
             <span class="badge">Animals &amp; adventure</span>
-            <img src="img/animals-1.jpg" width="900" height="900" alt="Sample coloring page: a friendly T-rex and baby dinosaur with a fairy in a jungle clearing" loading="lazy" />
+            <img src="img/animals-1.jpg" width="900" height="1014" alt="Sample coloring page: a friendly T-rex and baby dinosaur with a fairy in a jungle clearing" loading="lazy" />
             <img src="img/animals-2.jpg" width="900" height="900" alt="Sample coloring page: a lion cub and a baby dinosaur hatching from an egg with butterflies and a fairy" loading="lazy" />
           </div>
           <div class="body">
@@ -352,8 +352,8 @@
         <article class="book">
           <div class="art">
             <span class="badge">41 fruit pages</span>
-            <img src="img/fruits-1.jpg" width="900" height="900" alt="Sample coloring page: a fruit fairy holding a watermelon slice beside a pomegranate, kiwi and orange" loading="lazy" />
-            <img src="img/fruits-2.jpg" width="900" height="900" alt="Sample coloring page: a basket of pineapple, grapes, bananas, dragon fruit and starfruit with a small fairy" loading="lazy" />
+            <img src="img/fruits-1.jpg" width="900" height="1072" alt="Sample coloring page: a fruit fairy holding a watermelon slice beside a pomegranate, kiwi and orange" loading="lazy" />
+            <img src="img/fruits-2.jpg" width="900" height="986" alt="Sample coloring page: a basket of pineapple, grapes, bananas, dragon fruit and starfruit with a small fairy" loading="lazy" />
           </div>
           <div class="body">
             <h3>Unique and Delicious Fruits: 41 Coloring Pages</h3>
