@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "name": "rbxcode-spec",
+    "version": "1.0.0",
+    "updated": "2026-12-05",
+    "canvas": {"w": 1080, "h": 1920, "ss": 1.5, "fps": 30},
+    "duration_s": 50.0,
+    "cut_length_s": 2.0,
+    "font_title": "BlackHanSans.ttf",
+    "font_ui": "NotoSansKR.ttf",
+    "fonts_policy": "system files shipped in work/rbxcode50 (SIL OFL) - no paid fonts"
+  },
+
+  "palette": {
+    "ink": [8, 10, 26],
+    "ink2": [16, 20, 46],
+    "navy": [12, 16, 38],
+    "cyan": [34, 230, 255],
+    "cyan_d": [12, 120, 155],
+    "magenta": [255, 45, 149],
+    "pink": [255, 118, 190],
+    "purple": [123, 44, 255],
+    "violet": [167, 105, 255],
+    "lime": [182, 255, 60],
+    "yellow": [255, 214, 64],
+    "orange": [255, 138, 0],
+    "red": [255, 62, 72],
+    "white": [255, 255, 255]
+  },
+
+  "characters": {
+    "cob": {
+      "role": "hero, teal skin, orange spiky hair, round glasses",
+      "skin": [72, 214, 205], "skin_d": [38, 150, 150], "skin_l": [140, 244, 236],
+      "shirt": [28, 36, 78], "shirt_d": [16, 22, 52], "shirt_l": [52, 66, 132],
+      "trim": "cyan", "pants": [20, 24, 44], "shoe": [240, 240, 250],
+      "hair": [255, 130, 30], "hair_d": [214, 92, 12], "accent": "cyan",
+      "eyes": "round_glasses", "voice": "InJoon / Guy",
+      "height_px": 340
+    },
+    "jara": {
+      "role": "companion, pink skin, purple sunglasses, magenta trim",
+      "skin": [255, 176, 205], "skin_d": [214, 118, 156], "skin_l": [255, 214, 230],
+      "shirt": [96, 40, 160], "shirt_d": [64, 22, 112], "shirt_l": [140, 78, 208],
+      "trim": "magenta", "pants": [28, 24, 44], "shoe": [40, 36, 60],
+      "hair": [28, 20, 44], "hair_d": [16, 12, 30], "accent": "magenta",
+      "eyes": "sunglasses", "voice": "SunHi / Jenny",
+      "height_px": 340
+    },
+    "jail": {
+      "role": "guard / colleague, peach skin, orange jumpsuit with 77",
+      "skin": [255, 205, 160], "skin_d": [214, 152, 104], "skin_l": [255, 230, 200],
+      "shirt": [255, 122, 20], "shirt_d": [198, 84, 8], "shirt_l": [255, 160, 70],
+      "trim": "white", "pants": [255, 122, 20], "shoe": [60, 54, 70],
+      "hair": [46, 34, 30], "hair_d": [28, 20, 18], "accent": "orange",
+      "eyes": "white_block", "voice": "-",
+      "height_px": 340
+    }
+  },
+
+  "rig": {
+    "unit": "world px at scale s=1.0; 1 world px == 1 screen px at zoom 1",
+    "height_ref": 340,
+    "head": {"size": 130, "cx": 0, "cy": -352, "tilt_pivot": 0.55},
+    "torso": {"top": -300, "h": 128, "w": 120, "radius": 12, "collar_y": 12, "collar_w": 68},
+    "hip": {"offset": 34, "belt_y": -180, "pad_w": 104, "pad_h": 30},
+    "shoulder": {"x": 66, "y": -278},
+    "arm": {"upper": 58, "fore": 54, "w": 30, "hand_w": 32, "hand_h": 30, "radius": 0.34},
+    "leg": {"upper": 62, "fore": 58, "w": 34, "hip_x": 34, "radius": 0.32},
+    "shoe": {"w": 46, "h": 22, "dx": 6, "dy": 6},
+    "shadow": {"w": 100, "h": 20, "dy": 6, "alpha": 70},
+    "outline": {"body": 2, "prop": 3},
+    "z_default": 1.0,
+    "depth": {
+      "note": "actor z: 1.0 = hero plane; z<1 further back (smaller, higher, softer shadow), z>1 closer",
+      "scale_min": 0.6, "scale_max": 1.4,
+      "shadow_alpha_curve": [0.35, 1.0],
+      "y_lift_px_per_depth": 46
+    },
+    "expressions": ["smug", "grin", "angry", "focus", "shock", "scared"],
+    "pose_fields": ["lean", "bob", "rot", "arm_f", "arm_b", "elbow_f", "elbow_b",
+                    "leg_f", "leg_b", "knee_f", "knee_b", "expr", "mouth", "hold",
+                    "hold_at", "hold_s", "tilt", "squash", "look", "blink", "run", "phase"],
+    "limits": {
+      "arm_behind_deg": 0,
+      "note": "the near arm is drawn behind the torso while arm_f < arm_behind_deg (backswing) and nothing is held, so a swinging arm never lies across the belly"
+    }
+  },
+
+  "camera": {
+    "presets": {
+      "feet": {"type": "feet", "feet_y": 0.75},
+      "head": {"type": "head", "frac": 0.34, "head_y": -352},
+      "torso": {"type": "head", "frac": 0.28, "head_y": -352},
+      "close": {"type": "head", "frac": 0.22, "head_y": -352}
+    },
+    "punch": {"amp": 0.055, "decay": 16.0, "note": "intentional punch-in on a cut; decays inside the cut"},
+    "zoom": {"min": 1.15, "max": 3.2},
+    "fit": {
+      "enable": true,
+      "safe_x": [40, 1040],
+      "safe_y": [150, 1450],
+      "pad_px": 24,
+      "note": "per-cut camera correction: pan then zoom out (never below zoom.min) so every staged actor's bbox stays inside safe_x/safe_y"
+    },
+    "shake": {"max": 6}
+  },
+
+  "layout": {
+    "badge": {"x0": 36, "y0": 54, "h": 74, "progress_y": [140, 144]},
+    "safe_top": 150,
+    "safe_bottom": 1750,
+    "subtitle": {"y": 1600, "max_w": 930, "band_y": 1430, "band_h": 260},
+    "ppl": {"y0": 1250, "w": 560, "h": 200, "x0": 22, "in": 0.3, "out": 0.3},
+    "endcard": {"y0": 560, "y1": 1250}
+  },
+
+  "typography": {
+    "subtitle": {
+      "font": "title",
+      "size_max": 66, "size_min": 40, "size_step": 2,
+      "line_height": 1.18, "stroke_ratio": 0.045,
+      "pad": 26, "radius": 22, "accent_bar": 6,
+      "speaker_size": 26, "speaker_pad": 26
+    },
+    "badge": {"title_size": 40, "ep_size": 34, "speed_size": 48, "speed_label": 22},
+    "endcard": {"title": 96, "ep": 64, "cta": 84, "sub": 40}
+  },
+
+  "text_rules": {
+    "wrap": "greedy word wrap; a token wider than max_w is split at hyphen, then per character",
+    "min_size_reached_break": true,
+    "forbid_overflow": true,
+    "cjk_break": "any character is a legal break point for Korean; English breaks on spaces and hyphens"
+  },
+
+  "props": {
+    "controller": {"w": 96, "h": 54, "radius": 22, "body": [28, 30, 48], "rim": "cyan"},
+    "can": {"w": 40, "h": 86, "radius": 10, "body": [30, 220, 120], "band": "magenta"},
+    "donut": {"r": 34, "hole": 12, "body": [240, 170, 200], "sprinkles": 6},
+    "box": {"w": 130, "h": 92, "radius": 8, "body": [250, 244, 232], "lid": [220, 60, 90], "donuts": [3, 2]},
+    "ppl_card": {
+      "w": 560, "h": 200, "radius": 6, "tilt_deg": -1.5,
+      "body": [12, 14, 34, 226], "rim": [255, 214, 64, 235],
+      "ad_chip": [255, 62, 72, 235], "icon_plate": [26, 30, 62, 255],
+      "name_size": 38, "price_size": 48, "note_size": 22, "link_size": 28,
+      "note_text": {"kr": "예시가", "en": "sample"},
+      "link_text": {"kr": "고정댓글 링크 →", "en": "pinned comment →"},
+      "price_note": "prices are sample values, not real product prices"
+    }
+  },
+
+  "timing": {
+    "caption": {"lead_s": 0.0, "fade_frames": 3, "tail_hold_s": 0.28},
+    "flash": {
+      "policy": "a flash must ramp over >= min_frames and peak strictly inside its own cut; a flash may not start at frame 1 of a cut at full strength or end at full strength on the last frame",
+      "min_frames": 4,
+      "max_alpha": 0.55,
+      "continuity": "if a cut-out flash and the next cut-in flash meet at the boundary they must share the same alpha"
+    },
+    "sfx": {"lead_ms": 0, "quantize_frames": 1, "max_offset_frames": 1},
+    "cut": {"length_s": 2.0, "transition": "hard cut", "punch": true}
+  },
+
+  "backgrounds": {
+    "cell": [[0, [14, 10, 36]], [0.45, [28, 18, 58]], [1, [6, 6, 18]]],
+    "cell_dim": [[0, [12, 10, 34]], [1, [20, 14, 46]]],
+    "cell_hi": [[0, [16, 12, 40]], [0.55, [30, 20, 64]], [1, [8, 6, 22]]],
+    "cell_warm": [[0, [16, 12, 40]], [0.5, [40, 22, 66]], [1, [10, 6, 22]]],
+    "corridor": [[0, [10, 10, 30]], [0.55, [18, 16, 46]], [1, [6, 6, 18]]],
+    "roof": [[0, [8, 10, 32]], [0.6, [24, 20, 60]], [1, [10, 8, 26]]],
+    "tunnel": [[0, [6, 6, 20]], [1, [4, 4, 14]]],
+    "warp": [[0, [10, 4, 30]], [1, [4, 2, 16]]]
+  },
+
+  "easing": {
+    "linear": {"fn": "linear"},
+    "smooth": {"fn": "smooth"},
+    "in": {"fn": "ease_in", "power": 3},
+    "out": {"fn": "ease_out", "power": 3},
+    "back": {"fn": "ease_out_back", "s": 1.7},
+    "hold": {"fn": "hold"}
+  }
+}
