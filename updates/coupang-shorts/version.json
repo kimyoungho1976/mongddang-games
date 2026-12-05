@@ -5,7 +5,7 @@
   "date": "2026-12-05",
   "file": "coupang-shorts-1.2.0.zip",
   "size": 152229,
-  "sha256": "7cfb918600dabd9ad5e9249191bf74debb927f840f47a10ef68e9aab012f5274",
+  "sha256": "514b90553f6660a0d2948c3f25dc1092beeefe6aa462b9f475959ca10455ebf9",
   "notes": "자동 업데이트 기능이 추가되었습니다. 실행.bat 을 누르면 새 버전을 스스로 확인하고, data/(파트너스 키·자료)·output/(만든 영상)·client_secret.json 은 그대로 둔 채 프로그램 파일만 바꿉니다. 헤더에 [🔄 v1.2.0] 버튼이 생겼습니다.",
   "home": "https://kimyoungho1976.github.io/mongddang-games/updates/coupang-shorts/"
 }
