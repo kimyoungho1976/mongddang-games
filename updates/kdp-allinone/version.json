@@ -4,8 +4,8 @@
   "version": "1.1.0",
   "date": "2026-12-05",
   "file": "kdp-allinone-1.1.0.zip",
-  "size": 415792,
-  "sha256": "98d1e4a884082e4283f46b499d50b94a0ef6befac3395c7df14141a980667b65",
+  "size": 416022,
+  "sha256": "2806f71233f805ca68a7605e182c7113a303a2170937f2efef75c5f6abb05fa8",
   "notes": "그림동화(시리즈 14)에 원어민 영어 낭독 MP3 · 유튜브 16:9 낭독 영상 · 18초 쇼츠 자동 생성 추가 (edge-tts+ffmpeg, 0원) · 동화 표지·표제지·등록가이드 수정",
   "home": "https://kimyoungho1976.github.io/mongddang-games/updates/kdp-allinone/"
 }
