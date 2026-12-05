@@ -27,7 +27,8 @@
   var APP = window.APP || null;
 
   var CORE = [], SLOT = [], GSLOT = [], ALL = [];
-  var state = { q: '', cat: 'all', genre: 'all', sort: 'rec', shown: 0 };
+  var state = { q: '', cat: 'all', genre: 'all', sort: 'rec', shown: 0, vars: false };
+  var FEAT = [], VARIANTS = [];
   var view = [];
   var $ = function (s) { return document.querySelector(s); };
 
@@ -49,6 +50,7 @@
   function hookFor(g) { return HOOKS[(g.ci * 7 + g.i * 3) % HOOKS.length]; }
   function meta(g) {
     var s = g.s;
+    if (g.fam === 2) return '한 판 퍼즐 · WASD';
     return g.fam ? (GOAL[s.goal] + ' · ' + s.l.split(' ')[0]) : (MODE[s.m] + ' · ' + MAP[s.map]);
   }
 
@@ -63,6 +65,12 @@
       if (APP && APP.cats && APP.cats.indexOf(g.c.cat) < 0) continue;
       ALL.push(g);
     }
+    (data.special || []).forEach(function (sp) {
+      if (APP && APP.cats && APP.cats.indexOf(sp.cat) < 0) return;
+      ALL.unshift({ ci: -1, fam: 2, i: 0, slug: sp.slug, c: sp, s: { i: 0, l: sp.genre, goal: 0 } });
+    });
+    FEAT = ALL.filter(function (g) { return g.fam === 2 || (g.fam === 1 && g.i === 1); });
+    VARIANTS = ALL.filter(function (g) { return FEAT.indexOf(g) < 0; });
     $('#total').textContent = ALL.length.toLocaleString('ko-KR');
     $('#corecnt').textContent = String(CORE.filter(function (c) { return !APP || APP.cats.indexOf(c.cat) >= 0; }).length);
     buildChips(data.cats);
@@ -129,6 +137,8 @@
       location.href = 'p/' + list[Math.floor(Math.random() * list.length)].slug + '.html';
     });
     $('#more').addEventListener('click', function () { renderMore(); });
+    var vb = $('#varsbtn');
+    if (vb) vb.addEventListener('click', function () { state.vars = !state.vars; state.shown = 0; apply(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         if (es[0].isIntersecting) renderMore();
@@ -192,7 +202,8 @@
   }
 
   function apply() {
-    var list = ALL.filter(match);
+    var isDefault = !state.q && state.cat === 'all' && state.genre === 'all' && state.sort === 'rec';
+    var list = (isDefault && !state.vars) ? FEAT.slice() : ALL.filter(match);
     if (state.sort === 'name') {
       list.sort(function (a, b) { return (a.c.name + a.s.l).localeCompare(b.c.name + b.s.l, 'ko'); });
     } else if (state.sort === 'genre') {
@@ -209,6 +220,23 @@
     $('#empty').style.display = list.length ? 'none' : 'block';
     $('#more').style.display = 'none';
     if (list.length) renderMore();
+    paintVarsBar(isDefault);
+  }
+
+  function paintVarsBar(isDefault) {
+    var bar = $('#varsbar');
+    if (!bar) return;
+    if (!isDefault || !VARIANTS.length) { bar.style.display = 'none'; return; }
+    bar.style.display = 'flex';
+    bar.innerHTML = state.vars
+      ? '<span>변주까지 전부 보는 중 · ' + ALL.length.toLocaleString('ko-KR') + '종</span><button id="varsbtn">대표만 보기</button>'
+      : '<span>대표 ' + FEAT.length + '종만 보여드립니다. 같은 방식의 변주가 <b>' + VARIANTS.length.toLocaleString('ko-KR') + '종</b> 더 있습니다.</span><button id="varsbtn">변주 보기</button>';
+    var b = $('#varsbtn');
+    if (b) b.addEventListener('click', function () {
+      state.vars = !state.vars;
+      state.shown = 0;
+      apply();
+    });
   }
 
   function renderMore() {
@@ -234,6 +262,7 @@
       : plays ? '플레이 <b>' + plays + '</b>회' : escAttr(hookFor(g));
     var badge = '';
     if (best) badge = '<span class="badge best">★ ' + fmt(best) + '</span>';
+    else if (g.fam === 2) badge = '<span class="badge new">✨ 신작</span>';
     else if (g.fam) badge = '<span class="badge">🌱 키우기</span>';
     else if (g.i <= 10) badge = '<span class="badge">추천</span>';
 
@@ -272,7 +301,8 @@
     gd.addColorStop(1, '#070c16');
     ctx.fillStyle = gd; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = acc; ctx.fillStyle = acc; ctx.lineWidth = 1.2;
-    var kind = (g.c.id.charCodeAt(0) + g.c.id.length) % 6, i;
+    var cid = g.c.id || g.slug || 'x';
+    var kind = (cid.charCodeAt(0) + cid.length) % 6, i;
     if (kind === 0) {
       for (i = 0; i < 5; i++) { ctx.globalAlpha = 0.18 + i * 0.06; ctx.beginPath(); ctx.arc(W * 0.2, H * 0.5, 8 + i * 12, 0, 6.3); ctx.stroke(); }
     } else if (kind === 1) {
