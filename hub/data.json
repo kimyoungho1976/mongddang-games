@@ -4,7 +4,7 @@
     "brand": "몽땅 라이프",
     "mark": "몽",
     "eyebrow": "MONGDDANG LIFE",
-    "headline": "무료 게임부터 알뜰 추천템까지,\n한 페이지에서 바로",
+    "headline": "무료 게임부터 알뜰 추천템까지,\n한 페이지에 다 모았습니다",
     "lead": "AI·생활꿀팁 채널 <b>몽땅 라이프</b>가 직접 골라 모은 링크 모음입니다. 설치도 회원가입도 없이, 카드를 누르면 바로 이동합니다.",
     "chips": [
       "AI·생활꿀팁",
@@ -30,7 +30,7 @@
     {
       "id": "toss",
       "name": "토스 미니앱",
-      "emoji": "🪙",
+      "emoji": "🧩",
       "limit": 4,
       "desc": "토스 앱 안에서 바로 쓰는 미니앱. 설치 없이 3초면 열립니다.",
       "empty": ""
@@ -661,7 +661,7 @@
       "featured": true,
       "badge": "LIVE",
       "cta": "토스에서 열기",
-      "meta": "토스 미니앱",
+      "meta": "토스 앱으로 연결됩니다",
       "url": "https://minion.toss.im/ZV4UQiyo"
     },
     {

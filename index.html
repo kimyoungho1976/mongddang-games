@@ -29,10 +29,25 @@
   a.card span { display: block; font-size: 13px; color: #9AA7C7; margin-top: 2px; }
   footer { margin-top: 34px; font-size: 13px; color: #7C89A8; }
   footer a { color: #8FB4FF; }
+  .hubbar {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 26px; padding: 11px 15px;
+    border-radius: 14px; text-decoration: none; color: #DDE6FA; font-size: 13.5px;
+    background: linear-gradient(90deg, rgba(255,196,94,.13), rgba(255,196,94,.02));
+    border: 1px solid rgba(255,196,94,.28); transition: border-color .18s ease, background .18s ease;
+  }
+  .hubbar b { color: #FFC45E; }
+  .hubbar .dot { width: 7px; height: 7px; border-radius: 50%; background: #57E3B5; box-shadow: 0 0 8px #57E3B5; flex: 0 0 auto; }
+  .hubbar .arw { margin-left: auto; color: #FFC45E; font-weight: 700; }
+  .hubbar:hover { border-color: rgba(255,196,94,.6); background: linear-gradient(90deg, rgba(255,196,94,.2), rgba(255,196,94,.04)); }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="hubbar" href="hub/">
+    <span class="dot"></span>
+    <span><b>몽땅 라이프</b> — 토스 미니앱 · 알뜰 추천템까지 한 페이지에서</span>
+    <span class="arw">→</span>
+  </a>
   <header>
     <h1>몽땅 게임</h1>
     <p>브라우저에서 바로 플레이하고, Windows·모바일에서는 앱처럼 설치해서 즐기는 게임 5종입니다.
@@ -63,6 +78,7 @@
   </div>
 
   <footer>
+    <p><a href="hub/">몽땅 라이프 통합 허브</a> — 토스 미니앱 · 쿠팡 추천템 · 토스 특가 모아 보기</p>
     <p>계정·회원가입·개인정보 수집이 없습니다. 기록은 기기에만 저장됩니다.<br />
       개인정보 처리방침: <a href="gold-coin-tower/privacy.html">공통 안내</a> ·
       <a href="wasd-strategy-arcade/privacy.html">손끝의 왕국</a> ·

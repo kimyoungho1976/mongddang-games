@@ -89,6 +89,9 @@
       next.focus();
       go(next.dataset.id);
     };
+
+    const active = tabs.querySelector('[aria-selected="true"]');
+    if (active) tabs.scrollLeft = Math.max(0, active.offsetLeft - 16);
   }
 
   function paintStats() {
@@ -99,7 +102,7 @@
     if (count('game')) parts.push(`<li>무료 게임 <b>${count('game')}</b>종</li>`);
     if (count('toss')) parts.push(`<li>토스 미니앱 <b>${count('toss')}</b>개</li>`);
     if (count('coupang')) parts.push(`<li>추천템 <b>${count('coupang')}</b>선</li>`);
-    parts.push('<li>가입·설치 <b>0</b>원</li>');
+    parts.push('<li>회원가입 <b>없음</b></li>');
     el.innerHTML = parts.join('');
   }
 
@@ -166,7 +169,7 @@
           ${thumb(item)}
           <div class="card-body">
             ${body}
-            <span class="cta">${esc(item.cta || '열기')} ${arrow}</span>
+            <span class="cta">${esc(item.cta || (item.section === 'coupang' ? '쿠팡에서 보기' : item.section === 'game' ? '바로 플레이' : '열기'))} ${arrow}</span>
           </div>
         </a>
       </article>`;
@@ -326,6 +329,15 @@
     paintTabs();
     paintContent(false);
     bindSearch();
+
+    // 목록 끝(자주 묻는 것)에 닿으면 탭 바를 비켜 준다
+    const bar = $('.tabwrap');
+    const closing = $('.closing');
+    if (bar && closing && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        bar.classList.toggle('is-hidden', entry.isIntersecting);
+      }, { rootMargin: '0px 0px -55% 0px' }).observe(closing);
+    }
 
     window.addEventListener('hashchange', () => {
       const id = location.hash.replace('#', '');
