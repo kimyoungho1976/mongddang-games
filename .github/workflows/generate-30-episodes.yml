@@ -62,8 +62,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: ffmpeg 확인
+      - name: ffmpeg 설치 및 확인
         run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
           ffmpeg -version | head -2
           ffprobe -version | head -1
 
