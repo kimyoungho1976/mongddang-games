@@ -91,11 +91,11 @@ jobs:
         with:
           name: episode-${{ matrix.ep }}
           path: |
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}.mp4
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}.srt
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb.png
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb_1080.jpg
-            shorts-studio/out/ep${{ matrix.ep }}/verify.json
+            shorts-studio/out/ep*/ep*.mp4
+            shorts-studio/out/ep*/ep*.srt
+            shorts-studio/out/ep*/ep*_thumb.png
+            shorts-studio/out/ep*/ep*_thumb_1080.jpg
+            shorts-studio/out/ep*/verify.json
           if-no-files-found: error
           retention-days: 90
 
