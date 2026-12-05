@@ -1,0 +1,136 @@
+name: 에피소드 생성 (30화 자동 생성기)
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_ep:
+        description: "시작 화 (1~30)"
+        required: true
+        default: "1"
+      end_ep:
+        description: "끝 화 (1~30)"
+        required: true
+        default: "30"
+      lang:
+        description: "언어 (en = 영어 더빙 / kr = 한국어 더빙)"
+        type: choice
+        options: ["en", "kr"]
+        default: "en"
+      release:
+        description: "결과를 Releases(episodes-pack)에도 올리기"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: shorts-studio
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          s = int(os.environ["S"]); e = int(os.environ["E"])
+          s = max(1, min(30, s)); e = max(s, min(30, e))
+          print("matrix=" + json.dumps({"ep": list(range(s, e + 1))}))
+          PY
+        env:
+          S: ${{ inputs.start_ep }}
+          E: ${{ inputs.end_ep }}
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: ffmpeg 확인
+        run: |
+          ffmpeg -version | head -2
+          ffprobe -version | head -1
+
+      - name: 파이썬 패키지 설치 (무료 · API 키 없음)
+        run: |
+          python -m pip install --upgrade pip
+          pip install "edge-tts>=7" pillow numpy
+
+      - name: 폰트 확인 (저장소에 포함)
+        run: ls -la fonts/
+
+      - name: ${{ matrix.ep }}화 생성 (실패하면 한 번 더)
+        run: |
+          python generate_episode.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4 \
+            || (echo "retry after 30s" && sleep 30 && python generate_episode.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4)
+
+      - name: ${{ matrix.ep }}화 검증 (±30ms 싱크 · 1080x1920 · 50초 · 손상 없음)
+        run: python verify_ep.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }}
+
+      - name: 결과 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ matrix.ep }}
+          path: |
+            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}.mp4
+            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}.srt
+            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb.png
+            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb_1080.jpg
+            shorts-studio/out/ep${{ matrix.ep }}/verify.json
+          if-no-files-found: error
+          retention-days: 90
+
+  pack:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    if: ${{ inputs.release }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: episode-*
+          merge-multiple: true
+          path: pack
+
+      - name: 묶음 확인 + ZIP
+        run: |
+          ls -la pack | head -20
+          (cd pack && zip -9 -r ../episodes-${{ inputs.start_ep }}-${{ inputs.end_ep }}.zip .)
+
+      - name: Releases(episodes-pack)에 올리기
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: episodes-pack
+          name: 로블록스 3배속 탈출 · 30화 팩
+          body: |
+            웹(GitHub Actions)에서 무료로 생성한 에피소드 팩입니다.
+            - 범위: EP.${{ inputs.start_ep }} ~ EP.${{ inputs.end_ep }}
+            - 언어: ${{ inputs.lang }}
+            - 규격: 1080x1920 / 30fps / 50.0초 / H.264 + AAC
+            - 싱크: SRT 선확정(±30ms), 152BPM, PPL 3종
+            파일: epNN.mp4, epNN.srt, epNN_thumb.png, 검증 JSON, ZIP
+          files: |
+            pack/**/*.mp4
+            pack/**/*.srt
+            pack/**/*.png
+            pack/**/*.json
+            episodes-${{ inputs.start_ep }}-${{ inputs.end_ep }}.zip
+          fail_on_unmatched_files: false
