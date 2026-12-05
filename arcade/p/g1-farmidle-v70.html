@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#070a14" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<link rel="icon" href="../icons/icon-192.png" />
+<link rel="stylesheet" href="../core/style.css" />
+<title>방치 농장 키우기 · 밤하늘 섬 누적 코인 x0.9 — 몽땅 오락실</title>
+<meta name="description" content="방치 농장 키우기 — 밭에 씨를 심고 수확해 농장을 키운다. 누적 코인 목표 · 밤하늘 섬 · 성장 속도 x0.9. 자리를 비워도 자동으로 쌓이는 방치형 성장 게임. 설치 없이 브라우저에서 바로, 진행은 이 기기에 저장됩니다." />
+</head>
+<body class="is-growth">
+<div id="app">
+  <header class="topbar">
+    <a class="back" href="../index.html" aria-label="오락실로">←</a>
+    <div class="ttl"><b>방치 농장 키우기 · 밤하늘 섬 누적 코인 x0.9</b><span>방치형 농장 · 누적 코인 목표 · 밤하늘 섬 · 성장 속도 x0.9 · 방치 수익</span></div>
+    <button class="snd" id="btn-fav" aria-label="즐겨찾기">☆</button>
+    <button class="snd" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+  </header>
+  <div class="adslot" data-ad="gameTop"></div>
+  <main id="stage"><canvas id="cv"></canvas><div id="over" class="over is-hidden"></div></main>
+  <div class="hud" id="hudbar"></div>
+  <p class="hint">화면을 눌러 키우세요 · 자리를 비워도 자동으로 쌓여요 · Esc 일시정지</p>
+  <div class="tips"><b>🌱 이렇게 키워요</b>
+    <span>화면을 눌러 씨앗을 심고, 다 자라면 다시 눌러 수확하세요. 아래 버튼으로 밭·성장·가치를 업그레이드합니다.</span><br />
+    <i>자리를 비운 시간만큼 최대 8시간까지 자동 수익이 쌓이고, 진행은 이 기기에 저장됩니다.</i></div></div>
+<script>window.WASD={CFG:{"slug":"g1-farmidle-v70","title":"방치 농장 키우기 · 밤하늘 섬 누적 코인 x0.9","core":"farmidle","genre":"방치형 농장","next":"g1-petcat-v70","grow":{"kind":"farm","goal":"coin","goalN":468,"pace":0.9,"theme":{"bg":"#171430","panel":"#332e5a","accent":"#b6a4ff","accent2":"#6a5acd"}},"theme":"#171430","accent":"#b6a4ff"}};</script>
+<script src="../core/engine.js"></script>
+<script src="../core/input.js"></script>
+<script src="../core/audio.js"></script>
+<script src="../core/growth.js"></script>
+<script src="../core/ads.js"></script>
+<script src="../core/webboot.js"></script>
+</body>
+</html>

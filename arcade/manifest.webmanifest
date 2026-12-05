@@ -1,0 +1,42 @@
+{
+ "id": "/mongddang-games/arcade/",
+ "name": "몽땅 오락실 — 10,800 웹 게임",
+ "short_name": "몽땅 오락실",
+ "description": "설치 없이 바로 하는 10,800가지 미니 게임. 키우기·퍼즐·액션·스포츠.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#070a14",
+ "theme_color": "#0b1220",
+ "lang": "ko",
+ "dir": "ltr",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

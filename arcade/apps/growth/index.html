@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>몽땅 키우기 — 방치형 성장 게임 800 — 몽땅 오락실</title>
+<meta name="description" content="농장·고양이·빵집·별 — 자리를 비워도 자라는 800가지 키우기 · 설치 없이 브라우저에서 바로. 노트북은 WASD 키보드, 휴대폰은 화면 방향패드로 조작합니다." />
+<meta name="theme-color" content="#070a14" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">🕹️</div>
+    <div class="grow1">
+      <h1>몽땅 <b>키우기</b></h1>
+      <p><span class="cnt" id="total">10,800</span>가지 게임 · <span id="corecnt">54</span>가지 놀이 방식 · 설치 없이 바로</p>
+    </div>
+    <button class="install" id="install" style="display:none">⬇ 앱 설치</button>
+  </div>
+
+  <div class="banner" id="recent" style="display:none"></div>
+  <div class="adslot" data-ad="hubTop"></div>
+  <div class="fate" id="fate">
+    <div class="fate-txt"><b>🎰 운명의 게임 뽑기</b><span>3초만 누르고 있으면 오늘 할 게임이 정해집니다. 거절은 없습니다.</span></div>
+    <button class="fate-btn" id="fatebtn">뽑기</button>
+  </div>
+
+  <div class="bar">
+    <div class="search" id="search">
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+             placeholder="게임 이름 · 장르로 찾기 (예: 키우기, 뱀, 퍼즐)" aria-label="게임 검색" />
+      <button class="x" id="clearq" aria-label="검색 지우기">✕</button>
+    </div>
+    <button class="random" id="random">🎲 랜덤</button>
+  </div>
+
+  <div class="chips" id="cats"></div>
+  <div class="rivals" id="rivals"></div>
+
+  <div class="tools">
+    <select id="genre" aria-label="장르 선택"></select>
+    <select id="sort" aria-label="정렬">
+      <option value="rec">추천 순</option>
+      <option value="name">이름 순</option>
+      <option value="genre">장르 순</option>
+      <option value="plays">많이 한 순</option>
+      <option value="best">최고 점수 순</option>
+    </select>
+    <span class="stat" id="stat"></span>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+  <div class="empty" id="empty" style="display:none"></div>
+  <div class="more" id="more" style="display:none"><button id="morebtn">더 보기</button></div>
+  <div class="sentinel" id="sentinel"></div>
+
+  <div class="apps" id="apps"></div>
+
+  <footer>
+    <p>🕹️ <b>몽땅 오락실</b> — 54가지 놀이 방식 × 200가지 규칙·지형·성장 조합 = 10,800종. 모두 브라우저에서 바로 실행되고, 게임 파일은 외부 서버·광고·CDN 없이 동작합니다.</p>
+    <p>PC는 <b>WASD</b> 이동 · <b>Space</b> 실행 · <b>1~4</b> 스킬 · <b>Esc</b> 일시정지, 휴대폰은 화면 방향패드로 조작합니다. 즐겨찾기와 최고 기록은 이 기기에만 저장됩니다.</p>
+    <p class="row">
+      <button class="tog" id="offlineSave">⬇ 오프라인 전체 저장</button>
+      <a href="privacy.html">개인정보처리방침</a> · <a href="../index.html">대표작 5종</a> · <a href="../hub/">몽땅 라이프</a>
+    </p>
+  </footer>
+</div>
+<script src="ads.js"></script>
+<script>window.APP={"id":"growth","name":"몽땅 키우기","cats":["idle"]};window.APPS=[];</script>
+<script src="hub.js"></script>
+</body>
+</html>
