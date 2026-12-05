@@ -164,8 +164,7 @@
     const rel = item.section === 'coupang' ? 'noopener noreferrer sponsored' : 'noopener';
     return `
       <article class="card" style="--i:${i}">
-        <a class="card-link" href="${esc(item.url)}" target="_blank" rel="${rel}"
-           aria-label="${esc(item.title)}${item.section === 'game' ? ' 플레이' : item.section === 'coupang' ? ' 상품 보기' : ' 열기'}">
+        <a class="card-link" href="${esc(item.url)}" target="_blank" rel="${rel}">
           ${thumb(item)}
           <div class="card-body">
             ${body}
