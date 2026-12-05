@@ -75,13 +75,13 @@ jobs:
       - name: 폰트 확인 (저장소에 포함)
         run: ls -la fonts/
 
-      - name: ${{ matrix.ep }}화 생성
+      - name: ${{ matrix.ep }}화 생성 (실패하면 한 번 더)
         run: |
-          python generate_episode.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4
+          python generate_episode.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4 \
+            || (echo "retry after 30s" && sleep 30 && python generate_episode.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4)
 
       - name: ${{ matrix.ep }}화 검증 (±30ms 싱크 · 1080x1920 · 50초 · 손상 없음)
-        run: |
-          python verify_ep.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} | tee verify_ep${{ matrix.ep }}.json
+        run: python verify_ep.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }}
 
       - name: 결과 업로드
         uses: actions/upload-artifact@v4
@@ -92,7 +92,7 @@ jobs:
             shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}.srt
             shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb.png
             shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb_1080.jpg
-            shorts-studio/verify_ep${{ matrix.ep }}.json
+            shorts-studio/out/ep${{ matrix.ep }}/verify.json
           if-no-files-found: error
           retention-days: 90
 
