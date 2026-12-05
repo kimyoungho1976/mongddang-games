@@ -3,7 +3,7 @@
  * · fetch: 같은 범위의 페이지·스크립트를 캐시 우선으로 응답, 없으면 네트워크 후 저장
  * · message cache-all: 페이지에서 게임 목록을 받아 전부 저장(오프라인 전체 저장 버튼)
  */
-const VERSION = 'growth-v1';
+const VERSION = 'growth-1ae52298';
 const CACHE = 'mongddang-' + VERSION;
 const SHELL = ["./", "index.html", "hub.css", "hub.js", "data/index.json", "manifest.webmanifest", "offline.html", "icons/icon-192.png", "icons/icon-512.png", "core/engine.js", "core/input.js", "core/audio.js", "core/mech.js", "core/webboot.js", "core/style.css", "core/growth.js", "core/ads.js"];
 
