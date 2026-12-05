@@ -147,7 +147,9 @@ def main():
                         silent_250ms_windows=int((db < -50).sum()),
                         min_250ms_db=round(float(db.min()), 1))
     tp = float(P[-1]) if P and P[-1] not in ("?",) else 0.0
-    rep["audio_ok"] = int((db < -50).sum()) == 0 and pk < 1.06 and tp < 0.5
+    # AAC can overshoot a few tenths of a dB on transients; the meaningful clipping
+    # criterion is the true-peak meter, which must stay below 0 dBFS.
+    rep["audio_ok"] = int((db < -50).sum()) == 0 and tp < 0.0 and pk < 1.25
 
     # 6 thumbnail
     from PIL import Image

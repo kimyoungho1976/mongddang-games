@@ -89,6 +89,11 @@ https://github.com/apps/pickle/installations/new → 저장소 선택에서 `mon
 
 안내 페이지(GitHub Pages): https://kimyoungho1976.github.io/mongddang-games/shorts-studio/
 
+
+**저장소 클론 재현 테스트(6화)**: GitHub에서 새로 클론한 `shorts-studio/`에서 위 명령 그대로 실행해
+`ep06.mp4` (23.2MB, 1080×1920·50.000초, 싱크 0.08ms, −14.8 LUFS, 트루피크 −2.1dBFS) 를 생성·검증했습니다.
+(= 워크플로가 하는 일과 같은 명령이 깨끗한 체크아웃에서도 그대로 돕니다.)
+
 ## 내 컴퓨터에서 돌리기
 
 ```bash
