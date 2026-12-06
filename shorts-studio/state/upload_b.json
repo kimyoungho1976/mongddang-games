@@ -1,9 +1,9 @@
 {
  "channel": "b",
  "quota": {
-  "day": "",
-  "uploads": 0,
-  "used": 0
+  "day": "2026-12-06",
+  "used": 1650,
+  "uploads": 1
  },
  "uploaded": {
   "1": {
@@ -22,6 +22,14 @@
    "privacy": "public",
    "title": "NOPE. NOT TODAY. ⚡ EP.002 #shorts",
    "video_id": "oNtYL4ealSA"
+  },
+  "3": {
+   "video_id": "-SJItVCyRhU",
+   "at": "2026-12-06T21:42:10+09:00",
+   "title": "MALL TRAP PAIN 😭 EP.003 #shorts",
+   "playlist": "PLJ_5ZNN0iUBU",
+   "lang": "en",
+   "privacy": "public"
   }
  }
 }
