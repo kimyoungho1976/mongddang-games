@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "채널 (a = 로블록스 3배속 탈출 / b = 로블록스 3배속 배달)"
+        description: "채널 (a = NOOB ESCAPE CLUB / b = TWIST TRAP BLOX)"
         type: choice
         options: ["a", "b"]
         default: "a"
@@ -52,7 +52,7 @@ jobs:
           eps = list(range(s, e + 1))[:60]          # 한 번에 최대 60화 (무료 한도 보호)
           e = eps[-1]
           s1, s2 = (eps[0] - 1) // 50 + 1, (eps[-1] - 1) // 50 + 1
-          series = "로블록스 3배속 탈출" if ch == "a" else "로블록스 3배속 배달"
+          series = "뉴비 탈출 클럽" if ch == "a" else "트위스트 트랩 블록스"
           tag = (f"ch-{ch}-s{s1:02d}" if s1 == s2 else f"ch-{ch}-ep{s}-{e}")
           title = f"{series} · EP.{s}~{e} 팩" if s != e else f"{series} · EP.{s}"
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
@@ -149,7 +149,7 @@ jobs:
           name: ${{ needs.plan.outputs.title }}
           body: |
             웹(GitHub Actions, 무료 공용 러너)에서 0원으로 생성한 에피소드 팩입니다.
-            - 채널: ${{ inputs.channel }} (${{ inputs.channel == 'a' && '로블록스 3배속 탈출 · 자라+코브' || '로블록스 3배속 배달 · 미소+봉' }})
+            - 채널: ${{ inputs.channel }} (${{ inputs.channel == 'a' && 'NOOB ESCAPE CLUB · @noobescapeclub · 자라+코브' || 'TWIST TRAP BLOX · @twisttrapblox · 미소+봉' }})
             - 범위: EP.${{ inputs.start_ep }} ~ EP.${{ inputs.end_ep }}
             - 언어: ${{ inputs.lang }}
             - 규격: 1080x1920 / 30fps / 50.0초 / H.264 + AAC
