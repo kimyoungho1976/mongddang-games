@@ -47,6 +47,11 @@ def encode(frames_dir, mix, out_mp4, crf=20, preset="medium"):
     return out_mp4
 
 
+MANIFEST_FIELDS = ["channel", "channel_handle", "channel_id", "channel_url", "ep", "lang",
+                   "title", "playlist", "publish_slots", "mp4", "srt", "thumb", "meta",
+                   "shopping_link", "status"]
+
+
 def _publish_names(S, base, lang):
     """lang-suffixed copies so every artifact/release asset name is unique per episode."""
     import shutil
@@ -89,9 +94,10 @@ def write_meta(S, lang="en"):
     rows.sort(key=lambda r: (r["channel"], int(r["ep"]), r["lang"]))
     os.makedirs(os.path.dirname(man), exist_ok=True)
     with open(man, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=MANIFEST_FIELDS, extrasaction="ignore")
         w.writeheader()
-        w.writerows(rows)
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in MANIFEST_FIELDS})
     return out, m
 
 

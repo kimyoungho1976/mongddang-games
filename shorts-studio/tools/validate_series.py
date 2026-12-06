@@ -33,7 +33,7 @@ import worlds
 #   seconds = 0.195 + 0.0383 * chars - 0.021 * words   (max residual 0.32 s)
 # Korean measured: 14 chars -> 1.34 s, 10 chars -> 1.45 s (short lines carry fixed cost)
 EN_MAX_CHARS, EN_MAX_WORDS = 30, 6
-KR_MAX_CHARS = 16
+KR_MAX_CHARS = 14
 CUT_LIMIT = 1.86
 
 

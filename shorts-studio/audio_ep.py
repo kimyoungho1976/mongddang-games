@@ -42,10 +42,10 @@ VOICE = {
            "cob": ("en-US-GuyNeural", "+45%", "+6Hz"),
            "miso": ("en-US-AvaNeural", "+45%", "+12Hz"),
            "bong": ("en-US-AndrewNeural", "+45%", "-4Hz")},
-    "kr": {"jara": ("ko-KR-SunHiNeural", "+38%", "+0Hz"),
-           "cob": ("ko-KR-InJoonNeural", "+40%", "-2Hz"),
-           "miso": ("ko-KR-SunHiNeural", "+42%", "+14Hz"),
-           "bong": ("ko-KR-HyunsuMultilingualNeural", "+40%", "-6Hz")},
+    "kr": {"jara": ("ko-KR-SunHiNeural", "+45%", "+0Hz"),
+           "cob": ("ko-KR-InJoonNeural", "+44%", "-2Hz"),
+           "miso": ("ko-KR-SunHiNeural", "+45%", "+14Hz"),
+           "bong": ("ko-KR-HyunsuMultilingualNeural", "+44%", "-6Hz")},
 }
 
 
