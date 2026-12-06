@@ -625,7 +625,36 @@ QUESTIONS_EN = ["Would you survive this? Comment 1-10 👇", "Rate this escape 1
                 "Tag a friend who would fail this 👇", "Which trap got you? Comment 👇"]
 QUESTIONS_KR = ["살아남을 수 있겠어? 1-10 댓글 👇", "탈출 점수 1-10 댓글 👇",
                 "너라면 어땠을까? 댓글 👇", "누가 진짜 뉴비야? 👇",
-                "같이 못 할 친구 태그 👇", "몇 번 함정에서 걸렸어? 댓글 👇"]
+                "같이 못 할 친구 태그 👇", "몇 번 함정에서 걸렸어? 댓글 👇",
+                "이거 몇 점짜리 작전 같아? 👇", "다음 화 예상해 봐 👇",
+                "너라면 여기서 포기했지 👇", "웃긴 장면 하나만 골라줘 👇"]
+
+# 화마다 다른 도입·상황 한 줄 (설명글이 기계적으로 반복되지 않게)
+OPENERS_EN = ["okay, this escalated fast", "no plan survived contact", "we were NOT ready for this",
+              "the plan lasted four whole seconds", "peak noob behaviour, honestly",
+              "this is why we can't have nice things", "chat, I can explain",
+              "speedrun any%, wrong direction", "nobody approved this plan",
+              "the budget was zero and it shows", "it worked. no idea how.",
+              "one more try, probably"]
+OPENERS_KR = ["이건 좀 심했다", "계획은 4초 만에 끝났다", "우린 준비가 안 됐어", "진짜 뉴비의 정석",
+              "이래서 좋은 물건을 못 써", "설명할 수 있어", "속도만 3배", "아무도 허락 안 했는데",
+              "예산 0원이라 그랬어", "완벽한 계획이었다", "됐다. 왜 됐는지는 몰라",
+              "한 번만 더, 그랬다"]
+NOTES_EN = ["{villain} had one job.", "{hero} found {prop} and called it a plan.",
+            "{chapter} · goal: {goal} · success rate: zero",
+            "The {place} run nobody asked for.",
+            "Somebody handed {hero} a {prop}. That's the plot.",
+            "{villain} is still not over this.",
+            "Goal: {goal}. Outcome: total disaster.",
+            "No map. No plan. One {prop}."]
+NOTES_KR = ["이게 끝인 줄 알았지. {villain}도, 우리도.",
+            "{prop} 하나로 이 난리",
+            "{chapter} · 목표는 {goal} · 성공 확률 0",
+            "아무도 요청하지 않은 {arc} 탈출",
+            "{prop} 들고 계획이라고 했어",
+            "아직도 정신 못 차린 {villain}",
+            "목표는 {goal}. 결과는 대참사.",
+            "지도 없음. 계획 없음. {prop} 하나."]
 
 EMOJI = ["😱", "💀", "🤣", "🔥", "😭", "🚨", "🤯", "😳", "👀", "💥", "🫠", "🎯", "🧱", "⚡"]
 
@@ -1124,34 +1153,43 @@ def meta(channel, ep, base_url="", lang=None):
     hashtags_kr = [h for h in dict.fromkeys(hashtags_kr) if len(h) > 2][:15]
     question_en = pick(QUESTIONS_EN, channel, ep, "q")
     question_kr = pick(QUESTIONS_KR, channel, ep, "q")
-    hook_line_en = f"{emoji} {bare_en} — would you make it?"
-    hook_line_kr = f"{emoji} {bare_kr} — 살아남을 수 있어?"
+    open_en = pick(OPENERS_EN, channel, ep, "open")
+    open_kr = pick(OPENERS_KR, channel, ep, "open")
+    _f = dict(villain=e["villain_en"], goal=e["goal_en"], chapter=e["chapter_en"],
+              place=e["world"].replace("_", " ").title(),
+              hero=e["names_en"][ch["hero"][0]],
+              prop=PPL_ITEMS[e["ppl"][0]]["en"])
+    _f_kr = dict(villain=e["villain_kr"], goal=e["goal_kr"], chapter=e["chapter_kr"],
+                 arc=e["arc_kr"], hero=e["names_kr"][ch["hero"][0]],
+                 prop=PPL_ITEMS[e["ppl"][0]]["kr"])
+    note_en = pick(NOTES_EN, channel, ep, "note").format(**_f)
+    note_kr = pick(NOTES_KR, channel, ep, "note").format(**_f_kr)
+    hook_line_en = f"{emoji} {bare_en} — {open_en}"
+    hook_line_kr = f"{emoji} {bare_kr} — {open_kr}"
     ch_url = "https://www.youtube.com/" + ch["handle"]
     desc_en = "\n".join([
         hook_line_en,
-        f"EP.{ep:03d} · {season['villain_en']} did NOT see that coming 💀",
+        f"EP.{ep:03d} · {note_en}",
         question_en,
-        f"{ch['tagline_en']} New episode every day on {ch['series_en']}.",
+        f"{ch['tagline_en']} New episode every day.",
         "",
         "👇 Gear we used in this chaos (affiliate link)",
         "[SHOPPING_LINK]",
         "",
         f"👉 Subscribe and the door opens: {ch_url}",
-        f"🛒 {ch['role_en']}",
         "",
         " ".join(hashtags_en),
     ])
     desc_kr = "\n".join([
         hook_line_kr,
-        f"EP.{ep:03d} · {season['villain_kr']}, 이건 예상 못 했지 💀",
+        f"EP.{ep:03d} · {note_kr}",
         question_kr,
-        f"{ch['tagline_kr']} {ch['series_kr']}, 매일 새 화 공개.",
+        f"{ch['tagline_kr']} 매일 새 화 공개.",
         "",
         "👇 이 영상에 나온 아이템 (제휴 링크)",
         "[SHOPPING_LINK]",
         "",
         f"👉 구독하면 문이 열립니다: {ch_url}",
-        f"🛒 {ch['role_kr']}",
         "",
         " ".join(hashtags_kr),
     ]).replace("[SHOPPING_LINK]", link or "[SHOPPING_LINK]")
