@@ -1,9 +1,9 @@
 {
  "channel": "a",
  "quota": {
-  "day": "",
-  "uploads": 0,
-  "used": 0
+  "day": "2026-12-06",
+  "used": 1650,
+  "uploads": 1
  },
  "uploaded": {
   "1": {
@@ -22,6 +22,14 @@
    "privacy": "public",
    "title": "NOPE. NOPE. NOPE. 🫠 EP.002 #shorts",
    "video_id": "pKvvrwslfgY"
+  },
+  "3": {
+   "video_id": "AMi2r_wtYVo",
+   "at": "2026-12-06T18:46:52+09:00",
+   "title": "DON'T TRY THIS AT HOME 💀 EP.003 #shorts",
+   "playlist": "PLCW6-FLWtxyI",
+   "lang": "en",
+   "privacy": "public"
   }
  }
 }
