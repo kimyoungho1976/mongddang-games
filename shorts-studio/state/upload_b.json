@@ -1,19 +1,27 @@
 {
  "channel": "b",
- "uploaded": {
-  "1": {
-   "video_id": "mnHGug7dHGU",
-   "at": "2026-12-06T15:10:31+09:00",
-   "title": "RIP MY ROBUX AGAIN 👀 EP.001 #shorts",
-   "playlist": null,
-   "lang": "en",
-   "privacy": "public",
-   "note": "manual test upload on 2026-12-06 (before auto-upload was connected)"
-  }
- },
  "quota": {
   "day": "",
-  "used": 0,
-  "uploads": 0
+  "uploads": 0,
+  "used": 0
+ },
+ "uploaded": {
+  "1": {
+   "at": "2026-12-06T15:10:31+09:00",
+   "lang": "en",
+   "note": "manual test upload on 2026-12-06 (before auto-upload was connected)",
+   "playlist": null,
+   "privacy": "public",
+   "title": "RIP MY ROBUX AGAIN 👀 EP.001 #shorts",
+   "video_id": "mnHGug7dHGU"
+  },
+  "2": {
+   "at": "2026-12-06T15:51:36+09:00",
+   "lang": "en",
+   "playlist": null,
+   "privacy": "public",
+   "title": "NOPE. NOT TODAY. ⚡ EP.002 #shorts",
+   "video_id": "oNtYL4ealSA"
+  }
  }
 }
