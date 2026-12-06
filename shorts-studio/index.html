@@ -84,7 +84,7 @@
   </a>
   <a class="big alt" href="https://github.com/kimyoungho1976/mongddang-games/actions/workflows/auto-upload-youtube.yml">
     ▶ 유튜브 자동 업로드 (매일 09:00 · 18:00 KST)
-    <small>시크릿 5개를 한 번 넣으면 그 뒤로는 완전 무인 업로드</small>
+    <small>시크릿 4개를 한 번 넣으면 그 뒤로는 완전 무인 업로드</small>
   </a>
 
   <h2>1. 영상 만들기 (버튼 3번)</h2>
@@ -106,12 +106,12 @@
 
   <h2>2. 자동 업로드 연결 (1회만)</h2>
   <ol>
-    <li>구글 계정에서 <b>유튜브 채널 2개</b>를 만듭니다 — 모수연님 채널(메인 수익), 영호님 채널(유입·쇼핑).
-        <span class="note">채널 개설은 본인 구글 계정에서만 가능합니다.</span></li>
+    <li>채널 2개는 이미 개설됨 — <b>@twisttrapblox</b>(모수연님·메인 수익), <b>@noobescapeclub</b>(영호님·유입·쇼핑).
+        아래 4단계로 API 권한만 연결하면 됩니다.</li>
     <li><a href="https://console.cloud.google.com/">Google Cloud Console</a> → 프로젝트 → <b>YouTube Data API v3</b> 사용 설정.</li>
     <li>OAuth 동의화면(External, 테스트 사용자에 두 계정) → <b>OAuth 클라이언트 ID</b>(데스크톱 앱) 생성 → <code>client_id</code>, <code>client_secret</code> 확보.</li>
     <li>두 계정으로 각각 한 번 동의해 <b>refresh token</b>을 받습니다 (<code>tools/yt_oauth_helper.py --channel a|b</code>).</li>
-    <li>저장소 → Settings → Secrets and variables → Actions 에 5개 등록:<br>
+    <li>저장소 → Settings → Secrets and variables → Actions 에 4개 등록:<br>
       <code>YT_CLIENT_ID</code> · <code>YT_CLIENT_SECRET</code> · <code>YT_REFRESH_TOKEN_A</code> · <code>YT_REFRESH_TOKEN_B</code></li>
   </ol>
   <p class="note">시크릿이 비어 있으면 워크플로는 <b>실패 없이</b> 안내만 남기고 정상 종료합니다(exit 0). 영상 생성은 그대로 무료로 돌아갑니다.</p>

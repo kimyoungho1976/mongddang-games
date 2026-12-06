@@ -55,7 +55,7 @@
 
 ## 자동 업로드 (1회 설정 후 완전 무인)
 
-1. 업로드할 유튜브 채널 2개를 각 구글 계정에서 만듭니다 (채널 개설은 본인 계정에서만 가능).
+1. 채널 2개는 개설되어 있습니다 — `@twisttrapblox`(모수연님 · 메인 수익), `@noobescapeclub`(영호님 · 유입·쇼핑).
 2. Google Cloud Console → YouTube Data API v3 사용 설정 → OAuth 클라이언트(데스크톱 앱) 생성
 3. 두 계정으로 각각 `python3 tools/yt_oauth_helper.py --channel a|b --client-id ... --client-secret ...`
 4. 저장소 Secrets 4개 등록: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_A`, `YT_REFRESH_TOKEN_B`
