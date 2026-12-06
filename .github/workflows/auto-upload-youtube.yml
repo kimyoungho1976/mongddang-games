@@ -39,10 +39,11 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             CH="${{ github.event.inputs.channel }}"
             echo "channels=${CH:-both}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "30 2,12 * * *" ]; then
-            echo "channels=b" >> "$GITHUB_OUTPUT"
           else
-            echo "channels=a" >> "$GITHUB_OUTPUT"
+            case "${{ github.event.schedule }}" in
+              *"30 2,12"*) echo "channels=b" >> "$GITHUB_OUTPUT" ;;   # 11:30 / 21:30 KST
+              *)           echo "channels=a" >> "$GITHUB_OUTPUT" ;;   # 09:00 / 18:00 KST
+            esac
           fi
           echo "이번 실행 채널: $(tail -1 "$GITHUB_OUTPUT")"
 
