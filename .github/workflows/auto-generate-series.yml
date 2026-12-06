@@ -1,0 +1,197 @@
+name: 시리즈 자동 생성 (매일 05:00 KST · 채널 A/B 각 10편 · Releases 적재)
+
+# 영상 "생성"만 자동입니다. 업로드는 auto-upload-youtube.yml(스케줄)이 따로 담당합니다.
+# 상태 파일: shorts-studio/state/gen_a.json · gen_b.json (생성 완료 화수 기록)
+
+on:
+  schedule:
+    - cron: "0 20 * * *"      # 20:00 UTC = 다음날 05:00 KST
+  workflow_dispatch:
+    inputs:
+      channels:
+        description: "생성할 채널 (both = A와 B 둘 다)"
+        type: choice
+        options: ["both", "a", "b"]
+        default: "both"
+      count:
+        description: "채널당 생성 편수 (1~20)"
+        default: "10"
+      start_ep:
+        description: "시작 화 (비우면 상태 파일 기준 다음 화부터)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-generate-series
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        shell: bash
+        run: |
+          C="${{ github.event.inputs.channels }}"
+          [ -z "$C" ] && C="both"
+          if [ "$C" = "both" ]; then echo 'matrix=["a","b"]' >> "$GITHUB_OUTPUT"; else echo "matrix=[\"$C\"]" >> "$GITHUB_OUTPUT"; fi
+
+  generate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        channel: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: shorts-studio
+    env:
+      CH: ${{ matrix.channel }}
+      COUNT: ${{ github.event.inputs.count || '10' }}
+      START: ${{ github.event.inputs.start_ep || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: ffmpeg 설치
+        working-directory: .
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: 파이썬 패키지 설치 (모두 무료)
+        working-directory: .
+        run: |
+          python -m pip install --upgrade pip
+          pip install "edge-tts>=7" pillow numpy
+
+      - name: 다음 화 계산 (상태 파일 기준)
+        id: plan
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          ch = os.environ["CH"]; count = max(1, min(20, int(os.environ.get("COUNT") or 10)))
+          start = (os.environ.get("START") or "").strip()
+          p = f"state/gen_{ch}.json"
+          st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {"generated": {}}
+          done = st.get("generated") or {}
+          s = int(start) if start else 1
+          if not start:
+              while s <= 1000 and str(s) in done:
+                  s += 1
+          eps = [n for n in range(s, 1001) if str(n) not in done][:count]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("eps=" + " ".join(map(str, eps)) + "\n")
+              f.write(f"start={eps[0] if eps else 0}\nend={eps[-1] if eps else 0}\n")
+          print(f"[{ch}] 이번 생성: {eps[0] if eps else '-'} ~ {eps[-1] if eps else '-'} ({len(eps)}편)")
+          PY
+
+      - name: 생성 → 검증 (실패한 화는 건너뛰고 계속)
+        if: ${{ steps.plan.outputs.eps != '' }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          : > ok_eps.txt
+          for EP in ${{ steps.plan.outputs.eps }}; do
+            B="$(printf 'ep%03d' "$EP")"
+            echo "=== 채널 $CH · $B 생성 ==="
+            if ! python generate_episode.py --channel "$CH" --ep "$EP" --lang en --workers 4; then
+              echo "재시도: $B"; sleep 30
+              python generate_episode.py --channel "$CH" --ep "$EP" --lang en --workers 4 || { echo "생성 실패: $B"; continue; }
+            fi
+            if python verify_ep.py --channel "$CH" --ep "$EP" --lang en; then
+              echo "$EP" >> ok_eps.txt
+            else
+              echo "검증 실패: $B"
+            fi
+          done
+          echo "성공: $(wc -l < ok_eps.txt)편 / 요청: ${{ steps.plan.outputs.eps }}"
+
+      - name: Releases(채널·시즌 태그)에 적재
+        if: ${{ hashFiles('shorts-studio/ok_eps.txt') != '' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          if [ ! -s ok_eps.txt ]; then echo "적재할 화가 없습니다."; exit 0; fi
+          if [ "$CH" = "a" ]; then SER="NOOB ESCAPE CLUB · @noobescapeclub"; else SER="TWIST TRAP BLOX · @twisttrapblox"; fi
+          for EP in $(cat ok_eps.txt); do
+            B="$(printf 'ep%03d' "$EP")"
+            S=$(( (EP - 1) / 50 + 1 ))
+            TAG="$(printf 'ch-%s-s%02d' "$CH" "$S")"
+            D="out/$CH/$B"
+            NOTES="$(printf '%s\n' \
+              "GitHub Actions(무료 공용 러너)에서 0원으로 자동 생성한 에피소드입니다." \
+              "- 채널: $CH ($SER)" \
+              "- 규격: 1080x1920 · 30fps · 50.0초 · H.264+AAC" \
+              "- 파일: epNNN_en.mp4, epNNN_en.srt, epNNN_thumb.png, epNNN_meta.json, epNNN_en_verify.json")"
+            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$SER · S$S" --notes "$NOTES"
+            gh release upload "$TAG" \
+              "$D/${B}_en.mp4" "$D/${B}_en.srt" "$D/${B}_thumb.png" \
+              "$D/${B}_meta.json" "$D/${B}_en_verify.json" --clobber
+            echo "$B → $TAG"
+          done
+          if [ -f "out/$CH/upload_manifest.csv" ]; then
+            MAN="$(printf 'upload_manifest_ep%03d-%03d.csv' "${{ steps.plan.outputs.start }}" "${{ steps.plan.outputs.end }}")"
+            cp "out/$CH/upload_manifest.csv" "out/$CH/$MAN"
+            for EP in $(cat ok_eps.txt); do
+              S=$(( (EP - 1) / 50 + 1 )); TAG="$(printf 'ch-%s-s%02d' "$CH" "$S")"
+              gh release upload "$TAG" "out/$CH/$MAN" --clobber || true
+            done
+          fi
+
+      - name: 상태 저장 (생성 완료 화수 기록)
+        if: ${{ hashFiles('shorts-studio/ok_eps.txt') != '' }}
+        working-directory: .
+        shell: bash
+        run: |
+          set -uo pipefail
+          if [ ! -s "shorts-studio/ok_eps.txt" ]; then echo "기록 생략"; exit 0; fi
+          CH="${{ matrix.channel }}" python3 - <<'PY'
+          import json, os, datetime
+          ch = os.environ["CH"]
+          eps = [l.strip() for l in open("shorts-studio/ok_eps.txt") if l.strip()]
+          p = f"shorts-studio/state/gen_{ch}.json"
+          st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {"channel": ch, "generated": {}}
+          now = datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"
+          for e in eps:
+              st.setdefault("generated", {})[e] = {"at": now, "lang": "en"}
+          st["channel"] = ch
+          st["last_run"] = now
+          os.makedirs(os.path.dirname(p), exist_ok=True)
+          json.dump(st, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+          print(f"state 저장: {p} · 누적 {len(st['generated'])}화")
+          PY
+          git config user.name "shorts-studio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add shorts-studio/state
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "chore(gen): 채널 ${{ matrix.channel }} 생성 상태 $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3 4; do
+              git push && break
+              git pull --rebase -q || true
+              sleep 5
+            done
+          fi
+
+      - name: 요약
+        if: always()
+        shell: bash
+        run: |
+          echo "### 채널 ${{ matrix.channel }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 요청: ${{ steps.plan.outputs.start }} ~ ${{ steps.plan.outputs.end }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 성공: $(wc -l < ok_eps.txt 2>/dev/null || echo 0)편" >> "$GITHUB_STEP_SUMMARY"
