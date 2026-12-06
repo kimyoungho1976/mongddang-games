@@ -13,6 +13,45 @@ from .common import (Cam, SS, rrect, ellipse, poly, line, font, clamp, lerp,
 FONT_UI_TXT = spec.fonts()[1]
 CHARS = spec.CHARS
 
+# channel B cast: same rig, different palette (miso = jara rig, bong = cob rig, podo = jail rig)
+def _variant(base, **over):
+    c = dict(CHARS[base])
+    for k, v in over.items():
+        c[k] = tuple(v)
+    return c
+
+
+CHARS["miso"] = _variant("jara", hair=(30, 210, 190), hair_d=(16, 150, 140),
+                         skin=(255, 226, 200), skin_d=(220, 176, 146), skin_l=(255, 240, 226),
+                         shirt=(240, 120, 40), shirt_d=(190, 84, 20), shirt_l=(255, 165, 90),
+                         trim=(255, 214, 64), pants=(40, 30, 60), shoe=(255, 235, 245))
+CHARS["bong"] = _variant("cob", hair=(190, 120, 255), hair_d=(140, 80, 210),
+                         skin=(120, 215, 255), skin_d=(70, 160, 210), skin_l=(180, 240, 255),
+                         shirt=(40, 60, 120), shirt_d=(24, 38, 86), shirt_l=(70, 100, 170),
+                         trim=(120, 255, 210), pants=(30, 30, 50), shoe=(240, 240, 250))
+CHARS["podo"] = _variant("jail", shirt=(120, 220, 140), shirt_d=(80, 170, 100),
+                         shirt_l=(160, 245, 175), pants=(120, 220, 140), hair=(40, 90, 70))
+
+ALIAS = {"miso": "jara", "bong": "cob", "podo": "jail"}
+CAST = {}
+LOOK = {}
+
+
+def set_cast(mapping):
+    """render_ep sets {jail: podo, jara: miso, cob: bong} for channel B."""
+    global CAST
+    CAST = dict(mapping or {})
+
+
+def set_look(mapping):
+    """per-season costume: {who: {hat, hat_c, badge, pack}}"""
+    global LOOK
+    LOOK = dict(mapping or {})
+
+
+def _base(who):
+    return ALIAS.get(who, who)
+
 R = spec.rig
 HEAD_SZ = R("head", "size")
 HEAD_CY = R("head", "cy")
@@ -48,6 +87,7 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
     S = 512
     K = 2                       # supersample
     c = CHARS[who]
+    b = _base(who)
     im = Image.new("RGBA", (S * K, S * K), (0, 0, 0, 0))
     d = ImageDraw.Draw(im, "RGBA")
 
@@ -55,26 +95,39 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
         return [x0 * S * K, y0 * S * K, x1 * S * K, y1 * S * K]
 
     # hair back / big shapes behind head
-    if who == "jara":
+    if b == "jara":
         d.rounded_rectangle(R(0.10, 0.06, 0.90, 0.80), radius=0.16 * S * K, fill=c["hair"])
         d.rounded_rectangle(R(0.05, 0.30, 0.20, 0.72), radius=0.06 * S * K, fill=c["hair"])
         d.rounded_rectangle(R(0.80, 0.30, 0.95, 0.72), radius=0.06 * S * K, fill=c["hair"])
         d.ellipse(R(0.00, 0.52, 0.16, 0.78), fill=c["hair"])
         d.ellipse(R(0.84, 0.52, 1.00, 0.78), fill=c["hair"])
-    if who == "jail":
+    if b == "jail":
         d.rounded_rectangle(R(0.10, 0.10, 0.90, 0.52), radius=0.10 * S * K, fill=c["hair"])
 
-    # face block
+    # face block (Lego minifigure head with plastic gloss)
     d.rounded_rectangle(R(0.11, 0.14, 0.89, 0.88), radius=0.09 * S * K, fill=c["skin"])
     # top light, side shade
     d.rounded_rectangle(R(0.11, 0.14, 0.89, 0.30), radius=0.09 * S * K, fill=c["skin_l"])
     d.rounded_rectangle(R(0.72, 0.20, 0.89, 0.88), radius=0.07 * S * K, fill=c["skin_d"] + (150,))
+    # Lego plastic specular gloss strip
+    d.polygon([(0.16 * S * K, 0.20 * S * K), (0.28 * S * K, 0.20 * S * K),
+               (0.21 * S * K, 0.80 * S * K), (0.14 * S * K, 0.80 * S * K)],
+              fill=(255, 255, 255, 65))
     d.rounded_rectangle(R(0.11, 0.14, 0.89, 0.88), radius=0.09 * S * K, outline=shade(c["skin_d"], 0.75) + (255,), width=int(0.018 * S * K))
     # rim light left
     d.rounded_rectangle(R(0.11, 0.16, 0.16, 0.84), radius=0.03 * S * K, fill=c["skin_l"] + (255,))
 
+    # ---- Lego top stud (cylindrical connector on head)
+    stud_col = c["hair"] if who in ("jara", "jail") else c["skin"]
+    stud_l = shade(stud_col, 1.22)
+    stud_d = shade(stud_col, 0.72)
+    d.rounded_rectangle(R(0.35, 0.02, 0.65, 0.15), radius=0.03 * S * K, fill=stud_col,
+                        outline=stud_d + (255,), width=int(0.014 * S * K))
+    d.rounded_rectangle(R(0.36, 0.02, 0.48, 0.13), radius=0.02 * S * K, fill=stud_l + (180,))
+    d.rounded_rectangle(R(0.35, 0.02, 0.65, 0.06), radius=0.02 * S * K, fill=stud_l + (220,))
+
     # ---- hair front
-    if who == "cob":
+    if b == "cob":
         # orange spiky hair (uneven, swept)
         spikes = [(0.06, 0.10), (0.20, -0.03), (0.34, 0.06), (0.48, -0.05),
                   (0.62, 0.03), (0.76, -0.02), (0.88, 0.09)]
@@ -86,7 +139,7 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
         d.rounded_rectangle(R(0.07, 0.23, 0.93, 0.28), radius=0.02 * S * K, fill=c["hair_d"])
         d.rounded_rectangle(R(0.05, 0.26, 0.14, 0.46), radius=0.03 * S * K, fill=c["hair"])
         d.rounded_rectangle(R(0.86, 0.26, 0.95, 0.44), radius=0.03 * S * K, fill=c["hair_d"])
-    elif who == "jara":
+    elif b == "jara":
         # fringe
         d.polygon([(0.10 * S * K, 0.12 * S * K), (0.90 * S * K, 0.12 * S * K),
                    (0.90 * S * K, 0.30 * S * K), (0.62 * S * K, 0.24 * S * K),
@@ -94,7 +147,7 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
         d.rounded_rectangle(R(0.06, 0.10, 0.42, 0.30), radius=0.06 * S * K, fill=c["hair"])
             # hair highlight
         d.rounded_rectangle(R(0.18, 0.14, 0.52, 0.19), radius=0.02 * S * K, fill=(120, 90, 160, 200))
-    elif who == "jail":
+    elif b == "jail":
         # buzz cut top + cap brim
         d.rounded_rectangle(R(0.10, 0.13, 0.90, 0.26), radius=0.04 * S * K, fill=c["hair"])
         d.rounded_rectangle(R(0.08, 0.20, 0.92, 0.27), radius=0.02 * S * K, fill=c["hair_d"])
@@ -104,7 +157,7 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
     ew, eh = 0.15, 0.16
     pupil_dx = clamp(look[0], -1, 1) * 0.028
     pupil_dy = clamp(look[1], -1, 1) * 0.022
-    if who == "jara":
+    if b == "jara":
         # big purple sunglasses
         d.rounded_rectangle(R(0.17, 0.38, 0.55, 0.58), radius=0.05 * S * K, fill=(58, 20, 92))
         d.rounded_rectangle(R(0.55, 0.38, 0.93, 0.58), radius=0.05 * S * K, fill=(58, 20, 92))
@@ -116,7 +169,7 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
         d.rounded_rectangle(R(0.17, 0.36, 0.55, 0.58), radius=0.05 * S * K, outline=(210, 140, 255), width=int(0.012 * S * K))
         d.rounded_rectangle(R(0.55, 0.36, 0.93, 0.58), radius=0.05 * S * K, outline=(210, 140, 255), width=int(0.012 * S * K))
         d.line([(0.55 * S * K, 0.44 * S * K), (0.55 * S * K, 0.46 * S * K)], fill=(210, 140, 255), width=int(0.02 * S * K))
-    elif who == "cob":
+    elif b == "cob":
         # round glasses
         for ex in (ex1, ex2):
             d.ellipse(R(ex - 0.10, ey - 0.10, ex + 0.10, ey + 0.10), fill=(22, 26, 44))
@@ -139,13 +192,13 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
             d.ellipse(R(ex - 0.03 + pupil_dx * 0.4, ey - 0.04, ex + 0.03 + pupil_dx * 0.4, ey + 0.035), fill=(20, 20, 30))
     if blink > 0.5:
         col = c["skin_d"]
-        if who == "cob":
+        if b == "cob":
             col = (22, 26, 44)
         d.rounded_rectangle(R(0.18, ey - 0.02, 0.45, ey + 0.03), radius=0.01 * S * K, fill=c["skin"])
         d.rounded_rectangle(R(0.54, ey - 0.02, 0.81, ey + 0.03), radius=0.01 * S * K, fill=c["skin"])
 
     # ---- eyebrows
-    if who != "jara":
+    if b != "jara":
         by = ey - 0.17
         if expr in ("angry", "focus"):
             d.line([(0.20 * S * K, by * S * K), (0.42 * S * K, (by + 0.035) * S * K)], fill=c["hair_d"], width=int(0.028 * S * K))
@@ -187,7 +240,7 @@ def head_img(who, expr="smug", mouth=0.0, look=(0.0, 0.0), blink=0.0):
     # ---- extras
     if expr == "scared":
         d.ellipse(R(0.82, 0.55, 0.90, 0.66), fill=(150, 220, 255, 230))
-    if who == "jail":
+    if b == "jail":
         # stubble
         for i in range(9):
             xx = 0.30 + 0.05 * i
@@ -217,6 +270,8 @@ def draw_char(d, cam, who, x, y, s=1.0, facing=1, pose=None, shadow=True,
     screen and with a softer shadow, which is what gives the layered scenes depth.
     report: optional dict, filled with the drawn bbox in screen px (for framing checks).
 """
+    who = CAST.get(who, who)
+    b = _base(who)
     z = clamp(z, DEPTH["scale_min"], DEPTH["scale_max"])
     y = y - (1.0 - z) * DEPTH["y_lift_px_per_depth"]
     s = s * z
@@ -289,10 +344,11 @@ def draw_char(d, cam, who, x, y, s=1.0, facing=1, pose=None, shadow=True,
                   fill=cpan if not front else shade(cpan, 1.25), ang=aa,
                   outline=shade(cpan, 0.5), width=spec.rig("outline", "body") * s)
         sh_w, sh_h = shoe["w"] * s, shoe["h"] * s
+        # Lego block foot with front toe lip
         rrect(d, cam, ft[0] + shoe["dx"] * s * facing, ft[1] + shoe["dy"] * s, sh_w, sh_h,
-              r=sh_h * 0.42, fill=cshoe)
-        rrect(d, cam, ft[0] + shoe["dx"] * s * facing, ft[1] + shoe["dy"] * s, sh_w,
-              sh_h * 0.45, r=sh_h * 0.3, fill=shade(cshoe, 0.55))
+              r=sh_h * 0.22, fill=cshoe, outline=shade(cshoe, 0.45), width=max(1, int(2 * s)))
+        rrect(d, cam, ft[0] + shoe["dx"] * s * facing, ft[1] + shoe["dy"] * s - sh_h * 0.22, sh_w * 0.88,
+              sh_h * 0.26, r=sh_h * 0.12, fill=shade(cshoe, 1.3))
         foot_pts += [(ft[0] - sh_w, ft[1] - sh_h), (ft[0] + sh_w, ft[1] + sh_h * 1.6)]
     pts += foot_pts
 
@@ -317,8 +373,14 @@ def draw_char(d, cam, who, x, y, s=1.0, facing=1, pose=None, shadow=True,
             aa = math.degrees(math.atan2(a1[1] - a0[1], a1[0] - a0[0])) + 90
             rrect(d, cam, cx, cy, wdt, ln + wdt * 0.4, r=wdt * 0.34,
                   fill=col, ang=aa, outline=shade(col, 0.55), width=spec.rig("outline", "body") * s)
-        hw, hh = spec.rig("arm", "hand_w") * s, spec.rig("arm", "hand_h") * s
-        rrect(d, cam, hx, hy, hw, hh, r=8 * s, fill=c["skin"] if is_front else c["skin_d"])
+        # Lego C-claw minifigure hand + wrist peg
+        hand_col = c["skin"] if is_front else c["skin_d"]
+        hand_out = shade(hand_col, 0.6)
+        rrect(d, cam, hx, hy - 8 * s, 14 * s, 10 * s, r=3 * s, fill=hand_col, outline=hand_out, width=max(1, int(2 * s)))
+        claw_r = 16 * s
+        ellipse(d, cam, hx, hy + 8 * s, claw_r, claw_r, fill=hand_col, outline=hand_out, width=max(1, int(2.5 * s)))
+        ellipse(d, cam, hx + 4 * s * facing, hy + 10 * s, claw_r * 0.48, claw_r * 0.48, fill=(24, 28, 44))
+        rrect(d, cam, hx + 9 * s * facing, hy + 14 * s, claw_r * 0.7, claw_r * 0.55, r=2 * s, fill=(24, 28, 44))
         return (hx, hy), b
 
     arm(-1, p["arm_b"], p["elbow_b"], shade(c["shirt"], 0.78), False)
@@ -332,18 +394,25 @@ def draw_char(d, cam, who, x, y, s=1.0, facing=1, pose=None, shadow=True,
     if hang:
         arm(1, p["arm_f"], p["elbow_f"], c["shirt"], True)
 
-    # ---------------------------------------------------------------- torso
+    # ---------------------------------------------------------------- torso (Lego brick torso + neck pin + plastic gloss)
     hipc_top = hip_y - 6
-    rrect(d, cam, *T(0, hipc_top + 13), 104 * s, 30 * s, r=8 * s, fill=shade(c["pants"], 1.1))
+    rrect(d, cam, *T(0, hipc_top + 13), 104 * s, 30 * s, r=6 * s, fill=shade(c["pants"], 1.1),
+          outline=shade(c["pants"], 0.55), width=max(1, int(2 * s)))
+    # neck connector stud
+    rrect(d, cam, *T(0, torso_top - 4), 34 * s, 16 * s, r=4 * s, fill=c["skin_d"],
+          outline=shade(c["skin_d"], 0.6), width=max(1, int(2 * s)))
     cx_t, cy_t = T(0, torso_top + torso_h / 2)
-    rrect(d, cam, cx_t, cy_t, TORSO_W * s, torso_h * s, r=R("torso", "radius") * s,
+    rrect(d, cam, cx_t, cy_t, TORSO_W * s, torso_h * s, r=R("torso", "radius") * s * 0.65,
           fill=c["shirt"], outline=shade(c["shirt"], 0.62), width=spec.rig("outline", "body") * s)
-    for cxx, cw_, col_, a_ in ((-34, 50, c["shirt_l"], 70), (46, 24, c["shirt_d"], 140)):
-        rrect(d, cam, *T(cxx, torso_top + torso_h / 2), cw_ * s, torso_h * s * 0.98,
-              r=10 * s, fill=col_ + (a_,))
+    for cxx, cw_, col_, a_ in ((-34, 50, c["shirt_l"], 85), (46, 24, c["shirt_d"], 140)):
+        rrect(d, cam, *T(cxx, torso_top + torso_h / 2), cw_ * s, torso_h * s * 0.96,
+              r=6 * s, fill=col_ + (a_,))
+    # plastic gloss highlight strip on torso
+    rrect(d, cam, *T(-38, torso_top + torso_h * 0.48), 8 * s, torso_h * 0.72 * s,
+          r=4 * s, fill=shade(c["shirt_l"], 1.15))
     rrect(d, cam, *T(0, torso_top + 12), 68 * s, 16 * s, r=6 * s, fill=c["trim"])
     line(d, cam, T(0, torso_top + 26), T(0, torso_top + 112), c["trim"] + (160,), width=3 * s)
-    if who == "jail":
+    if b == "jail":
         for yy_ in (62, 92):
             rrect(d, cam, *T(0, torso_top + yy_), TORSO_W * s, 14 * s, r=2 * s,
                   fill=(255, 255, 255, 235))
@@ -385,6 +454,49 @@ def draw_char(d, cam, who, x, y, s=1.0, facing=1, pose=None, shadow=True,
     base.paste(img, (int(sx_ - target / 2), int(sy_ - target / 2)), img)
     pts.append((hx_ - hsz / 2, hy_ - hsz / 2))
     pts.append((hx_ + hsz / 2, hy_ + hsz / 2))
+
+    # ---------------------------------------------------------------- costume
+    lk = LOOK.get(who) or {}
+    hat, hc = lk.get("hat"), tuple(lk.get("hat_c", (255, 60, 120)))
+    top = hy_ - hsz * 0.36
+    if hat == "cap":
+        rrect(d, cam, hx_, top + 10 * s, hsz * 0.96, 26 * s, r=10 * s, fill=hc)
+        rrect(d, cam, hx_ + facing * hsz * 0.40, top + 18 * s, hsz * 0.46, 12 * s, r=6 * s,
+              fill=shade(hc, 0.78))
+        rrect(d, cam, hx_, top + 2 * s, hsz * 0.3, 9 * s, r=4 * s, fill=shade(hc, 1.18))
+    elif hat == "beanie":
+        rrect(d, cam, hx_, top + 8 * s, hsz * 0.99, 34 * s, r=15 * s, fill=hc)
+        rrect(d, cam, hx_, top + 22 * s, hsz * 1.03, 12 * s, r=6 * s, fill=shade(hc, 0.7))
+        ellipse(d, cam, hx_, top - 8 * s, 8 * s, 8 * s, fill=shade(hc, 1.2))
+    elif hat == "helmet":
+        rrect(d, cam, hx_, top + 8 * s, hsz * 1.04, 40 * s, r=18 * s, fill=hc)
+        rrect(d, cam, hx_, top + 24 * s, hsz * 1.08, 12 * s, r=6 * s, fill=shade(hc, 0.65))
+        ellipse(d, cam, hx_ + facing * hsz * 0.32, top + 12 * s, 12 * s, 9 * s,
+                fill=(200, 250, 255, 200))
+    elif hat == "band":
+        rrect(d, cam, hx_, top + 14 * s, hsz * 1.0, 14 * s, r=7 * s, fill=hc)
+        rrect(d, cam, hx_ - facing * hsz * 0.48, top + 18 * s, 24 * s, 10 * s, r=5 * s, fill=hc)
+    elif hat == "bow":
+        ellipse(d, cam, hx_ - 13 * s, top + 2 * s, 13 * s, 9 * s, fill=hc)
+        ellipse(d, cam, hx_ + 13 * s, top + 2 * s, 13 * s, 9 * s, fill=hc)
+        ellipse(d, cam, hx_, top + 2 * s, 6 * s, 6 * s, fill=shade(hc, 0.75))
+    elif hat == "goggles":
+        rrect(d, cam, hx_, top + 12 * s, hsz * 1.0, 18 * s, r=8 * s, fill=shade(hc, 0.6))
+        for dx in (-0.22, 0.22):
+            ellipse(d, cam, hx_ + dx * hsz, top + 12 * s, 15 * s, 13 * s, fill=hc)
+    elif hat == "visor":
+        rrect(d, cam, hx_, top + 10 * s, hsz * 1.04, 20 * s, r=9 * s, fill=hc)
+        rrect(d, cam, hx_, top + 4 * s, hsz * 1.04, 5 * s, r=2 * s, fill=(255, 255, 255, 160))
+    elif hat == "beret":
+        ellipse(d, cam, hx_ - facing * 6 * s, top + 6 * s, hsz * 0.5, 15 * s, fill=hc)
+        ellipse(d, cam, hx_ - facing * 10 * s, top - 6 * s, 6 * s, 6 * s, fill=shade(hc, 0.8))
+    if lk.get("badge"):
+        ellipse(d, cam, *T(30, torso_top + 44), 11 * s, 11 * s,
+                fill=tuple(lk.get("badge_c", (255, 214, 64))))
+    if lk.get("pack"):
+        pc = tuple(lk["pack"])
+        for sx_ in (-1, 1):
+            rrect(d, cam, *T(sx_ * 30, torso_top + 60), 12 * s, 78 * s, r=5 * s, fill=pc)
 
     # ---------------------------------------------------------------- held prop
     if p["hold"]:

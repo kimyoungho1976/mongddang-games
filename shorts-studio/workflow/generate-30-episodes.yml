@@ -1,56 +1,73 @@
-name: 에피소드 생성 (30화 자동 생성기)
+name: 에피소드 생성 (1,000화 · 채널 A/B)
 
 on:
   workflow_dispatch:
     inputs:
+      channel:
+        description: "채널 (a = 로블록스 3배속 탈출 / b = 로블록스 3배속 배달)"
+        type: choice
+        options: ["a", "b"]
+        default: "a"
       start_ep:
-        description: "시작 화 (1~30)"
+        description: "시작 화 (1~1000)"
         required: true
         default: "1"
       end_ep:
-        description: "끝 화 (1~30)"
+        description: "끝 화 (1~1000, 시작 화 이하이면 시작 화만)"
         required: true
-        default: "30"
+        default: "1"
       lang:
         description: "언어 (en = 영어 더빙 / kr = 한국어 더빙)"
         type: choice
         options: ["en", "kr"]
         default: "en"
       release:
-        description: "결과를 Releases(episodes-pack)에도 올리기"
+        description: "결과를 Releases(시즌 태그)에도 올리기 (무료)"
         type: boolean
         default: true
 
 permissions:
   contents: write
 
-defaults:
-  run:
-    working-directory: shorts-studio
-
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.set.outputs.matrix }}
+      tag: ${{ steps.set.outputs.tag }}
+      title: ${{ steps.set.outputs.title }}
     steps:
       - id: set
         shell: bash
+        env:
+          CH: ${{ inputs.channel }}
+          S: ${{ inputs.start_ep }}
+          E: ${{ inputs.end_ep }}
         run: |
           python3 - <<'PY'
           import json, os
-          s = int(os.environ["S"]); e = int(os.environ["E"])
-          s = max(1, min(30, s)); e = max(s, min(30, e))
-          print("matrix=" + json.dumps({"ep": list(range(s, e + 1))}))
+          ch = os.environ["CH"]
+          s = max(1, min(1000, int(os.environ["S"])))
+          e = max(s, min(1000, int(os.environ["E"])))
+          eps = list(range(s, e + 1))[:60]          # 한 번에 최대 60화 (무료 한도 보호)
+          e = eps[-1]
+          s1, s2 = (eps[0] - 1) // 50 + 1, (eps[-1] - 1) // 50 + 1
+          series = "로블록스 3배속 탈출" if ch == "a" else "로블록스 3배속 배달"
+          tag = (f"ch-{ch}-s{s1:02d}" if s1 == s2 else f"ch-{ch}-ep{s}-{e}")
+          title = f"{series} · EP.{s}~{e} 팩" if s != e else f"{series} · EP.{s}"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("matrix=" + json.dumps({"ep": eps}) + "\n")
+              f.write(f"tag={tag}\n")
+              f.write(f"title={title}\n")
           PY
-        env:
-          S: ${{ inputs.start_ep }}
-          E: ${{ inputs.end_ep }}
 
   build:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: shorts-studio
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -62,8 +79,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: ffmpeg 확인
+      - name: ffmpeg 설치 및 확인
         run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
           ffmpeg -version | head -2
           ffprobe -version | head -1
 
@@ -73,26 +93,36 @@ jobs:
           pip install "edge-tts>=7" pillow numpy
 
       - name: 폰트 확인 (저장소에 포함)
-        run: ls -la fonts/
+        run: ls -la fonts/ | head -8
 
       - name: ${{ matrix.ep }}화 생성 (실패하면 한 번 더)
         run: |
-          python generate_episode.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4 \
-            || (echo "retry after 30s" && sleep 30 && python generate_episode.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4)
+          python generate_episode.py --channel ${{ inputs.channel }} --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4 \
+            || (echo "retry after 30s" && sleep 30 && python generate_episode.py --channel ${{ inputs.channel }} --ep ${{ matrix.ep }} --lang ${{ inputs.lang }} --workers 4)
 
-      - name: ${{ matrix.ep }}화 검증 (±30ms 싱크 · 1080x1920 · 50초 · 손상 없음)
-        run: python verify_ep.py --ep ${{ matrix.ep }} --lang ${{ inputs.lang }}
+      - name: ${{ matrix.ep }}화 검증 (±30ms 싱크 · 1080x1920 · 50초 · 손상 없음 · 메타)
+        run: python verify_ep.py --channel ${{ inputs.channel }} --ep ${{ matrix.ep }} --lang ${{ inputs.lang }}
 
-      - name: 결과 업로드
+      - name: 업로드용 파일명 정리 (화수·채널·언어별 고유 이름)
+        shell: bash
+        run: |
+          d="out/${{ inputs.channel }}/$(printf 'ep%03d' ${{ matrix.ep }})"
+          rm -f "$d/ep$(printf '%03d' ${{ matrix.ep }})_${{ inputs.lang }}.mp4" "$d/ep$(printf '%03d' ${{ matrix.ep }})_${{ inputs.lang }}.srt"
+          cp "$d/"*.mp4 "$d/ep$(printf '%03d' ${{ matrix.ep }})_${{ inputs.lang }}.mp4"
+          cp "$d/"*.srt "$d/ep$(printf '%03d' ${{ matrix.ep }})_${{ inputs.lang }}.srt"
+          ls -la "$d" | head -12
+
+      - name: 결과 업로드 (잡마다 자기 화만 · 이름 충돌 0)
         uses: actions/upload-artifact@v4
         with:
-          name: episode-${{ matrix.ep }}
+          name: ep-${{ inputs.channel }}-${{ matrix.ep }}
           path: |
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}.mp4
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}.srt
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb.png
-            shorts-studio/out/ep${{ matrix.ep }}/ep${{ matrix.ep }}_thumb_1080.jpg
-            shorts-studio/out/ep${{ matrix.ep }}/verify.json
+            shorts-studio/out/${{ inputs.channel }}/ep*/ep*.mp4
+            shorts-studio/out/${{ inputs.channel }}/ep*/ep*.srt
+            shorts-studio/out/${{ inputs.channel }}/ep*_thumb.png
+            shorts-studio/out/${{ inputs.channel }}/ep*/ep*_thumb.png
+            shorts-studio/out/${{ inputs.channel }}/ep*/ep*_meta.json
+            shorts-studio/out/${{ inputs.channel }}/ep*/ep*_verify.json
           if-no-files-found: error
           retention-days: 90
 
@@ -100,37 +130,36 @@ jobs:
     needs: [plan, build]
     runs-on: ubuntu-latest
     if: ${{ inputs.release }}
-    defaults:
-      run:
-        working-directory: .
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: episode-*
+          pattern: ep-${{ inputs.channel }}-*
           merge-multiple: true
           path: pack
 
       - name: 묶음 확인 + ZIP
         run: |
-          ls -la pack | head -20
-          (cd pack && zip -9 -r ../episodes-${{ inputs.start_ep }}-${{ inputs.end_ep }}.zip .)
+          ls -la pack | head -12
+          (cd pack && zip -9 -r ../episodes-${{ inputs.channel }}-${{ inputs.start_ep }}-${{ inputs.end_ep }}.zip .)
 
-      - name: Releases(episodes-pack)에 올리기
+      - name: Releases(채널·시즌 태그)에 올리기
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: episodes-pack
-          name: 로블록스 3배속 탈출 · 30화 팩
+          tag_name: ${{ needs.plan.outputs.tag }}
+          name: ${{ needs.plan.outputs.title }}
           body: |
-            웹(GitHub Actions)에서 무료로 생성한 에피소드 팩입니다.
+            웹(GitHub Actions, 무료 공용 러너)에서 0원으로 생성한 에피소드 팩입니다.
+            - 채널: ${{ inputs.channel }} (${{ inputs.channel == 'a' && '로블록스 3배속 탈출 · 자라+코브' || '로블록스 3배속 배달 · 미소+봉' }})
             - 범위: EP.${{ inputs.start_ep }} ~ EP.${{ inputs.end_ep }}
             - 언어: ${{ inputs.lang }}
             - 규격: 1080x1920 / 30fps / 50.0초 / H.264 + AAC
             - 싱크: SRT 선확정(±30ms), 152BPM, PPL 3종
-            파일: epNN.mp4, epNN.srt, epNN_thumb.png, 검증 JSON, ZIP
+            파일: epNNN_<lang>.mp4, epNNN_<lang>.srt, epNNN_thumb.png, epNNN_meta.json, epNNN_<lang>_verify.json, ZIP
           files: |
-            pack/**/*.mp4
-            pack/**/*.srt
-            pack/**/*.png
-            pack/**/*.json
-            episodes-${{ inputs.start_ep }}-${{ inputs.end_ep }}.zip
+            pack/**/ep*_${{ inputs.lang }}.mp4
+            pack/**/ep*_${{ inputs.lang }}.srt
+            pack/**/ep*_thumb.png
+            pack/**/ep*_meta.json
+            pack/**/ep*_${{ inputs.lang }}_verify.json
+            episodes-${{ inputs.channel }}-${{ inputs.start_ep }}-${{ inputs.end_ep }}.zip
           fail_on_unmatched_files: false

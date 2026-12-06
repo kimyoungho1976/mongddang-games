@@ -66,29 +66,43 @@ class Ctx:
         self.hazard_label = theme.get("hazard_label", ("HAZARD!", "함정!"))
 
 
-def load(root, ep_no):
-    eps = json.load(open(os.path.join(root, "episodes_30.json"), encoding="utf-8"))
-    ths = json.load(open(os.path.join(root, "themes_30.json"), encoding="utf-8"))["themes"]
-    ep = next(e for e in eps["episodes"] if e["ep"] == ep_no)
-    theme = dict(ths[ep["theme"]])
-    theme["key"] = ep["theme"]
-    items = eps["ppl_items"]
-    ppl = [items[i] for i in ep["ppl"]]
-    outdir = os.path.join(root, "out", f"ep{ep_no:02d}")
+CASTS = {"a": {"jail": "jail", "jara": "jara", "cob": "cob"},
+         "b": {"jail": "podo", "jara": "miso", "cob": "bong"}}
+
+
+def load(root, ep_no, channel="a"):
+    """build one episode from the 1,000-episode series engine (no JSON tables)."""
+    import series as SER
+    ep = SER.episode(channel, ep_no)
+    theme = SER.theme(channel, ep_no)
+    theme["key"] = ep["world"]
+    ppl = [dict(id=i, **SER.PPL_ITEMS[i]) for i in ep["ppl"]]
+    outdir = os.path.join(root, "out", channel, f"ep{ep_no:03d}")
     os.makedirs(outdir, exist_ok=True)
-    srt_path = os.path.join(outdir, f"ep{ep_no:02d}.srt")
+    srt_path = os.path.join(outdir, f"ep{ep_no:03d}.srt")
     srt = _parse_srt(srt_path) if os.path.exists(srt_path) else []
     if srt and len(srt) != 25:
         raise SystemExit(f"SRT has {len(srt)} blocks, need 25")
-    overlays = {
-        "4": ["OPEN!", "열렸다!"],
-        "8": ["BOMB!", "폭탄!"],
-        "15": [ep["punch_en"], ep["punch_kr"]],
-    }
+    overlays = {"4": ["OPEN!", "열렸다!"], "8": ["BOMB!", "폭탄!"],
+                "15": [ep["punch_en"], ep["punch_kr"]]}
     ep = dict(ep)
     ep["overlays"] = overlays
     theme.setdefault("vehicle_label", ("ESCAPE RIDE", "탈출 차량"))
-    return dict(eps=eps, ep=ep, theme=theme, ppl=ppl, srt=srt, outdir=outdir)
+    cast = dict(CASTS[channel])
+    SECOND = {"bow": "cap", "cap": "beanie", "beanie": "band", "helmet": "goggles",
+              "band": "cap", "goggles": "visor", "visor": "cap", "beret": "cap"}
+    look = {cast["jara"]: dict(ep["look"])}
+    look[cast["cob"]] = dict(ep["look"], hat=SECOND.get(ep["look"].get("hat"), "cap"))
+    look[cast["jail"]] = dict(hat="beanie", hat_c=[60, 90, 160], badge=True,
+                              badge_c=(255, 214, 64))
+    import engine.chars as ch
+    ch.set_cast(cast)
+    ch.set_look(look)
+    return dict(eps=dict(series_kr=SER.CHANNELS[channel]["series_kr"],
+                         series_en=SER.CHANNELS[channel]["series_en"]),
+                ep=ep, theme=theme, ppl=ppl, srt=srt, outdir=outdir,
+                channel=channel, cast=cast, names_kr=ep["names_kr"],
+                names_en=ep["names_en"], season=ep["season"])
 
 
 def world_layer(t, lang, S):
@@ -99,8 +113,8 @@ def world_layer(t, lang, S):
     idx = int(t // 2.0)
     idx = max(0, min(len(gs.CUTS) - 1, idx))
     tl = t - idx * 2.0
-    gs.PUNCH = 1.0 + 0.055 * math.exp(-tl * 16.0)
-    gs.CUTS[idx](ctx, tl)
+    gs.PUNCH = 1.0 + 0.055 * math.exp(-tl * 22.0)
+    gs.CUTS[idx](ctx, tl * 1.45)
     return img.resize((W, H), Image.LANCZOS), ctx
 
 
@@ -141,7 +155,8 @@ def finish(base, t, lang, flash, S):
     txt, who, ap = subtitle_for(t, lang, S)
     if txt:
         accent = MAGENTA if who == "jara" else CYAN
-        speaker = ("JARA" if who == "jara" else "COB") if lang == "en" else ("자라" if who == "jara" else "코브")
+        nm = S.get("names_en" if lang == "en" else "names_kr", {})
+        speaker = nm.get(who) or ("JARA" if who == "jara" else "COB")
         HUD.subtitle(base, txt, who, lang, y=1600, appear=ap, accent=accent, speaker=speaker)
     return base
 
@@ -159,6 +174,11 @@ def _job(args):
     f0, f1, outdir = args
     S = _STATE["S"]
     lang = _STATE["lang"]
+    if S.get("cast"):
+        import engine.chars as _ch
+        _ch.set_cast(S["cast"])
+        _ch.set_look({S["cast"][k]: v for k, v in
+                      zip(("jara", "cob"), (S["ep"]["look"], S["ep"]["look"]))})
     for f in range(f0, f1):
         t = f / FPS
         img = compose(t, lang, S)

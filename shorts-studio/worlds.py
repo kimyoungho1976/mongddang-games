@@ -198,7 +198,24 @@ def floor_cloud(d, cam, fl, t):
                  fill=alpha(c2, 30 + k * 6), squash=0.45)
 
 
-FLOORS = dict(plates=floor_plates, grid=floor_grid, tiles=floor_tiles, marble=floor_marble,
+def floor_wood(d, cam, fl, t):
+    c1, c2, gr = c3(fl["c1"]), c3(fl.get("c2", fl["c1"])), c3(fl.get("line", (150, 120, 80)))
+    q(d, cam, [(-2200, 0), (2200, 0), (3000, 1200), (-3000, 1200)], fill=c1)
+    for j in range(1, 10):
+        y = (j ** 1.55) * 26
+        ln(d, cam, (-2200 - j * 60, y), (2200 + j * 60, y), alpha(gr, 90), 3)
+    for i in range(-14, 15):
+        x = i * 190
+        q(d, cam, [(x, 0), (x + 176, 0), (x + 300, 1200), (x + 90, 1200)], fill=mixc(c1, c2, 0.35))
+        ln(d, cam, (x + 176, 0), (x + 300, 1200), alpha(gr, 120), 3)
+    for j in range(6):
+        y = 120 + j * 190
+        for i in range(-8, 9):
+            ln(d, cam, (i * 330 + (j % 2) * 160, y), (i * 330 + 120 + (j % 2) * 160, y),
+               alpha(gr, 50), 2)
+
+
+FLOORS = dict(wood=floor_wood, plates=floor_plates, grid=floor_grid, tiles=floor_tiles, marble=floor_marble,
               rock=floor_rock, sand=floor_sand, water=floor_water, ice=floor_ice,
               grass=floor_grass, lava=floor_lava, mesh=floor_mesh, cloud=floor_cloud)
 
@@ -1069,6 +1086,122 @@ def p_barrier(d, cam, t, x, y, s, col, extra=None):
           fill=(240, 120, 30))
 
 
+
+def p_rock(d, cam, t, x, y, s, col, extra=None):
+    """boulder cluster (volcano / moon)."""
+    for i, (dx, dy, k) in enumerate(((0, 0, 1.0), (-150, 20, 0.66), (150, 30, 0.55))):
+        r = 150 * k * s
+        q(d, cam, [(x + dx * s - r, y - dy * s), (x + dx * s - r * 0.5, y - dy * s - r * 1.1),
+                   (x + dx * s + r * 0.6, y - dy * s - r * 0.95), (x + dx * s + r, y - dy * s)],
+          fill=shade(col, 0.8 + 0.15 * i), outline=shade(col, 0.45), width=4 * s)
+        q(d, cam, [(x + dx * s - r * 0.5, y - dy * s - r * 1.1),
+                   (x + dx * s - r * 0.1, y - dy * s - r * 1.3),
+                   (x + dx * s + r * 0.4, y - dy * s - r * 1.0)],
+          fill=shade(col, 1.25))
+
+
+def p_shelf(d, cam, t, x, y, s, col, extra=None):
+    """store shelf: 4 tiers of boxed goods (mall / mart)."""
+    for side in (-1, 1):
+        ln(d, cam, (x + side * 300 * s, y - 780 * s), (x + side * 300 * s, y),
+           shade(col, 0.55), 18 * s)
+    for tier in range(4):
+        yy = y - 150 * s - tier * 200 * s
+        rrect(d, cam, x, yy, 690 * s, 26 * s, r=6 * s, fill=shade(col, 0.7))
+        for i in range(6):
+            gx = x - 270 * s + i * 108 * s
+            h = 90 * s + rnd(401, i, tier) * 46 * s
+            c = mixc(shade(col, 1.15), shade(col, 0.6), rnd(401, i, tier + 1))
+            rrect(d, cam, gx, yy - h / 2 - 12 * s, 78 * s, h, r=6 * s, fill=c)
+            ln(d, cam, (gx - 26 * s, yy - h * 0.7), (gx + 26 * s, yy - h * 0.7),
+               alpha(WHITE, 110), 4 * s)
+    rrect(d, cam, x, y - 60 * s, 700 * s, 60 * s, r=6 * s, fill=shade(col, 0.5))
+
+
+def p_cart(d, cam, t, x, y, s, col, extra=None):
+    """shopping cart with a wobbling wheel and a full load."""
+    rrect(d, cam, x, y - 300 * s, 430 * s, 300 * s, r=18 * s, fill=alpha((220, 230, 240), 120),
+          outline=shade(col, 1.1), width=6 * s)
+    for i in range(4):
+        ln(d, cam, (x - 180 * s + i * 120 * s, y - 430 * s), (x - 180 * s + i * 120 * s, y - 180 * s),
+           alpha((230, 240, 250), 120), 5 * s)
+    for i in range(3):
+        bx = x - 130 * s + i * 130 * s
+        rrect(d, cam, bx, y - 470 * s, 100 * s, 110 * s, r=8 * s,
+              fill=shade(col, 0.9 + 0.1 * i))
+    ln(d, cam, (x + 200 * s, y - 430 * s), (x + 300 * s, y - 560 * s), shade(col, 0.6), 14 * s)
+    for wxx in (-150, 150):
+        circ(d, cam, x + wxx * s, y - 30 * s, 42 * s, fill=(30, 32, 40), outline=shade(col, 1.1), w=5 * s)
+        circ(d, cam, x + wxx * s, y - 30 * s, 14 * s, fill=(200, 210, 220))
+
+
+def p_vending(d, cam, t, x, y, s, col, extra=None):
+    """vending machine with a glowing front panel."""
+    rrect(d, cam, x, y - 420 * s, 330 * s, 840 * s, r=16 * s, fill=shade(col, 0.55))
+    rrect(d, cam, x - 90 * s, y - 560 * s, 110 * s, 620 * s, r=10 * s,
+          fill=alpha((190, 240, 255), 160), outline=alpha(WHITE, 160), width=4 * s)
+    for row in range(4):
+        for i in range(3):
+            c = mixc((255, 120, 90), (120, 220, 255), rnd(402, i, row))
+            rrect(d, cam, x - 100 * s + i * 32 * s, y - 540 * s + row * 140 * s, 26 * s, 60 * s,
+                  r=6 * s, fill=c)
+    rrect(d, cam, x + 90 * s, y - 420 * s, 90 * s, 220 * s, r=8 * s, fill=(20, 24, 34))
+    circ(d, cam, x + 90 * s, y - 150 * s, 16 * s, fill=alpha((255, 220, 90), 220))
+    ln(d, cam, (x - 150 * s, y - 20 * s), (x + 150 * s, y - 20 * s), shade(col, 0.4), 6 * s)
+
+
+def p_sale(d, cam, t, x, y, s, col, extra=None):
+    """hanging SALE / price tag banner."""
+    txt = extra or "SALE"
+    swing = math.sin(t * 1.7) * 3
+    q(d, cam, [(x - 230 * s, y - 640 * s), (x + 230 * s, y - 660 * s),
+               (x + 210 * s, y - 470 * s + swing * s), (x - 250 * s, y - 450 * s + swing * s)],
+      fill=alpha(shade(col, 0.9), 235))
+    ln(d, cam, (x - 230 * s, y - 700 * s), (x - 230 * s, y - 640 * s), alpha(WHITE, 120), 5 * s)
+    ln(d, cam, (x + 230 * s, y - 720 * s), (x + 230 * s, y - 660 * s), alpha(WHITE, 120), 5 * s)
+    from engine.common import font as _font
+    px, py = cam.pt(x, y - 555 * s)
+    size = max(12, int(cam.sc(96 * s)))
+    f = _font("BlackHanSans.ttf", size)
+    while size > 12 and d.textlength(txt, font=f) > cam.sc(400 * s):
+        size -= 4
+        f = _font("BlackHanSans.ttf", size)
+    d.text((px, py), txt, font=f, fill=(30, 12, 26, 245), anchor="mm")
+
+
+def p_locker(d, cam, t, x, y, s, col, extra=None):
+    """row of school lockers."""
+    rrect(d, cam, x, y - 560 * s, 720 * s, 1120 * s, r=10 * s, fill=shade(col, 0.6))
+    for i in range(4):
+        lx = x - 270 * s + i * 180 * s
+        rrect(d, cam, lx, y - 560 * s, 160 * s, 1120 * s, r=6 * s,
+              fill=shade(col, 0.85 + 0.05 * (i % 2)), outline=shade(col, 0.45), width=4 * s)
+        for k in range(6):
+            ln(d, cam, (lx - 60 * s, y - 1050 * s + k * 24 * s), (lx + 60 * s, y - 1050 * s + k * 24 * s),
+               alpha(shade(col, 0.5), 150), 3 * s)
+        circ(d, cam, lx + 55 * s, y - 560 * s, 9 * s, fill=alpha((240, 240, 250), 220))
+
+
+def p_desk(d, cam, t, x, y, s, col, extra=None):
+    """school desk + chair."""
+    rrect(d, cam, x, y - 260 * s, 340 * s, 40 * s, r=8 * s, fill=shade(col, 0.9))
+    for dx in (-140, 140):
+        ln(d, cam, (x + dx * s, y - 240 * s), (x + dx * s, y), shade(col, 0.45), 12 * s)
+    rrect(d, cam, x + 30 * s, y - 200 * s, 260 * s, 30 * s, r=6 * s, fill=shade(col, 0.7))
+    rrect(d, cam, x + 120 * s, y - 150 * s, 40 * s, 150 * s, r=6 * s, fill=shade(col, 0.5))
+    rrect(d, cam, x - 60 * s, y - 320 * s, 120 * s, 12 * s, r=4 * s, fill=alpha((255, 255, 255), 200))
+
+
+def p_board(d, cam, t, x, y, s, col, extra=None):
+    """blackboard with chalk scribbles."""
+    rrect(d, cam, x, y - 420 * s, 900 * s, 520 * s, r=12 * s, fill=(24, 40, 36))
+    rrect(d, cam, x, y - 420 * s, 940 * s, 560 * s, r=16 * s, outline=shade(col, 0.7), width=12 * s)
+    for i in range(4):
+        w_ = 380 * s + rnd(403, i) * 240 * s
+        ln(d, cam, (x - 380 * s, y - 600 * s + i * 90 * s), (x - 380 * s + w_, y - 600 * s + i * 90 * s),
+           alpha((235, 250, 240), 170), 5 * s)
+
+
 PROPS = dict(vault_door=p_vault_door, gold=p_gold, porthole=p_porthole, console=p_console,
              pipe=p_pipe, rocket=p_rocket, lava_fall=p_lava_fall, crystal=p_crystal,
              idol=p_idol, torch=p_torch, lollipop=p_lollipop, portrait=p_portrait,
@@ -1077,7 +1210,9 @@ PROPS = dict(vault_door=p_vault_door, gold=p_gold, porthole=p_porthole, console=
              robot_arm=p_robot_arm, mine_cart=p_mine_cart, ferris=p_ferris, sail=p_sail,
              gurney=p_gurney, blast_door=p_blast_door, coil=p_coil, dome=p_dome,
              sign=p_sign, laser=p_laser, crate=p_crate, palm=p_palm, vine=p_vine,
-             beacon=p_beacon, barrier=p_barrier)
+             beacon=p_beacon, barrier=p_barrier, rock=p_rock,
+             shelf=p_shelf, cart=p_cart, vending=p_vending, sale=p_sale,
+             locker=p_locker, desk=p_desk, board=p_board)
 
 
 def draw_prop(d, cam, kind, x, y, s, col, extra=None, t=0.0):

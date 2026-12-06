@@ -17,7 +17,7 @@ def badge(base, t, lang="kr", ep=3, series_kr="\ub85c\ubc31\uc2a4 3\ubc30\uc18d 
     d = ImageDraw.Draw(base, "RGBA")
     name = series_kr if lang == "kr" else series_en
     im = text_img(name, F_TITLE, 38, (255, 255, 255), 0, pad=6)
-    ep_t = text_img("EP.%02d" % ep, F_TITLE, 32, (20, 10, 30), 0, pad=8)
+    ep_t = text_img("EP.%03d" % ep, F_TITLE, 32, (20, 10, 30), 0, pad=8)
     x0, y0 = 36, 54
     inner = 18 + im.width + 16 + ep_t.width + 20 + 14
     x1, y1 = x0 + max(300, inner), y0 + 74
@@ -287,7 +287,7 @@ def endcard(base, t, lang="kr", dur=2.0, title_kr="\ub85c\ubc31\uc2a4 3\ubc30\uc
         size -= 6
     im = text_img(title, F_TITLE, size, (255, 255, 255), 10, (30, 10, 40), pad=30)
     paste_center(base, im, W / 2, 680, alpha=a, scale=0.8 + 0.2 * k)
-    im2 = text_img("EP.%02d" % ep, F_TITLE, 60, (20, 10, 26), 0, pad=14)
+    im2 = text_img("EP.%03d" % ep, F_TITLE, 60, (20, 10, 26), 0, pad=14)
     d2 = ImageDraw.Draw(base, "RGBA")
     d2.rounded_rectangle([W / 2 - im2.width / 2 - 14, 780, W / 2 + im2.width / 2 + 14, 872],
                          radius=16, fill=MAGENTA + (int(240 * a),))

@@ -29,11 +29,23 @@ HOLD = 0.30
 MIN_TAIL = 0.10
 FR = 0.010
 
+# ---- voice-first mix (2026-12-06): the dubbing must sit clearly above the bed
+VOICE_GAIN = 1.45       # dubbing gain before the soft-knee limiter (was 0.95)
+BED_MUSIC = 0.24        # music bed level (was 0.42)
+BED_SFX = 0.25          # sfx bed level (was 0.42)
+DUCK_MUSIC = 0.78       # music dips this much under speech (was 0.62)
+DUCK_SFX = 0.45         # sfx dips too, so the voice is never masked by hits
+MIX_CEIL = 0.82         # -1.7 dBFS programme peak (AAC decode stays under 1.25)
+
 VOICE = {
-    "en": {"jara": ("en-US-JennyNeural", "+28%", "+18Hz"),
-           "cob": ("en-US-GuyNeural", "+30%", "+6Hz")},
-    "kr": {"jara": ("ko-KR-SunHiNeural", "+22%", "+0Hz"),
-           "cob": ("ko-KR-InJoonNeural", "+24%", "-2Hz")},
+    "en": {"jara": ("en-US-JennyNeural", "+45%", "+18Hz"),
+           "cob": ("en-US-GuyNeural", "+45%", "+6Hz"),
+           "miso": ("en-US-AvaNeural", "+45%", "+12Hz"),
+           "bong": ("en-US-AndrewNeural", "+45%", "-4Hz")},
+    "kr": {"jara": ("ko-KR-SunHiNeural", "+38%", "+0Hz"),
+           "cob": ("ko-KR-InJoonNeural", "+40%", "-2Hz"),
+           "miso": ("ko-KR-SunHiNeural", "+42%", "+14Hz"),
+           "bong": ("ko-KR-HyunsuMultilingualNeural", "+40%", "-6Hz")},
 }
 
 
@@ -54,7 +66,7 @@ def synth_lines(ep, lang, outdir, conc=3):
         i = ln["i"]
         mp3 = os.path.join(outdir, f"v_{i:02d}.mp3")
         wav = os.path.join(outdir, f"v_{i:02d}.wav")
-        v, rate, pitch = VOICE[lang][ln["who"]]
+        v, rate, pitch = VOICE[lang].get(ln["who"]) or VOICE[lang]["jara"]
         err = None
         async with sem:
             for attempt in range(4):
@@ -523,9 +535,9 @@ def make_bed(ep_no=None, seed=None):
     seed = (ep_no if seed is None else seed) or 0
     music = build_bgm(seed=seed, transpose=(seed % 5) - 2)
     sfx = sfx_layer()
-    music = music / (np.percentile(np.abs(music), 99.5) or 1) * 0.42
+    music = music / (np.percentile(np.abs(music), 99.5) or 1) * BED_MUSIC
     music = np.tanh(music * 0.9) * 0.85
-    sfx = sfx / (np.percentile(np.abs(sfx), 99.0) or 1) * 0.42
+    sfx = sfx / (np.percentile(np.abs(sfx), 99.0) or 1) * BED_SFX
     sfx = np.tanh(sfx) * 0.9
     return music, sfx
 
@@ -539,12 +551,15 @@ def build_mix(ep_no, lang, outdir, rows, seed=None):
         peak = np.max(np.abs(x)) or 1.0
         _add(voice, x / peak * 0.92, r["mix_at"], 1.0)
     duck = _duck(voice)
-    music = music * (1 - 0.62 * duck)
-    mix = music + sfx + voice * 0.95
-    # soft knee limiter, then bring the whole mix to -1 dBFS so AAC never clips
-    mix = np.tanh(mix * 1.15) / 1.15
+    music = music * (1 - DUCK_MUSIC * duck)
+    sfx = sfx * (1 - DUCK_SFX * duck)
+    bed = music + sfx
+    mix = bed + voice * VOICE_GAIN
+    # soft knee limiter (tanh) so the boosted dubbing never hard-clips,
+    # then bring the programme peak to -1 dBFS for the AAC encoder
+    mix = np.tanh(mix * 0.95) / 0.95
     peak = np.max(np.abs(mix)) or 1.0
-    mix *= min(1.0, 0.72 / peak)
+    mix *= min(1.0, MIX_CEIL / peak)
     st = np.stack([mix, mix * 0.985 + np.roll(mix, 240) * 0.015], axis=1)
     f = int(0.05 * SR)
     st[:f] *= np.linspace(0, 1, f)[:, None]
@@ -556,6 +571,13 @@ def build_mix(ep_no, lang, outdir, rows, seed=None):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
+    # measured evidence: how far the dubbing sits above the bed while someone speaks
+    sp = duck > 0.35
+    vs = float(np.sqrt(np.mean((voice[sp] * VOICE_GAIN) ** 2))) if sp.any() else 0.0
+    bs = float(np.sqrt(np.mean(bed[sp] ** 2))) if sp.any() else 0.0
     return out, dict(voice_rms=round(float(np.sqrt(np.mean(voice ** 2))), 4),
+                     voice_gain=VOICE_GAIN,
+                     voice_rms_on_speech=round(vs, 4), bed_rms_on_speech=round(bs, 4),
+                     voice_over_bed_db=round(20 * math.log10((vs + 1e-9) / (bs + 1e-9)), 2),
                      mix_peak=round(float(np.max(np.abs(mix))), 3),
                      duck_on_speech=round(float(duck[duck > 0.35].mean()), 2) if (duck > 0.35).any() else 0.0)

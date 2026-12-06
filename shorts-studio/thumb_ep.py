@@ -45,14 +45,15 @@ def build_thumb(S, path, lang="en"):
     d2.rounded_rectangle([(W - plate_w) / 2, 1400, (W + plate_w) / 2, 1400 + im.height + 16],
                          radius=26, fill=(12, 8, 30, 218))
     base.paste(im, (int((W - im.width) / 2), 1408), im)
-    sub = ("로블록스 3배속 탈출 · 50초" if lang == "kr" else "ROBLOX ESCAPE 3X · 50s")
+    series_kr, series_en = S["eps"]["series_kr"], S["eps"]["series_en"]
+    sub = (f"{series_kr} · {S['season']}시즌" if lang == "kr" else f"{series_en} · S{S['season']:02d}")
     im2 = text_img(sub, "NotoSansKR.ttf", 44, (140, 240, 255), 0, pad=12)
     paste_center(base, im2, W / 2, 1620)
     st = text_img("PPL 3종" if lang == "kr" else "3 PPL", "BlackHanSans.ttf", 44, (20, 10, 26), 0, pad=18)
     d2.rounded_rectangle([54, 1700, 54 + st.width + 20, 1700 + st.height], radius=18,
                          fill=(255, 214, 64, 235))
     base.paste(st, (64, 1706), st)
-    st2 = text_img("EP.%02d" % ep["ep"], "BlackHanSans.ttf", 44, (255, 255, 255), 8, (30, 6, 30), pad=14)
+    st2 = text_img("EP.%03d" % ep["ep"], "BlackHanSans.ttf", 44, (255, 255, 255), 8, (30, 6, 30), pad=14)
     d2.rounded_rectangle([W - st2.width - 84, 1700, W - 54, 1700 + st2.height], radius=18,
                          fill=(255, 45, 149, 230))
     base.paste(st2, (W - st2.width - 70, 1706), st2)
@@ -66,5 +67,6 @@ if __name__ == "__main__":
     import render_ep as R
     root = os.path.dirname(os.path.abspath(__file__))
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    S = R.load(root, n)
-    print(build_thumb(S, os.path.join(root, "preview", f"thumb_ep{n:02d}.png"), "en"))
+    chan = sys.argv[2] if len(sys.argv) > 2 else "a"
+    S = R.load(root, n, chan)
+    print(build_thumb(S, os.path.join(root, "preview", f"thumb_{chan}_ep{n:03d}.png"), "en"))

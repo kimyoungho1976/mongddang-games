@@ -55,17 +55,20 @@ def srt_parse(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ep", type=int, required=True)
+    ap.add_argument("--channel", default="a", choices=["a", "b"])
     ap.add_argument("--lang", default="en")
     a = ap.parse_args()
     S = None
     import render_ep as R
-    S = R.load(HERE, a.ep)
+    S = R.load(HERE, a.ep, a.channel)
     outdir = S["outdir"]
-    mp4 = os.path.join(outdir, f"ep{a.ep:02d}.mp4")
-    srt = os.path.join(outdir, f"ep{a.ep:02d}.srt")
-    thumb = os.path.join(outdir, f"ep{a.ep:02d}_thumb.png")
+    base = f"ep{a.ep:03d}"
+    mp4 = os.path.join(outdir, f"{base}.mp4")
+    srt = os.path.join(outdir, f"{base}.srt")
+    thumb = os.path.join(outdir, f"{base}_thumb.png")
     mix = os.path.join(outdir, f"audio_{a.lang}", f"mix_{a.lang}.wav")
-    rep = {"ep": a.ep, "theme": S["ep"]["theme"], "files": {}}
+    rep = {"ep": a.ep, "channel": a.channel, "season": S["season"],
+           "theme": S["ep"]["theme"], "title": S["ep"]["title_en"], "files": {}}
 
     # 1 container
     pr = probe(mp4)
@@ -159,7 +162,11 @@ def main():
 
     rep["ok"] = all(rep[k] for k in ("container_ok", "decode_ok", "sync_ok",
                                      "subtitles_ok", "audio_ok", "thumb_ok"))
-    json.dump(rep, open(os.path.join(outdir, "verify.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(rep, open(os.path.join(outdir, "verify.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    # per-episode unique name so many episodes can share one Release/artifact
+    json.dump(rep, open(os.path.join(outdir, f"{base}_{a.lang}_verify.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
     print(json.dumps(rep, ensure_ascii=False, indent=1))
     return 0 if rep["ok"] else 1
 
