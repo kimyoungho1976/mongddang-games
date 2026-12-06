@@ -2,7 +2,7 @@
  * 전략: 설치 시 핵심 자산 프리캐시 → 자산은 캐시 우선, 문서는 네트워크 우선.
  * 외부 요청은 건드리지 않습니다(이 앱은 외부 리소스를 쓰지 않습니다).
  */
-const VERSION = 'wasd-strategy-arcade-09553944';
+const VERSION = 'wasd-strategy-arcade-09553944b';
 const CACHE = 'gamestore-' + VERSION;
 const CORE = ["./index.html", "./manifest.webmanifest", "./assets/dist-BFRBqsZ9.js", "./assets/index-BZZG_ngK.css", "./assets/index-xwKZdkYA.js", "./icons/icon-1024.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png"];
 
