@@ -1,0 +1,19 @@
+{
+ "channel": "a",
+ "uploaded": {
+  "1": {
+   "video_id": "tun7nipzj4I",
+   "at": "2026-12-06T15:08:01+09:00",
+   "title": "RIP MY ROBUX 🚨 EP.001 #shorts",
+   "playlist": null,
+   "lang": "en",
+   "privacy": "public",
+   "note": "manual test upload on 2026-12-06 (before auto-upload was connected)"
+  }
+ },
+ "quota": {
+  "day": "",
+  "used": 0,
+  "uploads": 0
+ }
+}
