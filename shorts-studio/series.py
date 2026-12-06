@@ -1200,6 +1200,35 @@ def meta(channel, ep, base_url="", lang=None):
                  f"Gear in this video 👉 {link or '[SHOPPING_LINK]'}\n{_DISCLOSURE_EN}")
     pinned_kr = (f"구독 안 한 뉴비는 여기 앉아 👀\n"
                  f"영상 속 아이템 👉 {link or '[SHOPPING_LINK]'}\n{_DISCLOSURE_KR}")
+    # Algorithm-optimized YouTube search tags (up to 480 chars within 500-char limit)
+    algo_pool = [
+        "roblox", "roblox shorts", "roblox funny", "roblox comedy",
+        "roblox animation", "roblox story", "roblox noob", "roblox memes",
+        "roblox obby", "gaming shorts", "funny gaming shorts", "roblox 2026",
+        "noob vs pro", "roblox skit", "lego roblox", "shorts",
+    ]
+    if channel == "a":
+        algo_pool += ["roblox escape", "roblox jailbreak", "noob escape club",
+                      "prison escape roblox", "obby challenge"]
+    else:
+        algo_pool += ["roblox twist", "plot twist shorts", "twist trap blox",
+                      "roblox trap", "funny survival"]
+    algo_pool += [w.replace("_", " ") for w in world_tags]
+    algo_pool += [e["world"].replace("_", " "), f"roblox {e['world'].replace('_', ' ')}"]
+    algo_pool += [h.lstrip("#") for h in hashtags_en]
+    algo_tags, tag_chars = [], 0
+    seen_tags = set()
+    for tg in algo_pool:
+        tg = " ".join(str(tg).split()).strip()
+        low = tg.lower()
+        if not tg or low in seen_tags or len(tg) > 40:
+            continue
+        add_len = len(tg) + (1 if algo_tags else 0)
+        if tag_chars + add_len > 480:
+            continue
+        seen_tags.add(low)
+        algo_tags.append(tg)
+        tag_chars += add_len
     return dict(
         channel=channel, channel_name=ch["handle_kr"], ep=ep, season=s,
         channel_handle=ch["handle"], channel_id=ch["cid"],
@@ -1209,7 +1238,7 @@ def meta(channel, ep, base_url="", lang=None):
         title_en=title_en, title_kr=title_kr,
         description_en=desc_en, description_kr=desc_kr,
         hashtags_en=hashtags_en, hashtags_kr=hashtags_kr,
-        tags=[h.lstrip("#") for h in hashtags_en],
+        tags=algo_tags,
         playlist_kr=pf_kr, playlist_en=pf_en,
         pinned_comment_en=pinned_en, pinned_comment_kr=pinned_kr,
         shopping=dict(slot="[SHOPPING_LINK]", link=link,
