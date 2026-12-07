@@ -1465,44 +1465,58 @@
     {
      "name": "오늘 한 장 운세",
      "desc": "오늘의 운세를 카드 한 장으로.",
+     "icon": "sparkle",
+     "color": "#6A4CE0",
+     "bg": "linear-gradient(150deg,#F2EEFF,#E1D8FF)",
      "url": "https://minion.toss.im/ZV4UQiyo",
-     "emoji": "🔮",
      "state": "live"
     },
     {
      "name": "마음 케어",
      "desc": "지친 날 1분 마음 정리.",
-     "emoji": "💗",
+     "icon": "heart",
+     "color": "#E4588A",
+     "bg": "linear-gradient(150deg,#FFEFF4,#FFDCE8)",
      "state": "search"
     },
     {
      "name": "건강 루틴",
      "desc": "매일 체크하는 건강 습관.",
-     "emoji": "💪",
+     "icon": "check",
+     "color": "#2F7A55",
+     "bg": "linear-gradient(150deg,#EDF6EF,#D9EBDD)",
      "state": "search"
     },
     {
      "name": "한 달 살기 절약왕",
      "desc": "한 달 생활비 절약 기록.",
-     "emoji": "🪙",
+     "icon": "coin",
+     "color": "#B77A0C",
+     "bg": "linear-gradient(150deg,#FFF6E4,#FFE9BE)",
      "state": "search"
     },
     {
      "name": "가족 수첩",
      "desc": "가족 일정과 준비물을 한곳에.",
-     "emoji": "📒",
+     "icon": "book",
+     "color": "#34568B",
+     "bg": "linear-gradient(150deg,#EDF1FA,#DAE2F3)",
      "state": "search"
     },
     {
      "name": "살림 루틴",
      "desc": "집안일 순서를 정해 주는 루틴.",
-     "emoji": "🧹",
+     "icon": "broom",
+     "color": "#C05621",
+     "bg": "linear-gradient(150deg,#FDF0E6,#F8DDC7)",
      "state": "search"
     },
     {
      "name": "힐링 토이",
      "desc": "손으로 만지는 힐링 장난감.",
-     "emoji": "🧸",
+     "icon": "cube",
+     "color": "#2F6FB5",
+     "bg": "linear-gradient(150deg,#EAF3FC,#D5E7F8)",
      "state": "search"
     }
    ],

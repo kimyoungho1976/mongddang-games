@@ -22,7 +22,7 @@
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
-  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+  body{margin:0;background:var(--bg);border-top:3px solid transparent;color:var(--ink);line-height:1.5;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
   a{color:inherit;text-decoration:none}
@@ -96,11 +96,16 @@
   @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
   @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
-    display:flex;flex-direction:column;box-shadow:var(--shadow)}
+    display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .16s ease, box-shadow .16s ease}
+  @media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(22,28,43,.05),0 16px 26px -20px rgba(22,28,43,.55)}}
+  .card:hover .buy{filter:saturate(1.06)}
   .thumb{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#F3ECE1}
   .thumb img{width:100%;height:100%;object-fit:cover}
-  .thumb .ph{font-size:32px;line-height:1;text-align:center}
-  .thumb .ph small{display:block;font-size:10px;color:#fff;font-weight:800;margin-top:3px;letter-spacing:.2px}
+  .thumb .ph{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink2)}
+  .thumb .ph .cir{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.78);display:grid;place-items:center;
+    box-shadow:0 3px 10px -6px rgba(22,28,43,.55)}
+  .thumb .ph svg{width:26px;height:26px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .thumb .ph small{font-size:10px;font-weight:800;color:#5C6472;letter-spacing:-.1px}
   .thumb[data-c="생활·살림"]{background:linear-gradient(150deg,#E6F1EA,#CFE4D7)}
   .thumb[data-c="주방"]{background:linear-gradient(150deg,#FDECDE,#F7D6BE)}
   .thumb[data-c="패션·잡화"]{background:linear-gradient(150deg,#E7EDF8,#D3DDF2)}
@@ -200,8 +205,8 @@
 
 <div class="notice" id="notice" hidden>
   <div class="notice-in">
-    <p><b>쿠팡</b> <span data-notice="coupang"></span></p>
-    <p><b>토스</b> <span data-notice="toss"></span></p>
+    <p data-notice="coupang"></p>
+    <p data-notice="toss"></p>
   </div>
 </div>
 
@@ -229,7 +234,28 @@
 <script>
 (function(){
   var D = null;
-  var EMOJI = {'생활·살림':'🧺','주방':'🍳','패션·잡화':'👟','뷰티·관리':'💄','식품':'🍽️','가전·디지털':'🔌','특가':'🏷️'};
+  var PATHS = {
+    '생활·살림':'<path d="M4 9h16l-1.5 9.4A2 2 0 0 1 16.5 20h-9a2 2 0 0 1-2-1.6L4 9Z"/><path d="M8.5 9 10.5 4M15.5 9 13.5 4M9.5 13v3M14.5 13v3"/>',
+    '주방':'<path d="M3.5 10.5h11v2.8a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4v-2.8Z"/><path d="M14.5 11.5h3.2a2 2 0 0 1 0 4h-1.2"/><path d="M7 7.5 8 5M11 7.5 12 5"/>',
+    '패션·잡화':'<path d="M8.5 4 12 6l3.5-2L19 6.8l-2.6 2.6L14.8 8v12H9.2V8L7.6 9.4 5 6.8 8.5 4Z"/>',
+    '뷰티·관리':'<path d="M12 3.5s6 6.6 6 10.2a6 6 0 0 1-12 0c0-3.6 6-10.2 6-10.2Z"/><path d="M9.2 14.4a2.8 2.8 0 0 0 2.8 2.8"/>',
+    '식품':'<path d="M7.5 3.5v6.6a2 2 0 0 0 4 0V3.5"/><path d="M9.5 10.5V20.5"/><path d="M16.5 3.5c-1.4 1.8-2 3.8-2 5.6 0 1.4.8 2 2 2v9.4"/>',
+    '가전·디지털':'<path d="M9 3.5v5M15 3.5v5"/><path d="M6 8.5h12v2.6a6 6 0 0 1-12 0V8.5Z"/><path d="M12 17v3.5"/>',
+    '특가':'<path d="M4.2 11.4 11 4.6h8.4v8.4l-6.8 6.8a1.5 1.5 0 0 1-2.1 0l-6.3-6.3a1.5 1.5 0 0 1 0-2.1Z"/><circle cx="16" cy="8" r="1.1"/>',
+    '기타':'<path d="M4 8.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V8.5Z"/><path d="M3 8.5 5.5 4h13L21 8.5"/>',
+    'heart':'<path d="M12 20s-7.2-4.5-7.2-9.4A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.2 2.6C19.2 15.5 12 20 12 20Z"/>',
+    'check':'<path d="M4.5 12.5 9.3 17.3 19.5 7"/>',
+    'coin':'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.8v8.4M9.8 10.4h3.4a1.7 1.7 0 0 1 0 3.4h-2.6a1.7 1.7 0 0 0 0 3.4h3.6"/>',
+    'book':'<path d="M5.5 5.5A1.8 1.8 0 0 1 7.3 3.7H19v16.6H7.3a1.8 1.8 0 0 0-1.8 1.8V5.5Z"/><path d="M5.5 18.4h13.4"/>',
+    'sparkle':'<path d="M12 3.4 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9 12 3.4Z"/>',
+    'cube':'<path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"/><path d="M4 8l8 4.5L20 8M12 12.5V20"/>',
+    'broom':'<path d="M15.4 3.6 20.4 8.6"/><path d="M19.6 9.4 9.6 19.4 4.5 20.5l1.1-5.1L15.6 5.4a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2Z"/>'
+  };
+  function catIcon(cat){
+    return '<span class="cir"><svg viewBox="0 0 24 24" stroke="currentColor">'+(PATHS[cat]||PATHS['기타'])+'</svg></span>';
+  }
+  var CAT_COLOR = {'생활·살림':'#2F7A55','주방':'#C05621','패션·잡화':'#34568B','뷰티·관리':'#A6396E',
+    '식품':'#8A6D1B','가전·디지털':'#4A4E69','특가':'#2F55B5','기타':'#5C6472'};
   var $ = function(s, r){return (r||document).querySelector(s)};
   var state = {tab: null, q: '', cat: '전체', sort: 'rec'};
 
@@ -246,7 +272,7 @@
     var hint = location.protocol === 'file:'
       ? '파일을 직접 열면 목록을 불러올 수 없습니다. 올려 둔 주소(https://…)로 열어 주세요.'
       : '잠시 뒤 다시 열어 보세요. (data.json ' + err.message + ')';
-    $('#view').innerHTML = '<div class="empty" style="margin-top:20px"><div class="e">🛠️</div>'+
+    $('#view').innerHTML = '<div class="empty" style="margin-top:20px"><div class="e" style="font-size:22px">!</div>'+
       '<b>상품 목록을 불러오지 못했습니다</b><p>'+esc(hint)+'</p></div>';
   });
 
@@ -310,7 +336,7 @@
   }
 
   function emptyBox(s){
-    return '<div class="empty"><div class="e">🕊️</div><b>준비 중입니다</b><p>'+esc(s.empty||'')+'</p></div>';
+    return '<div class="empty"><div class="e"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#C0AE93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V8.5Z"/><path d="M3 8.5 5.5 4h13L21 8.5"/></svg></div><b>준비 중입니다</b><p>'+esc(s.empty||'')+'</p></div>';
   }
 
   function renderProducts(s, head){
@@ -364,7 +390,7 @@
         '<b>'+list.length+'</b>개' + (state.q || state.cat!=='전체' ? ' / 전체 '+items.length+'개' : '');
       var old = $('#nores'); if(old) old.remove();
       if(!list.length){
-        grid.insertAdjacentHTML('afterend', '<div class="empty" id="nores"><div class="e">🔍</div><b>찾는 상품이 없어요</b><p>'+
+        grid.insertAdjacentHTML('afterend', '<div class="empty" id="nores"><div class="e"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#C0AE93" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></div><b>찾는 상품이 없어요</b><p>'+
           esc(s.empty||'')+'</p></div>');
       }
     }
@@ -406,7 +432,7 @@
   function productCard(x, s){
     var thumb = x.img
       ? '<img src="'+esc(x.img)+'" alt="'+esc(x.imgAlt||x.name)+'" loading="lazy" width="300" height="300" />'
-      : '<span class="ph" aria-hidden="true">'+(EMOJI[x.cat]||'🛍️')+'<small>'+esc(x.cat)+'</small></span>';
+      : '<span class="ph" aria-hidden="true" style="color:'+(CAT_COLOR[x.cat]||'#5C6472')+'">'+catIcon(x.cat)+'<small>'+esc(x.cat)+'</small></span>';
     var p;
     if(x.price) p = '<b>'+won(x.price)+'</b>'+(x.origin?'<s>'+won(x.origin)+'</s>':'')+(x.disc?'<i>'+x.disc+'%</i>':'');
     else p = '<i>가격은 사이트에서 확인</i>';
@@ -445,7 +471,9 @@
       var act = x.url
         ? '<a class="go" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(s.cta||'토스에서 열기')+'</a>'
         : '<span class="guide">'+(s.searchWord||'토스 앱에서 검색')+'<br /><b>'+esc(x.name)+'</b></span>';
-      return '<article class="app"><div class="ic" aria-hidden="true">'+(x.emoji||'🧩')+'</div>'+
+      return '<article class="app"><div class="ic" aria-hidden="true" style="background:'+(x.bg||'linear-gradient(150deg,#F3F6FF,#E4ECFF)')+'">'+
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="'+(x.color||'#3182F6')+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+
+        (PATHS[x.icon]||PATHS['기타'])+'</svg></div>'+
         '<h3>'+esc(x.name)+'</h3><p>'+esc(x.desc||'')+'</p>'+act+'</article>';
     }).join('') + '</div>' +
       '<p class="cnt" style="margin:11px 0 0">바로 열리는 미니앱 <b>'+live+'</b>개 · 나머지는 '+
