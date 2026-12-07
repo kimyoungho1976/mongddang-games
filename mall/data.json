@@ -16,6 +16,7 @@
   {
    "id": "shop",
    "tab": "추천 상품",
+   "tabShort": "상품",
    "kind": "products",
    "source": "coupang",
    "badge": "쿠팡 파트너스",
@@ -1389,6 +1390,7 @@
   {
    "id": "toss",
    "tab": "토스 특가",
+   "tabShort": "토스특가",
    "kind": "products",
    "source": "toss",
    "badge": "토스쇼핑 쉐어링크",
@@ -1403,6 +1405,7 @@
   {
    "id": "games",
    "tab": "무료 게임",
+   "tabShort": "게임",
    "kind": "links",
    "title": "설치 없이 바로 하는 무료 게임 {n}종",
    "lead": "브라우저에서 바로 열립니다. 컴퓨터는 WASD 키, 휴대폰은 화면 방향패드로 조작합니다.",
@@ -1456,6 +1459,7 @@
   {
    "id": "apps",
    "tab": "무료 미니앱",
+   "tabShort": "미니앱",
    "kind": "apps",
    "title": "토스 앱에서 바로 쓰는 무료 미니앱 {n}종",
    "lead": "설치도 회원가입도 없이 토스 앱 안에서 열립니다.",
@@ -1526,6 +1530,7 @@
   {
    "id": "shorts",
    "tab": "쇼핑 쇼츠",
+   "tabShort": "쇼츠",
    "kind": "videos",
    "title": "몽땅 컴퍼니몰 쇼핑 쇼츠",
    "lead": "채널에 올린 쇼핑 쇼츠를 이곳에 모읍니다. 영상에서 소개한 상품은 추천 상품 탭에서 찾을 수 있습니다.",
