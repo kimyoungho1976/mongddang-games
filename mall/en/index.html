@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mongddang — our Amazon KDP books &amp; everyday picks</title>
-<meta name="description" content="Seven coloring and picture books we publish ourselves on Amazon KDP, plus curated everyday picks from ten categories with direct links to the retailer." />
+<title>Mongddang — our English KDP books &amp; global English picks</title>
+<meta name="description" content="Seven coloring and picture books we write, draw and publish ourselves on Amazon KDP — in English. Ten global English category shelves are coming soon." />
 <meta name="theme-color" content="#FBF7F1" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://kimyoungho1976.github.io/mongddang-games/mall/assets/og-mall.png" />
@@ -200,16 +200,16 @@
     document.getElementById('discTop').hidden = false;
     document.getElementById('discBottom').hidden = false;
     document.getElementById('fine').innerHTML =
-      'Prices in US dollars are approximate conversions from Korean won at ₩' + D.usdRate +
-      ' = $1 (' + D.updated + '). The price shown at the retailer’s checkout is the one that applies.' +
+      'Prices, delivery and availability are the ones Amazon shows at checkout. Last updated ' + D.updated + '.' +
       '<br />Ranking data: ' + esc(D.source.revenue) + ' · ' + esc(D.source.bestsellers) + '.';
   }
 
   function tile(s){
+    var cnt = s.links ? (s.links+' linked pick'+(s.links===1?'':'s')) : 'Coming Soon (Global English Picks)';
     return '<a class="tile" href="'+esc(s.url)+'" style="color:'+s.accent+'">'+
       '<span class="rk">#'+s.rank+'</span>'+
       '<span class="nm" style="color:#191F2B">'+esc(s.name)+'</span>'+
-      '<span class="cnt" style="color:#6E7686">'+s.links+' linked pick'+(s.links===1?'':'s')+'</span>'+
+      '<span class="cnt" style="color:#6E7686">'+cnt+'</span>'+
       '<span class="bar"></span></a>';
   }
 
@@ -238,7 +238,7 @@
     document.title = s.name + ' — Mongddang';
     document.querySelector('meta[name=description]').setAttribute('content', s.blurb);
     document.getElementById('siteName').textContent = s.name;
-    document.getElementById('siteSub').textContent = 'Mongddang · curated everyday picks';
+    document.getElementById('siteSub').textContent = 'Mongddang · English picks';
 
     var items = D.items.filter(function(x){ return x.site===s.key; }).map(function(x){
       x._rate = D.usdRate; return x;
@@ -248,10 +248,10 @@
 
     if(!items.length){
       document.getElementById('main').innerHTML = head +
-        '<div class="empty"><h2>Picks for this shelf are on the way</h2>'+
-        '<p>We only list products we can link to directly, so this page is still empty. Here is what is selling in this category right now:</p>'+
-        (s.noLinkItems?'<div class="now">'+esc(s.noLinkItems)+'</div>':'')+
-        '<p style="margin-top:12px;font-size:12px"><a href="https://mongddang-everything.netlify.app">See the other nine categories →</a></p></div>';
+        '<div class="empty"><h2>Coming Soon (Global English Picks)</h2>'+
+        '<p>This shelf is being restocked with English-market products we can link to directly. Nothing from the Korean store is listed here — our English books live on the hub page.</p>'+
+        (s.noLinkItems?'<div class="now">Selling in this category right now on Amazon US: '+esc(s.noLinkItems)+'</div>':'')+
+        '<p style="margin-top:12px;font-size:12px"><a href="https://mongddang-everything.netlify.app">See our English books and the other nine shelves →</a></p></div>';
       return;
     }
 
@@ -305,10 +305,10 @@
     setDisc(D);
     document.title='Mongddang — our Amazon KDP books & everyday picks';
     document.getElementById('siteName').textContent='Mongddang';
-    document.getElementById('siteSub').textContent='Our own books + ten shelves to shop';
+    document.getElementById('siteSub').textContent='English books + ten shelves (coming soon)';
 
-    var html = '<div class="hero"><h1>Everything, in one place</h1>'+
-      '<p>Ten category pages, ranked by how much people actually buy there. Tap a tile to shop that shelf.</p></div>';
+    var html = '<div class="hero"><h1>Our books, in English</h1>'+
+      '<p>Books we write, draw and publish ourselves on Amazon — plus ten global English category shelves we are restocking. English only: nothing from the Korean store is listed here.</p></div>';
 
     /* 우리가 직접 쓴 책 — 카테고리 타일보다 먼저 보이게 */
     var bs = D.books || [];
@@ -316,7 +316,7 @@
       html += '<section class="booksec"><div class="bh"><h2>Our Original Books on Amazon KDP</h2>'+
         '<p class="bsub">'+bs.length+' books we wrote, drew and published ourselves. Coloring books for ages 4–8 and a bedtime picture book — covers open Amazon.</p></div>'+
         '<div class="bgrid">'+bs.map(bookCard).join('')+'</div>'+
-        '<p class="booknote">The three published titles open an Amazon search; the direct listing links are added as soon as they are confirmed. Four more books are in preparation.</p>'+
+        '<p class="booknote">Published titles open Amazon directly — the two newest go straight to their listing, and Animals · Gods · Dinosaurs opens an Amazon search until its listing link is confirmed. Four more books are in preparation.</p>'+
         '</section>';
     }
 
@@ -329,7 +329,7 @@
         esc(s.name)+' <span style="color:#8A919F;font-weight:600;font-size:12px">· '+s.links+' picks</span></h2>'+
         '<div class="grid">'+items.map(function(x){x._rate=D.usdRate;return card(x,s.accent);}).join('')+'</div>';
     });
-    html += '<p style="margin-top:24px;font-size:13px"><a href="https://mongddang-mall.netlify.app" style="color:#D64A28;font-weight:700">한국어로 보기 →</a></p>';
+    html += '<p style="margin-top:24px;font-size:13px"><a href="https://mongddang-mall.netlify.app" style="color:#D64A28;font-weight:700">Korean store ↗</a></p>';
     document.getElementById('main').innerHTML = html;
   }
 })();
