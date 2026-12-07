@@ -142,7 +142,7 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="logo" href="https://mongddang-everything.netlify.app" aria-label="Mongddang home">M</a>
+    <a class="logo" href="./" aria-label="Mongddang home">M</a>
     <div class="brandline">
       <b id="siteName">Mongddang</b>
       <span id="siteSub">Everyday picks worth buying</span>
@@ -232,7 +232,7 @@
     setDisc(D);
     var s = D.sites.filter(function(x){ return x.slug===slug(); })[0];
     if(!s){
-      document.getElementById('main').innerHTML = '<div class="empty"><h2>Category not found</h2><p><a href="https://mongddang-everything.netlify.app">Browse every category →</a></p></div>';
+      document.getElementById('main').innerHTML = '<div class="empty"><h2>Category not found</h2><p><a href="https://kimyoungho1976.github.io/mongddang-games/mall/en/">Browse every category →</a></p></div>';
       return;
     }
     document.title = s.name + ' — Mongddang';
@@ -251,7 +251,7 @@
         '<div class="empty"><h2>Coming Soon (Global English Picks)</h2>'+
         '<p>This shelf is being restocked with English-market products we can link to directly. Nothing from the Korean store is listed here — our English books live on the hub page.</p>'+
         (s.noLinkItems?'<div class="now">Selling in this category right now on Amazon US: '+esc(s.noLinkItems)+'</div>':'')+
-        '<p style="margin-top:12px;font-size:12px"><a href="https://mongddang-everything.netlify.app">See our English books and the other nine shelves →</a></p></div>';
+        '<p style="margin-top:12px;font-size:12px"><a href="https://kimyoungho1976.github.io/mongddang-games/mall/en/">See our English books and the other nine shelves →</a></p></div>';
       return;
     }
 
