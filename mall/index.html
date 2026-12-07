@@ -197,10 +197,9 @@
     display:flex;flex-direction:column;box-shadow:var(--shadow)}
   .bcover{position:relative;display:block;aspect-ratio:400/530;background:#F3ECE1;overflow:hidden}
   .bcover img{width:100%;height:100%;object-fit:cover}
-  .bcover .st{position:absolute;right:7px;top:7px;z-index:2;font-size:10px;font-weight:900;padding:3px 7px;
-    border-radius:6px;letter-spacing:-.2px;color:#fff;box-shadow:0 2px 6px -2px rgba(0,0,0,.45)}
-  .bcover .pub{background:#2F7A55}
-  .bcover .soon{background:rgba(22,28,43,.74)}
+  .bbody .bf{font-size:10px;font-weight:800;letter-spacing:-.2px;margin:0 0 1px}
+  .bbody .bf.pub{color:#2F7A55}
+  .bbody .bf.soon{color:#9AA0AB}
   .bbody{padding:9px 10px 11px;display:flex;flex-direction:column;flex:1;gap:3px;min-width:0}
   .bbody h3{font-size:12.5px;font-weight:800;line-height:1.3;margin:0;letter-spacing:-.3px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
@@ -369,7 +368,7 @@
 
   function bookCard(x, s){
     var live = (x.status === 'published') && x.url;
-    var badge = live ? '<span class="st pub">아마존 판매 중</span>' : '<span class="st soon">출간 준비 중</span>';
+    var flag = live ? '<p class="bf pub">● 아마존 판매 중</p>' : '<p class="bf soon">○ 출간 준비 중</p>';
     var cover = '<img src="'+esc(x.img)+'" alt="'+esc(x.imgAlt||x.name)+'" width="400" height="530" loading="lazy" />';
     var cta = live
       ? '<a class="bbuy" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(s.cta||'아마존에서 보기')+
@@ -377,9 +376,9 @@
       : '<span class="bbuy off">'+esc(s.ctaSoon||'출간 준비 중')+'</span>';
     return '<article class="book">'+
       (live ? '<a class="bcover" href="'+esc(x.url)+'" target="_blank" rel="noopener">' : '<span class="bcover">')+
-        cover + badge +
+        cover +
       (live ? '</a>' : '</span>')+
-      '<div class="bbody"><h3>'+esc(x.name)+'</h3>'+
+      '<div class="bbody">'+flag+'<h3>'+esc(x.name)+'</h3>'+
         (x.ko?'<p class="ko">'+esc(x.ko)+'</p>':'')+
         (x.spec?'<p class="sp">'+esc(x.spec)+'</p>':'')+
         (x.price?'<p class="pr">'+esc(x.price)+'</p>':'')+
