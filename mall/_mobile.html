@@ -1,14 +1,21 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>미리보기 390px</title>
-<style>html,body{margin:0;background:#e9e4da}
-.row{display:flex;gap:12px;padding:8px;align-items:flex-start}
-iframe{border:0;width:390px;height:844px;background:#fff;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-</style></head><body>
-<div class="row">
-  <iframe id="s1" src="./index.html"></iframe>
-  <iframe id="s2" src="./index.html#games"></iframe>
-  <iframe id="s3" src="./index.html#apps"></iframe>
-  <iframe id="s4" src="./index.html#toss"></iframe>
-  <iframe id="s5" src="./index.html#shorts"></iframe>
-</div>
+<style>
+ html,body{margin:0;background:#d9d3c8}
+ .ph{width:390px;height:844px;margin:0;padding:0;border-bottom:26px solid #d9d3c8}
+ iframe{border:0;width:390px;height:844px;background:#fff;display:block}
+</style></head><body aria-hidden="true">
+<div class="ph"><iframe id="a1" tabindex="-1" src="./index.html"></iframe></div>
+<div class="ph"><iframe id="a2" tabindex="-1" src="./index.html#games"></iframe></div>
+<div class="ph"><iframe id="a3" tabindex="-1" src="./index.html#apps"></iframe></div>
+<div class="ph"><iframe id="a4" tabindex="-1" src="./index.html#toss"></iframe></div>
+<div class="ph"><iframe id="a5" tabindex="-1" src="./index.html#shorts"></iframe></div>
+<script>
+  // 스크롤 위치만 옮겨 카드 아래쪽도 확인할 수 있게 한다
+  var p = new URLSearchParams(location.search);
+  if (p.get('y')) {
+    var f = document.getElementById('a1');
+    f.addEventListener('load', function(){ f.contentWindow.scrollTo(0, +p.get('y')); });
+  }
+</script>
 </body></html>

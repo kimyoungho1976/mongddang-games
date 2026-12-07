@@ -325,7 +325,7 @@
   /* ── 섹션 렌더 ── */
   function render(s){
     var n = (s.items||[]).length;
-    var head = '<div class="sec-head"><h1>'+esc((s.title||s.tab).replace('{n}', n))+'</h1>'+
+    var head = '<div class="sec-head"><h1>'+esc(n ? (s.title||s.tab).replace('{n}', n) : (s.titleEmpty||s.title||s.tab).replace(' {n}','').replace('{n}',''))+'</h1>'+
       (s.lead?'<p>'+esc(s.lead)+'</p>':'')+
       (s.badge?'<span class="sec-badge">'+esc(s.badge)+'</span>':'')+'</div>';
 
@@ -476,8 +476,8 @@
         (PATHS[x.icon]||PATHS['기타'])+'</svg></div>'+
         '<h3>'+esc(x.name)+'</h3><p>'+esc(x.desc||'')+'</p>'+act+'</article>';
     }).join('') + '</div>' +
-      '<p class="cnt" style="margin:11px 0 0">바로 열리는 미니앱 <b>'+live+'</b>개 · 나머지는 '+
-      esc(s.guide||'토스 앱 검색')+'로 찾을 수 있습니다.</p>';
+      '<p class="cnt" style="margin:11px 0 0">바로 열리는 미니앱 <b>'+live+'</b>개. 나머지는 토스 앱에서 이름으로 검색하면 됩니다('+
+      esc(s.guide||'토스 앱 → 검색')+').</p>';
   }
 
   function renderVideos(s, head){
