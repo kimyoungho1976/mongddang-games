@@ -14,6 +14,97 @@
  },
  "sections": [
   {
+   "id": "books",
+   "tab": "📚 우리 KDP 도서",
+   "tabShort": "우리 책",
+   "kind": "books",
+   "title": "우리가 직접 만든 아마존 KDP 도서 {n}권",
+   "lead": "영어권 독자가 아마존에서 바로 살 수 있는 우리 책입니다. 표지를 누르면 아마존으로 넘어갑니다.",
+   "note": "판매 중 3권은 아마존 검색으로 연결됩니다. 책 주소(ASIN)가 확인되면 직링크로 바꿔 둡니다. 나머지 4권은 출간 준비 중입니다.",
+   "cta": "아마존에서 찾기",
+   "ctaSoon": "출간 준비 중",
+   "items": [
+    {
+     "slug": "magical-europe",
+     "name": "Magical Europe Coloring Book",
+     "ko": "에펠탑·성·운하를 요정과 함께 색칠하는 유럽 여행 컬러링북",
+     "spec": "104쪽 · 8.5×11 in · 만 4~8세",
+     "price": "",
+     "status": "published",
+     "url": "https://www.amazon.com/s?k=Magical+Europe+Coloring+Book+Mongddang&i=stripbooks",
+     "img": "assets/books/magical-europe.jpg",
+     "imgAlt": "Magical Europe Coloring Book 표지"
+    },
+    {
+     "slug": "wonderful-asia",
+     "name": "Wonderful Asia Coloring Book",
+     "ko": "정자·등불·연꽃 연못을 담은 아시아 여행 컬러링북",
+     "spec": "104쪽 · 8.5×11 in · 만 4~8세",
+     "price": "",
+     "status": "published",
+     "url": "https://www.amazon.com/s?k=Wonderful+Asia+Coloring+Book+Mongddang&i=stripbooks",
+     "img": "assets/books/wonderful-asia.jpg",
+     "imgAlt": "Wonderful Asia Coloring Book 표지"
+    },
+    {
+     "slug": "animals-gods-dinosaurs",
+     "name": "Animals – Gods - Dinosaurs Coloring Book",
+     "ko": "동물·신·공룡을 큼직한 선으로 그린 컬러링북",
+     "spec": "8.5×11 in · 만 4~8세",
+     "price": "",
+     "status": "published",
+     "url": "https://www.amazon.com/s?k=Animals+Gods+Dinosaurs+Coloring+Book+Mongddang&i=stripbooks",
+     "img": "assets/books/animals-gods-dinosaurs.jpg",
+     "imgAlt": "Animals – Gods - Dinosaurs Coloring Book 표지"
+    },
+    {
+     "slug": "unique-delicious-fruits",
+     "name": "Unique and Delicious Fruits",
+     "ko": "두리안·망고스틴까지, 과일 41종 + 보너스 9쪽",
+     "spec": "104쪽 · 8.5×11 in · 만 4~8세",
+     "price": "$9.99",
+     "status": "coming_soon",
+     "url": "",
+     "img": "assets/books/unique-delicious-fruits.jpg",
+     "imgAlt": "Unique and Delicious Fruits 표지"
+    },
+    {
+     "slug": "amazing-africa",
+     "name": "Amazing Africa: 50 Coloring Pages",
+     "ko": "사자·코끼리·바오바브나무, 아프리카 사파리 50쪽",
+     "spec": "104쪽 · 8.5×11 in · 만 4~8세",
+     "price": "$9.99",
+     "status": "coming_soon",
+     "url": "",
+     "img": "assets/books/amazing-africa.jpg",
+     "imgAlt": "Amazing Africa: 50 Coloring Pages 표지"
+    },
+    {
+     "slug": "cozy-valentine",
+     "name": "Cozy Valentine: Bold & Easy",
+     "ko": "1~2월 겨냥, 굵고 쉬운 선의 코지 발렌타인 컬러링북",
+     "spec": "104쪽 · 8.5×11 in · 10대·성인·아이",
+     "price": "$9.99",
+     "status": "coming_soon",
+     "url": "",
+     "img": "assets/books/cozy-valentine.jpg",
+     "imgAlt": "Cozy Valentine: Bold & Easy 표지"
+    },
+    {
+     "slug": "goodnight-little-cloud",
+     "name": "Goodnight, Little Cloud",
+     "ko": "아기 구름 핍의 잠자리 그림책 1권 (32쪽 풀컬러)",
+     "spec": "32쪽 풀컬러 · 8.5×8.5 in · 만 2~6세",
+     "price": "$3.99 eBook · $12.99 paperback",
+     "status": "coming_soon",
+     "url": "",
+     "img": "assets/books/goodnight-little-cloud.jpg",
+     "imgAlt": "Goodnight, Little Cloud 표지"
+    }
+   ],
+   "empty": "책 목록을 준비 중입니다."
+  },
+  {
    "id": "shop",
    "tab": "추천 상품",
    "tabShort": "상품",
