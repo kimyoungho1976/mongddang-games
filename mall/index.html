@@ -132,6 +132,7 @@
   .buy svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.6}
   .buy:active{transform:translateY(1px)}
   .lnk-tag{display:block;text-align:center;font-size:9px;color:#A9AFBA;margin-top:4px;letter-spacing:-.1px}
+  .lnk-where{display:block;text-align:center;font-size:9px;color:#B9BEC8;margin-top:1px;letter-spacing:-.1px}
 
   /* ───────── 게임·미니앱·영상 카드 ───────── */
   .game{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--shadow);
@@ -499,7 +500,10 @@
         '<div class="p">'+p+'</div>'+
         '<a class="buy" href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener">구매하기'+
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'+
-        '<span class="lnk-tag">'+(s.source==='toss'?'토스쇼핑 쉐어링크':'쿠팡 파트너스 링크')+'</span>'+
+        '<span class="lnk-tag">'+((x.source||s.source)==='toss'?'토스쇼핑 쉐어링크':'쿠팡 파트너스 링크')+'</span>'+
+        ((x.source||s.source)==='toss'
+          ? '<span class="lnk-where">'+esc(x.where||'토스쇼핑')+(x.fee?' · 수수료 '+x.fee+'%':'')+'</span>'
+          : '')+
       '</div></article>';
   }
 
