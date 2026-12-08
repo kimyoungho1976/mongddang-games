@@ -1,0 +1,1825 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어도비 스톡 올인원 스튜디오 v3.1</title>
+<style>
+:root{
+  --bg:#eef1f7; --card:#ffffff; --line:#dfe4ee; --ink:#1b2231; --muted:#63708a;
+  --blue:#2563eb; --blue-d:#1d4ed8; --green:#15803d; --red:#dc2626; --amber:#b45309;
+  --r:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:14px/1.55 "Malgun Gothic","맑은 고딕",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit}
+h1,h2,h3,h4{margin:0}
+
+/* ── 상단 ───────────────────────────── */
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.topin{max-width:1180px;margin:0 auto;padding:12px 16px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#ffe4d6,#ffd0c2);display:grid;place-items:center;font-size:24px;flex:none}
+.ttl h1{font-size:18px;letter-spacing:-.3px}
+.ttl h1 .ver{font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 7px;vertical-align:2px;margin-left:4px}
+.ttl p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.topact{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tabs{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+.tab{border:0;background:transparent;padding:10px 14px;font-size:13.5px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+main{max-width:1180px;margin:0 auto;padding:16px}
+.panel{display:none}
+.panel.active{display:block}
+
+/* ── 공통 ───────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:9px 13px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;
+  transition:background .12s,border-color .12s,transform .05s;white-space:nowrap;
+}
+.btn:hover{background:#f6f8fc;border-color:#cdd5e4}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.big{font-size:16px;padding:14px 26px;border-radius:13px}
+.btn.ghost{background:#f7f9fd;font-weight:600}
+.btn.danger-ghost{color:var(--red);border-color:#f3cfcf}
+.btn.danger-ghost:hover{background:#fff5f5}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:11.5px;padding:3px 8px;cursor:pointer;color:var(--muted)}
+.pill{display:inline-block;background:#eef3ff;color:#1e40af;border:1px solid #d6e0fb;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ── 안내 3단계 ─────────────────────── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.step .n{width:26px;height:26px;border-radius:50%;background:#eef3ff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.step b{font-size:13px;display:block}
+.step span{font-size:11.5px;color:var(--muted)}
+
+/* ── 드롭존 ─────────────────────────── */
+.drop{
+  background:#fff;border:2px dashed #c8d2e6;border-radius:18px;
+  padding:34px 18px;text-align:center;transition:.15s;margin-bottom:14px;
+}
+.drop.over{border-color:var(--blue);background:#f2f6ff;transform:scale(1.004)}
+.drop .ic{font-size:38px;line-height:1}
+.drop b{display:block;font-size:16px;margin-top:6px}
+.drop .sub{font-size:12.5px;color:var(--muted);margin:4px 0 14px}
+.dropbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ── 메타 일괄 채우기 ───────────────── */
+.metaBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.metaBar .hint{flex:1 1 280px;min-width:180px}
+.metaBar .chk{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:700;cursor:pointer}
+.metaBar .chk input{accent-color:var(--blue)}
+.progline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:-4px 0 10px;min-height:18px}
+.progline b{color:var(--blue);font-variant-numeric:tabular-nums}
+.progline .eta{margin-left:auto;color:#8b96ad;font-variant-numeric:tabular-nums}
+.ph .kwcount{font-size:10.5px;color:#8b96ad;margin-top:2px}
+.ph .kwcount b{color:#5b6a86}
+
+/* ── 도구막대 ───────────────────────── */
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.tgroup{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.tgroup label{font-weight:700;color:#404b63}
+select,input[type=text]{
+  font-family:inherit;font-size:13px;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:9px;padding:7px 9px;outline:none;max-width:100%;
+}
+select:focus,input[type=text]:focus{border-color:#9db6f5;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.spacer{flex:1}
+
+.barwrap{height:5px;background:#e3e8f2;border-radius:99px;overflow:hidden;margin:0 0 10px}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .2s}
+.summary{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.summary b{color:var(--ink)}
+
+/* ── 사진 카드 ──────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(410px,1fr));gap:12px;min-width:0}
+.grid:empty{display:none}
+.ph{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;min-width:0;overflow:hidden}
+.ph.err{border-color:#f3cfcf;background:#fffafa}
+.ph .top{display:flex;gap:11px;align-items:flex-start}
+.ph .th{width:92px;height:92px;flex:none;border-radius:10px;overflow:hidden;background:#f1f4fa;position:relative;border:1px solid #e7ebf4}
+.ph .th img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph .th .ext{position:absolute;left:4px;bottom:4px;background:rgba(20,26,40,.72);color:#fff;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;letter-spacing:.3px}
+.ph .bod{flex:1;min-width:0}
+.ph .nm{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .dim{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ph .dim .arrow{color:#9aa6be}
+.ph .st{font-size:11.5px;margin-top:5px;font-weight:700}
+.ph .st.new{color:#8a6d3b}
+.ph .st.working{color:var(--blue)}
+.ph .st.done{color:var(--green)}
+.ph .st.error{color:var(--red);font-weight:600}
+.ph .acts{display:flex;gap:6px;margin-top:9px}
+.ph .acts button{flex:1;font-size:11.5px;padding:6px 8px;white-space:nowrap}
+.ph .fields{display:grid;grid-template-columns:1fr;gap:5px;margin-top:9px;border-top:1px dashed #e6eaf3;padding-top:9px}
+.ph .fields .row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:7px;align-items:center;min-width:0}
+.ph .fields .row label{font-size:11px;color:var(--muted);font-weight:700;width:58px;flex:none}
+.ph .fields input,.ph .fields select{font-size:11.5px;padding:4px 7px;min-width:0;width:100%}
+.ph .kw{font-size:10.5px;color:#8b96ad}
+
+/* ── 기록 ───────────────────────────── */
+.logbox{margin-top:16px;background:#101828;border-radius:12px;padding:10px 12px;color:#c9d3e6}
+.loghead{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#8fa0bd;margin-bottom:6px;font-weight:700}
+.log{font:11.5px/1.65 Consolas,"D2Coding",monospace;max-height:170px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.log .t{color:#6b7c9b;margin-right:6px}
+.log .warn{color:#fbbf24}
+.log .err{color:#f87171}
+.log .ok{color:#6ee7b7}
+
+/* ── 프롬프트 탭 ────────────────────── */
+.ptop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.who{display:flex;gap:6px;background:#f1f4fa;padding:3px;border-radius:11px}
+.who button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer}
+.who button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.who button.on[data-owner="S"]{color:#be185d}
+.prog{font-size:12px;color:var(--muted);margin-left:auto}
+.prog b{color:var(--green);font-size:13px}
+.day{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.day>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;background:#fff}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary:hover{background:#f8fafd}
+.day>summary .caret{transition:transform .15s;color:#98a4bb;font-size:11px}
+.day[open]>summary .caret{transform:rotate(90deg)}
+.day>summary .theme{font-weight:600;color:var(--muted);font-size:12.5px}
+.day>summary .cnt{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:700}
+.day>summary .cnt b{color:var(--green)}
+.day .rows{padding:4px 8px 10px;border-top:1px solid #eef1f7}
+.prow{display:flex;gap:10px;padding:9px 6px;border-bottom:1px dashed #edf0f6;align-items:flex-start}
+.prow:last-child{border-bottom:0}
+.prow.done{background:#f6fdf9;border-radius:8px}
+.pnum{width:22px;font-size:11px;color:#98a4bb;font-weight:800;padding-top:2px;flex:none;text-align:right}
+.pmain{flex:1;min-width:0}
+.pt{font-weight:800;font-size:13px}
+.pu{font-size:11.5px;color:#67728a;margin-top:1px}
+.pe{font-size:11px;color:#8a94aa;margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pe.open{display:block;-webkit-line-clamp:unset}
+.pacts{display:flex;flex-direction:column;gap:4px;flex:none}
+.pacts button{font-size:11px;padding:4px 7px}
+.pacts .okbtn.on{background:#dcfce7;border-color:#a7f3d0;color:#166534}
+.daynote{font-size:12px;color:var(--muted);padding:8px 6px 0}
+
+/* ── 사용법 ─────────────────────────── */
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:12px}
+.doc h2{font-size:16px;margin:0 0 8px}
+.doc h3{font-size:13.5px;margin:16px 0 6px;color:#2a3550}
+.doc p,.doc li{font-size:13px;color:#3c465c}
+.doc ol,.doc ul{padding-left:20px;margin:6px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}
+.doc th,.doc td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.doc th{background:#f7f9fd;font-weight:800}
+.doc .code{background:#f4f6fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12px/1.6 Consolas,monospace;white-space:pre-wrap}
+
+/* ── 미리보기 모달 ──────────────────── */
+.modal{position:fixed;inset:0;z-index:100;display:none}
+.modal.on{display:block}
+.mback{position:absolute;inset:0;background:rgba(10,14,22,.94)}
+.mbox{position:absolute;inset:18px;display:flex;flex-direction:column;background:#0f1420;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.mhead{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#e7edf9;border-bottom:1px solid #232c40;flex-wrap:wrap}
+.mhead .nmm{font-weight:800;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mhead .inf{font-size:11.5px;color:#93a1bd}
+.mhead .sp{flex:1}
+.mhead button{background:#1e2739;border:1px solid #33405a;color:#dbe4f5;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.mstage{flex:1;overflow:auto;display:grid;place-items:center;padding:10px;background:#0b0f18}
+.mstage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.mstage.actual{display:block;overflow:auto}
+.mstage.actual img{max-width:none;max-height:none;width:auto;height:auto}
+.mfoot{padding:8px 14px;color:#8c9ab8;font-size:11.5px;border-top:1px solid #232c40}
+
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .topact{width:100%;margin-left:0}
+  .ttl h1{font-size:16px}
+  .ph .acts{flex-wrap:wrap}
+  .ph .acts button{flex:1 1 30%}
+  .toolbar{gap:6px}
+  .toolbar select{max-width:180px}
+  .toolbar .btn{flex:1}
+  .prog{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <div class="logo">🎨</div>
+    <div class="ttl">
+      <h1>어도비 스톡 올인원 스튜디오 <span class="ver">v3.1</span></h1>
+      <p>설치 없이 더블클릭으로 실행 · 인터넷 없이 작동 · 0원 · <b>장수 제한 없음(100장+)</b></p>
+    </div>
+    <div class="topact">
+      <a class="btn ghost" href="https://contributor.stock.adobe.com/en/uploads" target="_blank" rel="noopener">어도비 업로드 페이지 ↗</a>
+      <a class="btn ghost" href="https://drive.google.com/drive/folders/1wTZ9--lpWFMGSCoIHNJo91npP9FbOR6E" target="_blank" rel="noopener">드라이브 폴더 ↗</a>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="work" type="button">① 사진 변환 · 폴더 저장</button>
+    <button class="tab" data-tab="prompts" type="button">② 210 프롬프트 챌린지</button>
+    <button class="tab" data-tab="guide" type="button">③ 사용법 · 규격</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ═══════════ ① 작업 화면 ═══════════ -->
+  <section class="panel active" id="panel-work">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>사진 열기</b><span>버튼을 누르거나 끌어다 놓기</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>제목·키워드 자동 채우기</b><span>주제 힌트 한 줄이면 100장 전부</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>그 폴더를 어도비에 업로드</b><span>JPG 100장 + CSV가 함께 저장됨</span></div></div>
+    </div>
+
+    <div class="drop" id="drop">
+      <div class="ic">📂</div>
+      <b>이미지 파일을 여기에 끌어다 놓으세요</b>
+      <div class="sub">JPG · PNG · WebP · SVG · <b>100장이든 200장이든 한 번에</b> · 폴더째 끌어다 놓아도 됨</div>
+      <div class="dropbtns">
+        <button class="btn primary big" id="openBtn" type="button">📂 이미지 파일 열기</button>
+        <button class="btn big" id="openFolderBtn" type="button">📁 폴더 통째로 열기</button>
+      </div>
+      <input type="file" id="picker" multiple hidden
+             accept="image/jpeg,image/png,image/webp,image/svg+xml,image/bmp,image/avif,.jpg,.jpeg,.png,.webp,.svg,.bmp,.avif">
+      <input type="file" id="folderPicker" webkitdirectory directory multiple hidden>
+    </div>
+
+    <div class="metaBar">
+      <label for="hint" style="font-size:12.5px;font-weight:800;color:#404b63">공통 주제·스타일</label>
+      <input type="text" id="hint" class="hint" placeholder="예: minimalist coffee shop, 3d icon, business (한글 OK: 커피, 미니멀, 사무실)">
+      <button class="btn primary" id="fillBtn" type="button">✨ 전체 제목·키워드 자동 채우기</button>
+      <label class="chk"><input type="checkbox" id="overwriteEdited" checked> 직접 고친 카드도 다시 채움</label>
+    </div>
+
+    <div class="toolbar">
+      <div class="tgroup">
+        <label for="mode">해상도</label>
+        <select id="mode">
+          <option value="rec">권장 4000px · 10MP 이상 (추천)</option>
+          <option value="min">최소 4MP · 원본 크기 유지</option>
+        </select>
+      </div>
+      <div class="tgroup"><label>JPG 품질</label><span class="pill">95% 고품질</span></div>
+      <div class="spacer"></div>
+      <button class="btn" id="convertBtn" type="button">⚡ 규격으로 변환</button>
+      <button class="btn primary" id="saveBtn" type="button">💾 변환 + 폴더에 저장</button>
+      <button class="btn" id="zipBtn" type="button">⬇ ZIP으로 저장</button>
+      <button class="btn danger-ghost" id="clearBtn" type="button">🗑 전체 비우기</button>
+    </div>
+
+    <div class="barwrap"><div class="bar" id="bar"></div></div>
+    <div class="progline"><span id="progText">대기 중 — 사진을 불러오고 [✨ 전체 자동 채우기]를 누르세요.</span><span class="eta" id="eta"></span></div>
+    <div class="summary" id="summary">아직 불러온 사진이 없습니다. 위의 <b>[📂 이미지 파일 열기]</b>를 누르세요.</div>
+    <div class="grid" id="grid"></div>
+
+    <div class="logbox">
+      <div class="loghead"><span>작업 기록</span><button class="mini" id="logClear" type="button">지우기</button></div>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ② 프롬프트 ═══════════ -->
+  <section class="panel" id="panel-prompts">
+    <div class="ptop">
+      <div class="who" id="who">
+        <button type="button" data-owner="Y" class="on">👨 남편 (김영호)</button>
+        <button type="button" data-owner="S">👩 아내 (모수연)</button>
+      </div>
+      <button class="btn" id="todayBtn" type="button">📅 오늘 요일 펼치기</button>
+      <a class="btn ghost" href="https://contributor.stock.adobe.com/en/uploads" target="_blank" rel="noopener">어도비 업로드 페이지 ↗</a>
+      <div class="prog" id="prog"></div>
+    </div>
+    <div id="days"></div>
+    <div class="daynote">✓ 표시는 이 브라우저에 저장됩니다. 프롬프트를 눌러 복사 → ChatGPT에 붙여 사진을 만들고, 만든 사진을 ① 탭에서 변환하세요.</div>
+  </section>
+
+  <!-- ═══════════ ③ 사용법 ═══════════ -->
+  <section class="panel" id="panel-guide">
+    <div class="doc">
+      <h2>30초 사용법</h2>
+      <ol>
+        <li><b>[📂 이미지 파일 열기]</b>(또는 <b>[📁 폴더 통째로 열기]</b>)로 ChatGPT로 만든 사진을 고릅니다. <b>장수 제한이 없어 100장·200장도 한 번에</b> 됩니다. (폴더째 끌어다 놓아도 됨)</li>
+        <li>위의 <b>[공통 주제·스타일]</b>에 한 줄만 적습니다. 예: <b>minimalist coffee shop, warm beige</b> (한글도 OK: 커피, 미니멀). 그리고 <b>[✨ 전체 제목·키워드 자동 채우기]</b>를 누르면 <b>100장 전부</b> 영문 제목·키워드(최대 49개)·카테고리가 채워집니다.</li>
+        <li>카드에서 필요 없는 사진은 <b>[✕ 빼기]</b>, 마음에 안 드는 제목은 직접 고칩니다. (직접 고친 카드는 [✨]를 다시 눌러도 유지하려면 체크를 끄세요)</li>
+        <li><b>[💾 변환 + 폴더에 저장]</b>을 누르고 나타나는 창에서 <b>업로드용 폴더</b>(예: 바탕화면 → 새 폴더 <b>어도비스톡_업로드</b>)를 고릅니다.</li>
+        <li>끝나면 그 폴더에 <b>4000px 고품질 JPG(100장이면 100장)</b>와 <b>adobe_stock_metadata.csv</b>가 함께 저장됩니다. 그 폴더를 어도비 스톡에 올리면 됩니다.</li>
+      </ol>
+      <h3>100장을 넣어도 안 멈추는 이유</h3>
+      <ul>
+        <li><b>1장씩 순차 변환</b>합니다. 100장을 동시에 canvas로 만들지 않습니다.</li>
+        <li>폴더 저장을 고르면 <b>변환한 즉시 그 폴더에 써 내려가고 메모리에서 비웁니다</b>. 100장 Blob을 쌓아 두지 않습니다. (ZIP 저장만 메모리에 모음)</li>
+        <li>진행률이 <b>“변환 중 37 / 100”</b>처럼 보이고 남은 시간도 나옵니다. 멈춘 건지 바로 알 수 있습니다.</li>
+        <li>변환 후 canvas·이미지 메모리를 바로 해제합니다.</li>
+      </ul>
+      <h3>폴더 선택 창이 안 뜨거나 저장이 안 될 때</h3>
+      <ul>
+        <li><b>[⬇ ZIP으로 저장]</b>을 누르면 JPG와 CSV가 <b>다운로드 폴더</b>에 ZIP 하나로 저장됩니다. 압축을 풀어 업로드하세요.</li>
+        <li>폴더 선택 창은 <b>Chrome / Edge</b>에서만 열립니다. (Internet Explorer·일부 구형 브라우저는 ZIP 저장으로 자동 전환)</li>
+        <li>창이 떠도 폴더가 안 보이면 창 안에서 <b>바탕화면</b>을 먼저 누른 뒤 새 폴더를 만드세요.</li>
+      </ul>
+      <h3>어도비 스톡 업로드 순서</h3>
+      <ol>
+        <li>어도비 기여자 포털 → <b>Uploads</b> → <b>Upload files</b>에서 변환된 JPG들을 한꺼번에 선택합니다.</li>
+        <li>같은 화면의 <b>CSV 업로드</b>에서 <b>adobe_stock_metadata.csv</b>를 함께 올리면 제목·키워드·카테고리가 자동으로 채워집니다.</li>
+        <li>검토 후 <b>Submit</b>. 심사는 보통 1~3일 걸립니다.</li>
+      </ol>
+    </div>
+
+    <div class="doc">
+      <h2>어도비 스톡 사진 규격 (이 프로그램이 자동으로 맞춤)</h2>
+      <table>
+        <tr><th>항목</th><th>어도비 요건</th><th>이 프로그램</th></tr>
+        <tr><td>형식</td><td>JPG (sRGB)</td><td>JPG · 품질 95% · sRGB</td></tr>
+        <tr><td>최소 해상도</td><td>4MP 이상</td><td>항상 4MP 이상 보장</td></tr>
+        <tr><td>권장 해상도</td><td>10MP 이상</td><td>장변 4000px로 자동 업스케일 (비율 유지)</td></tr>
+        <tr><td>최대 해상도</td><td>100MP 이하</td><td>100MP 넘으면 자동 축소</td></tr>
+        <tr><td>투명 배경</td><td>불가</td><td>흰색 배경으로 자동 합성</td></tr>
+        <tr><td>글자·로고·워터마크</td><td>금지</td><td>210개 프롬프트에 “no text, no logos, no watermark” 포함</td></tr>
+        <tr><td>CSV 열</td><td>Filename, Title, Keywords, Category, Releases</td><td>같은 5열 그대로 생성</td></tr>
+      </table>
+      <h3>제목·키워드 규칙 (자동으로 100% 채움)</h3>
+      <ul>
+        <li>제목은 <b>70자 이내, 쉼표 없이</b> 만듭니다. 키워드는 <b>최대 49개</b>(어도비 상한)까지, 중복 없이 넣습니다.</li>
+        <li>파일 이름이 <b>IMG_001.png</b>처럼 의미가 없어도, 위의 <b>공통 주제·스타일</b> + 파일명 단어 + 상업용 스톡 기본 키워드로 <b>빈칸이 남지 않습니다.</b></li>
+        <li>파일 이름에 프롬프트 번호(<b>W1-Y01</b> 처럼)가 있으면 그 프롬프트의 영어 설명에서 제목·키워드를 자동으로 뽑아 채웁니다.</li>
+        <li>카테고리도 1~21번 중 자동으로 골라 넣습니다. (카드마다 바꿀 수 있음)</li>
+        <li>카드에서 제목·키워드·카테고리를 직접 고칠 수 있고, 고친 내용이 CSV에 그대로 들어갑니다.</li>
+        <li>CSV의 <b>Filename</b>은 실제 저장된 <b>파일명_stock.jpg</b>와 1:1로 같습니다.</li>
+      </ul>
+    </div>
+
+    <div class="doc">
+      <h2>자주 막히는 곳</h2>
+      <ul>
+        <li><b>사진이 안 열려요</b> — HEIC(아이폰 원본)는 브라우저가 못 읽습니다. JPG·PNG로 변환해 주세요.</li>
+        <li><b>변환이 오래 걸려요</b> — 4000px 변환은 한 장에 1~3초 걸립니다. 100장이면 1~3분이 정상이고, 진행률과 남은 시간이 표시됩니다.</li>
+        <li><b>용량이 커요</b> — 4000px JPG는 한 장에 1~3MB입니다. 어도비 업로드는 장당 최대 100MB까지 받습니다.</li>
+        <li><b>같은 피사체가 반려돼요</b> — 210개 프롬프트는 피사체가 겹치지 않게 만들었습니다. 같은 프롬프트로 만든 사진을 여러 장 올리면 유사 이미지로 반려될 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- 미리보기 -->
+<div class="modal" id="modal">
+  <div class="mback" data-close="1"></div>
+  <div class="mbox">
+    <div class="mhead">
+      <div class="nmm" id="mName"></div>
+      <div class="inf" id="mInfo"></div>
+      <div class="sp"></div>
+      <button type="button" id="mZoom">1:1 보기</button>
+      <button type="button" data-close="1">✕ 닫기</button>
+    </div>
+    <div class="mstage" id="mStage"><img id="mImg" alt=""></div>
+    <div class="mfoot" id="mFoot"></div>
+  </div>
+</div>
+
+<script id="prompt-data" type="application/json">[{"day":"월요일","theme":"제품 포디움 · 브랜드 목업","items":[{"id":"W1-Y01","kr":"원형 트라버틴 대리석 포디움","use":"화장품·건강식품 상세페이지 상단 메인 배너","en":"Cylindrical white travertine podium with visible porous stone grain standing on a warm beige sandstone floor, low morning sunlight raking in from the left and casting a long soft palm-leaf shadow across the back wall; 85mm lens at f/2.2, podium tack-sharp while the wall melts into cream; empty left third for a headline, warm ivory and sand palette; no text, no logos, no watermark."},{"id":"W1-Y02","kr":"아치형 그레이 콘크리트 벽감","use":"향수·프리미엄 패키지 브랜드 런칭 키비주얼","en":"Curved light-grey micro-cement arch niche carved into a plaster wall, a single softbox from the upper right grazing the curve so the edges read as sculpted stone; 50mm lens at f/4, medium depth of field, gentle falloff into shadow on the left; negative space in the lower left for a product claim, cool grey and off-white with subtle trowel texture; no label, no text, no logo."},{"id":"W1-Y03","kr":"현무암 계단형 3단 받침대","use":"남성 그루밍·스킨케어 라인 상세 배너","en":"Three stepped charcoal basalt slabs forming a display stair, warm tungsten rim light along the back edge with a dim fill from camera left; 35mm lens at f/5.6 keeping the full structure sharp, porous basalt texture clearly visible; deep black background with empty space above the top step for a title; unbranded, with no lettering or logos anywhere."},{"id":"W1-Y04","kr":"투명 아크릴 큐브와 물결","use":"워터·선케어 제품 라이프스타일 컷","en":"Clear frosted acrylic cube standing in two centimetres of rippling water, hard midday sun throwing caustic light patterns onto the tank floor; 50mm lens at f/2.8 from a low angle, water surface sharp in front and cube edges glowing; cool aqua and white palette with copy space on the right; completely unbranded, no readable text."},{"id":"W1-Y05","kr":"브러시드 골드 원반 무대","use":"주류·프리미엄 초콜릿 광고 키비주얼","en":"Matte brushed brass circular stage resting on deep navy velvet, a single top light drawing a soft ring highlight on the metal and a faint sparkle in the pile; 100mm macro at f/4, shallow plane so the far velvet blurs; generous dark negative space on the upper right for a slogan; no printed text, no branding, no watermark."},{"id":"W1-Y06","kr":"천연 오크 원목 블록","use":"홈데코·가구 브랜드 룩북 표지","en":"Stacked solid oak blocks at staggered heights, strong window light from the right opening up the grain and end-grain rings, a soft shadow thrown to the left; 35mm lens at f/4 from a low three-quarter angle; warm honey and oat palette, empty wall on the left third; blank and unbranded, no lettering at all."},{"id":"W1-Y07","kr":"테라조 스톤 육각 받침","use":"뷰티 브랜드 SNS 광고 사각 배너","en":"Speckled cream terrazzo hexagonal pedestal in front of a lime-washed plaster wall, diffused overcast daylight with a faint warm bounce off the floor; 85mm lens at f/2.5, pedestal sharp and plaster softly out of focus; terrazzo chips in blush, sand and charcoal, copy space across the top third; no written text, no logos, no watermark."},{"id":"W1-Y08","kr":"블랙 스튜디오 리플렉션","use":"테크 액세서리·오디오 브랜드 키비주얼","en":"Glossy black obsidian plinth on a black mirror surface, a thin white strip light tracing the front edge with a crisp vertical rim on one side; 70mm lens at f/8 for a deep product plane, reflections controlled to the edges only; near-black frame with a small pool of light at centre-right for copy; clean of any text, logo or watermark."},{"id":"W1-Y09","kr":"모래 언덕 위 스톤 트레이","use":"미니멀 패션·주얼리 룩북","en":"Smooth oval sandstone tray half-buried in rippled desert sand, raking golden-hour sun from the right sculpting the dune ridges and grain; 100mm lens at f/5.6, foreground sand sharp and the far dune blurred; warm terracotta and amber palette with no sky, negative space upper left; no text, no logos, no watermark."},{"id":"W1-Y10","kr":"화이트 석고 기둥 코너","use":"건축·인테리어 스튜디오 포트폴리오 커버","en":"Fluted white plaster column base at the corner of a sunlit room, hard light through a tall window drawing sharp flute shadows on the adjacent wall; 24mm lens at f/8, architectural perspective with clean converging lines; high-key white on white with open copy space on the right for a wordmark; no label, no text, no logo."},{"id":"W1-Y11","kr":"메탈 크롬 볼과 실버 스테이지","use":"자동차·산업 브랜드 연례 보고서 표지","en":"Brushed stainless display plinth beside a polished chrome sphere that mirrors a dark studio, cool top softbox with a white bounce card on the left; 85mm lens at f/2.8, reflections clean and deliberate, background falling to graphite; cool silver and steel palette, copy space low left; unbranded, with no lettering or logos anywhere."},{"id":"W1-Y12","kr":"매트 세이지 세라믹 받침","use":"클린 뷰티·비건 브랜드 상세페이지","en":"Matte sage-green ceramic cylinder podium on a limewash pedestal, soft morning light through sheer linen casting a leafy botanical shadow; 50mm lens at f/2.0, shallow focus with a creamy foreground vignette of leaves; muted sage and chalk palette, generous negative space on the left; completely unbranded, no readable text."},{"id":"W1-Y13","kr":"대리석 슬래브와 황동 막대","use":"하이엔드 스킨케어·향수 브랜드 캠페인","en":"Floating slab of white Carrara marble held by three thin brass rods, warm directed spot from above with a soft fall-off across the veins; 85mm lens at f/4 at a slight downward angle, veins crisp, shadow pooled beneath the slab; ivory, gold and soft grey with copy space in the upper right; no printed text, no branding, no watermark."},{"id":"W1-Y14","kr":"모던 유리 선반 디스플레이","use":"리테일 인테리어·진열 아이디어 콘텐츠","en":"Tempered glass shelf cantilevered from an off-white plaster wall, clean side light from a window left of frame creating a razor-thin green edge on the glass; 35mm lens at f/5.6 shot straight on as an elevation; bright neutral palette with one soft shadow line and blank wall above for a caption; blank and unbranded, no lettering at all."},{"id":"W1-Y15","kr":"매트 블랙 큐브와 네온 라인","use":"테크·게이밍 브랜드 광고 비주얼","en":"Matte black minimalist cube podium on a charcoal floor with a thin cyan neon line glowing along its base and a faint mist around it; 50mm lens at f/2.8 from a low camera height, the cube surface absorbing light; cool blue-black palette with a glowing floor reflection and negative space on the right for a slogan; no written text, no logos, no watermark."},{"id":"W1-S01","kr":"반투명 앰버 세럼 병","use":"화장품 상세페이지 메인 배너용","en":"Blank frosted amber glass dropper bottle on a travertine ledge with one eucalyptus sprig laid diagonally, soft north window light from the rear left giving the glass an inner glow; 85mm lens at f/2.8, droplet texture on the bottle sharp and the background linen blurred; warm amber and stone palette, copy space on the right; clean of any text, logo or watermark."},{"id":"W1-S02","kr":"크림 세라믹 크림 자","use":"스킨케어 브랜드 상세 제품컷","en":"Unmarked cream ceramic skincare jar resting on wet black pebbles with water beading on its lid, low sun through the water throwing dancing reflections across the jar; 100mm lens at f/4 from an overhead three-quarter angle, droplets crisp; cream, charcoal and silver palette, negative space upper left; no text, no logos, no watermark."},{"id":"W1-S03","kr":"테라코타 아치와 팜리프","use":"뷰티 브랜드 SNS 정사각 콘텐츠","en":"Warm terracotta plaster arch backdrop with a dried palm spear throwing one crisp diagonal shadow under hard afternoon sun from the right; 35mm lens at f/4, simple empty foreground left for product placement; terracotta, ochre and cream palette with generous copy space lower left; no label, no text, no logo."},{"id":"W1-S04","kr":"대나무 트레이 오트밀 비누","use":"핸드메이드 비누·천연 화장품 썸네일","en":"Handmade oatmeal soap bars stacked on a waffle-weave linen towel inside a bamboo tray, soft window daylight from the left with visible fibre and oat flecks; 50mm lens at f/2.5 angled so the soap grain reads, the wall behind falling off; oat, honey and cream palette with copy space along the top; unbranded, with no lettering or logos anywhere."},{"id":"W1-S05","kr":"미니멀 화장대 타원 거울","use":"뷰티 가구·인테리어 브랜드 이미지","en":"Frameless oval mirror on a limewashed wall above an empty travertine vanity tray, morning sun casting a soft crescent highlight inside the mirror; 35mm lens at f/4 shot straight on, the reflection showing only plain wall; warm white and stone palette with generous blank wall for a heading; completely unbranded, no readable text."},{"id":"W1-S06","kr":"도자기 리드 디퓨저","use":"홈프래그런스 브랜드 제품컷","en":"Blank matte white ceramic reed diffuser with natural rattan sticks against a soft greige plaster wall, gentle backlight from a window turning the reeds translucent; 85mm lens at f/2.0, bottle sharp with warm haze behind; chalk, greige and taupe palette, negative space to the left; no printed text, no branding, no watermark."},{"id":"W1-S07","kr":"소이 캔들과 팜파스 그라스","use":"라이프스타일 스토어 썸네일","en":"Unlit cream soy candle in a blank ceramic jar beside dried pampas grass, late afternoon sun raking across a linen tablecloth; 50mm lens at f/2.8, wax texture and cotton wick in focus; cream, wheat and warm shadow palette with copy space across the right half; blank and unbranded, no lettering at all."},{"id":"W1-S08","kr":"실크 천 위 유리 향수병","use":"향수 브랜드 무드 이미지","en":"Blank faceted clear glass perfume bottle lying on champagne silk with soft folds, one softbox above and a black card on the right shaping the glass; 100mm macro at f/5.6, facet edges blazing with narrow highlights; champagne, ivory and warm shadow with a generous dark right side for copy; no written text, no logos, no watermark."},{"id":"W1-S09","kr":"우드 브러쉬와 바디 오일","use":"바디케어 브랜드 상세컷","en":"Natural boar-bristle dry brush beside a blank clear glass body oil bottle on a pale oak board, side light from a window drawing bristle shadows; 85mm lens at f/2.8, a shallow plane across the bottle base; honey wood, amber oil and cream, copy space upper right; clean of any text, logo or watermark."},{"id":"W1-S10","kr":"로즈쿼츠 괄사와 리넨","use":"뷰티 디바이스·마사지 브랜드 컷","en":"Pink rose quartz gua sha tool resting on crumpled cream linen, soft diffused daylight from above with a faint pink bounce filling the stone; 100mm macro at f/4, the translucent mineral texture sharp; blush, cream and soft grey palette with wide negative space below; no text, no logos, no watermark."},{"id":"W1-S11","kr":"클레이 마스크 도자기 볼","use":"홈케어 코스메틱 콘텐츠","en":"Small stoneware bowl of smooth beige clay mask with a wooden spatula resting across the rim, overhead soft light from the left and a clean shadow on the linen; 50mm lens at f/4 top-down, clay swirl texture visible; clay, oat and stone palette with copy space along the bottom; no label, no text, no logo."},{"id":"W1-S12","kr":"미니멀 립밤 튜브 3종","use":"립케어 브랜드 라인업 컷","en":"Three blank matte pastel cylindrical lip balm tubes standing in a staggered row on warm sandstone, hard sun from the right casting short crisp shadows; 85mm lens at f/5.6, caps and seams sharp; dusty rose, sage and sand palette with generous blank stone on the left; unbranded, with no lettering or logos anywhere."},{"id":"W1-S13","kr":"라벤더 배쓰솔트 유리병","use":"배스·아로마 브랜드 상세페이지","en":"Clear apothecary jar of pale purple bath salts topped with dried lavender, backlit by a window so the salt crystals glow; 50mm lens at f/2.8, jar rim and crystals sharp with a soft shadow falling right; lilac, glass green and chalk palette, copy space on the right; completely unbranded, no readable text."},{"id":"W1-S14","kr":"핸드크림 알루미늄 튜브","use":"핸드케어·선물세트 상세컷","en":"Blank matte cream aluminium hand cream tube slightly squeezed, lying on a cool marble tile with a faint reflection; raking window light from the left revealing every crease; 100mm lens at f/4, the crimp sharp in a shallow depth of field; cream, marble grey and shadow, negative space above; no printed text, no branding, no watermark."},{"id":"W1-S15","kr":"선크림 로션 스머지 텍스처","use":"선케어 브랜드 텍스처 컷","en":"Glossy white skincare cream smeared into a smooth wave on beige glass with a small dollop beside it, low side light skimming the surface to reveal creamy peaks; 100mm macro at f/8 keeping the full texture in focus; ivory, beige and warm highlight with copy space lower left; blank and unbranded, no lettering at all."}]},{"day":"화요일","theme":"비즈니스 · 오피스 · 협업","items":[{"id":"W2-Y01","kr":"블랙 태블릿과 에스프레소","use":"업무 앱·SaaS 랜딩페이지 히어로","en":"Overhead flat lay of a blank matte black tablet beside a white espresso cup on an oak desk, morning window light from the top of frame throwing a long soft shadow; 35mm lens at f/4 top-down, desk grain visible; oak, black and ceramic white with generous empty desk at the bottom for a headline; no written text, no logos, no watermark."},{"id":"W2-Y02","kr":"유리 회의실 전망","use":"B2B 기업 웹사이트 메인 이미지","en":"Empty oak conference table in the foreground of a glass-walled meeting room overlooking a blurred city skyline, cool daylight from the windows with faint reflections on the glass; 24mm lens at f/5.6, table edge sharp and skyline softened; steel blue and oak palette with the empty tabletop as copy space; clean of any text, logo or watermark."},{"id":"W2-Y03","kr":"창가 카페 빈 크라프트 노트","use":"프리랜서·노트 앱 블로그 썸네일","en":"Open blank cream notebook with thin gold-rimmed glasses on a sunlit cafe wood table, hard morning light through a window printing a window-frame shadow across the pages; 50mm lens at f/2.8, page texture and lens rim sharp; warm wood, cream and shadow with copy space on the blank pages; no text, no logos, no watermark."},{"id":"W2-Y04","kr":"실버 노트북 닫힌 데스크","use":"IT 하드웨어 브랜드 제품 이미지","en":"Closed silver aluminium laptop on a bare concrete desk, a single cool softbox from the left with a subtle gradient reflection along the lid; 85mm lens at f/4 from a low angle, concrete pores visible; silver, concrete grey and shadow with generous blank wall above; no label, no text, no logo."},{"id":"W2-Y05","kr":"가죽 데스크 매트와 만년필","use":"임원·컨설팅 제안서 표지","en":"Stitched dark brown leather desk pad with a closed journal and a fountain pen laid parallel, warm tungsten desk lamp light from the upper right and deep shadows at the corners; 50mm lens at f/2.0, leather grain sharp; espresso, cognac and ink black with negative space on the left; unbranded, with no lettering or logos anywhere."},{"id":"W2-Y06","kr":"듀얼 모니터 빈 클린 데스크","use":"재택근무·생산성 콘텐츠","en":"Ergonomic white standing desk with two dark unlit ultrawide monitors, bright diffused daylight from behind, cables hidden and a faint ambient glow on the screens; 24mm lens at f/5.6 shot straight on with clean sightlines; white, graphite and pale wood with blank wall above for a heading; completely unbranded, no readable text."},{"id":"W2-Y07","kr":"비즈니스 라운지 암체어","use":"호텔·오피스 라운지 브로슈어","en":"Empty cognac leather lounge chair beside a smoked glass side table in a bright hotel lobby, warm afternoon sun through tall windows drawing a stripe of light across the seat; 35mm lens at f/4, leather patina sharp; cognac, cream and brass with space on the right; no printed text, no branding, no watermark."},{"id":"W2-Y08","kr":"원목 바 테이블 코워킹","use":"코워킹 스페이스 홍보 이미지","en":"Long communal oak table under a row of matte black pendant lamps in an empty coworking space, cool morning daylight mixing with warm bulb glow; 24mm lens at f/4 in one-point perspective toward the far windows; oak, black and soft grey with copy space on the empty foreground tabletop; blank and unbranded, no lettering at all."},{"id":"W2-Y09","kr":"다이어리와 황동 클립보드","use":"업무용 문구 브랜드 컷","en":"Blank cream paper clipboard with a brass clip over a linen planner on a grey felt desk mat, top-left window light with a subtle falloff to the right; 50mm lens at f/2.8, paper fibres and metal sheen visible; cream, grey and brass with generous blank clipboard surface for a title; no written text, no logos, no watermark."},{"id":"W2-Y10","kr":"임원실 책장과 햇살","use":"기업 IR·연차보고서 이미지","en":"Modern walnut bookshelf with sparse unlabelled volumes and a subtle indoor plant, warm diagonal sunlight from a side window cutting across the shelves; 35mm lens at f/4, wood grain sharp while the room falls into soft amber; walnut, sage and gold with dark negative space at the right end; clean of any text, logo or watermark."},{"id":"W2-Y11","kr":"미니멀 화이트 보드룸","use":"교육·프레젠테이션 서비스 랜딩","en":"Bright empty white presentation room with a sleek long table, a blank whiteboard on the far wall and a soft daylight wash from ceiling cove lighting; 24mm lens at f/8 in symmetrical framing; white, pale grey and a hint of oak with the empty whiteboard as copy space; no text, no logos, no watermark."},{"id":"W2-Y12","kr":"스톤 트레이와 무선 충전 패드","use":"웨어러블·액세서리 브랜드 무드컷","en":"Dark river stone tray holding a minimalist wireless charging pad on a walnut desk, cool sidelight from the right with a warm bounce off the wood; 100mm lens at f/4, stone and matte plastic textures crisp; charcoal, walnut and steel with negative space upper left; no label, no text, no logo."},{"id":"W2-Y13","kr":"문서 서류함과 메탈 트레이","use":"사무용품 브랜드 라인업","en":"Matte black metal desk organiser trays with blank folders arranged on a light grey surface, overhead softbox from the left and soft contact shadows; 50mm lens at f/5.6 straight top-down, matte powder coat visible; black, grey and manila with copy space along the bottom edge; unbranded, with no lettering or logos anywhere."},{"id":"W2-Y14","kr":"커피 브레이크 테라스","use":"오피스 복지·건물 홍보 사진","en":"Empty wooden table on a modern office rooftop terrace overlooking a blurred green park, late afternoon sun flaring softly through the railing; 35mm lens at f/2.8, table edge sharp and the park in bokeh; warm wood, green and golden haze with copy space across the sky; completely unbranded, no readable text."},{"id":"W2-Y15","kr":"미니멀 데스크 스탠드","use":"조명 브랜드 제품촬영","en":"Sleek matte black architectural task lamp over an empty birch desk, lamp switched on with a warm pool of light on the desk against cooler room light; 85mm lens at f/2.8, lamp arm detail sharp and the room softened; black, birch and amber with dark negative space right; no printed text, no branding, no watermark."},{"id":"W2-S01","kr":"화이트 리넨 웰니스 침실","use":"침구·호텔 브랜드 라이프스타일","en":"Rumpled pure white organic linen bedding with the morning shadow of tree branches falling across it, soft backlight from the left; 35mm lens at f/2.5, fabric weave and wrinkles sharp in the foreground; white, warm shadow and pale timber with a generous empty duvet for copy; blank and unbranded, no lettering at all."},{"id":"W2-S02","kr":"티크 스툴 욕실 수건","use":"욕실·타월 브랜드 상세컷","en":"Folded white cotton towels stacked on a smooth teak stool by a frosted window, soft side light revealing the terry loops and a faint steam haze; 50mm lens at f/2.8, front folds sharp; white, honey teak and mist grey with negative space on the right; no written text, no logos, no watermark."},{"id":"W2-S03","kr":"세라믹 식기 흙톤 스택","use":"주방·식기 브랜드 컬렉션","en":"Stacked handmade matte ceramic plates in sand, clay and smoked ochre, low raking light from the right exposing throwing rings and speckled glaze; 100mm lens at f/5.6, plate rims sharp down a receding stack; earth tones with a deep soft shadow and copy space upper left; clean of any text, logo or watermark."},{"id":"W2-S04","kr":"몬스테라 테라코타 화분","use":"플랜트숍·인테리어 소품 컷","en":"Lush monstera in a matte terracotta pot against a sunlit plaster wall, hard light from the upper right printing leaf shadows on the wall; 50mm lens at f/4, leaf splits sharp; green, terracotta and cream with generous copy space on the wall at the left; no text, no logos, no watermark."},{"id":"W2-S05","kr":"니트 담요 위 빈 책과 허브티","use":"북클럽·독서 앱 콘텐츠","en":"Open blank cream book with glasses and a herbal tea on a chunky knit blanket, warm window light from the left with cosy soft shadows in the wool; 50mm lens at f/2.0, knitted texture sharp in the foreground; oatmeal, cream and amber tea with copy space on the open spread; no label, no text, no logo."},{"id":"W2-S06","kr":"부클레 러그 골든리트리버","use":"반려동물 사료·용품 광고","en":"Golden retriever puppy asleep on a cream boucle rug, soft backlight from a window rimming the fur, focus resting on the closed eyelids; 85mm lens at f/1.8, fur detail sharp while the room dissolves into warm cream; cream, honey and shadow with empty rug on the left for copy; unbranded, with no lettering or logos anywhere."},{"id":"W2-S07","kr":"크림 캐시미어 니트 플랫레이","use":"니트웨어 브랜드 룩북","en":"Softly folded cream cashmere sweater on a pale stone surface, window light from the upper left revealing every fibre halo and one plain wooden button; 100mm lens at f/4 overhead, knit texture fully resolved; ivory, oat and stone with wide negative space above; completely unbranded, no readable text."},{"id":"W2-S08","kr":"요가 코르크 블록과 매트","use":"요가·필라테스 스튜디오 홍보","en":"Natural cork yoga block beside a rolled oatmeal cotton mat in a sunlit room with whitewashed boards, angled morning light drawing long stripes; 35mm lens at f/4, cork granules sharp; oat, whitewash and shadow with open floor as copy space; no printed text, no branding, no watermark."},{"id":"W2-S09","kr":"라탄 바구니와 유칼립투스","use":"인테리어 소품·플로리스트 콘텐츠","en":"Handwoven rattan basket holding fresh eucalyptus branches on an oak floor, soft daylight from the right glowing through the leaves; 50mm lens at f/2.5, weave detail sharp and the back wall blurred; rattan honey, sage green and oat with negative space upper right; blank and unbranded, no lettering at all."},{"id":"W2-S10","kr":"빈티지 린넨 커튼 바람","use":"커튼·패브릭 브랜드 무드컷","en":"Sheer ivory linen curtains billowing at an open sunlit window, hard light behind them forming a soft luminous veil with a sliver of garden green; 35mm lens at f/4, backlit weave texture visible; ivory, warm white and garden green with generous blank curtain for copy; no written text, no logos, no watermark."},{"id":"W2-S11","kr":"아로마 스톤과 에센셜 오일","use":"아로마테라피 브랜드 상세","en":"Porous white plaster aroma diffuser stone on a small ceramic dish with a single oil droplet glistening on top, morning light from the left in a soft gradient; 100mm macro at f/5.6, stone pores crisp; chalk white, sand and warm shadow with negative space at the bottom; clean of any text, logo or watermark."},{"id":"W2-S12","kr":"우드 촛대와 테이퍼 캔들","use":"홈웨어·캔들 브랜드 스타일컷","en":"Two slender cream beeswax taper candles in turned oak holders on a plaster mantel, warm light through a window with dusk blue outside; 85mm lens at f/2.0, wax ridges sharp; cream, oak and dusk blue with dark negative space on the left; no text, no logos, no watermark."},{"id":"W2-S13","kr":"부클 소파와 양털 쿠션","use":"소파·패브릭 브랜드 카탈로그","en":"Cream boucle throw pillows arranged on a warm beige linen sofa, soft side light from a large window emphasising the boucle loops; 35mm lens at f/2.8, pillow texture sharp while the seat falls off; beige, oat and warm white with the empty seat on the right for copy; no label, no text, no logo."},{"id":"W2-S14","kr":"수제 도자기 물주전자","use":"생활도자기·플라워 브랜드 컷","en":"Matte speckled stoneware pitcher filled with white ranunculus on a linen runner, window light from the right with a gentle shadow leftward; 50mm lens at f/2.8, glaze speckles and petal edges sharp; cream, speckle grey and green stems with negative space upper left; unbranded, with no lettering or logos anywhere."},{"id":"W2-S15","kr":"따뜻한 족욕 우드 대야","use":"웰니스·홈스파 콘텐츠","en":"Smooth cedar foot-soak tub with floating chamomile petals and a folded towel beside it, warm light from the upper left with faint steam; 50mm lens at f/4, water surface and wood grain sharp; cedar, cream and chamomile yellow with copy space on the right; completely unbranded, no readable text."}]},{"day":"수요일","theme":"핀테크 · AI · 데이터","items":[{"id":"W3-Y01","kr":"상승하는 반투명 유리 기둥","use":"핀테크·투자 앱 메인 비주얼","en":"Five ascending frosted glass rectangular pillars on midnight navy with cool blue edge light behind each one creating a gradient of transparency; 85mm lens at f/4, shallow plane so the front pillar is crisp and the rest recede; navy, cyan and glass white with generous dark copy space in the upper right; no printed text, no branding, no watermark."},{"id":"W3-Y02","kr":"광섬유 시안-바이올렛 웨이브","use":"AI·데이터 기업 홈페이지 히어로","en":"Luminous cyan and violet fibre-optic filaments sweeping in a wave across dark slate, long exposure streaks bending at the crests; 35mm lens at f/2.8, filaments sharp at the crest while the ends dissolve; cyan, violet and black with negative space on the right; blank and unbranded, no lettering at all."},{"id":"W3-Y03","kr":"3D 크리스탈 보안 방패","use":"사이버보안 기업 제안서 표지","en":"Translucent crystal shield hovering above a brushed silver circuit platform, one cool top light refracting through the crystal and a faint grid glow below; 100mm lens at f/5.6, refraction edges sharp; ice blue, silver and steel with dark negative space to the right; no written text, no logos, no watermark."},{"id":"W3-Y04","kr":"무지 블랙 비접촉 카드","use":"핀테크 카드 발급 프로모션","en":"Blank matte charcoal contactless card tilted on a white ceramic tray on stone, raking daylight from the left revealing a faint brushed finish and a soft contact shadow; 100mm macro at f/5.6, card edge razor sharp; charcoal, ceramic white and stone with copy space above; clean of any text, logo or watermark."},{"id":"W3-Y05","kr":"서버실 대칭 블루 라이트","use":"데이터센터·클라우드 서비스 이미지","en":"Symmetrical row of matte dark server racks in a data hall with cool blue aisle lighting receding to a vanishing point and thin overhead strips drawing the eye; 24mm lens at f/8 in deep one-point perspective; navy, steel and cold blue with dark ceiling space for copy; no text, no logos, no watermark."},{"id":"W3-Y06","kr":"3D 육각 네트워크 노드","use":"IT 솔루션 다이어그램 배경","en":"Interconnected frosted glass hexagonal nodes floating above a bright silver surface, soft top-right light with each node casting a faint coloured caustic; 50mm lens at f/4, mid nodes sharp and the far nodes melting; ice white, aqua and lilac with negative space upper left; no label, no text, no logo."},{"id":"W3-Y07","kr":"상승 골드 리본 그래프","use":"자산관리·투자 보고서 커버","en":"Smooth brushed gold ribbon curving upward in three dimensions over deep navy, a warm key light gliding along its top edge with a cool fill below; 85mm lens at f/4, ribbon surface sharp against a soft gradient; gold, navy and warm shadow with generous dark copy space on the right; unbranded, with no lettering or logos anywhere."},{"id":"W3-Y08","kr":"클라우드 유리 구체 클러스터","use":"SaaS·클라우드 브랜드 무드컷","en":"Cluster of translucent iridescent glass spheres gathered like a cloud on a pale grey plane, soft light from a large diffused source creating rainbow fringes on the glass; 70mm lens at f/2.8, front spheres sharp; pearl, aqua and violet iridescence with negative space at the bottom; completely unbranded, no readable text."},{"id":"W3-Y09","kr":"양자칩 추상 실리콘 웨이퍼","use":"반도체·딥테크 투자 자료","en":"Extreme macro of microscopic golden circuit pathways on dark silicon, a single narrow beam grazing the surface so the traces glow; 100mm macro at f/8, diffraction patterns visible; gold, copper and deep silicon black with copy space on the left; no printed text, no branding, no watermark."},{"id":"W3-Y10","kr":"미니멀 스마트폰 목업","use":"모바일 앱 UI 케이스 스터디 커버","en":"Sleek frameless black smartphone with a completely dark screen standing at a slight angle on raw concrete, cool window light from the right with a crisp specular streak along the bezel; 85mm lens at f/4, phone edge sharp; black, concrete grey and cold white with the blank screen and surrounding concrete as copy space; blank and unbranded, no lettering at all."},{"id":"W3-Y11","kr":"투명 데이터 큐브 매트릭스","use":"데이터 시각화 컨설팅 배경","en":"Three-dimensional grid of glowing blue translucent cubes arranged in perspective on a dark plane with light bleeding between the cubes; 50mm lens at f/2.8, near cubes crisp and the grid fading into haze; cobalt, cyan and charcoal with deep negative space on the right; no written text, no logos, no watermark."},{"id":"W3-Y12","kr":"디지털 금고 다이얼","use":"자산보관·보안 서비스 상세","en":"Minimalist brushed titanium vault dial in close detail under a soft cool top light with a warm bounce picking out the knurled ridges; 100mm macro at f/5.6, dial surface sharp and the background graphite blurred; titanium, graphite and warm steel with negative space around the dial; clean of any text, logo or watermark."},{"id":"W3-Y13","kr":"스마트 결제 단말기","use":"POS·결제 서비스 랜딩","en":"Clean white minimalist contactless payment terminal on a wooden counter with a blank screen facing up, soft daylight from the left and a soft shadow cast right; 50mm lens at f/4, terminal edges and matte finish sharp; white, honey wood and soft shadow with copy space on the right; no text, no logos, no watermark."},{"id":"W3-Y14","kr":"홀로그램 프리즘 빛 굴절","use":"기술 강연·블로그 썸네일","en":"Clean glass triangular prism on a white desk splitting a narrow beam into a soft rainbow spectrum across the paper, warm light from the left; 100mm lens at f/8, prism edge crisp and the spectrum fanned in focus; white, prism green and rainbow with wide negative space along the top; no label, no text, no logo."},{"id":"W3-Y15","kr":"블록체인 유리 링크 체인","use":"웹3·핀테크 브랜드 비주얼","en":"Interlocking frosted crystal geometric links standing as a short chain on a bright white studio floor, cool top light with a faint violet rim on the far links; 85mm lens at f/4, front link sharp and reflections controlled; crystal white, violet and shadow with generous empty floor below; unbranded, with no lettering or logos anywhere."},{"id":"W3-S01","kr":"크루아상과 튤립 라떼아트","use":"베이커리 카페 상세페이지","en":"Flaky golden croissant beside a ceramic cup with tulip latte art on a marble table, hard morning sun from the right casting a long shadow and lifting every flake; 50mm lens at f/2.8, croissant crumb sharp; gold, milk white and marble grey with negative space on the left; completely unbranded, no readable text."},{"id":"W3-S02","kr":"사워도우와 휘핑 버터","use":"수제 빵 브랜드 상품컷","en":"Rustic sourdough sliced open with a whipped butter dish behind it, soft window light from the left revealing the open crumb and a flour dusting; 85mm lens at f/2.8, crumb structure sharp, background falling off; brown crust, cream and shadow with copy space upper right; no printed text, no branding, no watermark."},{"id":"W3-S03","kr":"아이스 말차 라떼","use":"카페 음료 브랜드 컷","en":"Iced matcha latte with layered green swirls in a clear glass on a bamboo tray, backlit from a window so the glass glows and the ice edges sparkle; 100mm lens at f/4, the layer boundary sharp; matcha green, milk white and bamboo with negative space on the right; blank and unbranded, no lettering at all."},{"id":"W3-S04","kr":"레몬 버터 쿠키 빈티지 접시","use":"홈베이킹·쿠키 브랜드 썸네일","en":"Golden shortbread cookies on a vintage scalloped cream plate, angled afternoon light from the right picking out butter crumbs and plate relief; 50mm lens at f/4, cookies sharp and the table softly blurred; butter gold, cream and shadow with copy space lower left; no written text, no logos, no watermark."},{"id":"W3-S05","kr":"유리 티팟 카모마일 차","use":"티 브랜드 상세페이지","en":"Clear glass teapot brewing golden chamomile with lemon slices, strong backlight through the glass turning the liquid amber and suspending tiny petals; 85mm lens at f/2.8, teapot rim sharp; amber, lemon yellow and white with negative space on the left; clean of any text, logo or watermark."},{"id":"W3-S06","kr":"블루베리 팬케이크 브런치","use":"브런치 카페·레스토랑 메뉴판","en":"Stack of fluffy pancakes with blueberries and a maple syrup pour frozen mid-drizzle, bright side light from the left with a glossy specular on the syrup; 50mm lens at f/2.8, the syrup strand sharp; golden, blue and maple amber with copy space upper right; no text, no logos, no watermark."},{"id":"W3-S07","kr":"에스프레소 마키아토와 스푼","use":"커피 전문점 브랜드 컷","en":"Small ribbed glass espresso macchiato with a brass spoon on travertine, tight overhead light creating a bright ring in the crema and a soft shadow; 100mm lens at f/4, crema bubbles sharp; espresso brown, brass and travertine with negative space on the left; no label, no text, no logo."},{"id":"W3-S08","kr":"프렌치 토스트와 무화과","use":"브런치·디저트 콘텐츠","en":"Thick brioche French toast with halved figs and powdered sugar, warm window light from the left raking the caramelised edges; 85mm lens at f/2.0, fig interior sharp in a soft foreground; brioche gold, fig purple and cream with generous copy space around; unbranded, with no lettering or logos anywhere."},{"id":"W3-S09","kr":"시나몬 롤과 오트밀 린넨","use":"베이커리 브랜드 라이프스타일 컷","en":"Warm glazed cinnamon rolls on parchment over oatmeal linen, soft diffused daylight with the glaze catching a faint sheen; 50mm lens at f/2.8, the swirl of the roll sharp; cinnamon brown, oat and parchment with negative space in the right third; completely unbranded, no readable text."},{"id":"W3-S10","kr":"콜드브루 얼음 유리잔","use":"콜드브루 브랜드 제품컷","en":"Tall crystal glass of iced coffee with cream swirling through it on a walnut table, low side light from the right with condensation beads in focus; 100mm lens at f/4, swirl and ice sharp; coffee amber, cream and walnut with negative space above; no printed text, no branding, no watermark."},{"id":"W3-S11","kr":"딸기 생크림 스콘 트레이","use":"디저트·홈카페 브랜드 컷","en":"Freshly baked buttermilk scones with clotted cream and strawberry jam on a pale wood tray, bright top light from the left with crumbs scattered; 50mm lens at f/4, scone crumb sharp; cream, strawberry red and pale wood with copy space upper left; blank and unbranded, no lettering at all."},{"id":"W3-S12","kr":"호지차 다기 세라믹 세트","use":"티하우스·다기 브랜드 컷","en":"Handmade dark clay Japanese teapot and two small cups on a bamboo mat, soft side light from the left with a warm wisp of steam against a dark grey backdrop; 50mm lens at f/2.5, glaze texture sharp and the steam soft; clay brown, bamboo and charcoal with negative space on the right; no written text, no logos, no watermark."},{"id":"W3-S13","kr":"바게트와 종이봉투","use":"동네 빵집 브랜드 스토리 이미지","en":"Fresh golden baguette in a plain brown paper bag on a wooden cafe chair, morning sun from the right with bread dust floating in the beam; 35mm lens at f/2.8, baguette crust sharp, chair and floor blurred; wheat gold, kraft brown and shadow with copy space on the left; clean of any text, logo or watermark."},{"id":"W3-S14","kr":"마카롱 파스텔 접시","use":"디저트 부티크 브랜드 이미지","en":"Pastel lavender, pistachio and vanilla macarons on a white marble cake stand, soft backlight from a window giving each shell a translucent glow and a crisp foot; 100mm lens at f/4, macaron feet sharp; pastel lavender, pistachio and white with negative space on the right; no text, no logos, no watermark."},{"id":"W3-S15","kr":"카푸치노와 빈 크라프트 시트","use":"카페 감성 콘텐츠","en":"Creamy cappuccino beside a blank kraft paper sheet on a sunlit bistro table, hard light from the left printing the window frame across the table; 50mm lens at f/2.8, foam bubbles sharp; cream, kraft and warm shadow with the blank paper as copy space; no label, no text, no logo."}]},{"day":"목요일","theme":"산업 · ESG · 모빌리티","items":[{"id":"W4-Y01","kr":"풍력·태양광 이끼 디오라마","use":"ESG·재생에너지 보고서 표지","en":"Miniature white wind turbines and solar panels on a lush moss hill, soft top light with dew glinting on the moss tips and a faint mist; 100mm macro at f/5.6, turbines sharp; green, white and mist with negative space across the sky; unbranded, with no lettering or logos anywhere."},{"id":"W4-Y02","kr":"바이오 클린룸 유리 비커","use":"제약·바이오 IR 이미지","en":"Borosilicate beakers of pure azure liquid on a sterile white bench, cool light from above with a crisp reflection line in each beaker wall; 85mm lens at f/4, rim and meniscus sharp; azure, glass white and steel with generous white copy space on the right; completely unbranded, no readable text."},{"id":"W4-Y03","kr":"스마트 팩토리 로봇팔","use":"제조 자동화 브랜드 랜딩","en":"Sleek white articulated robotic arm in a bright factory hall, cool daylight from a high window with a warm floor bounce beneath the arm; 24mm lens at f/8, arm fully in focus while the hall recedes cleanly; white, industrial grey and a hint of safety yellow with empty floor space for copy; no printed text, no branding, no watermark."},{"id":"W4-Y04","kr":"전기차 충전 스테이션","use":"EV 인프라 사업 제안서","en":"Minimalist white EV wall charger in a sunlit modern courtyard beside a pale concrete wall, hard midday sun casting a sharp cable shadow; 50mm lens at f/4, charger and cable sharp; white, concrete and a green hint of shrubs with negative space on the right; blank and unbranded, no lettering at all."},{"id":"W4-Y05","kr":"친환경 유리 배터리 셀","use":"배터리·에너지 스타트업 피치덱","en":"Translucent glowing green glass cube battery concept on a white pedestal, light glowing at the core while a cool rim light defines the edges; 85mm lens at f/4, glass edges crisp; emerald, white and cool steel with dark negative space behind; no written text, no logos, no watermark."},{"id":"W4-Y06","kr":"수경재배 스마트팜 선반","use":"애그테크·푸드테크 홍보","en":"Indoor vertical hydroponic trays of fresh lettuce under pink-white LED, low angle looking up the shelf with light bands receding; 24mm lens at f/5.6, front leaves sharp; green, magnesium white and pink glow with negative space on the upper right; clean of any text, logo or watermark."},{"id":"W4-Y07","kr":"현미경 클린 연구대","use":"연구소·바이오 벤처 이미지","en":"Modern white laboratory microscope beside glass slides on a matte bench, soft cool top light with a subtle reflection on the metal; 50mm lens at f/4, objective lenses sharp; white, steel blue and glass with generous clean copy space on the bench at the left; no text, no logos, no watermark."},{"id":"W4-Y08","kr":"재활용 알루미늄·유리 소재","use":"지속가능 소재 브랜드 자료","en":"Neatly arranged raw brushed aluminium, clear glass and bamboo material samples in a row on neutral grey, raking light from the left revealing edges and textures; 50mm lens at f/8 keeping all samples sharp; silver, glass green and bamboo with negative space above; no label, no text, no logo."},{"id":"W4-Y09","kr":"도심 모노레일 실루엣","use":"스마트시티·교통 정책 자료","en":"Blurred sleek white monorail passing a modern glass station at dawn, a long exposure streaking the train while the station stays sharp; 35mm lens at f/8, station lines crisp; steel blue, dawn pink and glass with negative space in the sky; unbranded, with no lettering or logos anywhere."},{"id":"W4-Y10","kr":"물방울 낙하 정밀 매크로","use":"정수·수처리 브랜드 컷","en":"Crystal clear water droplet falling into a calm turquoise surface with a perfect crown splash frozen mid-air, high-speed flash against a dark background; 100mm macro at f/11 with flash, crown fully sharp; turquoise, aqua and black with negative space around the splash; completely unbranded, no readable text."},{"id":"W4-Y11","kr":"드론 물류 착륙 패드","use":"물류 스타트업 브랜드 이미지","en":"Minimalist rooftop landing pad in white with concentric markings under morning sun, empty pad surface with soft long shadows; 24mm lens at f/8, pad markings sharp; white, asphalt grey and warm sun with the blank pad area as copy space; no printed text, no branding, no watermark."},{"id":"W4-Y12","kr":"지열·수소 파이프라인","use":"에너지 인프라 기업 브로슈어","en":"Clean white and brushed steel industrial pipes running in parallel through a bright modern plant, cool overhead light with a soft sheen on each elbow; 35mm lens at f/5.6 in a receding perspective; white, steel and pale blue with negative space along the top; blank and unbranded, no lettering at all."},{"id":"W4-Y13","kr":"종이 펄프 친환경 텍스처","use":"친환경 포장 브랜드 배경","en":"Macro of unbleached recycled fibre paper sheets stacked with visible fibres and deckled edges, low raking light from the right emphasising the tooth; 100mm macro at f/8, fibre detail sharp; kraft beige, oatmeal and shadow with a broad texture area as copy space; no written text, no logos, no watermark."},{"id":"W4-Y14","kr":"태양광 패널 반사 하늘","use":"태양광 발전 사업 이미지","en":"Geometric rows of dark blue solar panels reflecting soft morning clouds, low angle along the rows with one bright reflection line; 35mm lens at f/8, panel grid razor sharp to the horizon; cobalt, cloud white and steel with negative space in the sky above; clean of any text, logo or watermark."},{"id":"W4-Y15","kr":"친환경 우드 아키텍처","use":"친환경 건축 스튜디오 포트폴리오","en":"Modern sustainable timber ceiling beams under a bright skylight, warm wood tones against cool daylight with crisp structural shadows; 24mm lens at f/8 in a wide upward angle, beams converging; honey timber, white and shadow with negative space in the skylight; no text, no logos, no watermark."},{"id":"W4-S01","kr":"아보카도와 방울토마토 플랫레이","use":"신선식품·샐러드 브랜드 컷","en":"Halved organic avocados and vine cherry tomatoes with olive oil on a walnut board, soft window light from the top left with the oil catching a sheen; 50mm lens at f/4 overhead, avocado flesh sharp; green, tomato red and walnut with negative space lower left; no label, no text, no logo."},{"id":"W4-S02","kr":"아사이 베리 스무디볼","use":"건강식 브런치 카페 홍보","en":"Vibrant purple acai bowl topped with banana slices, blueberries and granola in a coconut shell bowl, bright side light from the right with a fresh glossy surface; 50mm lens at f/2.8, toppings sharp; purple, blue and cream with negative space upper right; unbranded, with no lettering or logos anywhere."},{"id":"W4-S03","kr":"딸기 그릭요거트 파르페","use":"유제품·요거트 브랜드 상세컷","en":"Clear glass bowl of thick Greek yogurt layered with fresh strawberries and honey, backlit so the yogurt glows and the strawberry seeds read; 85mm lens at f/2.8, the layer boundary sharp; white, strawberry red and honey amber with negative space on the left; completely unbranded, no readable text."},{"id":"W4-S04","kr":"블러드오렌지와 로즈마리","use":"과일·주스 브랜드 이미지","en":"Blood orange slices and rosemary sprigs on a dark slate board, hard side light from the right with juice droplets glittering; 100mm lens at f/5.6, pulp texture sharp; deep red, rosemary green and slate with negative space on the left; no printed text, no branding, no watermark."},{"id":"W4-S05","kr":"수제 파스타 밀가루 반죽","use":"파스타·밀가루 브랜드 컷","en":"Fresh golden tagliatelle nests dusted with flour on a floured wood surface, soft top light with flour motes drifting in the air; 50mm lens at f/4 overhead, pasta strands sharp; egg yolk gold, flour white and wood with copy space across the top; blank and unbranded, no lettering at all."},{"id":"W4-S06","kr":"구운 연어와 아스파라거스","use":"레스토랑 메뉴·밀키트 상세","en":"Pan-seared salmon fillet with roasted asparagus and lemon on a matte ceramic plate, warm window light from the left showing the crisp skin and flaky layers; 85mm lens at f/2.8, skin texture sharp; salmon coral, green and ceramic off-white with copy space upper left; no written text, no logos, no watermark."},{"id":"W4-S07","kr":"신선한 바질과 올리브오일","use":"올리브오일·소스 브랜드 컷","en":"Fresh basil leaves beside an olive oil cruet and garlic bulbs on rough stone, low side light from the right making the leaves translucent; 100mm lens at f/4, leaf veins sharp; basil green, oil gold and stone grey with negative space on the left; clean of any text, logo or watermark."},{"id":"W4-S08","kr":"채소 샐러드 볼과 병아리콩","use":"샐러드 브랜드·밀프렙 콘텐츠","en":"Colourful Mediterranean quinoa bowl with chickpeas and feta on natural linen, bright overhead light from the left with fresh herbs scattered; 50mm lens at f/4 top-down, grains and herbs sharp; green, chickpea gold and feta white with copy space around the bowl; no text, no logos, no watermark."},{"id":"W4-S09","kr":"복숭아와 자두 과일 바구니","use":"과일 농장·마트 프로모션","en":"Ripe summer peaches and plums in a woven wire basket on a sunlit kitchen table, hard afternoon light from the right with the peach fuzz glowing; 50mm lens at f/2.8, fruit fuzz sharp; peach blush, plum violet and honey wood with negative space left; no label, no text, no logo."},{"id":"W4-S10","kr":"수제 그래놀라 유리병","use":"그래놀라·시리얼 브랜드 컷","en":"Clear mason jar of golden toasted oat granola with almonds on a pale counter, soft backlight through the glass making the oats glow; 85mm lens at f/2.8, jar rim and oats sharp; golden oat, almond brown and cream with negative space on the right; unbranded, with no lettering or logos anywhere."},{"id":"W4-S11","kr":"호박 수프와 사워도우 딥","use":"수프·소스 브랜드 상세","en":"Creamy roasted butternut squash soup topped with pumpkin seeds in a stoneware bowl, warm side light from the left with a swirl of cream catching light; 50mm lens at f/2.8, seed detail sharp; squash orange, cream and stoneware brown with copy space upper right; completely unbranded, no readable text."},{"id":"W4-S12","kr":"민트 라임 에이드","use":"음료 브랜드 여름 캠페인","en":"Sparkling limeade in a tall glass with crushed ice and mint, strong backlight from a window so bubbles and ice refract the light; 100mm lens at f/4, lime wedge and bubbles sharp; lime green, glass white and mint with negative space on the left; no printed text, no branding, no watermark."},{"id":"W4-S13","kr":"아티잔 치즈와 포도 보드","use":"치즈·와인 브랜드 컷","en":"Brie wedge with green grapes and walnuts on an olive wood charcuterie board, warm low light from the right with a soft cheese sheen; 85mm lens at f/2.8, rind and walnut texture sharp; cream, grape green and olive wood with negative space upper left; blank and unbranded, no lettering at all."},{"id":"W4-S14","kr":"유기농 달걀 세라믹 트레이","use":"유기농 농산물 브랜드 컷","en":"Pastel brown and blue organic eggs in a ceramic egg crate on natural linen, soft top light from the left with delicate shadows in the crate cups; 50mm lens at f/4, shell speckles sharp; pastel brown, blue and cream with copy space on the right; no written text, no logos, no watermark."},{"id":"W4-S15","kr":"꿀병과 나무 허니디퍼","use":"꿀·천연감미료 브랜드 상세","en":"Golden wildflower honey dripping from a wooden dipper into a glass jar, backlit so the honey glows amber and the drip stretches; 100mm lens at f/4 with motion frozen, the drip sharp; honey amber, glass and wood with negative space on the right; clean of any text, logo or watermark."}]},{"day":"금요일","theme":"부동산 · 인테리어 · 공간","items":[{"id":"W5-Y01","kr":"모던 오크 거실 올리브트리","use":"부동산 매물 사진·건축 잡지","en":"Bright minimalist living room with a cream linen sofa and a potted olive tree, daylight from a tall left window laying a soft luminance across the oak floor; 24mm lens at f/5.6, a wide interior with clean verticals; cream, oak and olive green with empty wall above for a caption; no text, no logos, no watermark."},{"id":"W5-Y02","kr":"화이트 쿼츠 주방 아일랜드","use":"주방 리모델링 업체 홍보","en":"Empty white quartz kitchen island under warm minimalist pendant lights, evening blue outside the window while the pendants pool warm light on the stone; 35mm lens at f/4, island surface sharp and reflective; white, warm brass and deep window blue with copy space on the island top; no label, no text, no logo."},{"id":"W5-Y03","kr":"스칸디나비아 오크 선반","use":"가구 브랜드 제품 스타일링","en":"Clean Scandinavian oak wall shelf with a matte ceramic geometric vase, soft side light from the right with a gentle shadow line under the shelf; 50mm lens at f/4, shelf edge and vase sharp while the wall falls off; pale oak, chalk white and shadow with negative space on the left; unbranded, with no lettering or logos anywhere."},{"id":"W5-Y04","kr":"선인장 테라코타 코너","use":"인테리어 소품·플랜트 브랜드","en":"Minimalist sunlit room corner with a terracotta pot cactus and the crisp hard shadow it throws on the plaster wall; 35mm lens at f/5.6 at the moment of high sun; terracotta, cactus green and warm white with large blank wall as copy space; completely unbranded, no readable text."},{"id":"W5-Y05","kr":"통창 미니멀 침실 전경","use":"호텔·리조트 예약 사이트 이미지","en":"Spacious modern bedroom with floor-to-ceiling windows and pale oak flooring, soft overcast light diffusing through sheer curtains; 24mm lens at f/5.6 with the bed and window in a balanced composition; white, oak and mist grey with negative space above the bed; no printed text, no branding, no watermark."},{"id":"W5-Y06","kr":"모던 욕실 타일 세면대","use":"욕실 인테리어 브랜드 카탈로그","en":"Clean travertine bathroom vanity with a frameless round mirror, soft daylight from a side window reflecting inside the mirror; 35mm lens at f/4, stone veining sharp; travertine beige, white and chrome with copy space in the mirror reflection; blank and unbranded, no lettering at all."},{"id":"W5-Y07","kr":"야외 목재 데크 테라스","use":"아웃도어 가구·주택 브랜드","en":"Minimalist cedar patio deck with an empty modern outdoor lounge chair, late golden sun raking across the boards with long shadows; 35mm lens at f/5.6, chair silhouette sharp; cedar honey, grass green and golden light with negative space across the lawn; no written text, no logos, no watermark."},{"id":"W5-Y08","kr":"콘크리트 갤러리 복도","use":"갤러리·전시 공간 홍보","en":"Bright empty minimalist art gallery hallway with a polished concrete floor, soft skylight glow overhead and a single framed blank canvas on the wall; 24mm lens at f/8 in deep one-point perspective; concrete grey, white and pale shadow with the blank canvas as copy space; clean of any text, logo or watermark."},{"id":"W5-Y09","kr":"나선형 화이트 계단","use":"건축 사진·인테리어 매거진","en":"Sculptural curved white staircase under a soft skylight, each step edge defining a gentle rhythm of light and shadow; 24mm lens at f/8 looking up the spiral with full depth of field; pure white with warm light accents and negative space in the centre void; no text, no logos, no watermark."},{"id":"W5-Y10","kr":"따뜻한 햇살 다이닝룸","use":"다이닝 가구 브랜드 이미지","en":"Minimalist solid ash dining table with four wishbone chairs in strong window sunlight, crisp chair shadows falling across the floor; 35mm lens at f/4, tabletop grain sharp; ash pale, cream and long shadows with copy space on the empty tabletop; no label, no text, no logo."},{"id":"W5-Y11","kr":"드레스룸 우드 행거","use":"의류·가구 브랜드 스타일컷","en":"Clean minimalist oak closet rack with neutral beige linen garments hung evenly, soft daylight from the left in subtle folds and shadows; 50mm lens at f/2.8, fabric texture sharp; oak, beige and soft white with negative space on the right; unbranded, with no lettering or logos anywhere."},{"id":"W5-Y12","kr":"홈짐 요가 매트 공간","use":"홈트레이닝 앱·장비 브랜드","en":"Bright sunlit wooden floor corner with a rolled sage yoga mat and a cork block, hard low sun from the right casting a long mat shadow; 35mm lens at f/4, floor grain sharp; sage, cork and honey wood with negative space on the left; completely unbranded, no readable text."},{"id":"W5-Y13","kr":"옥상 정원 유리 온실","use":"녹색 건축·조경 회사 이미지","en":"Minimalist black steel glasshouse interior with potted ferns, bright diffused daylight through the glass grid and soft green reflections; 24mm lens at f/5.6 in a one-point view down the aisle; black steel, fern green and white light with negative space in the glass roof; no printed text, no branding, no watermark."},{"id":"W5-Y14","kr":"모던 현관 벤치와 거울","use":"인테리어 스타일링·입주 청소 업체","en":"Clean apartment entryway with an oak bench, a round mirror and a stone floor, soft morning light from a side window catching the mirror edge; 35mm lens at f/4 with the entry depth readable; oak, stone and white with copy space on the wall above the bench; blank and unbranded, no lettering at all."},{"id":"W5-Y15","kr":"노출 천장 로프트 스튜디오","use":"창업 공간·스튜디오 임대 홍보","en":"Airy creative loft studio with tall industrial windows and an exposed ceiling, dust motes drifting in the beams of morning light; 24mm lens at f/5.6, a wide angle with tall verticals; white plaster, iron grey and warm light with negative space on the empty wall; no written text, no logos, no watermark."},{"id":"W5-S01","kr":"버건디 리본 선물 상자","use":"연말·명절 선물세트 브랜드","en":"Two linen-wrapped blank gift boxes tied with burgundy velvet ribbon and a pine sprig, warm side light from the right with a soft velvet sheen; 50mm lens at f/2.8, ribbon texture sharp; burgundy, linen cream and pine green with negative space upper left; clean of any text, logo or watermark."},{"id":"W5-S02","kr":"금장 왁스 씰 초대장 봉투","use":"웨딩·파티 초대장 브랜드","en":"Blank cream cotton envelope sealed with plain gold wax on sage silk, raking light from the left revealing paper tooth and a soft wax highlight; 100mm lens at f/4, wax seal sharp; cream, sage and gold with generous negative space below; no text, no logos, no watermark."},{"id":"W5-S03","kr":"말린 안개꽃과 린넨 파우치","use":"패키지·부케 부자재 쇼핑몰","en":"Blank natural beige drawstring linen pouch beside dried baby's breath, soft window light casting delicate shadows from the stems; 85mm lens at f/2.8, fabric weave sharp; beige, ivory and dried green with negative space on the right; no label, no text, no logo."},{"id":"W5-S04","kr":"유리 보석함과 진주 트레이","use":"주얼리 브랜드 상세페이지","en":"Empty scalloped white porcelain jewelry dish on pale blush silk, soft top light making the glaze shine and the silk glow; 100mm lens at f/4, scalloped rim sharp; white porcelain, blush and pearl with negative space around the dish; unbranded, with no lettering or logos anywhere."},{"id":"W5-S05","kr":"금빛 샴페인잔과 스파클러","use":"이벤트·파티 플래너 홍보","en":"Two crystal champagne flutes on dark velvet with golden bokeh lights behind, backlit so the crystal edges sparkle; 85mm lens at f/1.8, flute rim sharp and the bokeh creamy; champagne gold, black velvet and warm bokeh with negative space on the right; completely unbranded, no readable text."},{"id":"W5-S06","kr":"가을 단풍과 따뜻한 머그","use":"가을 시즌 카페·홈카페 콘텐츠","en":"Steaming ceramic mug beside dried red maple leaves on a rustic oak table, warm low sun from the right with steam catching the light; 50mm lens at f/2.5, steam and mug rim sharp; maple red, oak brown and amber with copy space on the left; no printed text, no branding, no watermark."},{"id":"W5-S07","kr":"봄 벚꽃 수채화 프레임","use":"봄 시즌 인사장·SNS 배경","en":"Delicate pastel cherry blossom watercolour border on white cotton paper, soft overhead daylight with visible paper fibres; 100mm lens at f/5.6 top-down, petals translucent; blossom pink, spring green and white with a blank centre as copy space; blank and unbranded, no lettering at all."},{"id":"W5-S08","kr":"겨울 솔방울 리스","use":"크리스마스 홈데코 브랜드","en":"Minimalist wreath of pine cones, cinnamon sticks and eucalyptus on oatmeal linen, warm side light with a faint pine shadow; 85mm lens at f/2.8, cone scales sharp; cinnamon brown, pine green and oat with negative space on the right; no written text, no logos, no watermark."},{"id":"W5-S09","kr":"생일 미니 케이크와 초","use":"베이커리·생일 이벤트 콘텐츠","en":"Minimalist small white buttercream cake with a single tall beeswax candle on a stone plate, soft window light from the left with a gentle crumb shadow; 85mm lens at f/2.0, buttercream swirl sharp; white, cream and beeswax gold with copy space above the candle; clean of any text, logo or watermark."},{"id":"W5-S10","kr":"발렌타인 드라이 로즈","use":"플라워·발렌타인 프로모션","en":"Dried blush garden roses tied with cream silk ribbon against a plaster wall, soft backlight from a window rimming the petals; 100mm lens at f/2.8, petal edges sharp; dusty blush, cream and plaster with negative space on the left; no text, no logos, no watermark."},{"id":"W5-S11","kr":"추수감사 호박과 밀 이삭","use":"가을 시즌 마트·농산물 프로모션","en":"Small white baby boo pumpkins beside dried wheat stalks on oatmeal cloth, warm harvest-side light from the right with long soft shadows; 50mm lens at f/4, pumpkin ridges sharp; pumpkin white, wheat gold and oat with negative space upper left; no label, no text, no logo."},{"id":"W5-S12","kr":"신년 골드 콘페티 플랫레이","use":"신년 인사·이벤트 배너","en":"Matte gold leaf flakes scattered around a blank cream card on a pale grey surface, straight top light with tiny contact shadows; 100mm lens at f/5.6 overhead, flakes sharp; gold, cream and grey with the blank card as copy space; unbranded, with no lettering or logos anywhere."},{"id":"W5-S13","kr":"피크닉 바구니와 체크 매트","use":"봄·여름 피크닉 브랜드 콘텐츠","en":"Open woven willow picnic basket on a beige gingham blanket, bright outdoor side light from the left with grass in soft focus behind; 50mm lens at f/2.8, willow weave sharp; willow tan, gingham beige and green with negative space on the right; completely unbranded, no readable text."},{"id":"W5-S14","kr":"어린이날 파스텔 펠트 구름","use":"유아용품·키즈 브랜드 콘텐츠","en":"Soft handmade pastel wool felt clouds and stars on a cream nursery rug, gentle diffused light with a fluffy halo around the felt; 50mm lens at f/2.0, felt fibres sharp; pastel pink, mint and cream with negative space on the left; no printed text, no branding, no watermark."},{"id":"W5-S15","kr":"어버이날 카네이션 한 다발","use":"카네이션·꽃 배달 브랜드","en":"Fresh pale pink carnations wrapped in plain kraft paper on warm wood, soft morning light from the right with dew on the petals; 85mm lens at f/2.8, petal frill sharp; pink, kraft and warm wood with negative space on the left; blank and unbranded, no lettering at all."}]},{"day":"토요일","theme":"이커머스 · 물류 · 패키지","items":[{"id":"W6-Y01","kr":"무지 크라프트 배송 박스","use":"이커머스 패키징 브랜드 컷","en":"Neatly stacked blank kraft cardboard boxes tied with hemp twine on raw concrete, hard side light from the right showing the corrugated edges; 50mm lens at f/5.6, box edges sharp; kraft brown, hemp and concrete grey with negative space on the left; no written text, no logos, no watermark."},{"id":"W6-Y02","kr":"무지 화이트 화장품 단상자","use":"뷰티 패키지 제작업체 샘플","en":"Three blank matte white packaging boxes of different heights on light grey, soft top light from the left with crisp folded-edge shadows; 85mm lens at f/5.6, paper texture sharp; white, grey and soft shadow with generous negative space above; clean of any text, logo or watermark."},{"id":"W6-Y03","kr":"친환경 종이 완충재 오픈 박스","use":"친환경 포장재 브랜드 상세","en":"Open blank kraft mailer box filled with shredded natural paper cushioning, top light from the right picking out the paper curls; 50mm lens at f/4, shredded paper detail sharp; kraft, paper cream and shadow with negative space on the left; no text, no logos, no watermark."},{"id":"W6-Y04","kr":"캔버스 에코백 플랫레이","use":"에코백 인쇄 주문 서비스","en":"Blank natural unbleached cotton canvas tote laid flat on a stone floor, soft raking light from the upper left revealing weave and handle stitching; 50mm lens at f/5.6 overhead, canvas texture fully sharp; unbleached cotton, stone grey with copy space across the bag; no label, no text, no logo."},{"id":"W6-Y05","kr":"유리 보틀과 우드 뚜껑","use":"유리 용기·식품 패키지 브랜드","en":"Row of three blank clear glass jars with bamboo lids on a pale shelf, backlight from a window so the glass glows and the bamboo grain reads; 85mm lens at f/4, jar rims sharp; glass green, bamboo and white with negative space on the right; unbranded, with no lettering or logos anywhere."},{"id":"W6-Y06","kr":"무지 커피 원두 파우치","use":"커피 로스터리 패키지 목업","en":"Standing blank matte black kraft coffee pouch with a degassing valve on a slate counter, a single side light from the right with a soft sheen along the fold; 85mm lens at f/4, valve and fold detail sharp; black, slate and warm shadow with negative space on the left; completely unbranded, no readable text."},{"id":"W6-Y07","kr":"종이 쇼핑백 3종 세트","use":"브랜드 쇼핑백 제작 샘플","en":"Three blank minimalist cream paper shopping bags with twisted handles in a staggered line, soft daylight from the left casting overlapping shadows; 35mm lens at f/5.6, handle twist sharp; cream, kraft and grey with negative space above; no printed text, no branding, no watermark."},{"id":"W6-Y08","kr":"우편물과 리본 봉투 번들","use":"청쳙장·우편 발송 서비스","en":"Neatly tied bundle of blank ivory envelopes with thin linen string on a white oak surface, warm window light from the right casting a string shadow; 100mm lens at f/4, envelope paper grain sharp; ivory, linen and oak with negative space on the left; blank and unbranded, no lettering at all."},{"id":"W6-Y09","kr":"창고 메탈 랙 미니멀","use":"풀필먼트·물류 서비스 랜딩","en":"Clean organised warehouse aisle with uniform blank brown cartons on steel racks, cool overhead lighting in a long receding perspective; 24mm lens at f/8, rack lines sharp to the vanishing point; brown, steel grey and pale concrete with negative space in the aisle; no written text, no logos, no watermark."},{"id":"W6-Y10","kr":"리유저블 텀블러 목업","use":"텀블러·굿즈 제작 브랜드","en":"Blank matte sage stainless steel tumbler on a wooden cafe counter, side light from the left with a soft vertical specular down the body; 85mm lens at f/4, brushed steel texture sharp; sage, wood and soft shadow with negative space on the right; clean of any text, logo or watermark."},{"id":"W6-Y11","kr":"무지 믠 티셔츠 폴딩","use":"의류 인쇄·티셔츠 브랜드 목업","en":"Neatly folded blank heavyweight white cotton t-shirts stacked on an oak bench, hard morning light from the left with crisp fold shadows; 50mm lens at f/5.6, cotton slub texture sharp; white, oak and shadow with negative space above the stack; no text, no logos, no watermark."},{"id":"W6-Y12","kr":"보냉 파우치와 아이스팩","use":"신선식품 배송·콜드체인 이미지","en":"Clean minimalist silver insulated delivery pouch on a cool marble counter, soft side light from the right with a metallic sheen and a hint of zipper glint; 50mm lens at f/4, foil texture sharp; silver, marble and cool shadow with negative space on the left; no label, no text, no logo."},{"id":"W6-Y13","kr":"도자기 머그컵 포장 박스","use":"도자기·선물 포장 브랜드","en":"Blank white ceramic mug beside its open unbranded kraft gift box with tissue paper, soft top light from the left with a warm contact shadow; 50mm lens at f/4, mug rim and paper creases sharp; white, kraft and tissue cream with copy space on the right; unbranded, with no lettering or logos anywhere."},{"id":"W6-Y14","kr":"유리 스프레이 공병 2종","use":"코스메틱 용기·공병 도매","en":"Two blank frosted glass spray bottles on a light grey studio backdrop, twin softboxes from left and right with clean vertical highlights; 85mm lens at f/5.6, nozzle and frost detail sharp; frosted white, grey and cool highlight with negative space between the bottles; completely unbranded, no readable text."},{"id":"W6-Y15","kr":"디지털 저울과 우편 소포","use":"소상공인 배송 솔루션 콘텐츠","en":"Minimalist white digital postal scale holding a small blank kraft parcel on a grey desk, overhead light from the left with a clear display glow; 50mm lens at f/5.6, scale and parcel edges sharp; white, kraft and grey with copy space on the left; no printed text, no branding, no watermark."},{"id":"W6-S01","kr":"유리 꽃병 튤립 한 다발","use":"꽃 배달·플라워 브랜드 이미지","en":"Fresh pastel pink tulips in a clear ribbed glass vase on sunlit marble, hard morning light from the left throwing petal shadows on the marble; 50mm lens at f/2.8, petal veins sharp; pink, glass green and marble white with negative space on the right; blank and unbranded, no lettering at all."},{"id":"W6-S02","kr":"화이트 작약 꽃잎 매크로","use":"꽃 정기구독·플로리스트 콘텐츠","en":"Close macro of ruffled white peony petals with morning dew, soft backlight through the petals with droplets sparkling; 100mm macro at f/2.8, petal edge and dew sharp; white, soft green and pearl with negative space in the upper corner; no written text, no logos, no watermark."},{"id":"W6-S03","kr":"올리브 가지 그림자 벽","use":"인테리어·플랜트 브랜드 무드컷","en":"Fresh silver-green olive branch casting a crisp shadow on warm cream plaster, hard late-afternoon sun from the left; 50mm lens at f/5.6, leaf detail sharp and the wall texture visible; olive green, cream and a long shadow with generous blank plaster as copy space; clean of any text, logo or watermark."},{"id":"W6-S04","kr":"라벤더 묶음 플랫레이","use":"아로마·드라이플라워 샵","en":"Freshly harvested purple lavender bundles tied with twine on rough stone, soft top light from the left with fine stems in sharp detail; 50mm lens at f/4 overhead, stem texture sharp; lavender purple, twine and stone grey with negative space on the right; no text, no logos, no watermark."},{"id":"W6-S05","kr":"말린 팜스피어와 모래톤","use":"리조트·인테리어 소품 브랜드","en":"Sun-bleached dried palm leaf fan leaning against smooth beige plaster, low warm light from the right making the fronds translucent; 85mm lens at f/2.8, frond ribs sharp; sand beige, warm white and shadow with negative space on the left; no label, no text, no logo."},{"id":"W6-S06","kr":"수국 파스텔 블루 꽃병","use":"플라워 스튜디오·웨딩 꽃","en":"Soft pastel blue hydrangea blooms in a matte white cylinder vase, diffused window light with the tiny petals picking up a faint cool cast; 85mm lens at f/2.0, cluster detail sharp; hydrangea blue, white and soft grey with negative space on the right; unbranded, with no lettering or logos anywhere."},{"id":"W6-S07","kr":"야생화 들꽃 빈티지 저그","use":"빈티지 감성 플라워 콘텐츠","en":"Delicate white chamomile and wild daisies in a rustic stoneware pitcher, warm side light from the right with the shadow of stems on the table; 50mm lens at f/2.5, petal detail sharp and glaze speckles visible; chamomile white, stoneware and sage with negative space on the left; completely unbranded, no readable text."},{"id":"W6-S08","kr":"목련 봉오리와 유리 실린더","use":"봄 시즌 플라워 브랜드","en":"Sculptural bare branches with fuzzy magnolia buds in a tall clear glass cylinder, backlight from a window glowing through the stems; 85mm lens at f/2.8, bud fuzz sharp; bark grey, bud silver and glass with negative space above; no printed text, no branding, no watermark."},{"id":"W6-S09","kr":"녹차 잎과 아침 이슬","use":"녹차·티 브랜드 원료 이미지","en":"Fresh vibrant green tea leaves covered in tiny droplets, low side light from the left making the leaves glossy and translucent; 100mm macro at f/5.6, leaf veins sharp; deep green, dew silver and shadow with negative space in the upper right; blank and unbranded, no lettering at all."},{"id":"W6-S10","kr":"해바라기와 도자기 꽃병","use":"여름 시즌 플라워·카페 콘텐츠","en":"Single bright yellow sunflower in a simple cream ceramic vase by a window, strong backlight rimming the petals and casting a long shadow; 85mm lens at f/2.5, petal texture sharp; sunflower yellow, cream and warm shadow with negative space on the left; no written text, no logos, no watermark."},{"id":"W6-S11","kr":"유칼립투스와 물방울 타일","use":"스파·홈케어 브랜드 무드컷","en":"Fresh silver dollar eucalyptus stems on wet cream ceramic tiles, overhead soft light with droplets glinting on the leaves; 50mm lens at f/4 overhead, leaf circles sharp; eucalyptus silver green, tile cream and water with negative space on the right; clean of any text, logo or watermark."},{"id":"W6-S12","kr":"안개꽃 구름 소프트 핑크","use":"웨딩·부케 브랜드 이미지","en":"Airy cloud of tiny white baby's breath against a blush backdrop, soft backlight turning the stems into a luminous haze; 100mm lens at f/2.8, near flowers sharp and far ones blooming into bokeh; white, blush and soft haze with negative space upper right; no text, no logos, no watermark."},{"id":"W6-S13","kr":"선인장 테라리움","use":"플랜트 구독·테라리움 클래스","en":"Minimalist geometric glass terrarium with small green succulents on oak, raking light from the right casting a delicate glass shadow; 50mm lens at f/4, succulent rosettes sharp; glass green, succulent sage and oak with negative space on the left; no label, no text, no logo."},{"id":"W6-S14","kr":"단풍잎 프레스와 한지 텍스처","use":"공예·한지 제품 브랜드","en":"Single pressed amber autumn leaf on handmade textured mulberry paper, soft raking light from the left showing leaf veins and paper fibres; 100mm lens at f/5.6 overhead, both textures sharp; amber leaf, paper cream and shadow with negative space around; unbranded, with no lettering or logos anywhere."},{"id":"W6-S15","kr":"백합 봉오리와 리넨 테이블","use":"웨딩 테이블·플로리스트 콘텐츠","en":"Elegant white calla lily stems lying diagonally across crisp ivory linen, soft window light from the upper right with gentle fold shadows; 85mm lens at f/2.8, lily stem and linen weave sharp; white, ivory and soft shadow with negative space on the left; completely unbranded, no readable text."}]},{"day":"일요일","theme":"교육 · 스튜디오 · 프리미엄 소품","items":[{"id":"W7-Y01","kr":"황동 램프와 무지 양장본","use":"출판사·전자책 표지 목업","en":"Matte brass desk lamp beside three blank solid-colour hardcover books, warm lamp light pooling on the nearest cover against a cool dusk room; 85mm lens at f/2.8, book spines sharp; brass gold, deep teal and warm light with negative space on the book fronts; no printed text, no branding, no watermark."},{"id":"W7-Y02","kr":"건축 도면 튜브와 월넛 책상","use":"건축·설계 사무소 포트폴리오","en":"Rolled blank white paper tubes on a warm walnut drafting table, diagonal morning light from the left with long tube shadows; 50mm lens at f/4, paper edge and wood grain sharp; walnut brown, paper white and shadow with negative space on the right; blank and unbranded, no lettering at all."},{"id":"W7-Y03","kr":"사이클로라마 화이트 스튜디오","use":"사진 스튜디오·제품촬영 대행 홍보","en":"Curved white cyclorama studio floor with a soft geometric window shadow falling across it, one large diffused source from the right; 24mm lens at f/8, seamless curve readable; pure white with soft grey shadow and a wide empty floor as copy space; no written text, no logos, no watermark."},{"id":"W7-Y04","kr":"스튜디오 이어폰 큐브","use":"프리미엄 오디오 브랜드 키비주얼","en":"Smooth matte slate cube podium with a dramatic soft rim light from the right and a deep shadow side, faint smoke drifting behind; 85mm lens at f/2.8, cube edges crisp; slate grey, deep shadow and cool rim with negative space on the left; clean of any text, logo or watermark."},{"id":"W7-Y05","kr":"우드 체스 말과 체스보드","use":"보드게임·교육 콘텐츠 브랜드","en":"Minimalist turned wooden chess king standing alone on a marble chessboard, low hard light from the right casting a long piece shadow across the squares; 100mm lens at f/4, piece grain and marble veins sharp; maple, marble white and dark squares with negative space on the left; no text, no logos, no watermark."},{"id":"W7-Y06","kr":"유리 모래시계와 골드 샌드","use":"생산성 앱·타임 브랜드 이미지","en":"Clear glass hourglass with fine white sand on a travertine desk, backlit from a window so the falling sand glows and the glass edges shine; 85mm lens at f/4, sand stream sharp; clear glass, white sand and travertine with negative space on the right; no label, no text, no logo."},{"id":"W7-Y07","kr":"가죽 여권 케이스","use":"여행사·항공 브랜드 콘텐츠","en":"Blank dark navy leather passport holder on light grey stone in a travel flat lay, soft overhead light from the left with a warm leather sheen; 50mm lens at f/4 overhead, stitch lines sharp; navy, stone grey and warm highlight with copy space across the holder; unbranded, with no lettering or logos anywhere."},{"id":"W7-Y08","kr":"빈티지 렌즈와 가죽 스트랩","use":"카메라·사진 장비 브랜드","en":"Minimalist black camera lens beside a brown leather strap on oak, warm side light from the right picking out the focus ring ridges; 100mm lens at f/2.8, the lens glass reflection sharp; black, leather brown and oak with negative space on the left; completely unbranded, no readable text."},{"id":"W7-Y09","kr":"어쿠스틱 우드 패널 벽","use":"방음·인테리어 자재 브랜드","en":"Vertical warm oak acoustic slat wall with a hidden LED wash from below, soft light rising between the slats; 35mm lens at f/5.6, slat edges sharp and the wall receding; oak honey, amber light and shadow with negative space across the slats; no printed text, no branding, no watermark."},{"id":"W7-Y10","kr":"무지 스케치북과 목탄 연필","use":"미술 교육·문구 브랜드","en":"Open blank thick watercolour sketchbook beside black drawing pencils on a pale wooden desk, raking daylight from the left showing the paper tooth; 50mm lens at f/4, paper texture sharp; paper cream, charcoal black and pale wood with the blank page as copy space; blank and unbranded, no lettering at all."},{"id":"W7-Y11","kr":"트라버틴 북엔드와 린넨 북","use":"리빙 소품 브랜드 스타일링","en":"Matte black travertine arch bookends holding blank linen books, soft side light from the right defining the arch curve; 85mm lens at f/2.8, stone texture sharp; travertine black, linen and shadow with negative space on the left; no written text, no logos, no watermark."},{"id":"W7-Y12","kr":"메탈 데스크 캘린더 블록","use":"사무용품·기업 선물 브랜드","en":"Minimalist brushed aluminium perpetual desk blocks on a clean white desk, overhead light from the left with soft metal reflections; 100mm lens at f/5.6, brushed texture sharp; aluminium silver, white and soft grey with negative space on the right; clean of any text, logo or watermark."},{"id":"W7-Y13","kr":"원호 유리 문진","use":"프리미엄 문구·선물 브랜드","en":"Solid crystal glass sphere paperweight casting a bright caustic light on a wood desk, hard sun from the right with a rainbow edge in the sphere; 100mm lens at f/4, caustic and sphere edge sharp; clear crystal, warm wood and a rainbow fleck with negative space on the left; no text, no logos, no watermark."},{"id":"W7-Y14","kr":"접이식 이젤과 빈 캔버스","use":"미술용품·전시 홍보 이미지","en":"Blank white stretched cotton canvas on a natural beechwood easel in a bright studio, soft daylight from a north window with faint canvas texture; 35mm lens at f/4, canvas weave sharp; white canvas, beech and pale grey with negative space on the canvas; no label, no text, no logo."},{"id":"W7-Y15","kr":"블랙 스틸 트레이와 열쇠","use":"남성 액세서리·소품 브랜드","en":"Matte black minimalist valet tray with a single brass key on a concrete console, hard side light from the left with a crisp key shadow; 100mm lens at f/4, tray edge and key teeth sharp; black, brass and concrete grey with negative space above; unbranded, with no lettering or logos anywhere."},{"id":"W7-S01","kr":"수채화 팔레트와 세필 붓","use":"미술 취미 클래스·문구 브랜드","en":"Ceramic watercolour palette with pastel earth tones and wooden brushes on textured paper, soft overhead light from the left with wet paint glistening; 50mm lens at f/4 overhead, paint pools sharp; ochre, rose and paper white with negative space on the right; completely unbranded, no readable text."},{"id":"W7-S02","kr":"뜨개실과 나무 바늘","use":"니팅 클래스·핸드메이드 브랜드","en":"Chunky cream merino yarn skeins with bamboo knitting needles in a woven basket, warm window light from the right revealing the fibre halo; 85mm lens at f/2.0, yarn strands sharp; cream, bamboo and basket tan with negative space on the left; no printed text, no branding, no watermark."},{"id":"W7-S03","kr":"도자기 물레","use":"도예 클래스·공방 브랜드","en":"Freshly thrown wet clay vase on a clean potter's wheel, a single side light from the left glinting on the wet clay ridges; 85mm lens at f/2.8, the clay spiral sharp; terracotta grey, wood wheel and shadow with negative space on the right; blank and unbranded, no lettering at all."},{"id":"W7-S04","kr":"빈티지 필름 카메라와 스트랩","use":"빈티지 카메라·사진 클래스","en":"Classic silver film camera on cream linen beside a leather strap, soft top light from the left with chrome highlights and a soft shadow; 100mm lens at f/4, dials and leather grain sharp; silver chrome, cream and black leather with negative space upper right; no written text, no logos, no watermark."},{"id":"W7-S05","kr":"레코드판과 우드 턴테이블","use":"LP·오디오 브랜드 라이프스타일","en":"Minimalist walnut vinyl turntable with a black record on a sunny living console, warm raking light from the right with dust in the beam; 50mm lens at f/2.8, tonearm and groove sheen sharp; walnut, black and warm light with negative space on the left; clean of any text, logo or watermark."},{"id":"W7-S06","kr":"캔버스 에코백과 들꽃","use":"에코백·플라워 소품 브랜드","en":"Blank canvas tote bag hanging on a wooden peg with dried wildflowers, soft window light from the left with a gentle fold shadow; 50mm lens at f/2.8, canvas weave and handle stitching sharp; unbleached cotton, dried flowers and oak with negative space on the right; no text, no logos, no watermark."},{"id":"W7-S07","kr":"유리병 말린 허브 컬렉션","use":"허브티·드라이 허브 브랜드","en":"Row of three apothecary glass jars with dried chamomile, rosebuds and mint, backlit from a window so each jar glows a different colour; 85mm lens at f/4, jar rims sharp; chamomile gold, rose pink and mint green with negative space on the left; no label, no text, no logo."},{"id":"W7-S08","kr":"프레스드 플라워 북마크","use":"공예·DIY 키트 브랜드","en":"Handmade translucent pressed-flower resin bookmark on blank cream paper, soft raking light from the right showing the embedded petals; 100mm lens at f/5.6, petal silhouettes sharp; clear resin, pastel petals and paper cream with generous negative space; unbranded, with no lettering or logos anywhere."},{"id":"W7-S09","kr":"자수 후프와 린넨 원단","use":"자수 클래스·DIY 브랜드","en":"Empty wooden embroidery hoop framing stretched natural beige linen, hard side light from the left printing the hoop shadow on the wall; 50mm lens at f/4, linen weave and hoop grain sharp; beige linen, oak hoop and shadow with negative space on the right; completely unbranded, no readable text."},{"id":"W7-S10","kr":"종이접기 파스텔 학","use":"종이접기·크리에이티브 콘텐츠","en":"Three minimalist folded cream and sage origami cranes on a smooth stone slab, soft top light from the left with clean paper-fold shadows; 100mm lens at f/5.6, fold creases sharp; cream, sage and stone with negative space on the left; no printed text, no branding, no watermark."},{"id":"W7-S11","kr":"밀랍 씰 스탬프 도구","use":"웨딩·패키지 소품 브랜드","en":"Brass wax seal stamp handle beside pearl wax beads on a marble tray, warm side light from the right with metal and wax highlights; 100mm lens at f/4, engraving and bead sheen sharp; brass, pearl and marble white with negative space upper right; blank and unbranded, no lettering at all."},{"id":"W7-S12","kr":"우드 인센스 홀더와 연기","use":"인센스·명상 브랜드 무드컷","en":"Minimalist walnut incense holder with a gentle wisp of smoke rising in a sunbeam from the left against a dark backdrop; 85mm lens at f/2.0, holder grain sharp and the smoke soft; walnut, smoke grey and warm beam with negative space on the right; no written text, no logos, no watermark."},{"id":"W7-S13","kr":"빈티지 타자기와 빈 종이","use":"출판·글쓰기 콘텐츠 브랜드","en":"Matte cream vintage manual typewriter holding a blank white sheet, warm window light from the left with the keys catching a soft sheen; 50mm lens at f/2.8, key rings sharp; cream, black keys and paper white with negative space on the sheet; clean of any text, logo or watermark."},{"id":"W7-S14","kr":"세라믹 풍경과 창가 모빌","use":"세라믹 공예·홈데코 브랜드","en":"Minimalist handmade clay wind chime hanging by a sunlit linen window, backlight making the ceramic discs glow and cast small shadows; 85mm lens at f/2.8, disc edges sharp; clay cream, linen ivory and sun with negative space on the left; no text, no logos, no watermark."},{"id":"W7-S15","kr":"모닝 커피와 침대 트레이","use":"침대 트레이·리빙 브랜드","en":"Wooden breakfast bed tray with a blank ceramic mug and white linen napkin, soft morning light through a window from the right with faint steam; 35mm lens at f/2.8, mug rim and tray wood sharp; warm wood, white linen and steam with negative space on the left; no label, no text, no logo."}]}]</script>
+<script>
+(function(){
+"use strict";
+
+/* ══════════════════════════════════════════════════════════════
+   0. 기본 상수
+   ══════════════════════════════════════════════════════════════ */
+var MIN_PX = 4000000;        // 어도비 최소 4MP
+var REC_LONG = 4000;         // 권장 장변 4000px
+var MAX_PX = 100000000;      // 어도비 최대 100MP
+var QUALITY = 0.95;
+var CSV_NAME = "adobe_stock_metadata.csv";
+
+var PROMPTS = JSON.parse(document.getElementById("prompt-data").textContent);
+var PROMPT_MAP = {};
+PROMPTS.forEach(function(d){ d.items.forEach(function(p){ PROMPT_MAP[p.id] = p; }); });
+
+var CATEGORIES = [
+  [1,"Animals"],[2,"Buildings and Architecture"],[3,"Business"],[4,"Drinks"],
+  [5,"The Environment"],[6,"States of Mind"],[7,"Food"],[8,"Graphic Resources"],
+  [9,"Hobbies and Leisure"],[10,"Industry"],[11,"Landscapes"],[12,"Lifestyle"],
+  [13,"People"],[14,"Plants and Flowers"],[15,"Culture and Religion"],[16,"Science"],
+  [17,"Social Issues"],[18,"Sports"],[19,"Technology"],[20,"Transport"],[21,"Travel"]
+];
+/* 요일별 기본 카테고리 */
+var DAY_CATEGORY = [8,3,19,10,2,3,12];
+
+var DAY_NAMES = ["월요일","화요일","수요일","목요일","금요일","토요일","일요일"];
+
+/* ══════════════════════════════════════════════════════════════
+   1. 작은 도우미
+   ══════════════════════════════════════════════════════════════ */
+function $(s, root){ return (root||document).querySelector(s); }
+function $$(s, root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+function mb(bytes){ if(!bytes) return "0KB"; return bytes >= 1048576 ? (bytes/1048576).toFixed(2)+"MB" : Math.max(1,Math.round(bytes/1024))+"KB"; }
+function mp(w,h){ return (w*h/1e6).toFixed(2)+"MP"; }
+function now(){ return new Date().toLocaleTimeString("ko-KR",{hour12:false}); }
+function clampTitle(t){
+  t = String(t||"").replace(/[,;]/g," ").replace(/\s+/g," ").trim();
+  if(t.length > 70){
+    t = t.slice(0,70).replace(/\s+\S*$/,"").trim();
+    t = t.replace(/\s+(with|and|or|on|in|at|for|of|to|from|by|the|a|an|under|over|into|across|through|while|as)$/i, "").trim();
+  }
+  return t.replace(/[\s\-]+$/,"");
+}
+
+var logEl = $("#log");
+function log(msg, kind){
+  var line = document.createElement("div");
+  line.className = kind || "";
+  line.innerHTML = '<span class="t">' + now() + '</span>' + esc(msg);
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. 탭
+   ══════════════════════════════════════════════════════════════ */
+var TABS = { work:"panel-work", prompts:"panel-prompts", guide:"panel-guide" };
+$("#tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-tab]");
+  if(!b) return;
+  $$("#tabs .tab").forEach(function(x){ x.classList.toggle("active", x===b); });
+  Object.keys(TABS).forEach(function(k){ $("#"+TABS[k]).classList.toggle("active", k===b.dataset.tab); });
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ══════════════════════════════════════════════════════════════
+   3. 파일 목록
+   ══════════════════════════════════════════════════════════════ */
+var items = [];
+var seq = 0;
+var busy = false;
+var lastDir = null;
+
+var grid = $("#grid"), drop = $("#drop"), picker = $("#picker");
+var bar = $("#bar"), summaryEl = $("#summary");
+
+function updateSummary(extra){
+  var srcBytes = 0, outBytes = 0, done = 0, err = 0, saved = 0;
+  items.forEach(function(it){
+    srcBytes += it.size || 0;
+    if(it.out && (it.out.size || it.out.blob)){ outBytes += (it.out.size || it.out.blob.size); done++; }
+    if(it.out && it.out.saved) saved++;
+    if(it.status === "error") err++;
+  });
+  var s = "<b>사진 " + items.length + "장</b> · 원본 " + mb(srcBytes);
+  if(done) s += " → <b>변환 " + done + "장</b> · JPG " + mb(outBytes);
+  if(saved) s += " · <b style='color:#15803d'>폴더 저장 " + saved + "장</b>";
+  if(err) s += " · <b style='color:#dc2626'>오류 " + err + "장</b>";
+  if(lastDir) s += " · 저장 폴더 <b>" + esc(lastDir.name || "선택한 폴더") + "</b>";
+  if(extra) s += " · " + extra;
+  if(!items.length) s = "아직 불러온 사진이 없습니다. 위의 <b>[📂 이미지 파일 열기]</b>를 누르세요. (장수 제한 없음)";
+  summaryEl.innerHTML = s;
+}
+function setBar(pct){ bar.style.width = Math.max(0, Math.min(100, pct)) + "%"; }
+var progText = $("#progText"), etaEl = $("#eta");
+function progress(label, i, n, t0){
+  var pct = n ? (i / n) * 100 : 0;
+  setBar(pct);
+  var txt = label + " <b>" + i + " / " + n + "</b>" + (n && i < n ? " (" + Math.round(pct) + "%)" : "");
+  if(progText) progText.innerHTML = txt;
+  if(etaEl){
+    if(t0 && i > 1 && i < n){
+      var per = (Date.now() - t0) / (i - 1);
+      var left = Math.max(0, Math.round(per * (n - i) / 1000));
+      etaEl.textContent = "남은 시간 약 " + (left >= 60 ? Math.floor(left/60) + "분 " + (left%60) + "초" : left + "초");
+    } else if(i >= n && t0){
+      etaEl.textContent = "총 " + ((Date.now()-t0)/1000).toFixed(1) + "초";
+    } else etaEl.textContent = "";
+  }
+}
+function idleProgress(msg){
+  setBar(0);
+  if(progText) progText.textContent = msg;
+  if(etaEl) etaEl.textContent = "";
+}
+
+/* ═════════════════════════════════════════════════════════════
+   파일 이름 · 주제 힌트 → 영문 제목 · 키워드 · 카테고리 (100% 자동)
+   ══════════════════════════════════════════════════════════════ */
+var STOP = {};
+("a an the and or but with without from into onto over under while that this these those its their his her our your of to in on at by as is are was were be been being no not very soft hard single double triple two three four five six seven eight nine ten first second third half full empty blank unbranded visible deep high low warm cool shot angle view lens mm cm for when upon each every both all any some text logo logos watermark watermarks").split(" ").forEach(function(w){ STOP[w] = 1; });
+var NAME_NOISE = {};
+("img image dsc dscn dscf photo pic picture untitled final new copy screenshot kakaotalk download downloaded edited export output render file").split(" ").forEach(function(w){ NAME_NOISE[w] = 1; });
+
+var MAX_KW = 49, MIN_KW = 10;
+
+function wordsOf(text){
+  var out = [], seen = {};
+  (String(text||"").toLowerCase().match(/[a-z0-9][a-z0-9\-]{1,}/g) || []).forEach(function(w){
+    w = w.replace(/^-+|-+$/g, "");
+    if(!w || w.length < 2 || STOP[w] || NAME_NOISE[w] || /^\d+$/.test(w) || /^\d+mm$/.test(w) || /^[wsy]\d{2}$/.test(w) || /^w[1-7]$/.test(w) || seen[w]) return;
+    seen[w] = 1; out.push(w);
+  });
+  return out;
+}
+
+/* 한글 주제 힌트 → 영어 (자주 쓰는 스톡 주제만) */
+var KO_EN = {
+  "커피":"coffee","카페":"cafe","라떼":"latte","차":"tea","음료":"drink","주스":"juice","물":"water","맥주":"beer","와인":"wine","술":"drink","칵테일":"cocktail",
+  "음식":"food","요리":"cooking","빵":"bread","케이크":"cake","디저트":"dessert","과일":"fruit","채소":"vegetable","샐러드":"salad","고기":"meat","밥":"meal","면":"noodle","피자":"pizza",
+  "사무실":"office","회사":"business","비즈니스":"business","사업":"business","회의":"meeting","업무":"work","계약":"contract","팀":"team","상사":"manager","직장":"workplace","창업":"startup","마케팅":"marketing","광고":"advertising","고객":"customer","서비스":"service",
+  "돈":"money","금융":"finance","은행":"bank","투자":"investment","주식":"stock market","그래프":"chart","성공":"success","성장":"growth",
+  "컴퓨터":"computer","노트북":"laptop","스마트폰":"smartphone","휴대폰":"phone","기술":"technology","인공지능":"ai","로봇":"robot","데이터":"data","코딩":"coding","프로그래밍":"programming","인터넷":"internet","보안":"security","디지털":"digital","소프트웨어":"software",
+  "자연":"nature","나무":"tree","숲":"forest","꽃":"flower","식물":"plant","잎":"leaf","가을":"autumn","봄":"spring","여름":"summer","겨울":"winter","바다":"sea","해변":"beach","산":"mountain","하늘":"sky","구름":"cloud","비":"rain","눈":"snow","일몰":"sunset","풍경":"landscape","들판":"field","강":"river",
+  "배경":"background","건물":"building","도시":"city","집":"home","인테리어":"interior","방":"room","가구":"furniture","책상":"desk","의자":"chair","소파":"sofa","침실":"bedroom","주방":"kitchen","거실":"living room",
+  "사람":"people","여자":"woman","남자":"man","아이":"child","가족":"family","손":"hand","얼굴":"face","미소":"smile","웃음":"smile","할머니":"grandmother","할아버지":"grandfather",
+  "감정":"emotion","마음":"mind","휴식":"relax","스트레스":"stress","행복":"happiness","건강":"health","병원":"hospital","의료":"medical","약":"medicine","명상":"meditation",
+  "여행":"travel","휴가":"vacation","관광":"tourism","지도":"map","운동":"exercise","헬스":"gym","요가":"yoga","산책":"walk","달리기":"running","축구":"soccer","농구":"basketball",
+  "취미":"hobby","그림":"painting","음악":"music","기타":"guitar","책":"book","독서":"reading","공부":"study","교육":"education","학교":"school","게임":"game",
+  "산업":"industry","공장":"factory","물류":"logistics","운송":"transport","자동차":"car","기차":"train","버스":"bus","비행기":"airplane","길":"road","교통":"traffic",
+  "동물":"animal","강아지":"dog","고양이":"cat","새":"bird","종교":"religion","교회":"church","사원":"temple","기도":"prayer","과학":"science","실험":"experiment","연구":"research","우주":"space",
+  "환경":"environment","재활용":"recycling","에너지":"energy","친환경":"eco friendly","미니멀":"minimalist","심플":"simple","따뜻한":"warm","밝은":"bright","어두운":"dark","고급":"luxury","현대":"modern","전통":"traditional","빈티지":"vintage","깔끔한":"clean",
+  "패션":"fashion","화장품":"cosmetics","제품":"product","쇼핑":"shopping","선물":"gift","파티":"party","크리스마스":"christmas","사랑":"love","하트":"heart",
+  "아이콘":"icon","로고":"logo","벡터":"vector","일러스트":"illustration","패턴":"pattern","질감":"texture","템플릿":"template","포스터":"poster","배너":"banner","카드":"card","3디":"3d","3d":"3d",
+  "사회":"social","뉴스":"news","영상":"video","사진":"photo","미디어":"media","다양성":"diversity","봉사":"volunteer"
+};
+
+function koToEn(text){
+  return String(text||"").replace(/[가-힣]+/g, function(run){
+    var out = [], i = 0;
+    while(i < run.length){
+      var hit = "";
+      for(var len = Math.min(5, run.length - i); len >= 1; len--){
+        var sub = run.substr(i, len);
+        if(KO_EN[sub]){ hit = sub; break; }
+      }
+      if(hit){ out.push(KO_EN[hit]); i += hit.length; }
+      else i++;
+    }
+    return " " + out.join(" ") + " ";
+  });
+}
+/* 입력한 주제 힌트 — 쉼표 단위 구절 + 전체 단어 */
+function splitHint(text){
+  var raw = koToEn(text).toLowerCase();
+  var phrases = raw.split(/[,\n;\/|]+/).map(function(p){
+    return wordsOf(p.replace(/[^a-z0-9\-\s]/g, " "));
+  }).filter(function(a){ return a.length; });
+  var all = [], seen = {};
+  phrases.forEach(function(a){ a.forEach(function(w){ if(!seen[w]){ seen[w] = 1; all.push(w); } }); });
+  return { words: all, phrases: phrases, first: phrases[0] || [] };
+}
+function hintWords(text){ return splitHint(text).words; }
+function currentHint(){
+  var el = document.getElementById("hint");
+  return splitHint(el ? el.value : "");
+}
+function currentHintWords(){ return currentHint().words; }
+
+/* 카테고리 추론 (1~21) */
+var CAT_RULES = [
+  {c:4,  w:["coffee","tea","drink","juice","wine","beer","cocktail","beverage","latte","cup","mug","cafe"]},
+  {c:7,  w:["food","bread","cake","fruit","vegetable","salad","dessert","meal","cooking","kitchen","pizza","noodle","meat","recipe","gourmet"]},
+  {c:3,  w:["business","office","meeting","corporate","teamwork","manager","contract","finance","startup","marketing","work","colleague","presentation","strategy","money","investment","success","workplace","customer","company"]},
+  {c:19, w:["technology","computer","smartphone","phone","ai","robot","data","coding","programming","internet","security","digital","software","chip","network","device","laptop","innovation"]},
+  {c:20, w:["car","train","bus","airplane","transport","road","traffic","vehicle","logistics","journey"]},
+  {c:2,  w:["building","architecture","apartment","house","city","skyline","construction","facade","urban","interior","room","furniture"]},
+  {c:11, w:["landscape","mountain","sea","beach","sunset","sky","field","forest","horizon","nature","island","river","scenery","outdoor"]},
+  {c:14, w:["flower","plant","leaf","autumn","garden","green","botanical","tree","floral","blossom","spring","petal"]},
+  {c:13, w:["people","person","woman","man","child","family","portrait","smile","hand","face","team","human"]},
+  {c:12, w:["lifestyle","home","cozy","minimal","minimalist","living","decor","morning","book","relax","bedroom","sofa","everyday","skincare","cosmetics","beauty","shopping","product","present"]},
+  {c:8,  w:["icon","vector","pattern","background","gradient","abstract","template","graphic","texture","banner","poster","mockup","3d","layout"]},
+  {c:21, w:["travel","trip","tour","vacation","landmark","map","tourism","destination","adventure"]},
+  {c:18, w:["sport","fitness","gym","yoga","running","exercise","training","soccer","basketball","workout","active"]},
+  {c:20, w:["car","train","bus","airplane","transport","road","traffic","vehicle","logistics","journey"]},
+  {c:1,  w:["animal","dog","cat","bird","pet","wildlife","fur","mammal"]},
+  {c:15, w:["religion","church","temple","prayer","faith","culture","festival","tradition","spiritual"]},
+  {c:16, w:["science","lab","experiment","research","space","medical","health","medicine","hospital","laboratory"]},
+  {c:5,  w:["environment","recycling","climate","energy","sustainable","eco","conservation","rain"]},
+  {c:10, w:["industry","factory","manufacturing","warehouse","industrial","machine","production","engineering"]},
+  {c:6,  w:["emotion","mind","calm","stress","happiness","mood","mental","meditation","peace"]},
+  {c:9,  w:["hobby","craft","painting","music","reading","game","leisure","guitar","handmade","fun"]},
+  {c:17, w:["social","poverty","diversity","equality","charity","community","society","volunteer","awareness"]}
+];
+var CAT_KW = {
+  1:["animal","wildlife","pet","nature","cute","fur","mammal","portrait","outdoor"],
+  2:["architecture","building","exterior","city","urban","structure","modern","facade","design"],
+  3:["business","office","teamwork","corporate","meeting","professional","success","strategy","workplace","finance"],
+  4:["drink","beverage","coffee","tea","cup","fresh","cafe","refreshment","mug","morning"],
+  5:["environment","ecology","sustainable","green","climate","nature","recycling","eco friendly","earth"],
+  6:["emotion","mind","calm","happiness","stress","mental health","mood","relax","wellbeing"],
+  7:["food","meal","delicious","cooking","kitchen","fresh","healthy","recipe","gourmet","menu"],
+  8:["graphic","design","background","abstract","gradient","template","banner","layout","pattern","copy space"],
+  9:["hobby","leisure","craft","creative","activity","fun","relaxation","handmade","weekend"],
+  10:["industry","factory","manufacturing","machine","industrial","production","warehouse","engineering","plant"],
+  11:["landscape","nature","scenery","mountain","horizon","sky","outdoor","travel","panorama"],
+  12:["lifestyle","home","cozy","interior","furniture","living","warm","comfortable","everyday","decor"],
+  13:["people","person","portrait","smile","happy","young","lifestyle","human","face","expression"],
+  14:["plant","flower","green","nature","botanical","leaf","garden","floral","spring"],
+  15:["culture","religion","tradition","faith","festival","church","temple","spiritual","heritage"],
+  16:["science","laboratory","research","experiment","medical","technology","innovation","health","discovery"],
+  17:["social","community","diversity","equality","charity","society","support","awareness","together"],
+  18:["sport","fitness","exercise","training","gym","active","health","workout","energy"],
+  19:["technology","digital","computer","internet","innovation","data","software","device","network","future"],
+  20:["transport","vehicle","road","traffic","travel","car","logistics","journey","mobility"],
+  21:["travel","tourism","destination","vacation","landmark","journey","adventure","city","explore"]
+};
+var COMMON_KW = ["commercial","stock photo","copy space","background","design","concept","modern","clean","creative","professional","advertising","banner","template","lifestyle","studio","high quality","minimal","presentation","marketing","blank"];
+var SUBJ_FALLBACK = {
+  1:"wild animal",2:"modern building",3:"business team",4:"fresh coffee cup",5:"green nature",6:"calm morning",7:"fresh meal",8:"abstract background",9:"creative hobby",10:"industrial factory",11:"mountain landscape",12:"home interior",13:"smiling person",14:"green plant",15:"historic temple",16:"science laboratory",17:"community people",18:"fitness workout",19:"digital technology",20:"city transport",21:"travel scenery"
+};
+var TITLE_TPL = {
+  1:" in natural light - wildlife photo",
+  2:" architecture with clean lines",
+  3:" business concept in modern office",
+  4:" with a fresh drink and soft light",
+  5:" sustainable environment concept",
+  6:" calm mood and positive mindset",
+  7:" styled for restaurant menu design",
+  8:" abstract design with copy space",
+  9:" hobby and leisure activity",
+  10:" industrial scene with machinery",
+  11:" scenic landscape under soft sky",
+  12:" in a warm lifestyle setting",
+  13:" lifestyle portrait with smile",
+  14:" green plants and flowers",
+  15:" cultural and spiritual scene",
+  16:" science and research concept",
+  17:" social awareness concept",
+  18:" sport and fitness action",
+  19:" on a clean background with copy space",
+  20:" transport and travel scene",
+  21:" travel destination with scenery"
+};
+var STYLE_WORDS = ["minimalist","minimal","modern","cozy","warm","bright","dark","luxury","vintage","rustic","clean","pastel","neon","tropical","festive","abstract","3d","flat","simple","elegant"];
+
+function inferCategory(words, h){
+  h = h || { words: [], first: [] };
+  var best = 0, bestC = 0;
+  CAT_RULES.forEach(function(rule){
+    var n = 0;
+    words.forEach(function(w){ if(rule.w.indexOf(w) >= 0) n += 3; });
+    (h.words || []).forEach(function(w){
+      if(rule.w.indexOf(w) >= 0) n += (h.first && h.first.indexOf(w) >= 0) ? 2 : 1;
+    });
+    if(n > best){ best = n; bestC = rule.c; }
+  });
+  if(best) return bestC;
+  if(words.indexOf("background") >= 0 || words.indexOf("abstract") >= 0 || words.indexOf("gradient") >= 0 || words.indexOf("pattern") >= 0) return 8;
+  return 0;
+}
+
+function titleCase(s){
+  return String(s||"").split(/\s+/).map(function(w){
+    if(!w) return w;
+    if(/^\d/.test(w)) return w.toLowerCase();
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  }).join(" ");
+}
+function subjectPhrase(words, maxLen){
+  var picked = [], len = 0;
+  for(var i = 0; i < words.length && picked.length < 4; i++){
+    var w = words[i];
+    if(w.length > 14 || w.indexOf("-") === 0) continue;
+    if(len + w.length + 1 > maxLen) break;
+    picked.push(w); len += w.length + 1;
+  }
+  return picked.join(" ");
+}
+function addKw(list, seen, v){
+  v = String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9\- ]/g, " ").replace(/\s+/g, " ").trim();
+  if(!v || v.length < 2 || STOP[v] || seen[v]) return;
+  if(v.split(" ").some(function(x){ return NAME_NOISE[x]; }) && v.split(" ").length === 1) return;
+  seen[v] = 1; list.push(v);
+}
+function buildKeywords(words, hint, cat, extra){
+  var list = [], seen = {};
+  words.forEach(function(w){ addKw(list, seen, w); });
+  hint.forEach(function(w){ addKw(list, seen, w); });
+  (extra || []).forEach(function(w){ addKw(list, seen, w); });
+  (CAT_KW[cat] || []).forEach(function(w){ addKw(list, seen, w); });
+  COMMON_KW.forEach(function(w){ addKw(list, seen, w); });
+  return list.slice(0, MAX_KW);
+}
+function makeTitle(nameWords, h, cat){
+  h = h || { words: [], phrases: [], first: [] };
+  var subjectWords = nameWords.slice();
+  var style = [];
+  if(subjectWords.length){
+    style = h.words.filter(function(w){
+      return STYLE_WORDS.indexOf(w) >= 0 && !subjectWords.some(function(sw){ return sw.slice(0, 4) === w.slice(0, 4); });
+    });
+  } else {
+    var first = h.first || [];
+    subjectWords = first.filter(function(w){ return STYLE_WORDS.indexOf(w) < 0; });
+    style = first.filter(function(w){ return STYLE_WORDS.indexOf(w) >= 0; });
+    h.words.forEach(function(w){
+      if(STYLE_WORDS.indexOf(w) >= 0 && style.indexOf(w) < 0 && subjectWords.indexOf(w) < 0) style.push(w);
+    });
+  }
+  var subject = subjectPhrase(subjectWords, 32) || SUBJ_FALLBACK[cat] || "modern commercial scene";
+  var tpl = TITLE_TPL[cat] || TITLE_TPL[12];
+  var base = (style.length ? titleCase(style[0]) + " " : "") + titleCase(subject);
+  var full = base + tpl;
+  if(full.length > 70){
+    full = titleCase(subject) + tpl;
+    if(full.length > 70) full = titleCase(subjectPhrase(subjectWords, 20) || subject) + tpl;
+  }
+  return clampTitle(full);
+}
+function promptOf(name){
+  var m = String(name||"").match(/W[1-7]-[YS]\d{2}/i);
+  return m ? (PROMPT_MAP[m[0].toUpperCase()] || null) : null;
+}
+function metaFromPrompt(p){
+  var cat = DAY_CATEGORY[Number(p.id.charAt(1)) - 1] || 12;
+  var first = String(p.en).split(/[;,]/, 1)[0].replace(/\s+/g, " ").trim();
+  if(first.length < 8) first = String(p.en).slice(0, 70);
+  var title = clampTitle(first.charAt(0).toUpperCase() + first.slice(1));
+  var kws = buildKeywords([], [], cat, wordsOf(p.en));
+  return { title: title, keywords: kws.join(", "), category: cat, promptId: p.id };
+}
+function buildMeta(name){
+  var stem = String(name||"").replace(/\.[^.]+$/, "").replace(/[_\-.]+/g, " ");
+  var h = currentHint();
+  var nameWords = wordsOf(stem);
+  var p = promptOf(name);
+  if(p){
+    var pWords = wordsOf(p.en);
+    var overlap = nameWords.filter(function(w){ return pWords.indexOf(w) >= 0 || String(p.en).toLowerCase().indexOf(w) >= 0; });
+    var cat = inferCategory(nameWords, h) || DAY_CATEGORY[Number(p.id.charAt(1)) - 1] || 12;
+    if(nameWords.length && !overlap.length){
+      /* 파일명이 프롬프트와 전혀 무관하면 프롬프트보다 파일명을 믿는다 */
+      return { title: makeTitle(nameWords, h, cat), keywords: buildKeywords(nameWords, h.words, cat).join(", "), category: cat, promptId: "" };
+    }
+    var pm = metaFromPrompt(p);
+    var kws = buildKeywords(nameWords, [], cat, pWords.concat(h.words));
+    return { title: pm.title, keywords: kws.join(", "), category: cat, promptId: p.id };
+  }
+  var c2 = inferCategory(nameWords, h) || 12;
+  return {
+    title: makeTitle(nameWords, h, c2),
+    keywords: buildKeywords(nameWords, h.words, c2).join(", "),
+    category: c2,
+    promptId: ""
+  };
+}
+function catNameOf(v){
+  var n = Number(v);
+  for(var i = 0; i < CATEGORIES.length; i++) if(CATEGORIES[i][0] === n) return CATEGORIES[i][1];
+  return "";
+}
+function countKw(s){
+  return String(s||"").split(",").filter(function(x){ return x.trim(); }).length;
+}
+
+function outNameFor(item){
+  if(item.outName) return item.outName;
+  var stem = item.name.replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, "-")
+             .replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "")
+             .replace(/_stock$/i, "");
+  if(!stem) stem = "image";
+  stem = stem.slice(0, 40).replace(/-+$/, "");
+  var used = {};
+  items.forEach(function(x){
+    if(x === item) return;
+    var nm = (x.out && x.out.name) || x.outName;
+    if(nm) used[nm] = 1;
+  });
+  var name = stem + "_stock.jpg", n = 1;
+  while(used[name]){
+    n++;
+    var suff = "_" + n;
+    name = stem.slice(0, 40 - suff.length) + suff + "_stock.jpg";
+  }
+  item.outName = name;
+  return name;
+}
+
+/* 썸네일·카드 만들기 */
+function extOf(name){
+  var m = String(name).match(/\.([A-Za-z0-9]+)$/);
+  return m ? m[1].toUpperCase() : "IMG";
+}
+
+function makeCard(it){
+  var el = document.createElement("article");
+  el.className = "ph";
+  el.dataset.id = it.id;
+  el.innerHTML =
+    '<div class="top">' +
+      '<div class="th"><img alt=""><span class="ext">' + esc(extOf(it.name)) + '</span></div>' +
+      '<div class="bod">' +
+        '<div class="nm" title="' + esc(it.name) + '">' + esc(it.name) + '</div>' +
+        '<div class="dim">원본 확인 중…</div>' +
+        '<div class="st new">대기</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="acts">' +
+      '<button class="btn" data-act="preview" type="button">🔍 미리보기</button>' +
+      '<button class="btn" data-act="convert" type="button">⚡ 변환</button>' +
+      '<button class="btn" data-act="copy" type="button">🏷 해시태그</button>' +
+      '<button class="btn danger-ghost" data-act="remove" type="button">✕ 빼기</button>' +
+    '</div>' +
+    '<div class="fields">' +
+      '<div class="row"><label>영문 제목</label><input type="text" class="f-title" maxlength="70"></div>' +
+      '<div class="row"><label>키워드</label><input type="text" class="f-kw" maxlength="900"></div>' +
+      '<div class="row"><label>카테고리</label><select class="f-cat"></select></div>' +
+      '<div class="kwcount"></div>' +
+    '</div>';
+
+  var img = $("img", el);
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.src = it.origUrl;
+
+  var sel = $(".f-cat", el);
+  var opt = document.createElement("option");
+  opt.value = ""; opt.textContent = "선택 안 함";
+  sel.appendChild(opt);
+  CATEGORIES.forEach(function(c){
+    var o = document.createElement("option");
+    o.value = String(c[0]); o.textContent = c[1];
+    sel.appendChild(o);
+  });
+  sel.value = it.meta.category ? String(it.meta.category) : "";
+
+  var tEl = $(".f-title", el), kEl = $(".f-kw", el);
+  tEl.value = it.meta.title || "";
+  kEl.value = it.meta.keywords || "";
+  if(it.meta.category) sel.value = String(it.meta.category);
+  tEl.addEventListener("input", function(){ it.meta.title = tEl.value; it.edited = true; updateKwLine(it); });
+  kEl.addEventListener("input", function(){ it.meta.keywords = kEl.value; it.edited = true; updateKwLine(it); });
+  sel.addEventListener("change", function(){ it.meta.category = sel.value; it.edited = true; updateKwLine(it); });
+
+  el.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]");
+    if(!b) return;
+    var act = b.dataset.act;
+    if(act === "preview") openPreview(it);
+    else if(act === "convert") convertOne(itemById(it.id), true);
+    else if(act === "copy"){
+      var tags = String(it.meta.keywords || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean).slice(0, MAX_KW)
+        .map(function(s){ return "#" + s.replace(/\s+/g, "_"); }).join(" ");
+      copyText((it.meta.title || it.name) + "\n" + tags).then(function(ok){ b.textContent = ok ? "✅ 복사됨" : "복사 실패"; flash(b, "🏷 해시태그"); });
+    }
+    else if(act === "remove") removeItem(it.id);
+  });
+  img.addEventListener("click", function(){ openPreview(it); });
+
+  it.el = el;
+  it.refs = { dim: $(".dim", el), st: $(".st", el), img: img, title: tEl, kw: kEl, cat: sel, kwline: $(".kwcount", el) };
+  updateKwLine(it);
+  return el;
+}
+
+function updateKwLine(it){
+  if(!it || !it.refs || !it.refs.kwline) return;
+  var n = countKw(it.meta.keywords);
+  var cn = catNameOf(it.meta.category);
+  var warn = n < 5 || n > MAX_KW;
+  it.refs.kwline.innerHTML = "<b>키워드 " + n + " / " + MAX_KW + "</b> · " + (cn || "카테고리 자동") +
+    (warn ? ' <span style="color:#b45309">(키워드 5~49개 필요)</span>' : "");
+}
+
+function syncMetaInputs(it){
+  if(!it.refs) return;
+  it.refs.title.value = it.meta.title || "";
+  it.refs.kw.value = it.meta.keywords || "";
+  it.refs.cat.value = it.meta.category ? String(it.meta.category) : "";
+  updateKwLine(it);
+}
+
+/* ✨ 전체 제목·키워드·카테고리 자동 채우기 */
+function fillAllMeta(){
+  if(!items.length){ log("먼저 사진을 불러오세요.", "warn"); return; }
+  var ow = document.getElementById("overwriteEdited");
+  var overwrite = ow ? ow.checked : true;
+  var hint = currentHintWords();
+  var t0 = Date.now(), n = 0, kept = 0, used = {};
+  items.forEach(function(it){
+    if(it.edited && !overwrite){ kept++; used[it.meta.title] = 1; return; }
+    var m = buildMeta(it.name);
+    var t = m.title, num = 2;
+    while(used[t] && num < 500){
+      t = clampTitle(m.title + " " + num);
+      num++;
+    }
+    used[t] = 1;
+    it.meta = {title: t, keywords: m.keywords, category: m.category, promptId: m.promptId || ""};
+    it.edited = false;
+    syncMetaInputs(it);
+    n++;
+  });
+  updateSummary();
+  var sec = ((Date.now() - t0) / 1000).toFixed(2);
+  log("제목·키워드·카테고리 자동 채우기 — " + n + "장 완료" + (kept ? " · 직접 고친 " + kept + "장 유지" : "") + " · " + sec + "초" + (hint.length ? " · 주제 힌트: " + hint.slice(0, 6).join(", ") : ""), "ok");
+  if(!hint.length && n) log("주제 힌트를 비워 두어 파일명과 카테고리 기본 키워드로 채웠습니다. 파일명이 IMG_001 같으면 힌트를 꼭 넣으세요.", "warn");
+}
+
+function updateCard(it){
+  if(!it.el) return;
+  var d = it.refs.dim;
+  var src = it.w ? (it.w + "×" + it.h + " · " + mp(it.w, it.h) + " · " + mb(it.size)) : (mb(it.size) + " · 크기 확인 중");
+  var html = "원본 " + src;
+  if(it.out && (it.out.w || it.out.size)){
+    html += '<br><span class="arrow">&nbsp;→&nbsp;</span> 변환 <b style="color:#15803d">' + (it.out.w || "") + "×" + (it.out.h || "") + " · " + mp(it.out.w, it.out.h) + " · " + mb(it.out.size || (it.out.blob && it.out.blob.size)) + "</b>";
+    if(it.out.saved) html += ' <span style="color:#15803d;font-weight:700">폴더 저장됨</span>';
+  }
+  d.innerHTML = html;
+
+  var st = it.refs.st;
+  st.className = "st " + (it.status === "done" ? "done" : it.status === "error" ? "error" : it.status === "working" ? "working" : "new");
+  st.textContent = it.msg || "대기";
+
+  it.el.classList.toggle("err", it.status === "error");
+  var cb = $('button[data-act="convert"]', it.el);
+  if(cb){ cb.disabled = (it.status === "working"); cb.textContent = it.out ? "⚡ 다시 변환" : "⚡ 변환"; }
+}
+
+function itemById(id){ for(var i=0;i<items.length;i++) if(items[i].id === id) return items[i]; return null; }
+
+function addFiles(list){
+  var arr = Array.prototype.slice.call(list || []);
+  var added = 0, skipped = 0, base = items.length;
+  arr.forEach(function(f){
+    var isImg = /^image\//.test(f.type || "") || /\.(jpe?g|png|webp|svg|bmp|avif)$/i.test(f.name);
+    if(!isImg){ skipped++; return; }
+    var dup = items.some(function(x){ return x.name === f.name && x.size === f.size; });
+    if(dup){ skipped++; return; }
+    var it = {
+      id: "f" + (++seq), file: f, name: f.name, size: f.size,
+      origUrl: URL.createObjectURL(f), w: 0, h: 0,
+      meta: buildMeta(f.name), out: null, outName: "", savedDir: null, edited: false,
+      status: "new", msg: "", el: null, refs: null
+    };
+    items.push(it);
+    grid.appendChild(makeCard(it));
+    updateCard(it);
+    queueProbe(it);
+    added++;
+  });
+  updateSummary();
+  if(added){
+    probeDone = base;
+    probeTotal = items.length;
+    probeT0 = Date.now();
+  }
+  if(added) log("사진 " + added + "장을 불러왔습니다. 총 " + items.length + "장" + (skipped ? " (중복·이미지 아님 " + skipped + "장 건너뜀)" : ""), "ok");
+  else if(skipped) log("새로 추가된 사진이 없습니다. (중복 " + skipped + "장)", "warn");
+  if(added) idleProgress("사진 " + items.length + "장 · [✨ 전체 자동 채우기] → [💾 변환 + 폴더에 저장] 순서로 누르세요.");
+}
+
+/* 원본 해상도 확인 — 100장이어도 한 번에 3장만 (메모리 보호) */
+var probeQ = [], probing = 0, probeTotal = 0, probeDone = 0, probeT0 = 0;
+function queueProbe(it){
+  probeQ.push(it);
+  if(!probeT0) probeT0 = Date.now();
+  pumpProbe();
+}
+function pumpProbe(){
+  while(probing < 3 && probeQ.length){
+    var it = probeQ.shift(); probing++;
+    probeNow(it).then(done, done);
+    function done(){
+      probing--; probeDone++;
+      if(items.length >= 20) progress("불러오는 중", probeDone, probeTotal, probeT0);
+      pumpProbe();
+    }
+  }
+  if(!probing && !probeQ.length && probeTotal && probeDone >= probeTotal){
+    progress("사진 " + items.length + "장 준비 완료", probeTotal, probeTotal, probeT0);
+    probeTotal = 0; probeDone = 0;
+  }
+}
+function probeNow(it){
+  if(/\.svg$/i.test(it.name)) return readSvgSize(it);
+  return new Promise(function(res){
+    var img = new Image();
+    var fin = function(){ img.onload = img.onerror = null; res(); };
+    img.onload = function(){
+      it.w = img.naturalWidth || 0; it.h = img.naturalHeight || 0;
+      if(!it.w || !it.h){ it.status = "error"; it.msg = "해상도를 읽을 수 없습니다"; }
+      updateCard(it); updateSummary(); fin();
+    };
+    img.onerror = function(){ it.status = "error"; it.msg = "이미지를 열 수 없습니다 (형식 확인)"; updateCard(it); updateSummary(); fin(); };
+    img.src = it.origUrl;
+  });
+}
+
+function readSvgSize(it){
+  return new Promise(function(res){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var txt = String(fr.result || "");
+      var wm = txt.match(/width\s*=\s*["']([\d.]+)(px)?["']/i);
+      var hm = txt.match(/height\s*=\s*["']([\d.]+)(px)?["']/i);
+      var vb = txt.match(/viewBox\s*=\s*["']\s*([-\d.]+)[\s,]+([-\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+      var w = wm ? parseFloat(wm[1]) : 0, h = hm ? parseFloat(hm[1]) : 0;
+      if((!w || !h) && vb){ w = parseFloat(vb[3]); h = parseFloat(vb[4]); }
+      if(!w || !h){ w = 2000; h = 1414; }
+      it.w = Math.round(w); it.h = Math.round(h);
+      updateCard(it); updateSummary(); res();
+    };
+    fr.onerror = function(){ it.status = "error"; it.msg = "SVG를 읽을 수 없습니다"; updateCard(it); res(); };
+    fr.readAsText(it.file);
+  });
+}
+
+function removeItem(id){
+  var i = items.findIndex(function(x){ return x.id === id; });
+  if(i < 0) return;
+  var it = items[i];
+  try{ URL.revokeObjectURL(it.origUrl); }catch(e){}
+  if(it.out && it.out.url){ try{ URL.revokeObjectURL(it.out.url); }catch(e){} }
+  if(it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+  items.splice(i,1);
+  updateSummary();
+  log("목록에서 뺐습니다: " + it.name);
+}
+
+function clearAll(){
+  if(!items.length) return;
+  if(!confirm("불러온 사진 " + items.length + "장을 모두 목록에서 뺄까요? (원본 파일은 지워지지 않습니다)")) return;
+  items.slice().forEach(function(it){
+    try{ URL.revokeObjectURL(it.origUrl); }catch(e){}
+    if(it.out && it.out.url){ try{ URL.revokeObjectURL(it.out.url); }catch(e){} }
+    if(it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+  });
+  items = [];
+  lastDir = null;
+  setBar(0);
+  updateSummary();
+  log("목록을 비웠습니다.");
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 변환 (canvas)
+   ══════════════════════════════════════════════════════════════ */
+function targetSize(w, h, mode){
+  if(!w || !h) throw new Error("해상도를 읽을 수 없습니다");
+  var scale = 1;
+  if(mode === "rec" && Math.max(w,h) < REC_LONG) scale = REC_LONG / Math.max(w,h);
+  scale = Math.max(scale, Math.sqrt(MIN_PX / (w*h)));
+  if(w*h*scale*scale > MAX_PX) scale = Math.sqrt(MAX_PX / (w*h));
+  if(Math.abs(scale - 1) < 1e-6) return [w, h];
+  var nw = Math.max(1, Math.round(w*scale)), nh = Math.max(1, Math.round(h*scale));
+  var guard = 0;
+  while(nw*nh < MIN_PX && guard++ < 200){ nw = Math.round(w*scale*1.001); nh = Math.round(h*scale*1.001); scale *= 1.001; }
+  return [nw, nh];
+}
+
+function canvasOf(w, h){
+  var c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  var x = c.getContext("2d", {alpha:false});
+  x.fillStyle = "#ffffff";
+  x.fillRect(0, 0, w, h);
+  x.imageSmoothingEnabled = true;
+  x.imageSmoothingQuality = "high";
+  return c;
+}
+
+function loadSource(it){
+  if(window.createImageBitmap){
+    try{
+      return createImageBitmap(it.file, {imageOrientation:"from-image"}).catch(function(){ return loadViaImg(it); });
+    }catch(e){ /* 아래로 */ }
+  }
+  return loadViaImg(it);
+}
+function loadViaImg(it){
+  return new Promise(function(res, rej){
+    var img = new Image();
+    img.onload = function(){ res(img); };
+    img.onerror = function(){ rej(new Error("이미지를 열 수 없습니다")); };
+    img.src = it.origUrl;
+  });
+}
+
+function renderJpeg(src, ow, oh, tw, th){
+  var cur = src, cw = ow, ch = oh;
+  var guard = 0;
+  while((cw*2 < tw || ch*2 < th) && guard++ < 8){
+    var nw = Math.min(tw, Math.round(cw*2)), nh = Math.min(th, Math.round(ch*2));
+    var mid = canvasOf(nw, nh);
+    mid.getContext("2d").drawImage(cur, 0, 0, nw, nh);
+    if(cur !== src && cur.width){ cur.width = 0; cur.height = 0; }
+    cur = mid; cw = nw; ch = nh;
+  }
+  var out = canvasOf(tw, th);
+  var ctx = out.getContext("2d");
+  if(tw > ow && "filter" in ctx){
+    try{ ctx.filter = "contrast(1.03) saturate(1.02)"; }catch(e){}
+  }
+  ctx.drawImage(cur, 0, 0, tw, th);
+  ctx.filter = "none";
+
+  return new Promise(function(res, rej){
+    out.toBlob(function(b){
+      if(!b){ rej(new Error("JPG 변환 실패 (메모리 부족 가능)")); return; }
+      res(b);
+    }, "image/jpeg", QUALITY);
+  }).then(function(b){
+    if(cur !== src && cur.width){ cur.width = 0; cur.height = 0; }
+    out.width = 0; out.height = 0;
+    return b;
+  });
+}
+
+function convertToBlob(it){
+  var ow = it.w, oh = it.h;
+  return loadSource(it).then(function(src){
+    var w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+    var isSvg = /\.svg$/i.test(it.name);
+    if(w && h && !isSvg){ ow = w; oh = h; }
+    if(!ow || !oh) throw new Error("해상도를 읽을 수 없습니다");
+    var t = targetSize(ow, oh, $("#mode").value);
+    if(t[0]*t[1] < MIN_PX) throw new Error("4MP를 맞출 수 없는 크기입니다");
+    return renderJpeg(src, ow, oh, t[0], t[1]).then(function(blob){
+      if(src.close) try{ src.close(); }catch(e){}
+      return {blob: blob, w: t[0], h: t[1], srcW: ow, srcH: oh};
+    }, function(e){
+      if(src.close) try{ src.close(); }catch(e2){}
+      throw e;
+    });
+  });
+}
+
+function convertOne(it, single){
+  if(!it || it.status === "working") return Promise.resolve(false);
+  it.status = "working"; it.msg = "변환 중…"; updateCard(it);
+  var name = (it.out && it.out.name) || outNameFor(it);
+  return convertToBlob(it).then(function(r){
+    if(it.out && it.out.url){ try{ URL.revokeObjectURL(it.out.url); }catch(e){} }
+    it.out = {
+      blob: r.blob, w: r.w, h: r.h, size: r.blob.size, name: name,
+      url: URL.createObjectURL(r.blob), saved: false
+    };
+    if(r.srcW) it.w = r.srcW;
+    if(r.srcH) it.h = r.srcH;
+    it.status = "done";
+    it.msg = "✅ 변환 완료 · " + mp(r.w, r.h) + " · " + mb(r.blob.size);
+    updateCard(it); updateSummary();
+    if(single) log(it.name + " → " + it.out.name + " (" + r.w + "×" + r.h + ", " + mp(r.w, r.h) + ", " + mb(r.blob.size) + ")", "ok");
+    return true;
+  }).catch(function(err){
+    it.status = "error"; it.msg = "오류: " + (err && err.message ? err.message : err);
+    updateCard(it); updateSummary();
+    log("변환 실패 " + it.name + " — " + (err && err.message ? err.message : err), "err");
+    return false;
+  });
+}
+
+function convertAll(onlyMissing){
+  var targets = items.filter(function(it){ return it.status !== "error" && (!onlyMissing || !(it.out && it.out.blob)); });
+  if(!targets.length){ log("먼저 사진을 불러오세요.", "warn"); return Promise.resolve({ok: 0, fail: 0}); }
+  var ok = 0, fail = 0, idx = 0, t0 = Date.now();
+  log("변환을 시작합니다. 대상 " + targets.length + "장 · 1장씩 순차 변환 (해상도: " + ($("#mode").value === "rec" ? "권장 4000px" : "최소 4MP") + ")", "ok");
+  if(targets.length >= 30) log("30장 이상은 [💾 변환 + 폴더에 저장]을 쓰면 메모리에 쌓지 않고 바로 저장합니다. (지금은 변환본을 메모리에 보관)", "warn");
+  return new Promise(function(resolve){
+    function next(){
+      if(idx >= targets.length){
+        progress("변환 완료", targets.length, targets.length, t0);
+        log("변환 끝 — 성공 " + ok + "장" + (fail ? ", 실패 " + fail + "장" : "") + " · " + ((Date.now() - t0) / 1000).toFixed(1) + "초", fail ? "warn" : "ok");
+        resolve({ok: ok, fail: fail});
+        return;
+      }
+      var it = targets[idx]; idx++;
+      progress("변환 중", idx, targets.length, t0);
+      convertOne(it, false).then(function(good){ good ? ok++ : fail++; next(); });
+    }
+    next();
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. CSV
+   ══════════════════════════════════════════════════════════════ */
+function csvCell(v){
+  v = String(v == null ? "" : v).replace(/\r?\n/g, " ");
+  return /[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function csvRows(){
+  return items.filter(function(it){ return it.out && (it.out.blob || it.out.saved); }).map(function(it){
+    var seen = {}, kws = [];
+    String(it.meta.keywords || "").split(",").forEach(function(s){
+      var k = s.trim();
+      if(!k) return;
+      var lk = k.toLowerCase();
+      if(seen[lk]) return;
+      seen[lk] = 1; kws.push(k);
+    });
+    var cat = Number(it.meta.category);
+    if(!(cat >= 1 && cat <= 21)) cat = inferCategory(wordsOf(String(it.name).replace(/\.[^.]+$/, "")), currentHint()) || 12;
+    var title = clampTitle(it.meta.title) || buildMeta(it.name).title;
+    return {
+      name: it.out.name,
+      title: title,
+      keywords: kws.slice(0, MAX_KW).join(", "),
+      category: cat,
+      releases: ""
+    };
+  });
+}
+function buildCsv(){
+  var rows = csvRows();
+  var lines = ["Filename,Title,Keywords,Category,Releases"];
+  rows.forEach(function(r){
+    lines.push([r.name, r.title, r.keywords, r.category, r.releases].map(csvCell).join(","));
+  });
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. ZIP (무압축) — 폴더 선택이 안 될 때
+   ══════════════════════════════════════════════════════════════ */
+var CRC_TABLE = null;
+function crc32(buf){
+  if(!CRC_TABLE){
+    CRC_TABLE = new Uint32Array(256);
+    for(var n=0;n<256;n++){
+      var c=n;
+      for(var k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC_TABLE[n] = c >>> 0;
+    }
+  }
+  var crc = 0xFFFFFFFF;
+  for(var i=0;i<buf.length;i++) crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ buf[i]) & 0xFF];
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function buildZip(entries){
+  var enc = new TextEncoder();
+  var d = new Date();
+  var dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+  var dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  var locals = [], centrals = [], offset = 0;
+
+  return Promise.all(entries.map(function(e){
+    return e.blob.arrayBuffer().then(function(ab){
+      return { name: enc.encode(e.name), data: new Uint8Array(ab) };
+    });
+  })).then(function(list){
+    list.forEach(function(e){
+      var crc = crc32(e.data);
+      var lh = new Uint8Array(30 + e.name.length), lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true); lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, e.data.length, true); lv.setUint32(22, e.data.length, true);
+      lv.setUint16(26, e.name.length, true); lv.setUint16(28, 0, true);
+      lh.set(e.name, 30);
+      locals.push(lh, e.data);
+
+      var ch = new Uint8Array(46 + e.name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, e.data.length, true); cv.setUint32(24, e.data.length, true);
+      cv.setUint16(28, e.name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(e.name, 46);
+      centrals.push(ch);
+      offset += lh.length + e.data.length;
+    });
+    var cdSize = centrals.reduce(function(a,b){ return a + b.length; }, 0);
+    var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, list.length, true); ev.setUint16(10, list.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+    return new Blob(locals.concat(centrals, [eocd]), {type: "application/zip"});
+  });
+}
+
+function downloadBlob(blob, name){
+  var a = document.createElement("a");
+  var url = URL.createObjectURL(blob);
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 90000);
+}
+
+function stamp(){
+  var d = new Date();
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+}
+
+var README_TXT = "어도비 스톡 올인원 스튜디오 v3.1\n" +
+"=================================\n\n" +
+"이 폴더에는 어도비 스톡 규격으로 변환된 JPG(장수 제한 없음)와 adobe_stock_metadata.csv 가 들어 있습니다.\n\n" +
+"올리는 방법\n" +
+"1) contributor.stock.adobe.com 접속 → Uploads → Upload files\n" +
+"2) 이 폴더의 JPG 를 전부 선택해 올립니다. (100장도 한 번에)\n" +
+"3) 같은 화면에서 adobe_stock_metadata.csv 를 올리면 제목·키워드·카테고리가 자동으로 채워집니다.\n" +
+"4) 검토 후 Submit 을 누릅니다. (심사 보통 1~3일)\n\n" +
+"규격: JPG · sRGB · 4MP 이상(권장 10MP) · 100MB 이하 · 키워드 5~49개\n" +
+"주의: 글자·로고·워터마크가 들어간 사진은 반려됩니다.\n";
+
+function doZip(){
+  var rows = csvRows();
+  var withBlob = items.filter(function(it){ return it.out && it.out.blob; });
+  if(!withBlob.length){
+    log("ZIP으로 묶을 변환본이 없습니다. [⚡ 규격으로 변환]을 먼저 누르세요.", "warn");
+    return Promise.resolve(false);
+  }
+  log("ZIP을 만드는 중입니다… (" + withBlob.length + "장 · ZIP은 메모리에 모아서 만듭니다)");
+  progress("ZIP 준비 중", 0, withBlob.length, Date.now());
+  var entries = withBlob.map(function(it){
+    return { name: it.out.name, blob: it.out.blob };
+  });
+  entries.push({ name: CSV_NAME, blob: new Blob([buildCsv()], {type:"text/csv;charset=utf-8"}) });
+  entries.push({ name: "읽어주세요.txt", blob: new Blob(["\ufeff" + README_TXT], {type:"text/plain;charset=utf-8"}) });
+  return buildZip(entries).then(function(blob){
+    var name = "어도비스톡_변환_" + stamp() + ".zip";
+    downloadBlob(blob, name);
+    progress("ZIP 완료", withBlob.length, withBlob.length, null);
+    if(progText) progText.textContent = "ZIP 저장 완료 — " + name + " (" + mb(blob.size) + ")";
+    log("ZIP 저장 완료: " + name + " (" + mb(blob.size) + ") → 다운로드 폴더", "ok");
+    return true;
+  }).catch(function(err){
+    log("ZIP 만들기 실패: " + err.message, "err");
+    return false;
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. 폴더에 저장 (File System Access)
+   ══════════════════════════════════════════════════════════════ */
+function canPickDir(){
+  return typeof window.showDirectoryPicker === "function";
+}
+
+function pickDirectory(){
+  return window.showDirectoryPicker({ id:"adobestock", mode:"readwrite", startIn:"documents" });
+}
+
+function writeFileToDir(dir, name, blob){
+  return dir.getFileHandle(name, {create:true}).then(function(fh){
+    return fh.createWritable().then(function(ws){
+      return ws.write(blob).then(function(){ return ws.close(); });
+    });
+  });
+}
+
+function ensureDir(){
+  var chain = lastDir
+    ? lastDir.queryPermission({mode:"readwrite"}).then(function(p){ return p === "granted" ? lastDir : null; }).catch(function(){ return null; })
+    : Promise.resolve(null);
+  return chain.then(function(dir){
+    if(dir){ return dir; }
+    if(!canPickDir()){
+      log("이 브라우저에는 폴더 선택 기능이 없습니다 → ZIP 다운로드로 저장합니다.", "warn");
+      return null;
+    }
+    log("저장할 폴더를 골라 주세요. (예: 바탕화면 → 어도비스톡_업로드)");
+    return pickDirectory().catch(function(err){
+      if(err && err.name === "AbortError"){
+        log("폴더 선택을 취소했습니다. ZIP으로 저장하려면 [⬇ ZIP으로 저장]을 누르세요.", "warn");
+        return "CANCEL";
+      }
+      log("폴더 선택 창을 열 수 없습니다 (" + (err && err.name || err) + ") → ZIP 다운로드로 저장합니다.", "warn");
+      return null;
+    });
+  });
+}
+
+/* 1장 변환 → 바로 폴더에 쓰기 → Blob 버리기 (100장이어도 메모리에 안 쌓임) */
+function streamToDir(dir, files){
+  var t0 = Date.now(), idx = 0, ok = 0, skip = 0, failed = [];
+  log("폴더 ‘" + (dir.name || "선택한 폴더") + "’에 " + files.length + "장을 1장씩 변환하면서 바로 저장합니다. (메모리에 쌓지 않음)");
+  return new Promise(function(resolve){
+    function end(){
+      var csvBlob = new Blob([buildCsv()], {type:"text/csv;charset=utf-8"});
+      writeFileToDir(dir, CSV_NAME, csvBlob).then(function(){
+        return writeFileToDir(dir, "읽어주세요.txt", new Blob(["\ufeff" + README_TXT], {type:"text/plain;charset=utf-8"})).catch(function(){});
+      }).then(function(){
+        var sec = ((Date.now() - t0) / 1000).toFixed(1);
+        progress("저장 완료", files.length, files.length, t0);
+        updateSummary();
+        log("저장 완료 — JPG " + ok + "장" + (skip ? ", 이미 저장 " + skip + "장" : "") + " + " + CSV_NAME + " → 폴더 ‘" + (dir.name || "선택한 폴더") + "’ · " + sec + "초", "ok");
+        if(failed.length) log("저장 실패 " + failed.length + "건: " + failed.slice(0, 6).join(" / "), "err");
+        if(progText) progText.textContent = "완료 — JPG " + ok + "장 + CSV → 폴더 ‘" + (dir.name || "선택한 폴더") + "’ (" + sec + "초)";
+        resolve(true);
+      }, function(e){
+        log("CSV 저장 실패: " + (e && e.message || e), "err");
+        resolve(false);
+      });
+    }
+    function step(){
+      if(idx >= files.length){ end(); return; }
+      var it = files[idx]; idx++;
+      var n = files.length;
+      if(it.out && it.out.saved && it.savedDir === dir){ skip++; progress("이미 저장됨", idx, n, t0); step(); return; }
+      var writeNow = function(blob, w, h){
+        progress("변환·저장 중", idx, n, t0);
+        writeFileToDir(dir, it.out.name, blob).then(function(){
+          ok++;
+          it.out.saved = true; it.savedDir = dir; it.out.blob = null;
+          if(it.out.url){ try{ URL.revokeObjectURL(it.out.url); }catch(e){} it.out.url = null; }
+          it.status = "done";
+          it.msg = "✅ 폴더 저장 완료 · " + mp(w, h) + " · " + mb(it.out.size);
+          updateCard(it); updateSummary();
+          step();
+        }).catch(function(e){
+          failed.push(it.out.name + ": " + (e && e.message || e));
+          it.status = "error"; it.msg = "저장 실패: " + (e && e.message || e);
+          updateCard(it);
+          step();
+        });
+      };
+      if(it.out && it.out.blob){
+        writeNow(it.out.blob, it.out.w, it.out.h);
+        return;
+      }
+      if(!it.out) it.out = {name: outNameFor(it), blob: null, size: 0, saved: false};
+      else if(!it.out.name) it.out.name = outNameFor(it);
+      it.status = "working"; it.msg = "변환 중…"; updateCard(it);
+      convertToBlob(it).then(function(r){
+        it.out = {name: it.out.name, blob: r.blob, w: r.w, h: r.h, size: r.blob.size, saved: false, url: null};
+        if(r.srcW) it.w = r.srcW;
+        if(r.srcH) it.h = r.srcH;
+        writeNow(r.blob, r.w, r.h);
+      }).catch(function(err){
+        var m = err && err.message || String(err);
+        failed.push(it.name + ": " + m);
+        it.status = "error"; it.msg = "오류: " + m;
+        updateCard(it); updateSummary();
+        step();
+      });
+    }
+    step();
+  });
+}
+
+function saveToFolder(){
+  var files = items.filter(function(it){ return it.status !== "error"; });
+  if(!files.length){
+    log("저장할 사진이 없습니다. 먼저 사진을 불러오세요.", "warn");
+    return Promise.resolve(false);
+  }
+  return ensureDir().then(function(dir){
+    if(dir === "CANCEL") return false;
+    if(!dir) return convertAll().then(function(r){ return r.ok ? doZip() : false; });
+    lastDir = dir;
+    return streamToDir(dir, files);
+  }).catch(function(err){
+    log("저장 중 문제가 생겼습니다: " + (err && err.message || err), "err");
+    return false;
+  });
+}
+
+/* 버튼 연결 */
+function withBusy(fn){
+  return function(){
+    if(busy) return;
+    busy = true;
+    var btns = $$(".toolbar .btn, .metaBar .btn, #openBtn, #openFolderBtn");
+    btns.forEach(function(b){ b.disabled = true; });
+    Promise.resolve(fn()).then(function(){
+      busy = false;
+      btns.forEach(function(b){ b.disabled = false; });
+    }, function(err){
+      busy = false;
+      btns.forEach(function(b){ b.disabled = false; });
+      log("오류: " + (err && err.message || err), "err");
+    });
+  };
+}
+
+var folderPicker = $("#folderPicker");
+$("#openBtn").addEventListener("click", function(){ picker.value = ""; picker.click(); });
+$("#openFolderBtn").addEventListener("click", function(){ folderPicker.value = ""; folderPicker.click(); });
+drop.addEventListener("click", function(e){ if(e.target.closest("#openBtn, #openFolderBtn")) return; picker.value = ""; picker.click(); });
+picker.addEventListener("change", function(e){ addFiles(e.target.files); });
+folderPicker.addEventListener("change", function(e){
+  var all = Array.prototype.slice.call(e.target.files || []);
+  var imgs = all.filter(function(f){ return /^image\//.test(f.type || "") || /\.(jpe?g|png|webp|svg|bmp|avif)$/i.test(f.name); });
+  log("폴더에서 이미지 " + imgs.length + "장을 찾았습니다. (전체 " + all.length + "파일)", "ok");
+  addFiles(imgs);
+});
+
+$("#fillBtn").addEventListener("click", withBusy(function(){ fillAllMeta(); }));
+$("#hint").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); fillAllMeta(); } });
+
+$("#convertBtn").addEventListener("click", withBusy(function(){ return convertAll(); }));
+
+$("#saveBtn").addEventListener("click", withBusy(function(){ return saveToFolder(); }));
+
+$("#zipBtn").addEventListener("click", withBusy(function(){
+  var need = items.filter(function(it){ return it.status !== "error" && !(it.out && it.out.blob); });
+  if(!items.length){ log("먼저 사진을 불러오세요.", "warn"); return false; }
+  return convertAll(true).then(function(){ return doZip(); });
+}));
+
+$("#clearBtn").addEventListener("click", clearAll);
+$("#logClear").addEventListener("click", function(){ logEl.innerHTML = ""; });
+
+/* 드래그 앤 드롭 */
+["dragenter","dragover"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], "Files") !== -1){
+      e.preventDefault(); e.dataTransfer.dropEffect = "copy"; drop.classList.add("over");
+    }
+  });
+});
+["dragleave","drop"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(ev === "drop") e.preventDefault();
+    if(ev === "dragleave" && e.relatedTarget) return;
+    drop.classList.remove("over");
+  });
+});
+document.addEventListener("drop", function(e){
+  if(!e.dataTransfer) return;
+  var dt = e.dataTransfer;
+  var entries = dt.items ? Array.prototype.slice.call(dt.items).map(function(i){ try{ return i.webkitGetAsEntry ? i.webkitGetAsEntry() : null; }catch(x){ return null; } }).filter(Boolean) : [];
+  if(entries.some(function(en){ return en.isDirectory; })){
+    e.preventDefault();
+    var found = [];
+    var jobs = entries.map(function(en){ return walkEntry(en, found); });
+    Promise.all(jobs).then(function(){
+      if(found.length) addFiles(found);
+      else if(dt.files && dt.files.length) addFiles(dt.files);
+      else log("끌어다 놓은 폴더에서 이미지 파일을 찾지 못했습니다.", "warn");
+    }).catch(function(){
+      if(dt.files && dt.files.length) addFiles(dt.files);
+      else log("폴더를 읽지 못했습니다. [📁 폴더 통째로 열기]를 써 주세요.", "warn");
+    });
+    return;
+  }
+  if(dt.files && dt.files.length){
+    e.preventDefault();
+    addFiles(dt.files);
+  }
+});
+
+/* 폴더를 끌어다 놓으면 안의 이미지를 전부 모음 */
+function walkEntry(entry, out){
+  return new Promise(function(resolve){
+    if(!entry) return resolve();
+    if(entry.isFile){
+      entry.file(function(f){ out.push(f); resolve(); }, function(){ resolve(); });
+      return;
+    }
+    if(!entry.isDirectory) return resolve();
+    var reader = entry.createReader();
+    var all = [];
+    function read(){
+      reader.readEntries(function(items){
+        if(!items.length){
+          Promise.all(all.map(function(en){ return walkEntry(en, out); })).then(function(){ resolve(); });
+          return;
+        }
+        all = all.concat(Array.prototype.slice.call(items));
+        read();
+      }, function(){ resolve(); });
+    }
+    read();
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   8. 미리보기
+   ══════════════════════════════════════════════════════════════ */
+var modal = $("#modal"), mImg = $("#mImg"), mStage = $("#mStage");
+var mCur = null, mActual = false;
+
+function openPreview(it){
+  mCur = it;
+  mActual = false;
+  mStage.classList.remove("actual");
+  $("#mZoom").textContent = "1:1 보기";
+  mImg.src = (it.out && it.out.url) ? it.out.url : it.origUrl;
+  $("#mName").textContent = it.name;
+  var info = it.w ? (it.w + "×" + it.h + " · " + mp(it.w,it.h) + " · " + mb(it.size)) : mb(it.size);
+  if(it.out) info += "  →  " + it.out.w + "×" + it.out.h + " · " + mp(it.out.w,it.out.h) + " · " + mb(it.out.size);
+  $("#mInfo").textContent = info;
+  $("#mFoot").textContent = (it.out ? ((it.out.url ? "변환본" : "원본 표시 · 변환본은 폴더에 저장됨") + " · 파일명 " + it.out.name) : "원본 미리보기 (아직 변환 전)") +
+    "   |   제목: " + (it.meta.title || "-");
+  modal.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function closePreview(){
+  modal.classList.remove("on");
+  mImg.removeAttribute("src");
+  document.body.style.overflow = "";
+  mCur = null;
+}
+modal.addEventListener("click", function(e){
+  if(e.target.closest("[data-close]")) closePreview();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && modal.classList.contains("on")) closePreview();
+});
+$("#mZoom").addEventListener("click", function(){
+  mActual = !mActual;
+  mStage.classList.toggle("actual", mActual);
+  this.textContent = mActual ? "화면에 맞추기" : "1:1 보기";
+});
+
+/* ══════════════════════════════════════════════════════════════
+   9. 210 프롬프트 챌린지
+   ══════════════════════════════════════════════════════════════ */
+var STORE_KEY = "as3_done_v1";
+var doneSet = {};
+try{
+  var raw = localStorage.getItem(STORE_KEY);
+  if(raw) doneSet = JSON.parse(raw) || {};
+}catch(e){ doneSet = {}; }
+
+function saveDone(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(doneSet)); }catch(e){}
+}
+function todayIndex(){ return (new Date().getDay() + 6) % 7; }
+
+var currentOwner = "Y";
+var dayRefs = [];
+
+function ownerItems(day, owner){
+  return day.items.filter(function(p){ return p.id.split("-")[1].charAt(0) === owner; });
+}
+function doneCountOwner(owner){
+  var n = 0;
+  PROMPTS.forEach(function(d){ d.items.forEach(function(p){
+    if(p.id.split("-")[1].charAt(0) === owner && doneSet[p.id]) n++;
+  }); });
+  return n;
+}
+
+function renderDays(){
+  var host = $("#days");
+  host.innerHTML = "";
+  dayRefs = [];
+  PROMPTS.forEach(function(day, di){
+    var list = ownerItems(day, currentOwner);
+    var det = document.createElement("details");
+    det.className = "day";
+    if(di === todayIndex()) det.open = true;
+    var dn = doneCountOwnerIn(list);
+    det.innerHTML =
+      '<summary><span class="caret">▶</span><span>' + esc(day.day) + '</span>' +
+      '<span class="theme">' + esc(day.theme) + '</span>' +
+      '<span class="cnt"><b class="dc">' + dn + '</b> / ' + list.length + '</span></summary>' +
+      '<div class="rows"></div>';
+    var rows = $(".rows", det);
+    list.forEach(function(p, i){
+      var row = document.createElement("div");
+      row.className = "prow" + (doneSet[p.id] ? " done" : "");
+      row.dataset.id = p.id;
+      row.innerHTML =
+        '<div class="pnum">' + String(i+1).padStart(2,"0") + '</div>' +
+        '<div class="pmain">' +
+          '<div class="pt">' + esc(p.kr) + '</div>' +
+          '<div class="pu">' + esc(p.use) + '</div>' +
+          '<div class="pe">' + esc(p.en) + '</div>' +
+        '</div>' +
+        '<div class="pacts">' +
+          '<button class="btn" data-copy="' + p.id + '" type="button">📋 프롬프트</button>' +
+          '<button class="btn" data-meta="' + p.id + '" type="button">🏷 제목+키워드</button>' +
+          '<button class="btn okbtn' + (doneSet[p.id] ? " on" : "") + '" data-done="' + p.id + '" type="button">' + (doneSet[p.id] ? "✓ 완료" : "완료 표시") + '</button>' +
+        '</div>';
+      rows.appendChild(row);
+    });
+    host.appendChild(det);
+    dayRefs.push({ el: det, day: day, list: list });
+  });
+  updateProgress();
+}
+
+function onPromptClick(e){
+  var pe = e.target.closest(".pe");
+  if(pe){ pe.classList.toggle("open"); return; }
+  var b = e.target.closest("button");
+  if(!b) return;
+  if(b.dataset.copy){
+    var p = PROMPT_MAP[b.dataset.copy];
+    if(!p) return;
+    copyText(p.en).then(function(ok){
+      if(ok){ b.textContent = "✅ 복사됨"; flash(b, "📋 프롬프트"); }
+      else { b.textContent = "복사 실패 · 길게 눌러 선택"; }
+    });
+  } else if(b.dataset.meta){
+    var q = PROMPT_MAP[b.dataset.meta];
+    if(!q) return;
+    var m = metaFromPrompt(q);
+    var text = m.title + "\n" + m.keywords + "\n카테고리: " + (m.category || "-");
+    copyText(text).then(function(ok){
+      b.textContent = ok ? "✅ 복사됨" : "복사 실패";
+      flash(b, "🏷 제목+키워드");
+    });
+  } else if(b.dataset.done){
+    var id = b.dataset.done;
+    doneSet[id] = !doneSet[id];
+    if(!doneSet[id]) delete doneSet[id];
+    saveDone();
+    var row = b.closest(".prow");
+    row.classList.toggle("done", !!doneSet[id]);
+    b.classList.toggle("on", !!doneSet[id]);
+    b.textContent = doneSet[id] ? "✓ 완료" : "완료 표시";
+    updateDayCount(row.closest(".day"));
+    updateProgress();
+  }
+}
+
+function flash(btn, label){
+  setTimeout(function(){ btn.textContent = label; }, 1400);
+}
+
+function doneCountOwnerIn(list){
+  return list.filter(function(p){ return doneSet[p.id]; }).length;
+}
+function updateDayCount(det){
+  if(!det) return;
+  var id = det.querySelector(".prow").dataset.id;
+  var list = PROMPTS.filter(function(d){ return d.items.some(function(p){ return p.id === id; }); })[0];
+  if(!list) return;
+  var own = ownerItems(list, currentOwner);
+  var c = $(".dc", det);
+  if(c) c.textContent = doneCountOwnerIn(own);
+}
+function updateProgress(){
+  var total = 105, dn = doneCountOwner("Y") + doneCountOwner("S");
+  var own = doneCountOwner(currentOwner);
+  $("#prog").innerHTML = (currentOwner === "Y" ? "👨 남편" : "👩 아내") + " <b>" + own + "</b> / 105 완료 · 부부 합계 <b>" + dn + "</b> / 210";
+}
+
+$("#who").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-owner]");
+  if(!b) return;
+  currentOwner = b.dataset.owner;
+  $$("#who button").forEach(function(x){ x.classList.toggle("on", x === b); });
+  renderDays();
+});
+$("#todayBtn").addEventListener("click", function(){
+  var i = todayIndex();
+  dayRefs.forEach(function(d, k){
+    d.el.open = (k === i);
+    if(k === i) d.el.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  log("오늘은 " + DAY_NAMES[i] + " — " + (PROMPTS[i] ? PROMPTS[i].theme : ""));
+});
+
+/* 복사 (file:// 에서도 되도록 2중) */
+function copyText(text){
+  return new Promise(function(resolve){
+    var done = false;
+    function fin(ok){ if(!done){ done = true; resolve(ok); } }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ fin(true); }, function(){ fin(fallback()); });
+        return;
+      }
+    }catch(e){}
+    fin(fallback());
+    function fallback(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly","");
+        ta.style.cssText = "position:fixed;top:-2000px;left:-2000px;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      }catch(e){ return false; }
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   10. 시작
+   ══════════════════════════════════════════════════════════════ */
+$("#days").addEventListener("click", onPromptClick);
+renderDays();
+updateSummary();
+log("어도비 스톡 올인원 스튜디오 v3.1 준비 완료 — 장수 제한 없음, 사진을 불러오세요.", "ok");
+if(!canPickDir()) log("이 브라우저는 폴더 선택을 지원하지 않아 ZIP 저장으로 동작합니다. (Chrome·Edge 권장)", "warn");
+
+/* 바깥에서 상태를 확인할 수 있게 최소한만 노출 (검증용) */
+window.__AS3__ = {
+  count: function(){ return items.length; },
+  done: function(){ return csvRows().length; },
+  csv: function(){ return buildCsv(); },
+  version: "3.1",
+  stats: function(){
+    var b = 0, nb = 0, saved = 0, err = 0;
+    items.forEach(function(it){
+      if(it.out && it.out.blob){ b += it.out.blob.size; nb++; }
+      if(it.out && it.out.saved) saved++;
+      if(it.status === "error") err++;
+    });
+    var mem = window.performance && performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : -1;
+    return {items: items.length, blobs: nb, blobMB: +(b / 1048576).toFixed(1), saved: saved, errors: err, heapMB: mem};
+  },
+  meta: function(name){ return buildMeta(name); }
+};
+})();
+</script>
+</body>
+</html>

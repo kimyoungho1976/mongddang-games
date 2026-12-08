@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>쿠팡 쇼츠 대시보드 · 유튜브 인기 쇼츠 120 · 파트너스 50</title>
+<style>
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --panel2:#fafbfd;
+  --ink:#18202b; --ink2:#4d5c70; --ink3:#8493a6;
+  --line:#e2e8f0; --line2:#eef2f7;
+  --accent:#e0533c; --accent-d:#bf3e28; --accent-soft:#fdeee9; --accent-line:#f3c3b6;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --shadow-lg:0 14px 34px rgba(16,24,40,.13);
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#10141a; --panel:#171d25; --panel2:#1b222b;
+  --ink:#e7ecf3; --ink2:#aab6c6; --ink3:#77869a;
+  --line:#26303c; --line2:#212932;
+  --accent:#ff7a5e; --accent-d:#ffa189; --accent-soft:#3a211b; --accent-line:#5b3227;
+  --shadow:0 1px 2px rgba(0,0,0,.35); --shadow-lg:0 16px 40px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 10px 0;z-index:99}
+.skip:focus{left:0}
+
+/* 헤더 */
+.app-header{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--line)}
+.app-header::after{content:"";position:absolute;inset:auto 0 -1px 0;height:1px;background:linear-gradient(90deg,var(--accent),transparent 60%);opacity:.55}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);flex:none}
+h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sub{margin:1px 0 0;font-size:12.5px;color:var(--ink3)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer;transition:.15s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+[data-theme="dark"] .ic-moon{display:none}
+[data-theme="light"] .ic-sun{display:none}
+
+/* 요약 카드 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 16px}
+.stat{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);overflow:hidden}
+.stat.hl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.stat .k{font-size:12.5px;font-weight:700;color:var(--ink3);letter-spacing:.01em}
+.stat .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:12px;color:var(--ink3);margin-top:1px}
+.stat .v small{font-size:13px;font-weight:700;color:var(--ink3);margin-left:2px}
+
+/* 탭 */
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);background:var(--panel);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px}
+.tabs button{border:0;background:transparent;color:var(--ink2);padding:9px 16px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+.tabs .cnt{font-size:11.5px;opacity:.7;font-weight:700;margin-left:3px}
+
+/* 툴바 */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink2);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip .n{font-size:11.5px;opacity:.65;margin-left:3px;font-weight:700}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on .n{opacity:.85}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{position:relative;display:flex;align-items:center}
+.search svg{position:absolute;left:10px;width:15px;height:15px;color:var(--ink3);pointer-events:none}
+.search input{width:220px;padding:8px 12px 8px 31px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px;outline:none;transition:.15s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search input::placeholder{color:var(--ink3)}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;outline:none}
+select:focus{border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--accent-soft);color:var(--accent-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;line-height:1.35}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+.btn.ghost{background:transparent}
+.result-line{margin:0 0 10px;font-size:13px;color:var(--ink3)}
+.result-line strong{color:var(--ink)}
+.result-line .sep{margin:0 6px;opacity:.5}
+mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
+[data-theme="dark"] mark{background:#7a5b12;color:#fff}
+
+/* 표 */
+.table-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;box-shadow:var(--shadow)}
+table.table{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+.table thead th{position:sticky;top:0;z-index:1;background:var(--panel2);text-align:left;padding:11px 14px;font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:.02em;border-bottom:1px solid var(--line);white-space:nowrap}
+.table tbody td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.table tbody tr:last-child td{border-bottom:0}
+.table tbody tr:hover{background:var(--panel2)}
+.table .num{width:52px;color:var(--ink3);font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
+.table td:nth-child(2){white-space:nowrap}
+.table .title a{font-weight:700;color:var(--ink)}
+.table .title a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.table .chan{color:var(--ink2);font-size:13px;max-width:190px}
+.table .views{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.table .date{color:var(--ink2);font-size:13px;white-space:nowrap}
+.table .date .dim{color:var(--ink3)}
+.table .act{white-space:nowrap;text-align:right}
+.badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11.5px;font-weight:800;line-height:1.55;white-space:nowrap;vertical-align:1px}
+.badge+.badge{margin-left:4px}
+.badge.life{background:#e8f0fe;color:#1f5bbf}
+.badge.fashion{background:#f1eafe;color:#6d43c0}
+.badge.beauty{background:#fde7f0;color:#b8346c}
+.badge.food{background:#e3f5ea;color:#1e7c4c}
+.badge.cp{background:#fff1dd;color:#9a6100}
+.badge.old{background:var(--line2);color:var(--ink3)}
+.badge.gold{background:#fdf1cf;color:#8a6208}
+.badge.pfashion{background:#f1eafe;color:#6d43c0}
+.badge.fresh{background:#e3f5ea;color:#1e7c4c}
+.badge.form{background:var(--line2);color:var(--ink2)}
+[data-theme="dark"] .badge.life{background:#1a2a45;color:#93b9ff}
+[data-theme="dark"] .badge.fashion{background:#2a2141;color:#c5a8ff}
+[data-theme="dark"] .badge.beauty{background:#3a1c2a;color:#ff9dc2}
+[data-theme="dark"] .badge.food{background:#14301f;color:#7fdcab}
+[data-theme="dark"] .badge.cp{background:#3a2c0d;color:#f5c66a}
+[data-theme="dark"] .badge.old{background:#232b35;color:#8b98a8}
+[data-theme="dark"] .badge.gold{background:#3a2f10;color:#f2cf7a}
+[data-theme="dark"] .badge.pfashion{background:#2a2141;color:#c5a8ff}
+[data-theme="dark"] .badge.fresh{background:#14301f;color:#7fdcab}
+[data-theme="dark"] .badge.form{background:#232b35;color:#a8b5c5}
+.mini{border:1px solid var(--line);background:var(--panel);color:var(--ink2);padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+.mini:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+a.mini{display:inline-block}
+.mini+a.mini,.mini+.mini{margin-left:4px}
+.empty{text-align:center;color:var(--ink3);padding:44px 16px!important;font-size:14px}
+.empty .mini{margin-left:8px}
+
+/* 상품 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);transition:box-shadow .18s,transform .18s}
+.pcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.pcard-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pnum{font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums;margin-right:2px}
+.price{margin-left:auto;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.pname{margin:0;font-size:15.5px;font-weight:700;line-height:1.42;letter-spacing:-.01em}
+.hook{margin:0;padding-left:10px;border-left:3px solid var(--accent-line);color:var(--ink2);font-size:13.5px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.pbtns .btn{font-size:12.5px;padding:8px 8px}
+.pbtns .wide{grid-column:1 / -1}
+details.disclose{border-top:1px solid var(--line2);padding-top:8px}
+details.disclose summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink3);list-style:none;display:flex;align-items:center;gap:5px}
+details.disclose summary::-webkit-details-marker{display:none}
+details.disclose summary::before{content:"▸";font-size:10px;transition:transform .15s}
+details.disclose[open] summary::before{transform:rotate(90deg)}
+details.disclose summary:hover{color:var(--accent)}
+details.disclose pre{margin:8px 0 0;max-height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Consolas,"D2Coding","Nanum Gothic Coding",monospace;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line2);padding-top:9px;font-size:12px;color:var(--ink3)}
+.pcard-foot a{color:var(--accent);font-weight:700}
+.pcard-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.pcard-foot .dim{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+
+/* 안내 */
+.info{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin:22px 0 8px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.note h2{margin:0 0 10px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
+.note h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.note ul{margin:0;padding-left:18px;color:var(--ink2);font-size:13.5px}
+.note li+li{margin-top:6px}
+.note code{font-family:ui-monospace,SFMono-Regular,Consolas,"D2Coding",monospace;font-size:12.5px;background:var(--panel2);border:1px solid var(--line2);border-radius:5px;padding:1px 5px;color:inherit}
+.note strong{color:var(--ink)}
+.foot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.foot-actions label.btn{cursor:pointer}
+.built{margin-left:auto;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0;color:var(--ink2);font-size:13.5px}
+.steps li{position:relative;padding-left:26px;margin-bottom:9px}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--accent-soft);color:var(--accent-d);font-size:11px;font-weight:800;display:grid;place-items:center}
+.pfoot{padding:16px 0 40px;text-align:center;color:var(--ink3);font-size:12px}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);opacity:0;pointer-events:none;background:#161c25;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.28);transition:opacity .2s,transform .2s;z-index:60;max-width:88vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.warn{background:#8a4a00}
+[data-theme="dark"] .toast{background:#2b3542;color:#fff}
+
+/* 모달 */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(10,15,22,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-card{background:var(--panel);border-radius:16px;padding:18px;width:min(680px,100%);box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h2{margin:0;font-size:16px;font-weight:800}
+.modal-help{margin:6px 0 10px;font-size:13px;color:var(--ink2)}
+kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 4px;background:var(--panel2)}
+#modal-text{width:100%;height:210px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Consolas,"D2Coding",monospace;font-size:12.5px;line-height:1.6;outline:none}
+#modal-text:focus{border-color:var(--accent)}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .info{grid-template-columns:1fr}
+  .tools{width:100%}
+  .search{flex:1 1 100%}
+  .search input{width:100%}
+  .grid{grid-template-columns:1fr}
+}
+/* 좁은 화면: 표를 카드 목록으로 */
+@media (max-width:680px){
+  .table-wrap{background:transparent;border:0;box-shadow:none;overflow:visible;border-radius:0}
+  table.table{display:block;min-width:0;width:100%;font-size:14px}
+  .table thead{display:none}
+  .table tbody{display:block}
+  .table tr{display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"rank cat views" "title title title" "chan chan date" "act act act";gap:6px 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .table tr:hover{background:var(--panel)}
+  .table td{display:block;padding:0;border:0}
+  .table td.num{grid-area:rank;width:auto;text-align:left;align-self:center;font-size:12.5px}
+  .table td.num::before{content:"#"}
+  .table td:nth-child(2){grid-area:cat;align-self:center;justify-self:start}
+  .table td.title{grid-area:title;line-height:1.45}
+  .table td.chan{grid-area:chan;max-width:none;font-size:12.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .table td.views{grid-area:views;align-self:center;text-align:right}
+  .table td.date{grid-area:date;text-align:right;font-size:12px}
+  .table td.act{grid-area:act;text-align:left;margin-top:2px}
+  .table tr.emptyrow{display:block;text-align:center}
+  .empty{padding:30px 12px!important}
+}
+@media (max-width:560px){
+  h1{font-size:17px}
+  .sub{font-size:11.5px}
+  .wrap{padding:0 14px}
+  .stat .v{font-size:21px}
+  .pbtns{grid-template-columns:1fr}
+  .pbtns .wide{grid-column:auto}
+}
+@media print{
+  .app-header,.tabs,.toolbar,.pbtns,.act,.modal,.toast{display:none!important}
+  body{background:#fff}
+  .pcard,.table-wrap,.note,.stat{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <rect x="2.2" y="4.2" width="19.6" height="15.6" rx="4.2" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M10.1 9.1v5.8l4.9-2.9z" fill="currentColor"/>
+        </svg>
+      </span>
+      <div>
+        <h1>쿠팡 쇼츠 대시보드</h1>
+        <p class="sub">유튜브 인기 쇼츠 <span id="sub-shorts">120</span>선 · 쿠팡 파트너스 <span id="sub-products">50</span>선 · 기준일 2026-11-30</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="테마 전환" title="라이트/다크 전환">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="stats" id="stats" aria-label="데이터 요약"></section>
+
+  <nav class="tabs" role="tablist" aria-label="보기 선택">
+    <button type="button" role="tab" id="tab-shorts" data-tab="shorts" aria-controls="panel-shorts" aria-selected="true">
+      인기 쇼츠 <span class="cnt" id="cnt-shorts">120</span>
+    </button>
+    <button type="button" role="tab" id="tab-products" data-tab="products" aria-controls="panel-products" aria-selected="false" tabindex="-1">
+      파트너스 상품 <span class="cnt" id="cnt-products">50</span>
+    </button>
+  </nav>
+
+  <!-- 탭 1: 인기 쇼츠 -->
+  <section id="panel-shorts" role="tabpanel" aria-labelledby="tab-shorts">
+    <div class="toolbar">
+      <div class="chips" id="cat-chips" role="group" aria-label="분류 선택"></div>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <input id="q-shorts" type="search" placeholder="제목·채널 검색  (/)" autocomplete="off" aria-label="쇼츠 제목·채널 검색">
+        </label>
+        <div class="seg" id="period-seg" role="group" aria-label="기간">
+          <button type="button" data-period="30" class="on">30일 이내</button>
+          <button type="button" data-period="all">전체</button>
+        </div>
+        <select id="sort-shorts" aria-label="정렬 기준">
+          <option value="views">조회수 순</option>
+          <option value="recent">최신순</option>
+        </select>
+        <button type="button" class="btn" id="export-shorts">CSV 내보내기</button>
+      </div>
+    </div>
+    <p class="result-line"><strong id="shorts-count">0</strong>개 표시 중<span class="sep">·</span><span id="shorts-hint"></span></p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="num" scope="col" title="분류 안에서의 순위">순위</th>
+            <th scope="col">분류</th>
+            <th scope="col">제목</th>
+            <th scope="col">채널</th>
+            <th scope="col" style="text-align:right">조회수</th>
+            <th scope="col">업로드</th>
+            <th scope="col" style="text-align:right">바로가기</th>
+          </tr>
+        </thead>
+        <tbody id="shorts-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 탭 2: 파트너스 상품 -->
+  <section id="panel-products" role="tabpanel" aria-labelledby="tab-products" hidden>
+    <div class="toolbar">
+      <div class="chips" id="form-chips" role="group" aria-label="형태 선택"></div>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <input id="q-products" type="search" placeholder="상품명·후킹 검색  (/)" autocomplete="off" aria-label="상품명·후킹 검색">
+        </label>
+        <button type="button" class="btn" id="export-products">CSV 내보내기</button>
+      </div>
+    </div>
+    <p class="result-line"><strong id="products-count">0</strong>개 상품 표시 중<span class="sep">·</span><span id="products-hint"></span></p>
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <div class="info">
+    <section class="note">
+      <h2><span class="dot"></span>이 파일 사용법 &amp; 한계</h2>
+      <ul>
+        <li>인터넷이 없어도 그대로 열리는 <strong>단일 HTML</strong>입니다. 쇼츠 <strong id="note-shorts">120</strong>건, 상품 <strong id="note-products">50</strong>건과 대본·프롬프트가 모두 파일 안에 들어 있습니다.</li>
+        <li>브라우저 보안 정책상 <strong>실시간 유튜브 재수집과 MP4 다운로드는 이 HTML에서 할 수 없습니다.</strong> (유튜브가 외부 페이지의 무단 수집을 막고 있습니다.)</li>
+        <li>영상 원본이 필요하면 함께 받은 <code>coupang_shorts_finder.py</code>로 내려받으세요.</li>
+        <li>새 데이터로 바꾸려면 <code>coupang_shorts_finder.py</code>를 실행해 새 CSV를 만든 뒤, 아래 <strong>CSV 불러오기</strong>로 그 파일을 고르면 표·카드가 바로 갱신됩니다. (같은 열 이름이면 자동 인식)</li>
+        <li>대본에 붙은 고지는 지우지 말고 그대로 올려 주세요. 쿠팡 파트너스 규정상 <strong>대가성 문구</strong>가 필요합니다.</li>
+      </ul>
+      <div class="foot-actions">
+        <label class="btn primary" for="csv-input">CSV 불러오기</label>
+        <input type="file" id="csv-input" accept=".csv,text/csv" multiple hidden>
+        <button type="button" class="btn ghost" id="reset-data">기본 데이터로 되돌리기</button>
+        <span class="built" id="built">빌드 2026-11-30 07:55 KST</span>
+      </div>
+    </section>
+    <section class="note">
+      <h2><span class="dot"></span>하루 15분 작업 순서</h2>
+      <ol class="steps">
+        <li>인기 쇼츠 탭에서 <strong>조회수 높은 영상</strong>을 골라 제목·URL을 복사합니다.</li>
+        <li>파트너스 탭에서 같은 분위기의 상품을 찾아 <strong>단축링크</strong>를 복사합니다.</li>
+        <li><strong>20초 대본</strong>을 붙여 넣고 상품명·가격만 내 말투로 고칩니다.</li>
+        <li>Flow 프롬프트로 9:16 영상을 만들고, 대본을 읽어 목소리를 입힙니다.</li>
+        <li>설명란 맨 위에 <strong>대가성 문구</strong>를 넣고 업로드합니다.</li>
+      </ol>
+    </section>
+  </div>
+
+  <p class="pfoot">모든 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modal-title">수동 복사</h2>
+      <button type="button" class="icon-btn" id="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-help">브라우저가 자동 복사를 막았습니다. 아래 내용을 선택해 <kbd>Ctrl</kbd>+<kbd>C</kbd>로 복사하세요.</p>
+    <textarea id="modal-text" readonly spellcheck="false"></textarea>
+    <div class="modal-foot">
+      <button type="button" class="btn ghost" id="modal-close2">닫기</button>
+      <button type="button" class="btn primary" id="modal-select">전체 선택</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   쿠팡 쇼츠 대시보드 — 단일 파일 · 외부 의존성 없음
+   데이터: 유튜브 인기 쇼츠 120건 + 쿠팡 파트너스 50건 (2026-11-30)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- 1. 내장 데이터 ---------- */
+  var DATA = {"generated":"2026-11-30","notice":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","shorts":[{"c":"생활·살림","r":1,"t":"진작 살 걸 후회한 맞벌이 주방꿀템 3","ch":"하람키친HaramKitchen","v":1578579,"vs":"157.9만","d":"2026-10-30","days":31,"period":"최근 90일(확장)","cp":"예","id":"wecejmo-UJw","url":"https://www.youtube.com/shorts/wecejmo-UJw"},{"c":"생활·살림","r":2,"t":"요즘 핫한 남대문시장 쇼핑 🛍️ 직접 구매한 살림꿀템 추천｜목욕용품부터 생활용품까지!","ch":"살림온기","v":1186747,"vs":"118.7만","d":"2026-11-06","days":24,"period":"최근 30일","cp":"아니오","id":"14tMVOAU4gY","url":"https://www.youtube.com/shorts/14tMVOAU4gY"},{"c":"생활·살림","r":3,"t":"쿠팡에 환장하는 사람이 추천하는 천재적인 쿠팡템","ch":"따먹세끼","v":794186,"vs":"79.4만","d":"2026-11-12","days":18,"period":"최근 30일","cp":"예","id":"IS_aU_jJswI","url":"https://www.youtube.com/shorts/IS_aU_jJswI"},{"c":"생활·살림","r":4,"t":"99%가 모르는 다이소로 호텔 화장실 만드는 법 #다이소욕실꾸미기 #무타공선반 #욕실수납 #셀프인테리어 #다이소꿀템","ch":"리빙픽템","v":588906,"vs":"58.9만","d":"2026-11-18","days":12,"period":"최근 30일","cp":"아니오","id":"vfMUoOUbprw","url":"https://www.youtube.com/shorts/vfMUoOUbprw"},{"c":"생활·살림","r":5,"t":"쿠팡 꿀템 BEST10","ch":"살림역","v":415529,"vs":"41.6만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"예","id":"QXoij_61VqA","url":"https://www.youtube.com/shorts/QXoij_61VqA"},{"c":"생활·살림","r":6,"t":"쿠팡 곰곰..욕하기 힘든 맛 ㄷㄷ","ch":"냠냠","v":381012,"vs":"38.1만","d":"2026-11-14","days":16,"period":"최근 30일","cp":"예","id":"wzRViqMb6zs","url":"https://www.youtube.com/shorts/wzRViqMb6zs"},{"c":"생활·살림","r":7,"t":"집밥하면 매일쓰는 주방꿀템 Best3","ch":"코코꿀템","v":353715,"vs":"35.4만","d":"2026-11-04","days":26,"period":"최근 30일","cp":"아니오","id":"R7uVVPlWuGw","url":"https://www.youtube.com/shorts/R7uVVPlWuGw"},{"c":"생활·살림","r":8,"t":"이케아 가면 무조건 담아야할 10가지 #이케아추천템","ch":"알뜰한 살림집","v":194327,"vs":"19.4만","d":"2026-11-12","days":18,"period":"최근 30일","cp":"아니오","id":"ZDVMLcwLgCc","url":"https://www.youtube.com/shorts/ZDVMLcwLgCc"},{"c":"생활·살림","r":9,"t":"이걸 왜 이제야 샀지..? 주방 꿀템 3","ch":"하람키친HaramKitchen","v":164271,"vs":"16.4만","d":"2026-11-14","days":16,"period":"최근 30일","cp":"예","id":"LSq01Po1A7g","url":"https://www.youtube.com/shorts/LSq01Po1A7g"},{"c":"생활·살림","r":10,"t":"자취 10년차가 강추하는 겨울 필수템 3가지","ch":"살림토끼","v":162037,"vs":"16.2만","d":"2026-11-23","days":7,"period":"최근 30일","cp":"아니오","id":"9cmAnEW8pbE","url":"https://www.youtube.com/shorts/9cmAnEW8pbE"},{"c":"생활·살림","r":11,"t":"자취 10년차 픽! 삶의 질 올라가는 자취꿀템 BEST3","ch":"살림토끼","v":156289,"vs":"15.6만","d":"2026-11-22","days":8,"period":"최근 30일","cp":"예","id":"KYT6igQ9vOk","url":"https://www.youtube.com/shorts/KYT6igQ9vOk"},{"c":"생활·살림","r":12,"t":"코스트코 18년차 회원이 이번주 구경하고 온 제품들","ch":"살림구조대","v":154099,"vs":"15.4만","d":"2026-11-22","days":8,"period":"최근 30일","cp":"아니오","id":"iBPEG-BLFtU","url":"https://www.youtube.com/shorts/iBPEG-BLFtU"},{"c":"생활·살림","r":13,"t":"쿠팡..먹자마자 재구매각 ㄷㄷㄷ","ch":"냠냠","v":146251,"vs":"14.6만","d":"2026-11-07","days":23,"period":"최근 30일","cp":"예","id":"GLUoFR0sn6U","url":"https://www.youtube.com/shorts/GLUoFR0sn6U"},{"c":"생활·살림","r":14,"t":"한 번 사면 평생쓰는 자취 요리템 3가지","ch":"티벳동생","v":139804,"vs":"14.0만","d":"2026-11-07","days":23,"period":"최근 30일","cp":"아니오","id":"i4QbOzVIBDg","url":"https://www.youtube.com/shorts/i4QbOzVIBDg"},{"c":"생활·살림","r":15,"t":"야무지게 편해지는 주방꿀템 TOP3","ch":"살림메모","v":128280,"vs":"12.8만","d":"2026-11-15","days":15,"period":"최근 30일","cp":"아니오","id":"-_M_OYhxw_g","url":"https://www.youtube.com/shorts/-_M_OYhxw_g"},{"c":"생활·살림","r":16,"t":"코스트코 18년차 회원이 이번주 구경하고 온 제품들","ch":"살림구조대","v":119505,"vs":"12.0만","d":"2026-11-24","days":6,"period":"최근 30일","cp":"아니오","id":"cCS-x5BXY-I","url":"https://www.youtube.com/shorts/cCS-x5BXY-I"},{"c":"생활·살림","r":17,"t":"놀러 온 사람마다 탐내는 우리 집 꿀템 3가지! ❤️ #쿠팡추천템","ch":"리뷰몽키","v":116875,"vs":"11.7만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"예","id":"ry6o6YTVUB4","url":"https://www.youtube.com/shorts/ry6o6YTVUB4"},{"c":"생활·살림","r":18,"t":"발명품급 욕실템 BEST3","ch":"살림메모","v":108391,"vs":"10.8만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"iTUVZv79WCw","url":"https://www.youtube.com/shorts/iTUVZv79WCw"},{"c":"생활·살림","r":19,"t":"비싼 거 다 제친 만원대 주방템 3✨","ch":"헤이두 Hejdoo","v":104152,"vs":"10.4만","d":"2026-11-24","days":6,"period":"최근 30일","cp":"아니오","id":"GoAzKtrJXFg","url":"https://www.youtube.com/shorts/GoAzKtrJXFg"},{"c":"생활·살림","r":20,"t":"쿠팡에서 미친 간식 발견 ㄷㄷ","ch":"냠냠","v":98673,"vs":"9.9만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"예","id":"I99hBZAgVLI","url":"https://www.youtube.com/shorts/I99hBZAgVLI"},{"c":"생활·살림","r":21,"t":"욕실 청소가 확 쉬워지는 꿀템 10가지, 마지막 건 손 안 닿는 틈새가 싹 닦여요","ch":"먼지잼","v":90036,"vs":"9.0만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"아니오","id":"brcaXH0cXO0","url":"https://www.youtube.com/shorts/brcaXH0cXO0"},{"c":"생활·살림","r":22,"t":"진작쓸걸 후회되는 살림꿀템 8가지 몰아보기 #쿠팡추천템 #살림꿀템 #삶의질상승템","ch":"필수 픽!","v":85289,"vs":"8.5만","d":"2026-10-31","days":30,"period":"최근 30일","cp":"예","id":"TXWE7pmwveY","url":"https://www.youtube.com/shorts/TXWE7pmwveY"},{"c":"생활·살림","r":23,"t":"쿠팡 꿀템 BEST6","ch":"살림역","v":76980,"vs":"7.7만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"예","id":"qeIMg7ffq7A","url":"https://www.youtube.com/shorts/qeIMg7ffq7A"},{"c":"생활·살림","r":24,"t":"다이소도 깜짝 놀랄만한 이마트 와우샵 주방꿀템 3가지","ch":"리뷰팁","v":72219,"vs":"7.2만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"아니오","id":"fMd_AfbRfQM","url":"https://www.youtube.com/shorts/fMd_AfbRfQM"},{"c":"생활·살림","r":25,"t":"좁은 주방 200% 활용하는 인생 주방템! #살림 #살림브이로그","ch":"쓸모집_쓸모 있는 살림 모음Zip","v":70852,"vs":"7.1만","d":"2026-11-16","days":14,"period":"최근 30일","cp":"아니오","id":"K86eu1ZBzPw","url":"https://www.youtube.com/shorts/K86eu1ZBzPw"},{"c":"생활·살림","r":26,"t":"쿠팡..이게 7천 원대 ㄷㄷ #가성비 #추천","ch":"냠냠","v":70663,"vs":"7.1만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"예","id":"brlxYr37HNE","url":"https://www.youtube.com/shorts/brlxYr37HNE"},{"c":"생활·살림","r":27,"t":"초특가 주방꿀템 TOP3","ch":"살림메모","v":66691,"vs":"6.7만","d":"2026-11-20","days":10,"period":"최근 30일","cp":"아니오","id":"0nr-gJY8H2M","url":"https://www.youtube.com/shorts/0nr-gJY8H2M"},{"c":"생활·살림","r":28,"t":"삶의 질 올라가는 자취 요리템 3가지","ch":"티벳동생","v":66627,"vs":"6.7만","d":"2026-11-27","days":3,"period":"최근 30일","cp":"아니오","id":"Kbsiq7pIpUs","url":"https://www.youtube.com/shorts/Kbsiq7pIpUs"},{"c":"생활·살림","r":29,"t":"욕실이 확 편해지는 욕실꿀템 8개, 마지막 건 고체 비누가 가루로 갈려 나와요","ch":"먼지잼","v":50362,"vs":"5.0만","d":"2026-11-18","days":12,"period":"최근 30일","cp":"아니오","id":"3a-3DvcbQuE","url":"https://www.youtube.com/shorts/3a-3DvcbQuE"},{"c":"생활·살림","r":30,"t":"품절대란 쿠팡 추천템 4가지!","ch":"꼼수살림","v":47894,"vs":"4.8만","d":"2026-11-05","days":25,"period":"최근 30일","cp":"예","id":"fZRlKAgs10Q","url":"https://www.youtube.com/shorts/fZRlKAgs10Q"},{"c":"패션·잡화","r":1,"t":"딱 이것만 사세요 무조건 돈아낍니다 무신사 블프 추천","ch":" 옷튜브 Ι 쉬운 남자패션","v":1466442,"vs":"146.6만","d":"2026-11-22","days":8,"period":"최근 30일","cp":"아니오","id":"Kco-kb9-kqs","url":"https://www.youtube.com/shorts/Kco-kb9-kqs"},{"c":"패션·잡화","r":2,"t":"겨울 신발 추천 best5 #신발추천 #운동화추천","ch":"유자츄 yujachu 🐣","v":696945,"vs":"69.7만","d":"2026-11-08","days":22,"period":"최근 30일","cp":"아니오","id":"Svk7oZSK-e4","url":"https://www.youtube.com/shorts/Svk7oZSK-e4"},{"c":"패션·잡화","r":3,"t":"패딩 안어울려 인간의 겨울코디 추천 BEST 3❄️  #겨울패션 #쇼츠 #룩북 #겨울출근룩","ch":"소신사장 SoshinTV","v":470505,"vs":"47.1만","d":"2026-11-05","days":25,"period":"최근 30일","cp":"아니오","id":"Od4FF1dttDk","url":"https://www.youtube.com/shorts/Od4FF1dttDk"},{"c":"패션·잡화","r":4,"t":"2026년 겨울 입을까? 말까? 요즘 유행템 vs 유행지난템 패션 트렌드 총정리 #출근룩 #데일리룩 #룩북 #코디꿀팁 #겨울코디","ch":"츄룩","v":436486,"vs":"43.6만","d":"2026-11-13","days":17,"period":"최근 30일","cp":"아니오","id":"hsC66jufdPM","url":"https://www.youtube.com/shorts/hsC66jufdPM"},{"c":"패션·잡화","r":5,"t":"✅️ 겨울 코디에 꼭 필요한 기본템 7가지!","ch":"스타일앤드 Style&","v":356270,"vs":"35.6만","d":"2026-11-15","days":15,"period":"최근 30일","cp":"아니오","id":"eoZiY5wBzaw","url":"https://www.youtube.com/shorts/eoZiY5wBzaw"},{"c":"패션·잡화","r":6,"t":"이현이가 여행 내내 벗지 않은 하루 2만보 거뜬한 마약 쿠션 신발의 정체! #이현이신발 #발편한운동화 #여행신발 #워킹화추천 #족부의학회인증 #쿠션화 #쇼핑쇼츠","ch":"유니크픽","v":338525,"vs":"33.9만","d":"2026-11-11","days":19,"period":"최근 30일","cp":"아니오","id":"dbweb63_Rx8","url":"https://www.youtube.com/shorts/dbweb63_Rx8"},{"c":"패션·잡화","r":7,"t":"11월에 뭐입지? 🍂 갑자기 추워진 날씨, 세련된 겨울 아우터 3가지 코디 추천 #데일리룩 #겨울코디 #아우터추천","ch":"GRAZY (그레이지)","v":272220,"vs":"27.2만","d":"2026-10-29","days":32,"period":"최근 90일(확장)","cp":"아니오","id":"EV8mAfmWrgY","url":"https://www.youtube.com/shorts/EV8mAfmWrgY"},{"c":"패션·잡화","r":8,"t":"11월🤎옷 잘 입는 직장인은 뭐입지? 겨울출근룩 3가지✔️ #겨울출근룩 #겨울패션 #쇼츠 #룩북","ch":"소신사장 SoshinTV","v":249129,"vs":"24.9만","d":"2026-11-03","days":27,"period":"최근 30일","cp":"아니오","id":"hQQifFjZrtQ","url":"https://www.youtube.com/shorts/hQQifFjZrtQ"},{"c":"패션·잡화","r":9,"t":"2026 겨울 새로 뜨고있는! 패션 트렌드 TOP6🖤 #shorts #데일리룩 #출근룩 #겨울옷 #겨울코디","ch":"알로하 aloha","v":244755,"vs":"24.5만","d":"2026-11-05","days":25,"period":"최근 30일","cp":"아니오","id":"vR647np_E0g","url":"https://www.youtube.com/shorts/vR647np_E0g"},{"c":"패션·잡화","r":10,"t":"한겨울용 패딩& 두꺼운 코트🧊#아우터추천 3가지🥶 겨울 코디 , 이구위크","ch":"루피타 Lupita","v":219441,"vs":"21.9만","d":"2026-11-14","days":16,"period":"최근 30일","cp":"아니오","id":"XvKpONVB8rs","url":"https://www.youtube.com/shorts/XvKpONVB8rs"},{"c":"패션·잡화","r":11,"t":"겨울 옷 잘 입는 여자들의 컬러 조합 3가지! 4050 겨울 코디 이렇게 하세요!","ch":"GRAZY (그레이지)","v":195053,"vs":"19.5만","d":"2026-11-12","days":18,"period":"최근 30일","cp":"아니오","id":"6W50nBtXhSs","url":"https://www.youtube.com/shorts/6W50nBtXhSs"},{"c":"패션·잡화","r":12,"t":"겨울여자 추구미❄️ 롱스커트 코디법 4가지✔️ #겨울패션 #겨울옷 #룩북 #쇼츠","ch":"소신사장 SoshinTV","v":194193,"vs":"19.4만","d":"2026-11-08","days":22,"period":"최근 30일","cp":"아니오","id":"1a1s2LGuNPw","url":"https://www.youtube.com/shorts/1a1s2LGuNPw"},{"c":"패션·잡화","r":13,"t":"추워도 출근은 해야지🧊11월부터 한겨울까지 입기 좋은 무스탕, 패딩 아우터 추천🧊 #겨울코디 #아우터추천","ch":"루피타 Lupita","v":175210,"vs":"17.5만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"아니오","id":"cTKLrmT-A_Q","url":"https://www.youtube.com/shorts/cTKLrmT-A_Q"},{"c":"패션·잡화","r":14,"t":"딱 이것만 사세요 무조건 돈아낍니다 무신사 블프 추천","ch":" 옷튜브 Ι 쉬운 남자패션","v":171042,"vs":"17.1만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"YziTIM_La1Y","url":"https://www.youtube.com/shorts/YziTIM_La1Y"},{"c":"패션·잡화","r":15,"t":"패딩도 우아할 수 있다! 40대 여성을 위한 패딩 코디법 🤍 #우아한코디 #겨울패딩 #패션","ch":"GRAZY (그레이지)","v":153606,"vs":"15.4만","d":"2026-11-19","days":11,"period":"최근 30일","cp":"아니오","id":"JsYDuiupDkQ","url":"https://www.youtube.com/shorts/JsYDuiupDkQ"},{"c":"패션·잡화","r":16,"t":"☃️겨울옷 두껍게 입어도 세련되는 3가지 코디법 | 겨울 패션! #중년패션","ch":"티아59 l 10년 젊어지는 패션 안티에이징","v":153042,"vs":"15.3만","d":"2026-11-06","days":24,"period":"최근 30일","cp":"아니오","id":"zeMKXeHG01c","url":"https://www.youtube.com/shorts/zeMKXeHG01c"},{"c":"패션·잡화","r":17,"t":"겨울 바지 이 3개면 끝! 따뜻함·편안함·활동성 다 잡은 바지 추천","ch":"안젤라의푸딩포딩","v":119507,"vs":"12.0만","d":"2026-11-26","days":4,"period":"최근 30일","cp":"아니오","id":"EbRryaC-g-c","url":"https://www.youtube.com/shorts/EbRryaC-g-c"},{"c":"패션·잡화","r":18,"t":"(문의폭주💬) 현실적으로 진짜 자주 입는! 겨울 아우터 BEST4🖤 #광고 #블프 #이구위크 #겨울코디 #데일리룩","ch":"알로하 aloha","v":117751,"vs":"11.8만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"아니오","id":"qygnGRXiVl0","url":"https://www.youtube.com/shorts/qygnGRXiVl0"},{"c":"패션·잡화","r":19,"t":"유니클로 겨울 아우터 추천 5가지 #데일리룩코디 #겨울코디 #패딩추천 #유니클로 #유니클로코트 #유니클로패딩 #데일리룩추천","ch":"히뽀","v":115988,"vs":"11.6만","d":"2026-11-12","days":18,"period":"최근 30일","cp":"아니오","id":"0cMCHPD1248","url":"https://www.youtube.com/shorts/0cMCHPD1248"},{"c":"패션·잡화","r":20,"t":"무진장 블프!🔥 미리 담아 둘 겨울 아우터 꿀템 15가지 추천!","ch":"해피가이정호","v":113589,"vs":"11.4만","d":"2026-11-21","days":9,"period":"최근 30일","cp":"아니오","id":"JkgDMDd5BpY","url":"https://www.youtube.com/shorts/JkgDMDd5BpY"},{"c":"패션·잡화","r":21,"t":"✅️ 겨울 신발 딱 4가지만 갖추세요!","ch":"스타일앤드 Style&","v":108757,"vs":"10.9만","d":"2026-11-19","days":11,"period":"최근 30일","cp":"아니오","id":"IWdDcxV8rhE","url":"https://www.youtube.com/shorts/IWdDcxV8rhE"},{"c":"패션·잡화","r":22,"t":"진짜 이쁜 겨울 아우터 BEST 9 !","ch":"옷입는바보","v":107093,"vs":"10.7만","d":"2026-11-14","days":16,"period":"최근 30일","cp":"아니오","id":"Fire_CiWHio","url":"https://www.youtube.com/shorts/Fire_CiWHio"},{"c":"패션·잡화","r":23,"t":"겨울 상황별!❄️ 실패 없는 남자 아우터 코디 5가지!","ch":"해피가이정호","v":105709,"vs":"10.6만","d":"2026-11-08","days":22,"period":"최근 30일","cp":"아니오","id":"Swd_El9Tjr8","url":"https://www.youtube.com/shorts/Swd_El9Tjr8"},{"c":"패션·잡화","r":24,"t":"겨울 아우터 딱 4개만 남긴다면?🧥종류별로 이렇게만 있으면 돼요✔️ #겨울아우터  #퍼자켓 #롱코트 #키작녀코디 #겨울코디","ch":"주미니 jumini","v":103381,"vs":"10.3만","d":"2026-10-31","days":30,"period":"최근 30일","cp":"아니오","id":"8vBta8IE8tE","url":"https://www.youtube.com/shorts/8vBta8IE8tE"},{"c":"패션·잡화","r":25,"t":"[ 479 ] 남친이 반하는 겨울 여친 코디 추천! 💕 #룩북 #스타일 #패션","ch":"예린짱","v":101969,"vs":"10.2만","d":"2026-11-03","days":27,"period":"최근 30일","cp":"아니오","id":"T-n5RDMcC7Y","url":"https://www.youtube.com/shorts/T-n5RDMcC7Y"},{"c":"패션·잡화","r":26,"t":"쿠팡 미니백 5가지🤍 겨울에 가볍게 들기 좋은 쿠팡 가방","ch":"1분뷰티","v":92877,"vs":"9.3만","d":"2026-11-07","days":23,"period":"최근 30일","cp":"예","id":"zvagcFfZYA4","url":"https://www.youtube.com/shorts/zvagcFfZYA4"},{"c":"패션·잡화","r":27,"t":"광고❌10년차 피팅모델의 내돈내산 겨울 아우터 잘산템6🛍️","ch":"하이영Hi, Young","v":87094,"vs":"8.7만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"아니오","id":"0tfDpjdMnOs","url":"https://www.youtube.com/shorts/0tfDpjdMnOs"},{"c":"패션·잡화","r":28,"t":"이구위크 필수 겨울아우터 5개❄️가볍고 털빠짐 없는 한겨울까지 뽕뽑는 잘산템만 ! 패딩보다 따뜻하면 말 다했지.. #겨울아우터 #29cm #패딩 #무스탕 #아우터추천","ch":"노유진 159.999cm","v":80770,"vs":"8.1만","d":"2026-11-09","days":21,"period":"최근 30일","cp":"아니오","id":"KfBZbDKVThM","url":"https://www.youtube.com/shorts/KfBZbDKVThM"},{"c":"패션·잡화","r":29,"t":"156cm가 입어보고 진짜 만족한 아우터 top 10 #겨울아우터 #아우터추천","ch":"오늘도 희다 Heeda","v":76794,"vs":"7.7만","d":"2026-11-13","days":17,"period":"최근 30일","cp":"아니오","id":"v9csTgyhYWY","url":"https://www.youtube.com/shorts/v9csTgyhYWY"},{"c":"패션·잡화","r":30,"t":"[ 478 ] 부해보임 1도 없는 겨울 아우터 코디 4가지 추천! 💕 #룩북 #스타일 #패션","ch":"예린짱","v":75925,"vs":"7.6만","d":"2026-11-01","days":29,"period":"최근 30일","cp":"아니오","id":"ii8Os36sUTM","url":"https://www.youtube.com/shorts/ii8Os36sUTM"},{"c":"뷰티·관리","r":1,"t":"청담샵 올영 블프 추천템 신박하다.....🔥","ch":"플리즈","v":594177,"vs":"59.4만","d":"2026-11-06","days":24,"period":"최근 30일","cp":"아니오","id":"QpzgzaNgeRY","url":"https://www.youtube.com/shorts/QpzgzaNgeRY"},{"c":"뷰티·관리","r":2,"t":"인스타 광고템 내돈내산 솔직후기‼️ 추천템 vs 후회템 3탄 #메이크업","ch":"겸다미","v":534915,"vs":"53.5만","d":"2026-11-05","days":25,"period":"최근 30일","cp":"아니오","id":"9_Yo8bP__TQ","url":"https://www.youtube.com/shorts/9_Yo8bP__TQ"},{"c":"뷰티·관리","r":3,"t":"죽은 수납공간 7천원으로 살리는 법 #화장대정리 #내돈내산 #쿠팡꿀템 #수납꿀템","ch":"스칼렛 언니","v":194827,"vs":"19.5만","d":"2026-11-14","days":16,"period":"최근 30일","cp":"예","id":"8Zo5LAJ6BeA","url":"https://www.youtube.com/shorts/8Zo5LAJ6BeA"},{"c":"뷰티·관리","r":4,"t":"광고❌ 올영 블프 때 꼭 쟁여야하는 색조 추천템 5개!! #올영블프 #올영블프추천템","ch":"진뉴 JINNEW","v":187503,"vs":"18.8만","d":"2026-10-30","days":31,"period":"최근 90일(확장)","cp":"아니오","id":"LA6cdqOyXE0","url":"https://www.youtube.com/shorts/LA6cdqOyXE0"},{"c":"뷰티·관리","r":5,"t":"#내돈내산 아이허브 추천템 💚 #아이허브 #피부관리 #아이허브추천 #목욕템","ch":"연수스","v":181600,"vs":"18.2만","d":"2026-11-12","days":18,"period":"최근 30일","cp":"아니오","id":"-xsDYpiOrJE","url":"https://www.youtube.com/shorts/-xsDYpiOrJE"},{"c":"뷰티·관리","r":6,"t":"다이소 직원들이 싫어하는 화장품 3가지!!","ch":"왕실 연구소","v":179112,"vs":"17.9만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"아니오","id":"ILBxMTBS-z4","url":"https://www.youtube.com/shorts/ILBxMTBS-z4"},{"c":"뷰티·관리","r":7,"t":"40대 소이현이 아침 저녁으로매일 쓰는 속광 아이템?","ch":"동안의정석","v":177673,"vs":"17.8만","d":"2026-11-04","days":26,"period":"최근 30일","cp":"아니오","id":"gOWWbUG3Jcw","url":"https://www.youtube.com/shorts/gOWWbUG3Jcw"},{"c":"뷰티·관리","r":8,"t":"여드름 크림/로션 추천 #올리브영","ch":"김피부","v":158743,"vs":"15.9만","d":"2026-11-09","days":21,"period":"최근 30일","cp":"예","id":"exDc15ny_fg","url":"https://www.youtube.com/shorts/exDc15ny_fg"},{"c":"뷰티·관리","r":9,"t":"연예인들 사이에서 소문난 피부 관리템 #백지영 #선우용여 #정석원 #세럼추천","ch":"만템","v":133715,"vs":"13.4만","d":"2026-11-09","days":21,"period":"최근 30일","cp":"아니오","id":"8W6BU8OCWdY","url":"https://www.youtube.com/shorts/8W6BU8OCWdY"},{"c":"뷰티·관리","r":10,"t":"광고❌올영 블프 지성/여드름 피부 추천템🫒","ch":"조말랭Jomalraeng","v":114002,"vs":"11.4만","d":"2026-11-02","days":28,"period":"최근 30일","cp":"아니오","id":"d9Uosfr9Jos","url":"https://www.youtube.com/shorts/d9Uosfr9Jos"},{"c":"뷰티·관리","r":11,"t":"12월 올영 개레전드 색조기획 TOP3;;;","ch":"이프 if","v":113797,"vs":"11.4만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"아니오","id":"IK-hlnPpt68","url":"https://www.youtube.com/shorts/IK-hlnPpt68"},{"c":"뷰티·관리","r":12,"t":"샤워에 진심인 언니들의 필수템","ch":"건강행복지킴이","v":111494,"vs":"11.1만","d":"2026-11-20","days":10,"period":"최근 30일","cp":"아니오","id":"YqD7kZLfcnY","url":"https://www.youtube.com/shorts/YqD7kZLfcnY"},{"c":"뷰티·관리","r":13,"t":"직접 다써봤다! 다이소 뷰티템 리뷰 4가지","ch":"은하루","v":102872,"vs":"10.3만","d":"2026-11-26","days":4,"period":"최근 30일","cp":"아니오","id":"pk-nIYtesVw","url":"https://www.youtube.com/shorts/pk-nIYtesVw"},{"c":"뷰티·관리","r":14,"t":"광고❌ 12월 올영세일 찐템만 모았다! 추천템 8가지","ch":"은하루","v":100974,"vs":"10.1만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"9OnRouiGiD4","url":"https://www.youtube.com/shorts/9OnRouiGiD4"},{"c":"뷰티·관리","r":15,"t":"25호 쿨톤이 교포 메이크업을 한다면⁉️🤎 올리브영 추천템으로 태닝 메이크업","ch":"서로디 lody","v":96940,"vs":"9.7만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"아니오","id":"svV7tsgOdj8","url":"https://www.youtube.com/shorts/svV7tsgOdj8"},{"c":"뷰티·관리","r":16,"t":"올영 블랙프라이데이 내돈내산 추천템","ch":"하옌","v":94690,"vs":"9.5만","d":"2026-11-01","days":29,"period":"최근 30일","cp":"아니오","id":"KTb6LIWi_9w","url":"https://www.youtube.com/shorts/KTb6LIWi_9w"},{"c":"뷰티·관리","r":17,"t":"3040사이 떡상중인 미친 아이템  #피부꿀템 #목주름관리 #목패치 #피부관리 #뷰티꿀템","ch":"땡스템","v":88296,"vs":"8.8만","d":"2026-11-18","days":12,"period":"최근 30일","cp":"아니오","id":"e_RnD818Rnc","url":"https://www.youtube.com/shorts/e_RnD818Rnc"},{"c":"뷰티·관리","r":18,"t":"광고없는❌❌ 돈없을 때.. 올영 추천템💸","ch":"Jiwon 지원","v":84297,"vs":"8.4만","d":"2026-11-27","days":3,"period":"최근 30일","cp":"아니오","id":"rk6-KI1ptZc","url":"https://www.youtube.com/shorts/rk6-KI1ptZc"},{"c":"뷰티·관리","r":19,"t":"올영세일 유명템 좋은거 맞아요..?","ch":"예리부 YERIBU","v":80113,"vs":"8.0만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"pU028tfv43A","url":"https://www.youtube.com/shorts/pU028tfv43A"},{"c":"뷰티·관리","r":20,"t":"올영 알바 추천‼️올리브영 쿠션 리스트 TOP4✨ #올영추천템 #올리브영세일","ch":"탱구리뷰티","v":65467,"vs":"6.5만","d":"2026-11-27","days":3,"period":"최근 30일","cp":"아니오","id":"qloEtwMiMtA","url":"https://www.youtube.com/shorts/qloEtwMiMtA"},{"c":"뷰티·관리","r":21,"t":"피부과 의사가 알려주는 올바른 레티놀 사용법과 제품 추천까지!","ch":"핫한걸","v":57620,"vs":"5.8만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"예","id":"2N9oq1TIOLI","url":"https://www.youtube.com/shorts/2N9oq1TIOLI"},{"c":"뷰티·관리","r":22,"t":"단종 절대 안돼‼️ 공익을 위한 ㄹㅇ찐템 추천🔥 #스킨케어 #화장품 #쿠션 #트리트먼트","ch":"단이 DANI","v":55607,"vs":"5.6만","d":"2026-11-24","days":6,"period":"최근 30일","cp":"아니오","id":"eBH0aYOmZMU","url":"https://www.youtube.com/shorts/eBH0aYOmZMU"},{"c":"뷰티·관리","r":23,"t":"ㄹㅇ 미쳤는데? 꼭 사야하는 12월 올영신상 3가지","ch":"은하루","v":47845,"vs":"4.8만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"아니오","id":"domWu_-_fgc","url":"https://www.youtube.com/shorts/domWu_-_fgc"},{"c":"뷰티·관리","r":24,"t":"광고❌#올영세일 꼭 사야될 존예 신상 색조템3🛍️","ch":"하이영Hi, Young","v":47744,"vs":"4.8만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"cCubwRAj1gI","url":"https://www.youtube.com/shorts/cCubwRAj1gI"},{"c":"뷰티·관리","r":25,"t":"올리브영 직원 추천 1등 블러셔!","ch":"꿀템클릭","v":47364,"vs":"4.7만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"deiiHEdo6eM","url":"https://www.youtube.com/shorts/deiiHEdo6eM"},{"c":"뷰티·관리","r":26,"t":"다이소에서 요즘 불티나게 팔리는 화장품 3가지!","ch":"왕실 연구소","v":41734,"vs":"4.2만","d":"2026-11-24","days":6,"period":"최근 30일","cp":"아니오","id":"DI03T8CXAlY","url":"https://www.youtube.com/shorts/DI03T8CXAlY"},{"c":"뷰티·관리","r":27,"t":"📌6년째 속건조와 이별한 12년차 피부관리사의 데일리루틴 #속건조 #앰플추천 #홈케어루틴 #미더베스트","ch":"지려밍","v":41592,"vs":"4.2만","d":"2026-11-18","days":12,"period":"최근 30일","cp":"아니오","id":"jVC60q4wLvI","url":"https://www.youtube.com/shorts/jVC60q4wLvI"},{"c":"뷰티·관리","r":28,"t":"다이소 화장품🔥이 영상으로 종결‼️ #다이소추천템 #다이소깡 #다이소하울","ch":"송타민 songtamin","v":38720,"vs":"3.9만","d":"2026-11-22","days":8,"period":"최근 30일","cp":"아니오","id":"xeuv2miRZxY","url":"https://www.youtube.com/shorts/xeuv2miRZxY"},{"c":"뷰티·관리","r":29,"t":"올영세일 1일차! 많~은 오특템 중에 이건 꼭 사세요‼️ 11/29 오특 추천템","ch":"미닝 Minning","v":38341,"vs":"3.8만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"q78Cm0mvuBQ","url":"https://www.youtube.com/shorts/q78Cm0mvuBQ"},{"c":"뷰티·관리","r":30,"t":"다이소 스킨케어 추천템?..🥬🙄","ch":"서채아","v":38045,"vs":"3.8만","d":"2026-11-15","days":15,"period":"최근 30일","cp":"아니오","id":"qZUNszAiI6Q","url":"https://www.youtube.com/shorts/qZUNszAiI6Q"},{"c":"식품·가전","r":1,"t":"99%는 모르는 야름다운 쿠팡식재료","ch":"림쿡","v":706451,"vs":"70.6만","d":"2026-11-10","days":20,"period":"최근 30일","cp":"예","id":"gEpM3N_iZRA","url":"https://www.youtube.com/shorts/gEpM3N_iZRA"},{"c":"식품·가전","r":2,"t":"쿠팡에서 이건 꼭 먹어보세요! 맛도리 제품 TOP 3","ch":"이튼 (eaten) - 음식리뷰","v":217395,"vs":"21.7만","d":"2026-11-16","days":14,"period":"최근 30일","cp":"예","id":"7Z4dcU3bvB0","url":"https://www.youtube.com/shorts/7Z4dcU3bvB0"},{"c":"식품·가전","r":3,"t":"쿠팡 간식...가성비 찢었다 ㄷㄷ","ch":"냠냠","v":193162,"vs":"19.3만","d":"2026-11-01","days":29,"period":"최근 30일","cp":"예","id":"lMzEFXwUAWY","url":"https://www.youtube.com/shorts/lMzEFXwUAWY"},{"c":"식품·가전","r":4,"t":"쿠팡 겨울 꿀템 BEST6","ch":"살림역","v":156059,"vs":"15.6만","d":"2026-11-02","days":28,"period":"최근 30일","cp":"예","id":"wsfi7x_RXB4","url":"https://www.youtube.com/shorts/wsfi7x_RXB4"},{"c":"식품·가전","r":5,"t":"다이어트 간식에만 수백만 원 써본 유지어터 찐추천 간식 BEST 3","ch":"유찌 uzzi","v":128570,"vs":"12.9만","d":"2026-11-12","days":18,"period":"최근 30일","cp":"아니오","id":"5a2DFq_3_ik","url":"https://www.youtube.com/shorts/5a2DFq_3_ik"},{"c":"식품·가전","r":6,"t":"과자를 좋아한다고 다이어트할 때 무조건 끊을 필요는 없어요.#다이어트과자 #다이어트간식 #편의점간식 #과자추천 #다이어트식단","ch":"닥터블루워터","v":103566,"vs":"10.4만","d":"2026-11-08","days":22,"period":"최근 30일","cp":"아니오","id":"aann6xQ-qCI","url":"https://www.youtube.com/shorts/aann6xQ-qCI"},{"c":"식품·가전","r":7,"t":"쿠팡 랭킹 의미가 있을까? 1등 vs 2등 비교해봤습니다 - 소불고기-","ch":"잇츠오니 ! (Eat's Oni )","v":95592,"vs":"9.6만","d":"2026-11-23","days":7,"period":"최근 30일","cp":"예","id":"DkDB1G0ptWU","url":"https://www.youtube.com/shorts/DkDB1G0ptWU"},{"c":"식품·가전","r":8,"t":"자취생들에게 매우 추천하는 덮밥","ch":"지멋","v":87199,"vs":"8.7만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"8p9P28g-M2o","url":"https://www.youtube.com/shorts/8p9P28g-M2o"},{"c":"식품·가전","r":9,"t":"쿠팡..혼술 안주 1티어 ㄷㄷ","ch":"냠냠","v":69905,"vs":"7.0만","d":"2026-11-19","days":11,"period":"최근 30일","cp":"예","id":"D0tRZhAPatc","url":"https://www.youtube.com/shorts/D0tRZhAPatc"},{"c":"식품·가전","r":10,"t":"💸 만원의 행복 ! 가성비 쿠팡 추천템 3가지💸","ch":"뛰뛰빵빵 김옥순","v":51466,"vs":"5.1만","d":"2026-11-08","days":22,"period":"최근 30일","cp":"예","id":"GtF2ciNMurE","url":"https://www.youtube.com/shorts/GtF2ciNMurE"},{"c":"식품·가전","r":11,"t":"자주 품절되는 쿠팡 다이어트 고기꿀템","ch":"장수집밥","v":47979,"vs":"4.8만","d":"2026-11-13","days":17,"period":"최근 30일","cp":"예","id":"uHY40KCs3Dw","url":"https://www.youtube.com/shorts/uHY40KCs3Dw"},{"c":"식품·가전","r":12,"t":"다이어트 중 단백질 추천","ch":"헬씨약사","v":43332,"vs":"4.3만","d":"2026-11-05","days":25,"period":"최근 30일","cp":"아니오","id":"7eBe1dgJaQw","url":"https://www.youtube.com/shorts/7eBe1dgJaQw"},{"c":"식품·가전","r":13,"t":"나만 몰랐던 쿠팡 먹거리 3가지","ch":"살림판다","v":41127,"vs":"4.1만","d":"2026-11-19","days":11,"period":"최근 30일","cp":"예","id":"rlhRMR7GOP0","url":"https://www.youtube.com/shorts/rlhRMR7GOP0"},{"c":"식품·가전","r":14,"t":"돈낭비 방지! 100% 맛보장 쿠팡간식 BEST3","ch":"픽하이","v":38617,"vs":"3.9만","d":"2026-11-20","days":10,"period":"최근 30일","cp":"예","id":"TOdmkhZz4Qw","url":"https://www.youtube.com/shorts/TOdmkhZz4Qw"},{"c":"식품·가전","r":15,"t":"왜 맨날 품절..?🔔재입고 알림 필수🔔 PT쌤도 허락한 다이어트템","ch":"유찌 uzzi","v":37742,"vs":"3.8만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"아니오","id":"VdW4g69r9Ik","url":"https://www.youtube.com/shorts/VdW4g69r9Ik"},{"c":"식품·가전","r":16,"t":"10번 이상 고민한 쿠팡 맛도리 TOP3","ch":"맛토리","v":35488,"vs":"3.5만","d":"2026-11-19","days":11,"period":"최근 30일","cp":"예","id":"kbTF1ItbJnU","url":"https://www.youtube.com/shorts/kbTF1ItbJnU"},{"c":"식품·가전","r":17,"t":"홈카페 라떼가 맛없는 진짜 이유  #홈카페 #shorts","ch":"살림모아르","v":34486,"vs":"3.4만","d":"2026-11-03","days":27,"period":"최근 30일","cp":"아니오","id":"UXEDkxl0C3Q","url":"https://www.youtube.com/shorts/UXEDkxl0C3Q"},{"c":"식품·가전","r":18,"t":"10번 이상 구매한 첨가물 없는 쿠팡먹거리 3가지","ch":"까리레시피","v":34473,"vs":"3.4만","d":"2026-11-09","days":21,"period":"최근 30일","cp":"예","id":"awUOFvcrEQE","url":"https://www.youtube.com/shorts/awUOFvcrEQE"},{"c":"식품·가전","r":19,"t":"다이어트할때 먹기 좋은 간식","ch":"박병진용사","v":27857,"vs":"2.8만","d":"2026-11-27","days":3,"period":"최근 30일","cp":"아니오","id":"EFiIub-ivwY","url":"https://www.youtube.com/shorts/EFiIub-ivwY"},{"c":"식품·가전","r":20,"t":"근육이 빠지면 노후가 무너집니다! 의사들이 추천하는 단백질 식품 10가지","ch":"땡큐손머치 스튜디오","v":25383,"vs":"2.5만","d":"2026-11-21","days":9,"period":"최근 30일","cp":"아니오","id":"W-t9O7RRf0k","url":"https://www.youtube.com/shorts/W-t9O7RRf0k"},{"c":"식품·가전","r":21,"t":"재난 나면 꼭 쟁여둘 비상식량 BEST","ch":"살림강주부","v":24948,"vs":"2.5만","d":"2026-11-27","days":3,"period":"최근 30일","cp":"예","id":"rC5qs9IyOTY","url":"https://www.youtube.com/shorts/rC5qs9IyOTY"},{"c":"식품·가전","r":22,"t":"속세맛인데 성분까지 좋아 안심인 쿠팡과자 3가지!","ch":"까리레시피","v":22040,"vs":"2.2만","d":"2026-11-25","days":5,"period":"최근 30일","cp":"예","id":"CrdUQUFj6eQ","url":"https://www.youtube.com/shorts/CrdUQUFj6eQ"},{"c":"식품·가전","r":23,"t":"계란보다 단백질 5배 많은 마트 음식 TOP 10 #단백질음식 #건강식단","ch":"시니어뉴스","v":18335,"vs":"1.8만","d":"2026-11-21","days":9,"period":"최근 30일","cp":"아니오","id":"OqId5orr7lE","url":"https://www.youtube.com/shorts/OqId5orr7lE"},{"c":"식품·가전","r":24,"t":"10번 이상 구매한 쿠팡 맛도리 TOP3","ch":"맛토리","v":16833,"vs":"1.7만","d":"2026-11-28","days":2,"period":"최근 30일","cp":"예","id":"iZjZxEgbOGo","url":"https://www.youtube.com/shorts/iZjZxEgbOGo"},{"c":"식품·가전","r":25,"t":"살이 너무 빠져서 그만뒀다는 임지연의 다이어트 꿀팁!","ch":"_맛템","v":15777,"vs":"1.6만","d":"2026-11-03","days":27,"period":"최근 30일","cp":"아니오","id":"aYDS4lKQPZQ","url":"https://www.youtube.com/shorts/aYDS4lKQPZQ"},{"c":"식품·가전","r":26,"t":"광고❌-10kg 현직 모델이 재구매하는 쿠팡 다이어트템🐷","ch":"하이영Hi, Young","v":14876,"vs":"1.5만","d":"2026-11-26","days":4,"period":"최근 30일","cp":"예","id":"UdIL2TgeYFI","url":"https://www.youtube.com/shorts/UdIL2TgeYFI"},{"c":"식품·가전","r":27,"t":"이민정이 눈돌아서 한 통을 다 비웠다는 쿠팡 간식! 또 샀다고?","ch":"셀픽룸","v":13883,"vs":"1.4만","d":"2026-11-03","days":27,"period":"최근 30일","cp":"예","id":"_30HqaAjjD8","url":"https://www.youtube.com/shorts/_30HqaAjjD8"},{"c":"식품·가전","r":28,"t":"요리가 확 쉬워지는 주방꿀템 6개, 마지막 팬은 반찬 4개가 동시에 끝나요","ch":"먼지잼","v":13657,"vs":"1.4만","d":"2026-11-17","days":13,"period":"최근 30일","cp":"아니오","id":"8Wj12xXJjGw","url":"https://www.youtube.com/shorts/8Wj12xXJjGw"},{"c":"식품·가전","r":29,"t":"입터짐 방지 다이어트 간식 #올영추천템","ch":"주부리","v":12605,"vs":"1.3만","d":"2026-11-19","days":11,"period":"최근 30일","cp":"아니오","id":"_hjPJBjJMco","url":"https://www.youtube.com/shorts/_hjPJBjJMco"},{"c":"식품·가전","r":30,"t":"자취생 냉동실에 쟁여두면 좋은 식재료 2가지","ch":"자취남","v":11729,"vs":"1.2만","d":"2026-11-27","days":3,"period":"최근 30일","cp":"아니오","id":"F9vOVjekeFU","url":"https://www.youtube.com/shorts/F9vOVjekeFU"}],"products":[{"n":1,"cat":"골드박스","name":"르무통 메이트 발 편한 메리노울 운동화","price":"104,900원","form":"불편해결형","hook":"신발장에 손이 안 가는 신발 있으시죠? 신으면 발이 아파서.","script":"[0~3초 후킹] 신발장에 손이 안 가는 신발 있으시죠? 신으면 발이 아파서.\n[3~15초 핵심] 르무통 메이트는 메리노울 소재라 맨발에 닿는 감촉이 부드럽고, 발볼 넓은 사람도 눌리지 않게 나왔어요. 지금 104,900원, 정가 149,000원에서 29% 내렸고 상품 페이지 리뷰가 2만 5천 개 넘게 쌓인 스테디셀러입니다.\n[15~20초 CTA] 겨울 신발 바꿀 때 됐다면 아래 링크 확인해 보세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Close-up of a pair of soft charcoal-grey merino wool slip-on sneakers on a warm oak floor beside a sunlit window; a hand slides into one shoe, presses the flexible heel, then the wearer takes two relaxed steps across the room. Camera starts low at floor level and slowly rises to ankle height. Soft morning light, shallow depth of field, cozy home interior, muted autumn palette. Photorealistic, natural motion. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SplsySkK"},{"n":2,"cat":"골드박스","name":"다우니 초고농축 호텔 컬렉션 섬유유연제 미스티크 리필, 4.1L, 1개","price":"17,900원","form":"가성비형","hook":"섬유유연제, 한 달에 한 번만 사고 싶지 않으세요?","script":"[0~3초 후킹] 섬유유연제, 한 달에 한 번만 사고 싶지 않으세요?\n[3~15초 핵심] 다우니 초고농축 호텔 컬렉션 4.1리터가 17,900원이에요. 미스티크 향이라 빨래만 돌려도 방 안이 호텔 냄새가 나고, 한 통이면 꽤 오래 갑니다. 정가 22,860원에서 21% 내린 가격이에요.\n[15~20초 CTA] 대용량으로 한 번 바꿔 두면 빨래 끝난 뒤가 달라져요. 링크 걸어둘게요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A large 4.1-liter refill pouch of fabric softener stands on a laundry room shelf; a hand pours pale lavender liquid into the measuring cap, then tips it into the washing machine drawer. Steam rises from the washer, folded white towels in the background. Camera slow push-in from the cap to the shelf, then a gentle tilt up. Bright airy laundry room, clean hotel-like mood. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4StumZFiS"},{"n":3,"cat":"골드박스","name":"한끼통살 통살 소스 닭가슴살 14종 세트 (냉동), 100g, 1개입, 14개","price":"26,620원","form":"자기관리형","hook":"닭가슴살, 매일 같은 맛이라 며칠 못 가시죠?","script":"[0~3초 후킹] 닭가슴살, 매일 같은 맛이라 며칠 못 가시죠?\n[3~15초 핵심] 한끼통살 14종 세트는 소스가 14가지라 하루에 하나씩, 2주 동안 다른 맛으로 먹을 수 있어요. 100g씩 개별 포장이라 냉동실에서 한 봉만 꺼내 전자레인지에 돌리면 한 끼 끝. 26,620원이면 한 개 1,900원꼴입니다.\n[15~20초 CTA] 다이어트 시작하는 날, 이 세트로 2주만 버텨 보세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A row of small vacuum-sealed frozen chicken breast pouches in different sauce colors - tomato red, cream white, dark brown - laid out on a dark countertop; a hand picks one, drops it into a bowl and closes the microwave; steam escapes when the lid lifts. Overhead shot that slowly rotates and pushes in. Cold freezer light blending into warm kitchen light. Photorealistic food styling. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SuDT1xDw"},{"n":4,"cat":"골드박스","name":"글라스락 퍼플에디션 정사각 도어포켓 밀폐용기, 12개, 920ml","price":"99,890원","form":"불편해결형","hook":"냉장고 문 열 때마다 반찬통 쏟아지시죠?","script":"[0~3초 후킹] 냉장고 문 열 때마다 반찬통 쏟아지시죠?\n[3~15초 핵심] 글라스락 퍼플에디션 정사각 920ml 12개예요. 뚜껑에 문포켓이 있어서 세로로 세워 보관되고, 유리라 냄새가 배지 않아요. 99,890원, 정가 143,250원에서 30% 할인입니다.\n[15~20초 CTA] 냉장고 정리 한 번에 끝내고 싶으면 링크 보세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Twelve square glass food containers with a faint purple tint and lids that have a vertical pocket handle, stacked neatly and stood upright in a fridge door shelf; camera glides along the shelf, then a hand slides one container out and back in. Glossy glass reflections, cool fridge light with warm kitchen bokeh behind. Slow smooth dolly, shallow depth of field. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SwsAemey"},{"n":5,"cat":"골드박스","name":"서건푸드 실속 진미채 대용량, 1개, 400g","price":"11,060원","form":"가성비형","hook":"반찬 만들기 귀찮은 날, 냉장고에 이것만 있으면 됩니다.","script":"[0~3초 후킹] 반찬 만들기 귀찮은 날, 냉장고에 이것만 있으면 됩니다.\n[3~15초 핵심] 서건푸드 실속 진미채 400g, 11,060원이에요. 정가 21,800원에서 49% 내렸습니다. 마요네즈와 고추장에 버무리면 5분 만에 밥도둑 완성이고, 400g이면 한참 씁니다.\n[15~20초 CTA] 가격 보고 놀라실 겁니다. 링크 확인하세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A generous pile of glossy shredded dried squid in a white ceramic bowl on a dark wooden table; a hand squeezes mayonnaise and chili paste over it and tosses it with chopsticks until every strand is coated red. Overhead two-shot, camera slowly orbits then pushes in on the glistening strands. Warm tungsten kitchen light, rich textures. Photorealistic home-cooking look. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SypCSsUu"},{"n":6,"cat":"골드박스","name":"미국산 삼겹살 구이용 (냉장), 1개, 1kg","price":"11,990원","form":"신선식탁형","hook":"삼겹살 1킬로에 12,000원이 안 된다고?","script":"[0~3초 후킹] 삼겹살 1킬로에 12,000원이 안 된다고?\n[3~15초 핵심] 미국산 삼겹살 구이용 냉장 1kg, 11,990원입니다. 정가 22,900원에서 47% 내렸어요. 두께가 있어서 불판에 올리면 기름이 확 올라오고, 1kg이면 네 명이 배 터지게 먹습니다.\n[15~20초 CTA] 이번 주말 고기 파티, 링크에 걸어뒀어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Thick slices of raw pork belly arranged on a black stone grill; the meat sizzles, fat bubbles and curls at the edges, smoke rises, a hand turns one slice with tongs. Macro close-up, camera slow arc around the grill then a slight tilt up. Warm orange rim light, dark background, glistening fat. Photorealistic, appetizing BBQ mood. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4Sz5w3leu"},{"n":7,"cat":"골드박스","name":"설화수 크림 EX, 1개, 75ml","price":"98,410원","form":"호감형","hook":"선물 고민될 때, 실패 없는 카드 하나 알려드릴게요.","script":"[0~3초 후킹] 선물 고민될 때, 실패 없는 카드 하나 알려드릴게요.\n[3~15초 핵심] 설화수 크림 EX 75ml, 98,410원입니다. 정가 135,000원에서 27% 빠졌어요. 손등에 발라 보면 스며드는 결이 다르고, 75ml면 얼굴과 목까지 넉넉합니다.\n[15~20초 CTA] 명절·생일 선물, 링크에 담아두세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A heavy frosted glass jar of luxury cream with gold trim on a marble vanity; a fingertip scoops a pearl of rich cream and smooths it over the back of a hand, leaving a soft sheen. Close-up beauty shot, elegant slow dolly-in with a gentle top-light sweep. Warm ivory and gold palette, silk fabric bokeh. Photorealistic premium skincare commercial mood. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SBcthMCO"},{"n":8,"cat":"골드박스","name":"광식이농장 완숙 토마토, 1kg, 1팩","price":"3,290원","form":"호감형","hook":"마트 토마토, 물기 많고 밍밍해서 실망하셨죠?","script":"[0~3초 후킹] 마트 토마토, 물기 많고 밍밍해서 실망하셨죠?\n[3~15초 핵심] 광식이농장 완숙 토마토 1kg, 3,290원이에요. 꼭지 붙은 채로 익어서 단맛이 진하고, 썰어도 무너지지 않아 샐러드·토스트·주스 다 됩니다. 한 팩이면 아침 일주일 해결이에요.\n[15~20초 CTA] 장바구니에 하나 담아 두세요. 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Ripe red tomatoes with green stems piled in a wooden crate, one sliced on a board releasing juice; a hand lifts a glossy half toward the camera. Camera starts overhead on the crate and drops to a low macro angle on the cut tomato. Bright natural window light, fresh green and red palette, water droplets on the skin. Photorealistic farm-market freshness. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SCjKgjK0"},{"n":9,"cat":"골드박스","name":"광천김 곱창 캔김, 30g, 4개","price":"13,990원","form":"신선식탁형","hook":"밥 위에 이것만 올려도 한 그릇 뚝딱입니다.","script":"[0~3초 후킹] 밥 위에 이것만 올려도 한 그릇 뚝딱입니다.\n[3~15초 핵심] 광천김 곱창 캔김 30g 4캔, 13,990원이에요. 기름과 소금 간이 이미 맞춰져 있어서 캔만 열면 끝. 도시락 반찬이나 비상식량으로 두면 진짜 요긴합니다. 정가 24,000원에서 41% 할인이고요.\n[15~20초 CTA] 4캔에 이 가격이면 사 두는 게 맞아요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A small can of seasoned seaweed opens with a foil peel; oily, glossy seaweed sheets are lifted with chopsticks onto a bowl of hot white rice. Steam and shine on the seaweed. Macro close-up, camera slowly pushes in from the can to the rice bowl, then tilts up. Warm home kitchen light, wooden table, simple Korean table setting. Photorealistic food styling. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SDuiMCoC"},{"n":10,"cat":"골드박스","name":"양키캔들 라지자 캔들, 클린코튼, 623g, 1개","price":"14,020원","form":"호감형","hook":"집 냄새 바꾸는 데 1만 4천 원이면 충분합니다.","script":"[0~3초 후킹] 집 냄새 바꾸는 데 1만 4천 원이면 충분합니다.\n[3~15초 핵심] 양키캔들 라지자 클린코튼 623g, 14,020원이에요. 클린코튼은 빨래 갓 널은 냄새라 계절 상관없이 무난하고, 라지자라 오래 태울 수 있어요. 정가 18,700원에서 25% 할인입니다.\n[15~20초 CTA] 집에 하나 두면 손님이 먼저 알아봐요. 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A large glass jar candle with a paper label, wick lit, flame flickering in a dim cozy living room; a folded knit blanket and a steaming mug in the soft-focus background. Camera slow push-in on the flame, then a soft rack focus to hands wrapping the mug. Warm amber glow, evening blue outside the window. Photorealistic, calm hygge mood. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SEPEiH7Y"},{"n":11,"cat":"골드박스","name":"휘슬러 모던 커트러리 한식 2인 수저세트, 숟가락 2p + 젓가락 2p, 1세트","price":"21,900원","form":"호감형","hook":"수저 하나 바꿨는데 밥상이 달라졌어요.","script":"[0~3초 후킹] 수저 하나 바꿨는데 밥상이 달라졌어요.\n[3~15초 핵심] 휘슬러 모던 커트러리 한식 2인 세트, 21,900원입니다. 숟가락 2개에 젓가락 2개, 스테인리스라 냄새가 배지 않고 무게감이 있어서 싸구려 느낌이 없어요. 정가 27,290원에서 19% 할인이고요.\n[15~20초 CTA] 집들이 선물로도 좋습니다. 링크 확인하세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A stainless steel Korean spoon and chopstick set resting on a linen napkin beside a ceramic rice bowl; a hand lifts the spoon and light glides across the metal surface. Macro close-up with a slow slider move and a gentle specular highlight sweep. Neutral daylight, warm wood table, clean minimal Korean dining look. Photorealistic product beauty. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SFURIfMy"},{"n":12,"cat":"골드박스","name":"키루에 행거 이동식행거 스탠드 옷걸이행거 이동식 튼튼한행거 스탠드행거 철제 다용도, 화이트","price":"31,300원","form":"불편해결형","hook":"원룸 옷장, 옷이 넘쳐서 문이 안 닫히죠?","script":"[0~3초 후킹] 원룸 옷장, 옷이 넘쳐서 문이 안 닫히죠?\n[3~15초 핵심] 키루에 이동식 행거, 31,300원입니다. 정가 75,000원에서 58% 내렸어요. 바퀴가 달려 있어서 빨래 널고 그대로 옷장까지 끌고 가면 되고, 철제라 겨울 패딩 몇 벌 걸어도 버팁니다.\n[15~20초 CTA] 방 넓어지는 데 3만 원이면 됩니다. 링크 보세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A white rolling clothes rack with casters, hung with winter coats and knitwear, rolls across a small studio apartment floor and stops by a window; a hand hangs one more jacket. Camera tracks alongside at waist height, then pulls back to reveal the tidy room. Bright afternoon light, pale walls, small-space living mood. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SG9dwD0u"},{"n":13,"cat":"골드박스","name":"듀이트리 울트라 S4 인텐시브 스네일 크림, 80ml, 1개","price":"9,530원","form":"자기관리형","hook":"크림 8만 원짜리랑 뭐가 다를까, 74% 할인이라 사 봤어요.","script":"[0~3초 후킹] 크림 8만 원짜리랑 뭐가 다를까, 74% 할인이라 사 봤어요.\n[3~15초 핵심] 듀이트리 울트라 S4 스네일 크림 80ml, 9,530원입니다. 정가 38,000원인데 74% 내렸어요. 끈적임 없이 스며들어서 다음 단계 화장이 밀리지 않고, 80ml면 얼굴과 목까지 넉넉합니다.\n[15~20초 CTA] 가격 이럴 때 하나 사 두세요. 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A neat 80ml jar of silky cream on a bathroom shelf; a fingertip takes a small amount and pats it onto a cheek, skin turning dewy, then a close-up of the cream stretching between fingers. Macro beauty shot, soft diffused light, slow push-in and a slight tilt. Clean white-and-beige palette, water droplets in background. Photorealistic skincare texture. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SJE2i8d2"},{"n":14,"cat":"골드박스","name":"완전두유 검은콩 17곡 고칼슘, 190ml, 60개","price":"18,800원","form":"호감형","hook":"아침에 뭐 먹을지 고민되면 이거 하나면 됩니다.","script":"[0~3초 후킹] 아침에 뭐 먹을지 고민되면 이거 하나면 됩니다.\n[3~15초 핵심] 완전두유 검은콩 17곡 고칼슘 190ml 60개, 18,800원이에요. 한 개 313원꼴이라 부담 없고, 고칼슘이라 우유가 부담스러운 분들도 편하게 마실 수 있어요. 정가 38,400원에서 51% 할인입니다.\n[15~20초 CTA] 60개면 두 달이에요. 링크 걸어뒀습니다.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A row of small 190ml black soybean milk cartons lined up on a kitchen counter, one poured into a glass, dark creamy liquid swirling. Camera slides along the cartons then rises to the pour. Morning sunlight through blinds, warm grain tones, breakfast table bokeh. Photorealistic, everyday morning routine. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SKVeEZGe"},{"n":15,"cat":"골드박스","name":"마녀공장 퓨어 클렌징 오일, 200ml, 1개","price":"11,900원","form":"불편해결형","hook":"선크림만 바르고 세수하면, 그게 피부에 그대로 남습니다.","script":"[0~3초 후킹] 선크림만 바르고 세수하면, 그게 피부에 그대로 남습니다.\n[3~15초 핵심] 마녀공장 퓨어 클렌징 오일 200ml, 11,900원입니다. 정가 29,000원에서 58% 할인. 마사지하듯 문지르면 선크림과 메이크업이 녹아내리고, 물이 닿으면 우유빛으로 풀려서 헹굼도 깔끔해요.\n[15~20초 CTA] 세안 순서만 바꿔도 다음 날 아침이 달라집니다. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A 200ml bottle of clear cleansing oil tipped over a palm; oil spreads, then a splash of water turns it milky white as it emulsifies; a fingertip wipes a smudge of makeup off skin. Macro close-up at sink level, camera slow push-in. Soft bathroom light, water droplets, clean glass reflections. Photorealistic texture detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SLYyOaSy"},{"n":16,"cat":"골드박스","name":"두발로 여성용 한뼘 더 길어진 롱롱 국산 골지 장목 양말","price":"9,990원","form":"가성비형","hook":"발목 시린 겨울, 양말이 짧아서 문제였어요.","script":"[0~3초 후킹] 발목 시린 겨울, 양말이 짧아서 문제였어요.\n[3~15초 핵심] 두발로 롱롱 골지 장목 양말, 9,990원입니다. 국산이고 한뼘 더 길어서 바지 밑단까지 덮어요. 골지 짜임이라 흘러내림이 적고, 47% 할인이라 여러 켤레 사도 부담 없어요.\n[15~20초 CTA] 서랍 비우고 이걸로 채우세요. 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Several pairs of long ribbed knit socks in cream and oatmeal folded on a bed; a hand pulls one over a foot up to the calf, smoothing the ribbed texture, then walks two steps on a wooden floor. Camera low at floor level, slow tilt up from the sock to the hem of wide trousers. Warm winter daylight, linen sheets. Photorealistic cozy detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SM1U4iyq"},{"n":17,"cat":"골드박스","name":"비트 라벤더 클린 캡슐 세제, 42개입, 1개","price":"11,920원","form":"불편해결형","hook":"세제 계량하다 흘리고, 옷에 얼룩 생기고. 그거 다 없앨 수 있어요.","script":"[0~3초 후킹] 세제 계량하다 흘리고, 옷에 얼룩 생기고. 그거 다 없앨 수 있어요.\n[3~15초 핵심] 비트 라벤더 클린 캡슐 세제 42개입, 11,920원입니다. 정가 23,900원에서 50%. 캡슐 하나 넣으면 끝이라 계량이 없고, 라벤더 향이라 빨래 마른 뒤에도 은은해요. 42회면 두 달치입니다.\n[15~20초 CTA] 무거운 세제통, 이제 놓아도 됩니다. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A clear tub of lavender-colored detergent capsules; a hand drops a single capsule into the drum of a washing machine, closes the door, and the drum begins to turn behind the glass. Camera slow arc from the tub to the machine window. Bright laundry room, soft purple and white palette, light steam haze. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SN9OFECy"},{"n":18,"cat":"패션","name":"밀레 [MILLET] 남성 올 겨울 추운 일상을 책임질 후드 탈부착 프리미엄 덕 다운 오리털 패딩 점퍼","price":"149,440원","form":"호감형","hook":"패딩 하나 사는데 43만 원짜리가 15만 원대입니다.","script":"[0~3초 후킹] 패딩 하나 사는데 43만 원짜리가 15만 원대입니다.\n[3~15초 핵심] 밀레 남성 덕다운 패딩 점퍼, 149,440원이에요. 정가 429,000원에서 65% 내렸습니다. 오리털 충전재라 가볍고 따뜻하고, 후드가 탈부착이라 출근에도 등산에도 입을 수 있어요.\n[15~20초 CTA] 사이즈 남아 있을 때 링크 확인하세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A man in a black lightweight down puffer jacket with a detachable hood walks through a misty winter street, breath visible; camera tracks backward in front of him as he zips up, then a close-up of the quilted baffles and the hood being detached. Cold blue tone with warm shop-light bokeh. Photorealistic urban winter. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SQrQKvKu"},{"n":19,"cat":"패션","name":"헤어센틱 짱짱한 무매듭 여성 머리끈 500개+파우치 5개","price":"8,900원","form":"가성비형","hook":"머리끈 한 달에 몇 개씩 잃어버리세요?","script":"[0~3초 후킹] 머리끈 한 달에 몇 개씩 잃어버리세요?\n[3~15초 핵심] 무매듭 머리끈 500개에 파우치 5개, 8,900원입니다. 정가 50,000원에서 82% 내렸어요. 하나 잃어버려도 아깝지 않고, 무매듭이라 묶었다 풀어도 머리에 자국이 안 남습니다.\n[15~20초 CTA] 평생 쓸 머리끈, 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A clear pouch overflowing with hundreds of thin colorful elastic hair ties pours onto a wooden dresser, then a hand gathers hair into a ponytail with one tie and releases it without a crease. Overhead pour shot followed by a low close-up of the ponytail. Bright natural light, playful pastel colors, casual bedroom. Photorealistic, satisfying pour motion. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SRyupYOa"},{"n":20,"cat":"패션","name":"타이탄워크 에어홀 안면 방한마스크 김서림방지 기모","price":"20,500원","form":"불편해결형","hook":"안경 쓰고 마스크 쓰면 김 서림, 겨울엔 답이 없죠.","script":"[0~3초 후킹] 안경 쓰고 마스크 쓰면 김 서림, 겨울엔 답이 없죠.\n[3~15초 핵심] 타이탄워크 에어홀 방한마스크, 20,500원입니다. 정가 42,900원에서 52% 내렸어요. 에어홀로 숨은 빠지고 찬 바람은 막아서 김서림이 덜하고, 안쪽 기모라 볼에 닿는 감촉도 부드러워요.\n[15~20초 CTA] 출퇴근길 10분이 달라집니다. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Close-up of a person wearing a black thermal face mask with tiny air vents under a beanie; mist fades around the nose area while glasses stay clear; they exhale and frosty air swirls outside. Camera slow push-in from the side, then a tilt to the glasses. Cold morning street, visible breath, warm skin tones against black fabric. Photorealistic winter. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SSCAhNAW"},{"n":21,"cat":"패션","name":"이노벨런스 기능성 아치 쿠션 깔창","price":"9,800원","form":"불편해결형","hook":"오래 서 있으면 발바닥부터 아프신 분.","script":"[0~3초 후킹] 오래 서 있으면 발바닥부터 아프신 분.\n[3~15초 핵심] 이노벨런스 아치 쿠션 깔창, 9,800원이에요. 정가 60,000원에서 84% 내렸습니다. 발 중앙 아치를 받쳐줘서 신발 안에서 발이 덜 미끄러지고, 기존 신발에 넣기만 하면 되니까 새 신발을 안 사도 돼요.\n[15~20초 CTA] 만 원으로 발이 편해지는 방법, 링크에 있습니다.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A hand lifts a soft arch-support insole out of a shoe, shows the contoured heel and raised arch, then slides it into a sneaker and presses a thumb into the cushion, which springs back. Macro close-up, camera slowly orbits the insole then pushes in. Neutral daylight on a wooden floor, shallow depth of field. Photorealistic technical detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4STDTNHrM"},{"n":22,"cat":"패션","name":"르포스 남자 기모 레깅스 타이즈 내복 하의 2p","price":"16,900원","form":"자기관리형","hook":"바지 두 겹 입는 것보다 이게 낫습니다.","script":"[0~3초 후킹] 바지 두 겹 입는 것보다 이게 낫습니다.\n[3~15초 핵심] 르포스 기모 레깅스 타이즈 2장, 16,900원이에요. 정가 49,900원에서 66%. 안에 입으면 바지 하나만 입어도 겨울을 나고, 신축성이 있어서 움직일 때 불편하지 않아요.\n[15~20초 CTA] 한 장은 빨래할 때 돌려 쓰세요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A pair of black thermal fleece-lined leggings laid flat on a bed; hands stretch the fabric to show elasticity, then a person pulls one on under dark trousers and bends the knee comfortably. Camera high angle on the flat lay, then a smooth tilt to the standing legs. Warm bedroom light, grey and charcoal palette. Photorealistic fabric texture. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SUGH9KSG"},{"n":23,"cat":"패션","name":"온페이스 남녀공용 케쥬얼 경량 데일리 백팩 학생 대용량 여행 가방 아웃도어","price":"9,800원","form":"가성비형","hook":"가방 무게 때문에 어깨 아프신 분.","script":"[0~3초 후킹] 가방 무게 때문에 어깨 아프신 분.\n[3~15초 핵심] 온페이스 경량 데일리 백팩, 9,800원입니다. 정가 29,000원에서 66% 내렸어요. 노트북과 책을 넣어도 어깨끈이 넓어서 덜 아프고, 남녀공용이라 누가 들어도 무난합니다.\n[15~20초 CTA] 학생·출근용으로 하나, 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A lightweight everyday backpack in neutral grey sits on a desk; a hand opens it, drops in a folded jacket and a book, slings it over a shoulder and walks down a sunlit street. Camera starts close on the fabric weave and pulls back into a follow shot. Soft daylight, city bokeh, casual daily mood. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SVFRTzki"},{"n":24,"cat":"패션","name":"라뷰드 루즈핏 페이크 퍼 숏자켓","price":"28,900원","form":"호감형","hook":"겨울 코트는 무겁고, 이건 3만 원도 안 합니다.","script":"[0~3초 후킹] 겨울 코트는 무겁고, 이건 3만 원도 안 합니다.\n[3~15초 핵심] 라뷰드 루즈핏 페이크 퍼 숏자켓, 28,900원이에요. 정가 139,000원에서 79% 내렸습니다. 퍼 질감이라 사진에 확 살고, 루즈핏이라 안에 두꺼운 니트도 들어가요.\n[15~20초 CTA] 겨울 사진 한 장 남기고 싶으면, 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A woman in a cream faux fur cropped jacket spins slowly in front of a bedroom mirror, the fur catching light and floating; she hugs the collar, sleeves oversized and loose. Camera slow circular orbit with shallow depth of field. Warm winter daylight through a window, soft beige and cream palette, film-like grain. Photorealistic fashion look. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SWSj9WLI"},{"n":25,"cat":"패션","name":"라세르 스마트폰 터치 기모 스포츠 방한 장갑","price":"8,900원","form":"불편해결형","hook":"장갑 끼고 폰 만지려면 벗어야 하죠.","script":"[0~3초 후킹] 장갑 끼고 폰 만지려면 벗어야 하죠.\n[3~15초 핵심] 라세르 스마트폰 터치 기모 방한 장갑, 8,900원입니다. 정가 40,000원에서 78% 내렸어요. 장갑 낀 채로 화면이 눌리고, 안쪽 기모라 손끝이 안 시려요. 스포츠용이라 그립도 잡힙니다.\n[15~20초 CTA] 이번 겨울 손 시리지 마세요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A gloved hand in a black insulated winter glove taps a smartphone screen outdoors; close-up shows the fingertip touching the glass through the glove, then the hand grips a bicycle handlebar. Cold snowy street, falling snowflakes, warm streetlight bokeh. Camera slow push-in on the fingertip then a tilt up to the wrist. Photorealistic winter. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SXWoArRc"},{"n":26,"cat":"패션","name":"비바슈슈 남성용 쫀쫀하고 목이 긴 무지 중목 양말 8켤레","price":"14,990원","form":"가성비형","hook":"양말 8켤레에 15,000원, 이게 말이 되나 싶었어요.","script":"[0~3초 후킹] 양말 8켤레에 15,000원, 이게 말이 되나 싶었어요.\n[3~15초 핵심] 비바슈슈 쫀쫀 중목 양말 8켤레, 14,990원입니다. 정가 74,990원에서 80% 내렸어요. 목이 길어서 바지가 올라가도 안 보이고, 무지라 어떤 옷에나 맞습니다.\n[15~20초 CTA] 서랍 비우고 이거로 채우세요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Eight pairs of plain mid-calf socks in black, navy and grey lined up on a wooden bed; a hand picks one pair, rolls it and drops it into a drawer, then closes the drawer. Overhead flat lay with a slow slide move, then a low angle of the closing drawer. Soft daylight, minimal men's wardrobe styling. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4SY6418Ts"},{"n":27,"cat":"패션","name":"지나홈 여성 기모 라운드 긴팔 티셔츠 2P","price":"12,900원","form":"자기관리형","hook":"겨울에 이너 하나 잘못 고르면 하루 종일 춥습니다.","script":"[0~3초 후킹] 겨울에 이너 하나 잘못 고르면 하루 종일 춥습니다.\n[3~15초 핵심] 지나홈 기모 라운드 긴팔 티셔츠 2장, 12,900원이에요. 정가 25,900원에서 50%. 기모라 목과 팔이 따뜻하고, 라운드라 니트 안에 받쳐 입기 좋아요. 2장이면 번갈아 입으면 됩니다.\n[15~20초 CTA] 이너부터 바꾸면 겨울이 편해져요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Two long-sleeve thermal tees in cream and black folded on a bed; a hand lifts one, showing the soft fleece inside, then a person layers it under a knit sweater and adjusts the round neckline. Camera close-up on the fabric then a smooth pull back. Warm indoor light, cozy neutral knitwear palette. Photorealistic fabric detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S0cHyRjw"},{"n":28,"cat":"패션","name":"유랑캐리어 여행용 캐리어 28인치 24인치 20인치 기내용 독일소재 PC 히노모토 바퀴","price":"139,980원","form":"스펙비교형","hook":"캐리어 바퀴 소리 때문에 공항에서 민망했던 적 있죠.","script":"[0~3초 후킹] 캐리어 바퀴 소리 때문에 공항에서 민망했던 적 있죠.\n[3~15초 핵심] 유랑캐리어는 히노모토 바퀴에 독일 PC 소재를 썼고, 139,980원입니다. 20·24·28인치가 다 있어서 기내용부터 장기 여행까지 커버되고, 정가 189,000원에서 26% 할인 중이에요.\n[15~20초 CTA] 여행 전에 캐리어부터 점검하세요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A hard-shell suitcase rolls smoothly across an airport terminal floor, wheels spinning; a hand lifts the telescoping handle and pushes it toward a boarding gate, then a close-up of the wheel gliding. Camera tracks low beside the wheels and rises to a wide shot. Cool terminal light with warm sunset through the glass wall. Photorealistic travel mood. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S1UXu5aS"},{"n":29,"cat":"패션","name":"라이프컴바인 1+1 남성벨트 남자 허리띠 정장 가죽","price":"9,800원","form":"가성비형","hook":"벨트 하나 사면 하나 더, 9,800원입니다.","script":"[0~3초 후킹] 벨트 하나 사면 하나 더, 9,800원입니다.\n[3~15초 핵심] 라이프컴바인 남성 가죽벨트 1+1, 9,800원이에요. 정가 65,000원에서 85% 내렸습니다. 하나는 정장에, 하나는 청바지에 쓰면 되고, 버클과 가죽 질감도 가격대보다 괜찮아요.\n[15~20초 CTA] 두 개에 만 원, 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Two brown leather belts with simple buckles lie coiled on a dark table; a hand lifts one, threads it through trousers and clicks the buckle, then a close-up of the leather grain catching light. Overhead shot that pushes in, then a tilt to the waist. Warm directional light, minimal styling. Photorealistic leather texture. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S242UrYW"},{"n":30,"cat":"패션","name":"에이플심플 겨울 일자 기모바지","price":"13,900원","form":"자기관리형","hook":"기모바지 입으면 다리 굵어 보여서 싫으셨죠.","script":"[0~3초 후킹] 기모바지 입으면 다리 굵어 보여서 싫으셨죠.\n[3~15초 핵심] 에이플심플 겨울 일자 기모바지, 13,900원입니다. 정가 22,900원에서 39% 내렸어요. 일자 핏이라 안에 기모가 있어도 라인이 살고, 허리 밴딩이라 앉았다 일어나도 편합니다.\n[15~20초 CTA] 겨울 바지 하나 더 필요하면, 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A person in straight-cut black winter trousers walks a few steps and sits on a low bench, showing the clean straight leg line and a slight stretch at the hip. Camera tracks at knee height, then a static shot as they sit. Overcast soft daylight, grey street, subtle film grain. Photorealistic everyday fashion. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S4gOAZUG"},{"n":31,"cat":"패션","name":"필드웍스 남성 겨울 기모 카고 조거팬츠 스판 건빵 바지","price":"19,400원","form":"자기관리형","hook":"겨울에도 주머니 많은 바지 입고 싶잖아요.","script":"[0~3초 후킹] 겨울에도 주머니 많은 바지 입고 싶잖아요.\n[3~15초 핵심] 필드웍스 기모 카고 조거팬츠, 19,400원이에요. 정가 37,900원에서 49%. 카고 주머니에 지갑과 폰이 다 들어가고, 스판이라 쪼그려 앉아도 안 조여요. 조거라 발목이 조여서 바람도 덜 들어옵니다.\n[15~20초 CTA] 활동량 많은 날 입을 바지, 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A man in black fleece-lined cargo jogger pants crouches by a bike, tucks gloves into a thigh pocket, stands and stretches the stretchy fabric; camera follows the hand into the pocket then pulls back to the full body. Cold outdoor light, concrete wall, urban casual styling. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S5lz1lLw"},{"n":32,"cat":"패션","name":"라세르 겨울 방한 기모 바라클라바","price":"9,800원","form":"불편해결형","hook":"목도리, 모자 다 챙기기 귀찮을 때 이거 하나면 됩니다.","script":"[0~3초 후킹] 목도리, 모자 다 챙기기 귀찮을 때 이거 하나면 됩니다.\n[3~15초 핵심] 라세르 겨울 방한 기모 바라클라바, 9,800원이에요. 정가 65,000원에서 85% 내렸습니다. 머리부터 목까지 한 번에 덮여서 찬 바람이 안 들어오고, 안감 기모라 피부에 닿는 감촉도 부드러워요.\n[15~20초 CTA] 겨울 라이딩·등교 필수템입니다. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Close-up of a black fleece balaclava pulled over a head and neck, hands adjusting the opening around the face; breath fogs, snow falls, the wearer tugs it down to show the fleece lining. Camera slow push-in then a quick tilt up. Cold blue winter light with warm skin tones, snowy street bokeh. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S6At2MBE"},{"n":33,"cat":"패션","name":"르무통 코지3 발 편한 메리노울 패딩 신발","price":"123,100원","form":"불편해결형","hook":"겨울에 발 시려서 실내에서도 신발 신고 계시죠.","script":"[0~3초 후킹] 겨울에 발 시려서 실내에서도 신발 신고 계시죠.\n[3~15초 핵심] 르무통 코지3 메리노울 패딩 신발, 123,100원입니다. 정가 149,000원에서 17% 할인. 털 안감이라 맨발로 신어도 따뜻하고, 실내화처럼 가벼워서 집에서 신고 다니기 좋아요.\n[15~20초 CTA] 발 시린 사람에게는 진짜 필요한 신발입니다. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A pair of padded wool slip-on shoes in soft grey sit by a doorway; a bare foot slides in, toes press into the fleece lining, then the foot steps onto a warm wooden floor. Low camera at floor level, slow dolly forward, then a tilt up to the ankle. Cozy indoor light, knit blanket and radiator bokeh. Photorealistic comfort detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S71fGGPI"},{"n":34,"cat":"패션","name":"모아든 프리미엄 암막 여행용 숙면 수면안대","price":"16,900원","form":"불편해결형","hook":"잠이 안 오는 이유가 빛일 수도 있습니다.","script":"[0~3초 후킹] 잠이 안 오는 이유가 빛일 수도 있습니다.\n[3~15초 핵심] 모아든 프리미엄 암막 수면안대, 16,900원이에요. 정가 76,900원에서 78% 내렸습니다. 눈 주변을 완전히 덮는 암막이라 새벽 햇빛도 막아 주고, 여행용이라 기내나 숙소에서도 그대로 씁니다.\n[15~20초 CTA] 오늘 밤부터 달라집니다. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A blackout sleep mask in matte black rests on a pillow; hands pull it over the eyes, the room's light narrows to nothing, and breathing slows. Camera slow push-in on the mask, then a soft blur as the light fades to black. Warm bedside lamp glow, linen bedding, dusk through curtains. Photorealistic, calming sleep mood. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S85Q9HS8"},{"n":35,"cat":"패션","name":"르무통 이지 발 편한 메리노울 로퍼 운동화","price":"123,100원","form":"호감형","hook":"출근할 때 구두는 아프고, 운동화는 너무 편해 보이고.","script":"[0~3초 후킹] 출근할 때 구두는 아프고, 운동화는 너무 편해 보이고.\n[3~15초 핵심] 르무통 이지 메리노울 로퍼 운동화, 123,100원입니다. 메리노울 소재에 로퍼 디자인이라 격식과 편함을 같이 챙겼어요. 정가 149,000원에서 17% 할인이고, 발 편한 신발로 알려진 브랜드입니다.\n[15~20초 CTA] 출근 신발 바꿀 때, 링크 보세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A pair of grey wool loafer-style sneakers with a soft stitched upper steps out of a doorway onto a city sidewalk; the wearer walks a few confident strides. Camera low tracking shot at ankle height, then rises to a three-quarter street view. Soft morning light, muted autumn clothing, glass storefront bokeh. Photorealistic smart-casual mood. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4S97vpEhE"},{"n":36,"cat":"패션","name":"스위스톤 대용량 노트북 백팩 확장형  ST4D18","price":"20,500원","form":"스펙비교형","hook":"노트북 가방 따로, 여행 가방 따로 사지 마세요.","script":"[0~3초 후킹] 노트북 가방 따로, 여행 가방 따로 사지 마세요.\n[3~15초 핵심] 스위스톤 ST4D18 확장형 백팩, 정가 98,000원에서 79% 내린 20,500원입니다. 지퍼 하나 열면 부피가 늘어나서 2박 3일 짐까지 들어가고, 노트북 칸이 따로 있어 출근과 여행을 같이 커버해요.\n[15~20초 CTA] 가방 하나로 끝내고 싶으면, 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A black expandable laptop backpack sits on a desk; a hand unzips a side gusset and the bag visibly expands, then a laptop slides into its padded sleeve and the bag is zipped and lifted. Close-up of the expanding zipper, then a pull back to the full bag. Neutral office light, wood desk, clean lines. Photorealistic product detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TbeH09Aq"},{"n":37,"cat":"패션","name":"블랙야크 P-CG 롱패딩 겨울 방한 패딩점퍼","price":"159,000원","form":"스펙비교형","hook":"롱패딩 31만 8천 원짜리가 15만 9천 원입니다.","script":"[0~3초 후킹] 롱패딩 31만 8천 원짜리가 15만 9천 원입니다.\n[3~15초 핵심] 블랙야크 P-CG 롱패딩, 159,000원이에요. 정가 318,000원에서 50%. 무릎까지 내려와서 바람을 막아 주고, 아웃도어 브랜드라 보온 설계는 기본이 탄탄한 쪽입니다.\n[15~20초 CTA] 겨울 한 벌 필요하면 지금이에요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A person in a long black hooded puffer coat walks through falling snow at dusk, the coat reaching below the knee; the camera tracks from behind and then circles to the front as they adjust the hood and clasp their gloves. Cold blue dusk with warm window lights, visible breath. Photorealistic winter city. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TcpRoyD6"},{"n":38,"cat":"로켓프레시","name":"신선한 대란, 30구, 1박스","price":"7,880원","form":"신선식탁형","hook":"계란 30구가 8,000원이 안 됩니다.","script":"[0~3초 후킹] 계란 30구가 8,000원이 안 됩니다.\n[3~15초 핵심] 신선한 대란 30구, 7,880원이에요. 한 알 263원꼴입니다. 아침 계란후라이, 김밥 속, 계란찜 다 되고, 30구라 주말에 한 번 사 두면 평일 아침이 편해집니다. 하루 한 알이면 한 달은 갑니다.\n[15~20초 CTA] 로켓프레시로 바로 오니까, 링크 확인하세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A full tray of thirty brown eggs is lifted from a delivery bag onto a kitchen counter; a hand cracks one into a hot buttered pan, the white sets and the yolk shines. Camera overhead on the tray then a smooth tilt to the frying pan. Bright morning kitchen light, warm butter tones, steam. Photorealistic food styling. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TfRJBfe8"},{"n":39,"cat":"로켓프레시","name":"흙대파, 1kg, 1개","price":"2,890원","form":"가성비형","hook":"대파 한 단에 3,000원이면, 마트 안 가도 됩니다.","script":"[0~3초 후킹] 대파 한 단에 3,000원이면, 마트 안 가도 됩니다.\n[3~15초 핵심] 흙대파 1kg, 2,890원이에요. 흙 묻은 채로 와서 뿌리부터 썰어 넣으면 국·찌개·볶음이 다 됩니다. 1kg이면 썰어서 냉동해 두고 몇 달 써요. 대파 하나 없어서 장 다시 나가는 일도 없어집니다.\n[15~20초 CTA] 장 볼 때 하나 담아 두세요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A bundle of fresh green onions with soil still on the roots is placed on a cutting board; a hand rinses it under running water, shakes it, then chops the stems into a bubbling soup pot. Camera macro on the water droplets then a pull back to the pot. Bright daylight, wooden kitchen, clean fresh greens. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4Tg8Bd2Dk"},{"n":40,"cat":"로켓프레시","name":"친환경 국내산 팽이버섯, 300g(150gx2개입), 1개","price":"990원","form":"가성비형","hook":"990원. 이 가격이면 냉장고에 항상 있어야 합니다.","script":"[0~3초 후킹] 990원. 이 가격이면 냉장고에 항상 있어야 합니다.\n[3~15초 핵심] 친환경 국내산 팽이버섯 300g, 990원이에요. 두 봉지가 들어 있어서 한 봉지는 된장국에, 한 봉지는 버섯볶음에 쓰면 됩니다. 손질도 밑동만 자르면 끝이고요.\n[15~20초 CTA] 1,000원으로 반찬 하나, 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Two clusters of enoki mushrooms wrapped in plastic sit on a counter; hands trim the base, separate the strands and drop them into a simmering soybean paste soup. Close-up of the thin white stems fanning out, steam rising. Camera slow push-in then a gentle tilt up. Warm home kitchen light, ceramic pot, humble cozy setting. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TibX4JOu"},{"n":41,"cat":"로켓프레시","name":"돌 스위티오 바나나, 1kg 내외, 1개","price":"4,440원","form":"호감형","hook":"바나나 1kg에 4,440원, 제일 무난한 간식입니다.","script":"[0~3초 후킹] 바나나 1kg에 4,440원, 제일 무난한 간식입니다.\n[3~15초 핵심] 돌 스위티오 바나나 1kg, 4,440원이에요. 알이 굵고 단단해서 하루 이틀 두고 먹어도 멀쩡합니다. 아침 대용, 운동 후 간식, 아이 간식까지 다 됩니다.\n[15~20초 CTA] 장바구니에 하나, 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A bunch of ripe yellow bananas rests in a bowl of fruit; a hand peels one in a single smooth motion, revealing the fruit, and takes a bite. Camera close-up from the peel to the bite, with a soft rack focus. Bright morning light, warm yellow and wood tones, simple kitchen. Photorealistic, fresh everyday mood. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4Tjds65Vk"},{"n":42,"cat":"로켓프레시","name":"국내산 무, 1개입, 1개","price":"1,580원","form":"가성비형","hook":"국 끓일 때 무 하나 없어서 포기한 적 있죠.","script":"[0~3초 후킹] 국 끓일 때 무 하나 없어서 포기한 적 있죠.\n[3~15초 핵심] 국내산 무 한 개, 1,580원입니다. 국·조림·김치 양념이 다 되고, 하나인데 꽤 오래 갑니다. 껍질 벗겨 채 썰어 두면 국에도 생채에도 그대로 쓰고요. 이 가격이면 냉장고에 늘 있어야 하는 채소입니다.\n[15~20초 CTA] 링크 걸어뒀습니다.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A whole white radish with green tops stands on a wooden board; a knife slices it into thick discs, showing the crisp white interior, then the discs drop into a pot of broth. Camera macro on the cut surface, then a pull back to the pot. Cool daylight, clean minimal Korean kitchen. Photorealistic food detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4Tkja2bOC"},{"n":43,"cat":"로켓프레시","name":"국내산 백오이, 2개입, 1개","price":"2,640원","form":"가성비형","hook":"오이 2개에 2,640원, 아삭함이 다릅니다.","script":"[0~3초 후킹] 오이 2개에 2,640원, 아삭함이 다릅니다.\n[3~15초 핵심] 국내산 백오이 2개입, 2,640원이에요. 껍질이 얇고 씨가 작아서 무침에 딱이고, 그냥 씻어서 먹어도 됩니다. 여름엔 오이무침, 겨울엔 오이소박이로 쓰면 돼요.\n[15~20초 CTA] 장 볼 때 같이 담아 두세요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. Two pale green cucumbers are sliced on a board with a crunch; the slices fall into a bowl and are tossed with chili flakes and sesame. Camera very close on the knife and the slice tumbling, then a tilt up to the bowl. Bright daylight, water droplets on the skin, fresh green palette. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TlsrKspM"},{"n":44,"cat":"로켓프레시","name":"곰곰 무항생제 신선한 대란, 30구, 1개","price":"8,390원","form":"신선식탁형","hook":"무항생제 계란 30구가 8,390원입니다.","script":"[0~3초 후킹] 무항생제 계란 30구가 8,390원입니다.\n[3~15초 핵심] 곰곰 무항생제 신선한 대란 30구, 8,390원이에요. 한 알 280원꼴이라 매일 먹어도 부담 없고, 무항생제라 아이와 어른이 같이 먹기 좋습니다. 프라이, 삶기, 계란말이까지 다 되니까 냉장고에 두고 쓰기 좋아요.\n[15~20초 CTA] 링크 확인하세요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A tray of thirty brown eggs on a counter; a hand lifts one, spins it gently and cracks it into a bowl, the yolk standing tall and bright. Camera overhead on the tray then a smooth arc to the bowl. Soft daylight, neutral kitchen, clean minimal styling. Photorealistic freshness. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TmwNCUyO"},{"n":45,"cat":"로켓프레시","name":"국내산 청양고추, 150g, 1개","price":"1,980원","form":"가성비형","hook":"집에 청양고추 하나 없으면 국물이 심심합니다.","script":"[0~3초 후킹] 집에 청양고추 하나 없으면 국물이 심심합니다.\n[3~15초 핵심] 국내산 청양고추 150g, 1,980원이에요. 썰어 넣으면 얼큰함이 확 살아나고, 송송 썰어 냉동해 두면 한 달은 씁니다. 김치·찌개·무침 어디에 넣어도 제 몫을 해냅니다.\n[15~20초 CTA] 매운맛 좋아하시면 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A small pile of glossy green chilies; a knife slices one, seeds visible, and the slices drop into a bubbling red stew. Macro close-up with a slow push-in, steam rising, chili flakes glistening. Warm kitchen light over a dark pot, rich red and green contrast. Photorealistic Korean home cooking. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TnECv8ii"},{"n":46,"cat":"로켓프레시","name":"곰곰 아삭한 콩나물, 500g, 1봉","price":"1,090원","form":"가성비형","hook":"1,090원으로 국 하나 끓이세요.","script":"[0~3초 후킹] 1,090원으로 국 하나 끓이세요.\n[3~15초 핵심] 곰곰 아삭한 콩나물 500g, 1,090원이에요. 콩나물국도 콩나물무침도 되고, 500g이면 두 번은 씁니다. 머리 떼고 씻어 물만 붓고 끓이면 10분 안에 뚝배기 하나 나와요.\n[15~20초 CTA] 국물 없을 때 진짜 요긴합니다. 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A fresh bag of bean sprouts is opened; white sprouts with yellow heads spill into a pot of boiling broth, and a hand stirs them as they soften. Camera overhead on the spill then a slow tilt to the pot. Bright kitchen light, steam, simple ceramic bowls. Photorealistic, clean home cooking. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4ToMWMplk"},{"n":47,"cat":"로켓프레시","name":"못생겨도 맛있는 애호박 1입, 200g","price":"1,390원","form":"가성비형","hook":"못생겨도 맛은 같습니다. 1,390원.","script":"[0~3초 후킹] 못생겨도 맛은 같습니다. 1,390원.\n[3~15초 핵심] 못생겨도 맛있는 애호박 200g, 1,390원이에요. 생김새만 덜 예쁠 뿐 맛은 같아서 찌개·전·볶음에 다 넣을 수 있습니다. 200g이라 반찬 하나 만들기에 딱 맞고요.\n[15~20초 CTA] 이 가격이면 부담 없죠. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A slightly oddly shaped zucchini sits on a cutting board; a knife slices it into rounds, revealing firm pale flesh, and the rounds sizzle in a pan with oil. Macro close-up, camera slow push-in, then a tilt to the pan. Warm daylight, rustic wooden kitchen, honest imperfect produce. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TpPQF1fU"},{"n":48,"cat":"로켓프레시","name":"곰곰 맥반석 구운란, 30구, 1개","price":"11,800원","form":"신선식탁형","hook":"삶는 번거로움 없이, 껍질만 까면 되는 계란입니다.","script":"[0~3초 후킹] 삶는 번거로움 없이, 껍질만 까면 되는 계란입니다.\n[3~15초 핵심] 곰곰 맥반석 구운란 30구, 11,800원이에요. 이미 익혀서 오니까 껍질만 까면 간식과 도시락이 끝납니다. 한 알 393원꼴이고, 삶느라 물 들일 일도 없어요.\n[15~20초 CTA] 아침에 하나씩, 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A tray of roasted brown eggs with slightly charred shells; a hand peels one, the shell crackling away, revealing a smooth egg, then takes a bite. Close-up of the peeling in slow motion, then a pull back to a lunchbox on a desk. Soft daylight, warm brown tones. Photorealistic snack detail. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TqQijAzs"},{"n":49,"cat":"로켓프레시","name":"서울우유, 1.8L, 1개","price":"5,970원","form":"신선식탁형","hook":"우유 1.8리터가 6,000원이 안 됩니다.","script":"[0~3초 후킹] 우유 1.8리터가 6,000원이 안 됩니다.\n[3~15초 핵심] 서울우유 1.8L, 5,970원이에요. 커피에 붓고 시리얼에 붓고, 빵 먹을 때도 다 쓰입니다. 1.8리터면 혼자 사는 집도 일주일은 충분합니다.\n[15~20초 CTA] 장 볼 때 같이 담으세요. 링크.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A 1.8-liter carton of milk stands on a table; a hand pours cold white milk into a glass, then into a cup of black coffee, swirling into a soft latte pattern. Camera slow push-in on the pour, condensation on the glass. Bright morning window light, simple breakfast table, cereal bowl bokeh. Photorealistic. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TrYqwePY"},{"n":50,"cat":"로켓프레시","name":"국내산 햇 감자, 1kg, 1개","price":"3,350원","form":"가성비형","hook":"감자 1kg에 3,350원, 이건 사재기입니다.","script":"[0~3초 후킹] 감자 1kg에 3,350원, 이건 사재기입니다.\n[3~15초 핵심] 국내산 햇감자 1kg, 3,350원이에요. 조림·전·수프가 다 되고, 1kg이면 네다섯 인분은 넉넉합니다. 껍질이 얇아서 감자채도 금방 나와요.\n[15~20초 CTA] 겨울 감자수프 재료, 링크에 있어요.\n[고지] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","prompt":"Vertical 9:16, 10 seconds. A bowl of fresh potatoes with thin skins sits on a wooden table; hands scrub one under water, then cube it into a pot with cream, and the pot steams. Macro on the wet skin, then a pull back to the simmering pot. Soft daylight, rustic kitchen, warm earthy palette. Photorealistic comfort food. No text, no logos, no watermark.","link":"https://link.coupang.com/a/i4TtejFLPM"}]};
+  var NOTICE = DATA.notice;
+  var LS_KEY = 'coupangShortsDashboard.v1';
+
+  /* ---------- 2. 작은 도구들 ---------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function hl(text, q) {
+    var s = String(text == null ? '' : text);
+    if (!q) return esc(s);
+    var i = s.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return esc(s);
+    return esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
+  }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function fmtShort(v) {
+    if (v >= 100000000) return (v / 100000000).toFixed(1).replace(/\.0$/, '') + '억';
+    if (v >= 10000) return (v / 10000).toFixed(1).replace(/\.0$/, '') + '만';
+    if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, '') + '천';
+    return String(v);
+  }
+  var CAT_CLASS = { '생활·살림': 'life', '패션·잡화': 'fashion', '뷰티·관리': 'beauty', '식품·가전': 'food' };
+  var CAT_ORDER = ['생활·살림', '패션·잡화', '뷰티·관리', '식품·가전'];
+  var FORM_ORDER = ['가성비형', '불편해결형', '호감형', '자기관리형', '신선식탁형', '스펙비교형'];
+  var GROUP_CLASS = { '골드박스': 'gold', '패션': 'pfashion', '로켓프레시': 'fresh' };
+  function catClass(c) { return CAT_CLASS[c] || 'form'; }
+  function groupClass(g) { return GROUP_CLASS[g] || 'form'; }
+  function catOrder(c) { var i = CAT_ORDER.indexOf(c); return i < 0 ? 99 : i; }
+
+  /* ---------- 3. 상태 ---------- */
+  var S = { tab: 'shorts', cat: '전체', period: '30', sort: 'views', qs: '', form: '전체', qp: '' };
+  var SHORTS = [], PRODUCTS = [];
+
+  function indexData() {
+    SHORTS.forEach(function (s, i) { s.__i = i; s.v = num(s.v); s.days = s.days === '' || s.days == null ? 999 : num(s.days); });
+    PRODUCTS.forEach(function (p, i) { p.__i = i; p.n = num(p.n); });
+  }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return false;
+      var o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.shorts) || !Array.isArray(o.products) || !o.shorts.length) return false;
+      SHORTS = o.shorts; PRODUCTS = o.products; indexData(); return true;
+    } catch (e) { return false; }
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({ shorts: SHORTS, products: PRODUCTS, savedAt: new Date().toISOString() }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function resetData() {
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    SHORTS = DATA.shorts.slice(); PRODUCTS = DATA.products.slice();
+    indexData(); renderAll();
+    toast('기본 데이터(쇼츠 ' + SHORTS.length + '건 · 상품 ' + PRODUCTS.length + '건)로 되돌렸습니다.');
+  }
+
+  /* ---------- 4. 복사 ---------- */
+  var toastTimer = null;
+  function toast(msg, kind) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (kind === 'warn' ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'toast'; }, 2300);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-2000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function manualCopy(text, label) {
+    $('#modal-title').textContent = label + ' — 수동 복사';
+    $('#modal-text').value = text;
+    $('#modal').hidden = false;
+    var ta = $('#modal-text');
+    ta.focus();
+    try { ta.select(); } catch (e) {}
+    toast('자동 복사가 막혀 있습니다. Ctrl+C로 복사하세요.', 'warn');
+  }
+  function copyText(text, label) {
+    if (text == null) text = '';
+    text = String(text);
+    var done = function () { toast(label + ' 복사 완료'); };
+    var fail = function () { manualCopy(text, label); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : fail(); });
+    } else {
+      legacyCopy(text) ? done() : fail();
+    }
+  }
+
+  /* ---------- 5. 요약 카드 ---------- */
+  function renderStats() {
+    var recent = SHORTS.filter(function (s) { return num(s.days) <= 30; }).length;
+    var expanded = SHORTS.length - recent;
+    var maxV = SHORTS.reduce(function (m, s) { return Math.max(m, num(s.v)); }, 0);
+    var cards = [
+      { k: '유튜브 인기 쇼츠', v: SHORTS.length, u: '편', s: '4개 분류 · 조회수 상위', hl: true },
+      { k: '최근 30일', v: recent, u: '편', s: expanded ? '30일 밖 ' + expanded + '편 포함' : '모두 30일 이내' },
+      { k: '쿠팡 파트너스', v: PRODUCTS.length, u: '개', s: '6가지 형태 · 대본 준비' },
+      { k: '최고 조회수', v: fmtShort(maxV), u: '', s: '쇼츠 한 편 기준' }
+    ];
+    $('#stats').innerHTML = cards.map(function (c) {
+      return '<div class="stat' + (c.hl ? ' hl' : '') + '">' +
+        '<div class="k">' + esc(c.k) + '</div>' +
+        '<div class="v">' + esc(c.v) + (c.u ? '<small>' + esc(c.u) + '</small>' : '') + '</div>' +
+        '<div class="s">' + esc(c.s) + '</div></div>';
+    }).join('');
+    $('#cnt-shorts').textContent = SHORTS.length;
+    $('#cnt-products').textContent = PRODUCTS.length;
+    $('#sub-shorts').textContent = SHORTS.length;
+    $('#sub-products').textContent = PRODUCTS.length;
+    $('#note-shorts').textContent = SHORTS.length;
+    $('#note-products').textContent = PRODUCTS.length;
+  }
+
+  /* ---------- 6. 필터 칩 ---------- */
+  function countBy(list, key) {
+    var m = {};
+    list.forEach(function (x) { m[x[key]] = (m[x[key]] || 0) + 1; });
+    return m;
+  }
+  function renderChips() {
+    var cc = countBy(SHORTS, 'c');
+    var order = CAT_ORDER.filter(function (c) { return cc[c]; });
+    Object.keys(cc).forEach(function (c) { if (order.indexOf(c) < 0) order.push(c); });
+    var html = '<button type="button" class="chip' + (S.cat === '전체' ? ' on' : '') + '" data-cat="전체" aria-pressed="' + (S.cat === '전체') + '">전체 <span class="n">' + SHORTS.length + '</span></button>';
+    html += order.map(function (c) {
+      return '<button type="button" class="chip' + (S.cat === c ? ' on' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + (S.cat === c) + '">' + esc(c) + ' <span class="n">' + cc[c] + '</span></button>';
+    }).join('');
+    $('#cat-chips').innerHTML = html;
+
+    var fc = countBy(PRODUCTS, 'form');
+    var forder = FORM_ORDER.filter(function (f) { return fc[f]; });
+    Object.keys(fc).forEach(function (f) { if (forder.indexOf(f) < 0) forder.push(f); });
+    var fh = '<button type="button" class="chip' + (S.form === '전체' ? ' on' : '') + '" data-form="전체" aria-pressed="' + (S.form === '전체') + '">전체 <span class="n">' + PRODUCTS.length + '</span></button>';
+    fh += forder.map(function (f) {
+      return '<button type="button" class="chip' + (S.form === f ? ' on' : '') + '" data-form="' + esc(f) + '" aria-pressed="' + (S.form === f) + '">' + esc(f) + ' <span class="n">' + fc[f] + '</span></button>';
+    }).join('');
+    $('#form-chips').innerHTML = fh;
+  }
+
+  /* ---------- 7. 쇼츠 표 ---------- */
+  function filteredShorts() {
+    var q = (S.qs || '').trim().toLowerCase();
+    var rows = SHORTS.filter(function (s) {
+      if (S.cat !== '전체' && s.c !== S.cat) return false;
+      if (S.period === '30' && num(s.days) > 30) return false;
+      if (q) {
+        var hay = (String(s.t) + ' ' + String(s.ch)).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    if (S.sort === 'recent') {
+      rows.sort(function (a, b) {
+        return String(b.d).localeCompare(String(a.d)) || num(b.v) - num(a.v);
+      });
+    } else {
+      rows.sort(function (a, b) { return num(b.v) - num(a.v); });
+    }
+    return rows;
+  }
+  function renderShorts() {
+    var rows = filteredShorts();
+    var body = $('#shorts-body');
+    if (!rows.length) {
+      body.innerHTML = '<tr class="emptyrow"><td colspan="7" class="empty">조건에 맞는 쇼츠가 없습니다.' +
+        '<button type="button" class="mini" data-reset="shorts">필터 초기화</button></td></tr>';
+    } else {
+      body.innerHTML = rows.map(function (s) {
+        var badges = '<span class="badge ' + catClass(s.c) + '">' + esc(s.c) + '</span>';
+        if (s.cp === '예') badges += '<span class="badge cp" title="영상에서 쿠팡 상품을 언급">쿠팡</span>';
+        var period = num(s.days) > 30 ? '<span class="badge old" title="최근 30일 밖 · 90일 확장 수집">90일</span>' : '';
+        return '<tr>' +
+          '<td class="num">' + esc(s.r) + '</td>' +
+          '<td>' + badges + '</td>' +
+          '<td class="title"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + hl(s.t, S.qs) + '</a> ' + period + '</td>' +
+          '<td class="chan">' + hl(s.ch, S.qs) + '</td>' +
+          '<td class="views" title="' + esc(s.v) + '회">' + esc(s.vs || fmtShort(num(s.v))) + '</td>' +
+          '<td class="date">' + esc(s.d) + '<span class="dim"> · ' + esc(s.days) + '일 전</span></td>' +
+          '<td class="act">' +
+            '<a class="mini" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">열기</a>' +
+            '<button type="button" class="mini" data-copy-text="' + esc(s.t) + '" data-label="제목">제목</button>' +
+            '<button type="button" class="mini" data-copy-text="' + esc(s.url) + '" data-label="URL">URL</button>' +
+          '</td></tr>';
+      }).join('');
+    }
+    $('#shorts-count').textContent = rows.length;
+    var hint = [];
+    if (S.cat !== '전체') hint.push('분류: ' + S.cat);
+    hint.push(S.period === '30' ? '최근 30일' : '전체 기간');
+    hint.push(S.sort === 'views' ? '조회수 높은 순' : '최신순');
+    if (S.qs.trim()) hint.push('검색어 "' + S.qs.trim() + '"');
+    $('#shorts-hint').textContent = hint.join(' · ');
+  }
+
+  /* ---------- 8. 상품 카드 ---------- */
+  function filteredProducts() {
+    var q = (S.qp || '').trim().toLowerCase();
+    return PRODUCTS.filter(function (p) {
+      if (S.form !== '전체' && p.form !== S.form) return false;
+      if (q) {
+        var hay = (String(p.name) + ' ' + String(p.hook) + ' ' + String(p.cat)).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function renderProducts() {
+    var rows = filteredProducts();
+    var grid = $('#product-grid');
+    if (!rows.length) {
+      grid.innerHTML = '<div class="note" style="grid-column:1/-1;text-align:center;color:var(--ink3)">조건에 맞는 상품이 없습니다.' +
+        '<button type="button" class="mini" data-reset="products" style="margin-left:8px">필터 초기화</button></div>';
+    } else {
+      grid.innerHTML = rows.map(function (p) {
+        var i = p.__i;
+        return '<article class="pcard">' +
+          '<div class="pcard-top">' +
+            '<span class="pnum">' + esc(p.n) + '</span>' +
+            '<span class="badge ' + groupClass(p.cat) + '">' + esc(p.cat) + '</span>' +
+            '<span class="badge form">' + esc(p.form) + '</span>' +
+            '<span class="price">' + esc(p.price) + '</span>' +
+          '</div>' +
+          '<h3 class="pname">' + hl(p.name, S.qp) + '</h3>' +
+          '<p class="hook">' + hl(p.hook, S.qp) + '</p>' +
+          '<div class="pbtns">' +
+            '<button type="button" class="btn primary wide" data-pcopy="link" data-i="' + i + '">단축링크 복사</button>' +
+            '<button type="button" class="btn" data-pcopy="script" data-i="' + i + '">20초 대본 복사</button>' +
+            '<button type="button" class="btn" data-pcopy="prompt" data-i="' + i + '">Flow 프롬프트</button>' +
+            '<button type="button" class="btn ghost wide" data-pcopy="notice" data-i="' + i + '">필수 대가성 문구 복사</button>' +
+          '</div>' +
+          '<details class="disclose"><summary>대본 미리보기</summary><pre>' + esc(p.script) + '</pre></details>' +
+          '<details class="disclose"><summary>영문 프롬프트 미리보기</summary><pre>' + esc(p.prompt) + '</pre></details>' +
+          '<div class="pcard-foot">' +
+            '<a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">쿠팡 상품 페이지 열기 ↗</a>' +
+            '<span class="dim">' + esc(String(p.link).replace(/^https?:\/\//, '')) + '</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+    $('#products-count').textContent = rows.length;
+    $('#products-hint').textContent = (S.form === '전체' ? '전체 형태' : '형태: ' + S.form) +
+      (S.qp.trim() ? ' · 검색어 "' + S.qp.trim() + '"' : '') + ' · 단축링크·대본·프롬프트 원클릭 복사';
+  }
+
+  /* ---------- 9. CSV 내보내기 ---------- */
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCSV(rows) {
+    return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+  }
+  function downloadText(name, text) {
+    try {
+      var blob = new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1200);
+      toast(name + ' 저장을 시작했습니다.');
+    } catch (e) {
+      manualCopy(text, 'CSV');
+    }
+  }
+  function exportShorts() {
+    var rows = filteredShorts();
+    var out = [['분류', '순위', '제목', '채널', '조회수', '조회수(표시)', '업로드일', '경과일', '쿠팡언급', 'URL']];
+    rows.forEach(function (s) {
+      out.push([s.c, s.r, s.t, s.ch, s.v, s.vs, s.d, s.days, s.cp === '예' ? '예' : '아니오', s.url]);
+    });
+    downloadText('유튜브_쇼츠_' + rows.length + '편_2026-11-30.csv', toCSV(out));
+  }
+  function exportProducts() {
+    var rows = filteredProducts();
+    var out = [['번호', '구분', '상품명', '판매가', '형태', '후킹', '단축링크', '대본', '영문프롬프트', '대가성문구']];
+    rows.forEach(function (p) {
+      out.push([p.n, p.cat, p.name, p.price, p.form, p.hook, p.link, p.script, p.prompt, NOTICE]);
+    });
+    downloadText('쿠팡파트너스_상품_' + rows.length + '건_2026-11-30.csv', toCSV(out));
+  }
+
+  /* ---------- 10. CSV 불러오기 ---------- */
+  function parseCSV(text) {
+    text = String(text).replace(/^\ufeff/, '');
+    var rows = [], row = [], field = '', inQ = false, i = 0, n = text.length;
+    while (i < n) {
+      var c = text.charAt(i);
+      if (inQ) {
+        if (c === '"') {
+          if (text.charAt(i + 1) === '"') { field += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        field += c; i++; continue;
+      }
+      if (c === '"') { inQ = true; i++; continue; }
+      if (c === ',') { row.push(field); field = ''; i++; continue; }
+      if (c === '\r') { i++; continue; }
+      if (c === '\n') { row.push(field); field = ''; rows.push(row); row = []; i++; continue; }
+      field += c; i++;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+  function pick(head, r, name, def) {
+    var i = head.indexOf(name);
+    var v = i >= 0 && r[i] != null ? r[i] : '';
+    if (v === '' && def !== undefined) return def;
+    return v;
+  }
+  function mapShort(head, r) {
+    var rawV = pick(head, r, '조회수', '0');
+    var v = num(String(rawV).replace(/[^\d]/g, ''));
+    var d = pick(head, r, '경과일', '');
+    return {
+      c: pick(head, r, '분류', '기타'),
+      r: num(pick(head, r, '순위', '0')),
+      t: pick(head, r, '제목'),
+      ch: pick(head, r, '채널'),
+      v: v,
+      vs: pick(head, r, '조회수(표시)', v ? fmtShort(v) : '0'),
+      d: pick(head, r, '업로드일'),
+      days: d === '' ? 999 : num(d),
+      period: pick(head, r, '기간구분'),
+      cp: pick(head, r, '쿠팡언급', '아니오'),
+      id: pick(head, r, '영상ID'),
+      url: pick(head, r, 'URL')
+    };
+  }
+  function mapProduct(head, r) {
+    return {
+      n: num(pick(head, r, '번호', '0')),
+      cat: pick(head, r, '구분', '기타'),
+      name: pick(head, r, '상품명'),
+      price: pick(head, r, '판매가'),
+      form: pick(head, r, '형태', '기타'),
+      hook: pick(head, r, '후킹'),
+      script: pick(head, r, '대본'),
+      prompt: pick(head, r, '영문프롬프트'),
+      link: pick(head, r, '단축링크')
+    };
+  }
+  function importOne(text, fileName) {
+    var rows = parseCSV(text);
+    if (rows.length < 2) return null;
+    var head = rows[0].map(function (h) { return String(h).trim(); });
+    var body = rows.slice(1).filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+    if (head.indexOf('상품명') >= 0 && head.indexOf('단축링크') >= 0) {
+      return { type: 'products', list: body.map(function (r) { return mapProduct(head, r); }) };
+    }
+    if (head.indexOf('분류') >= 0 && (head.indexOf('URL') >= 0 || head.indexOf('영상ID') >= 0)) {
+      return { type: 'shorts', list: body.map(function (r) { return mapShort(head, r); }) };
+    }
+    return { type: 'unknown', fileName: fileName };
+  }
+  function handleFiles(files) {
+    var arr = Array.prototype.slice.call(files || []);
+    if (!arr.length) return;
+    var loaded = { shorts: 0, products: 0 }, skipped = [];
+    var pending = arr.length;
+    arr.forEach(function (f) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var res = importOne(String(reader.result || ''), f.name);
+          if (res && res.type === 'shorts' && res.list.length) { SHORTS = res.list; indexData(); loaded.shorts += res.list.length; }
+          else if (res && res.type === 'products' && res.list.length) { PRODUCTS = res.list; indexData(); loaded.products += res.list.length; }
+          else skipped.push(f.name);
+        } catch (e) { skipped.push(f.name); }
+        if (--pending === 0) finish();
+      };
+      reader.onerror = function () { skipped.push(f.name); if (--pending === 0) finish(); };
+      reader.readAsText(f, 'utf-8');
+    });
+    function finish() {
+      if (loaded.shorts || loaded.products) {
+        if (!saveState()) toast('데이터는 바뀌었지만 브라우저 저장 공간이 부족해 다음에 열면 원래대로 돌아갑니다.', 'warn');
+        renderAll();
+        var msg = [];
+        if (loaded.shorts) msg.push('쇼츠 ' + loaded.shorts + '편');
+        if (loaded.products) msg.push('상품 ' + loaded.products + '개');
+        toast(msg.join(' · ') + '를 불러왔습니다.');
+      } else {
+        toast('CSV 열 이름을 알아보지 못했습니다. 같은 형식의 CSV인지 확인해 주세요.', 'warn');
+      }
+      var inp = $('#csv-input');
+      if (inp) inp.value = '';
+    }
+  }
+
+  /* ---------- 11. 탭·테마·이벤트 ---------- */
+  function setTab(tab) {
+    S.tab = tab === 'products' ? 'products' : 'shorts';
+    ['shorts', 'products'].forEach(function (t) {
+      var btn = document.getElementById('tab-' + t);
+      var on = t === S.tab;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      document.getElementById('panel-' + t).hidden = !on;
+    });
+    try { history.replaceState(null, '', '#' + S.tab); } catch (e) {}
+  }
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('coupangShortsDashboard.theme', theme); } catch (e) {}
+    var btn = $('#theme-btn');
+    if (btn) btn.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem('coupangShortsDashboard.theme'); } catch (e) {}
+    if (!saved) {
+      var dark = false;
+      try { dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+      saved = dark ? 'dark' : 'light';
+    }
+    setTheme(saved);
+  }
+  function renderAll() { renderStats(); renderChips(); renderShorts(); renderProducts(); }
+
+  function bind() {
+    $('#theme-btn').addEventListener('click', function () {
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('.tabs button').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = S.tab === 'shorts' ? 'products' : 'shorts';
+        setTab(next);
+        document.getElementById('tab-' + next).focus();
+      });
+    });
+
+    $('#cat-chips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]');
+      if (!b) return;
+      S.cat = b.getAttribute('data-cat');
+      renderChips(); renderShorts();
+    });
+    $('#form-chips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-form]');
+      if (!b) return;
+      S.form = b.getAttribute('data-form');
+      renderChips(); renderProducts();
+    });
+    $('#period-seg').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-period]');
+      if (!b) return;
+      S.period = b.getAttribute('data-period');
+      this.querySelectorAll('button').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      renderShorts();
+    });
+    $('#sort-shorts').addEventListener('change', function () {
+      S.sort = this.value;
+      renderShorts();
+    });
+
+    var qs = $('#q-shorts');
+    qs.addEventListener('input', function () { S.qs = this.value; renderShorts(); });
+    var qp = $('#q-products');
+    qp.addEventListener('input', function () { S.qp = this.value; renderProducts(); });
+
+    $('#export-shorts').addEventListener('click', exportShorts);
+    $('#export-products').addEventListener('click', exportProducts);
+    $('#reset-data').addEventListener('click', resetData);
+    $('#csv-input').addEventListener('change', function () { handleFiles(this.files); });
+
+    document.addEventListener('click', function (e) {
+      var resetBtn = e.target.closest('[data-reset]');
+      if (resetBtn) {
+        if (resetBtn.getAttribute('data-reset') === 'products') {
+          S.form = '전체'; S.qp = ''; qp.value = '';
+          renderChips(); renderProducts();
+        } else {
+          S.cat = '전체'; S.period = '30'; S.qs = ''; qs.value = '';
+          $('#period-seg').querySelectorAll('button').forEach(function (x) {
+            x.classList.toggle('on', x.getAttribute('data-period') === '30');
+          });
+          renderChips(); renderShorts();
+        }
+        return;
+      }
+      var cb = e.target.closest('[data-copy-text]');
+      if (cb) {
+        copyText(cb.getAttribute('data-copy-text'), (cb.getAttribute('data-label') || '내용') + ' ');
+        return;
+      }
+      var pb = e.target.closest('[data-pcopy]');
+      if (pb) {
+        var p = PRODUCTS[num(pb.getAttribute('data-i'))];
+        if (!p) return;
+        var kind = pb.getAttribute('data-pcopy');
+        if (kind === 'link') copyText(p.link, '단축링크 ');
+        else if (kind === 'script') copyText(p.script, '20초 대본 ');
+        else if (kind === 'prompt') copyText(p.prompt, 'Flow 프롬프트 ');
+        else copyText(NOTICE, '대가성 문구 ');
+      }
+    });
+
+    var modal = $('#modal');
+    function closeModal() { modal.hidden = true; }
+    $('#modal-close').addEventListener('click', closeModal);
+    $('#modal-close2').addEventListener('click', closeModal);
+    $('#modal-select').addEventListener('click', function () {
+      var ta = $('#modal-text'); ta.focus(); ta.select();
+    });
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!modal.hidden) { closeModal(); return; }
+        var active = document.activeElement;
+        if (active && active.tagName === 'INPUT' && active.type === 'search' && active.value) {
+          active.value = '';
+          if (active.id === 'q-shorts') { S.qs = ''; renderShorts(); }
+          if (active.id === 'q-products') { S.qp = ''; renderProducts(); }
+        }
+        return;
+      }
+      if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        (S.tab === 'products' ? qp : qs).focus();
+      }
+    });
+  }
+
+  /* ---------- 12. 시작 ---------- */
+  function init() {
+    initTheme();
+    var saved = loadSaved();
+    if (!saved) { SHORTS = DATA.shorts.slice(); PRODUCTS = DATA.products.slice(); indexData(); }
+    renderAll();
+    bind();
+    var hash = (location.hash || '').replace('#', '');
+    setTab(hash === 'products' ? 'products' : 'shorts');
+    if (saved) {
+      setTimeout(function () {
+        toast('브라우저에 저장해 둔 CSV 데이터로 열었습니다. (기본값은 아래 되돌리기 버튼)');
+      }, 400);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

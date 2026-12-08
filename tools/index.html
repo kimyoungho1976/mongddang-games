@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>몽땅컴퍼니 도구 런처 — 누르면 바로 새 창으로 열립니다</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 28px 18px 60px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    .sub { color: #94a3b8; font-size: 15px; margin: 0 0 26px; line-height: 1.5; }
+    .sec-title {
+      font-size: 14px; font-weight: 700; color: #38bdf8;
+      letter-spacing: 0.04em; margin: 28px 0 12px; text-transform: uppercase;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      background: #243247;
+    }
+    .num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      background: #0284c7;
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .num.mall { background: #059669; }
+    .num.wife { background: #db2777; }
+    .title { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
+    .desc { font-size: 13px; color: #cbd5e1; margin: 0; line-height: 1.45; }
+    .open-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🧰 몽땅컴퍼니 웹 도구 모음</h1>
+    <p class="sub">구글 드라이브에서 코딩 글자로 보이던 HTML 도구들을 전부 웹 창으로 띄웠습니다.<br>아래 카드를 누르면 <b>무조건 새 창</b>으로 바로 열립니다.</p>
+
+    <div class="sec-title">01 ~ 06 · 수익·제작 웹 프로그램</div>
+    <div class="grid">
+      <a class="card" href="./01-adobe-stock/" target="_blank" rel="noopener">
+        <span class="num">01</span>
+        <div class="title">📸 어도비 스톡 올인원 스튜디오</div>
+        <p class="desc">7일 챌린지 · 210개 상업용 프롬프트 · 이미지/CSV 일괄 변환기</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+      <a class="card" href="./02-coupang-shorts/" target="_blank" rel="noopener">
+        <span class="num">02</span>
+        <div class="title">🛒 쿠팡 쇼츠 대시보드</div>
+        <p class="desc">인기 상품 대본 · 쿠팡 단축링크 · 쇼츠 업로드 관리 대시보드</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+      <a class="card" href="./03-space-course/" target="_blank" rel="noopener">
+        <span class="num">03</span>
+        <div class="title">🚀 우주레이싱 코스 에디터</div>
+        <p class="desc">3D 우주레이싱 트랙·코너링·사건 코스 시각 편집기</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+      <a class="card" href="./04-free-ai/" target="_blank" rel="noopener">
+        <span class="num">04</span>
+        <div class="title">🤖 무료 AI 전체 디렉토리</div>
+        <p class="desc">0원으로 쓰는 무료 AI 사이트·API·도구 총정리</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+      <a class="card" href="./05-api-keys/" target="_blank" rel="noopener">
+        <span class="num">05</span>
+        <div class="title">🔑 무료 API 키 발급 가이드</div>
+        <p class="desc">유튜브·무료 AI·상권분석 API 키 발급 순서 안내</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+      <a class="card" href="./06-manual/" target="_blank" rel="noopener">
+        <span class="num">06</span>
+        <div class="title">📘 전체 프로그램 사용설명서</div>
+        <p class="desc">초보자용 전체 도구 연결 및 실행 순서 안내서</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+    </div>
+
+    <div class="sec-title">부부 쇼핑몰 · 게임 허브 (새 창)</div>
+    <div class="grid">
+      <a class="card" href="https://kimyoungho1976.github.io/mongddang-games/mall/" target="_blank" rel="noopener">
+        <span class="num mall">영호님 몰</span>
+        <div class="title">🛍️ 몽땅 컴퍼니몰 (20개 사이트)</div>
+        <p class="desc">한국어 10개 + 영어 10개 몰 통합 허브</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+      <a class="card" href="https://movision9528-web.github.io/mongddang-mall/" target="_blank" rel="noopener">
+        <span class="num wife">모수연님 몰</span>
+        <div class="title">🎀 아내분 복제몰 (20개 사이트)</div>
+        <p class="desc">한국어 10개 + 영어 10개 아내 계정 복제 허브</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+      <a class="card" href="https://kimyoungho1976.github.io/mongddang-games/" target="_blank" rel="noopener">
+        <span class="num mall">게임</span>
+        <div class="title">🎮 몽땅 무료 게임 허브</div>
+        <p class="desc">토스 인앱 연결 무료 WASD 게임 모음</p>
+        <div class="open-hint">새 창으로 열기 →</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
