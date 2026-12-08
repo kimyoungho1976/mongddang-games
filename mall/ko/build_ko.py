@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))          # mall/ko
 MALL = os.path.dirname(HERE)                               # mall
 DATA = os.path.join(MALL, "data.json")
 BASE = "https://kimyoungho1976.github.io/mongddang-games/mall/ko/"
+CSSV = "20261208a"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
 
 # ── 카테고리 10개 정의 ───────────────────────────────────────────────
 # slug, 이름, 짧은 이름, 강조색, 한 줄 소개, 검색 안내어, 추가 안내(note), 함께 볼 카테고리(related)
@@ -165,11 +166,11 @@ def head_html(cat, count, kind="products"):
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="{url}" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D64A28'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E몽%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../style.css" />
+<link rel="stylesheet" href="../style.css?v={cssv}" />
 <style>:root{{--accent:{accent};--accent-d:{accent_d}}}</style>
 </head>
 <body>
-""".format(title=esc(title), desc=esc(desc), url=esc(url),
+""".format(title=esc(title), desc=esc(desc), url=esc(url), cssv=CSSV,
            accent=cat["accent"], accent_d=shade(cat["accent"]))
 
 
@@ -586,7 +587,7 @@ def hub_html(data, bucket):
 <meta name="theme-color" content="#D64A28" />
 <link rel="canonical" href="{base}" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D64A28'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E몽%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v={cssv}" />
 <style>:root{{--accent:#D64A28;--accent-d:#A93314}}</style>
 </head>
 <body>
@@ -635,7 +636,7 @@ def hub_html(data, bucket):
 </footer>
 </body>
 </html>
-""".format(base=BASE, coupang=esc(data["notices"]["coupang"]), toss=esc(data["notices"]["toss"]),
+""".format(base=BASE, cssv=CSSV, coupang=esc(data["notices"]["coupang"]), toss=esc(data["notices"]["toss"]),
            n=total, tiles="".join(tiles), price=esc(data["notices"].get("price", "")))
 
 
