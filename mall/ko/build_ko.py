@@ -123,6 +123,14 @@ def classify(data):
             slug = "living"
         if "알약통" in name or "자동 디스펜서" in name:
             slug = "tech"
+        if slug == "tech":
+            # 카테고리 사이트 안에서 보기 좋게 이름을 바꿔 답니다
+            if any(k in name for k in ("노트북", "스마트폰", "충전", "케이블", "GaN")):
+                it["tag"] = "노트북·휴대폰"
+            elif any(k in name for k in ("알약통", "디스펜서", "콘센트")):
+                it["tag"] = "스마트 생활"
+            else:
+                it["tag"] = "집안 가전"
         bucket[slug].append(it)
 
     # 만원 이하 알뜰템: 가격이 확인된 상품만, 낮은 가격 순
@@ -132,7 +140,8 @@ def classify(data):
 
     # 가전·IT 페이지는 노트북·휴대폰 주변기기를 앞에 둡니다
     tech = bucket["tech"]
-    tech.sort(key=lambda x: 0 if any(k in x["name"] for k in IT_KW) else 1)
+    order_tag = {"노트북·휴대폰": 0, "스마트 생활": 1, "집안 가전": 2}
+    tech.sort(key=lambda x: (order_tag.get(x.get("tag"), 3), x.get("n") or 0))
 
     bucket["toss"] = secs["toss"]["items"]
     bucket["books"] = secs["books"]["items"]
@@ -259,7 +268,7 @@ GRADS = {
 
 def product_card(it, order, source_default):
     src = it.get("source") or source_default
-    cat = it.get("cat") or "기타"
+    cat = it.get("tag") or it.get("cat") or "기타"
     img = img_path(it.get("img"))
     if img:
         thumb = '<img src="%s" alt="%s" loading="lazy" width="300" height="300" />' % (
@@ -364,14 +373,14 @@ def products_section(cat, items, source_default, thin_ok=False):
     """상품 목록 페이지 본문."""
     subcats = []
     for it in items:
-        c = it.get("cat") or "기타"
+        c = it.get("tag") or it.get("cat") or "기타"
         if c not in subcats:
             subcats.append(c)
     chips = []
     if len(subcats) >= 2:
         chips.append('<button class="chip" data-cat="전체" aria-pressed="true">전체<em>%d</em></button>' % len(items))
         for c in subcats:
-            n = sum(1 for x in items if (x.get("cat") or "기타") == c)
+            n = sum(1 for x in items if (x.get("tag") or x.get("cat") or "기타") == c)
             chips.append('<button class="chip" data-cat="%s" aria-pressed="false">%s<em>%d</em></button>'
                          % (esc(c), esc(c), n))
     chips_html = ('<div class="chips" id="chips">%s</div>' % "".join(chips)) if chips else "" 
