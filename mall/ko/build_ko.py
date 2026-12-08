@@ -275,7 +275,10 @@ def product_card(it, order, source_default):
         price = '<i>가격은 사이트에서 확인</i>'
 
     tag = "토스쇼핑 쉐어링크" if src == "toss" else "쿠팡 파트너스 링크"
-    where = ('<span class="where">%s</span>' % esc(it.get("where") or "토스쇼핑")) if src == "toss" else ""
+    where = ""
+    if src == "toss" and (it.get("where") or "") not in ("", "구매전환율"):
+        label = it["where"].replace("기존발급(11-30)", "11월 발급 링크")
+        where = '<span class="where">%s</span>' % esc(label)
     disc = '<span class="off">%s%%</span>' % it["disc"] if it.get("disc") else ""
 
     return """<article class="card" data-cat="{cat}" data-price="{price_n}" data-order="{order}" data-key="{key}">
@@ -435,7 +438,7 @@ def page(cat, body, data):
     bottom = notice_html(data["notices"], "bottom")
     html = html.replace('<div class="notice" id="notice-top"><!--NOTICE--></div>', top, 1)
     html = html.replace('<div class="notice" id="notice-bottom"><!--NOTICE--></div>', bottom, 1)
-    html = html.replace("</body>", SCRIPT + "\n</body>", 1)
+    html = html + SCRIPT + "\n</body>\n</html>\n"
     return html
 
 
@@ -768,6 +771,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:0 12px 26px}
 .card .price b{font-size:15px;letter-spacing:-.5px}
 .card .price s{font-size:10.5px;color:#A6ACB8}
 .card .price i{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:700}
+.card[hidden],.empty[hidden],.clr[hidden]{display:none!important}
 .buy{margin-top:auto;display:flex;align-items:center;justify-content:center;height:38px;border-radius:10px;
   background:linear-gradient(180deg,var(--accent),var(--accent-d));color:#fff;font-size:13px;font-weight:800;
   letter-spacing:-.3px;box-shadow:0 6px 14px -9px rgba(0,0,0,.5)}

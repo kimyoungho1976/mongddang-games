@@ -203,3 +203,66 @@
   </div>
 </footer>
 <button class="totop" id="toTop" type="button" aria-label="맨 위로">↑</button>
+<script>
+(function(){
+  var grid = document.getElementById('grid');
+  if(grid){
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var q = document.getElementById('q'), clr = document.getElementById('clr');
+    var cnt = document.getElementById('cnt'), sortSel = document.getElementById('sort');
+    var nores = document.getElementById('nores');
+    var state = {cat:'전체', q:'', sort:'order'};
+
+    function filter(){
+      var tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      cards.forEach(function(c){
+        var ok = (state.cat === '전체' || c.getAttribute('data-cat') === state.cat);
+        if(ok && tokens.length){
+          var key = c.getAttribute('data-key') || '';
+          ok = tokens.every(function(t){ return key.indexOf(t) > -1; });
+        }
+        c.hidden = !ok;
+        if(ok) shown++;
+      });
+      cnt.innerHTML = (state.q ? '‘'+state.q.replace(/[<>&]/g,'')+'’ 결과 ' :
+                       (state.cat === '전체' ? '전체 ' : state.cat+' ')) + '<b>'+shown+'</b>개';
+      nores.hidden = shown !== 0;
+      clr.hidden = !state.q;
+    }
+
+    function sortCards(){
+      var v = state.sort;
+      var arr = cards.slice();
+      if(v === 'low') arr.sort(function(a,b){ return (+a.dataset.price||1e12) - (+b.dataset.price||1e12); });
+      else if(v === 'high') arr.sort(function(a,b){ return (+b.dataset.price||-1) - (+a.dataset.price||-1); });
+      else arr.sort(function(a,b){ return (+a.dataset.order) - (+b.dataset.order); });
+      arr.forEach(function(c){ grid.appendChild(c); });
+    }
+
+    if(q){
+      q.addEventListener('input', function(){ state.q = q.value; filter(); });
+      q.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ q.value=''; state.q=''; filter(); } });
+    }
+    if(clr) clr.addEventListener('click', function(){ q.value=''; state.q=''; filter(); q.focus(); });
+    document.getElementById('chips').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      state.cat = b.getAttribute('data-cat');
+      Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(x){
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      filter();
+    });
+    if(sortSel) sortSel.addEventListener('change', function(){ state.sort = this.value; sortCards(); filter(); });
+    filter();
+  }
+
+  var top = document.getElementById('toTop');
+  if(top){
+    window.addEventListener('scroll', function(){ top.classList.toggle('on', window.scrollY > 700); }, {passive:true});
+    top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -773,7 +773,7 @@
     <p class="d">아임에코 가벼운샘 생수 1L, 24병</p>
     <p class="price"><b>7,500원</b></p>
     <a class="buy" href="https://toss.shopping/_m/7h4LhZxw" target="_blank" rel="nofollow sponsored noopener">구매하기 ↗</a>
-    <span class="tag">토스쇼핑 쉐어링크</span><span class="where">구매전환율</span>
+    <span class="tag">토스쇼핑 쉐어링크</span>
   </div>
 </article><article class="card" data-cat="식품" data-price="10829" data-order="60" data-key="후디스 소화편한 우유 바나나, 190ml, 24개 후디스 소화편한 바나나 우유 190ml, 24개">
   <a class="thumb" href="https://toss.shopping/_m/zfTxI815" target="_blank" rel="nofollow sponsored noopener" style="background:linear-gradient(150deg,#F6F1DC,#E9E2C2)" tabindex="-1" aria-hidden="true">
@@ -785,7 +785,7 @@
     <p class="d">후디스 소화편한 바나나 우유 190ml, 24개</p>
     <p class="price"><b>10,829원</b></p>
     <a class="buy" href="https://toss.shopping/_m/zfTxI815" target="_blank" rel="nofollow sponsored noopener">구매하기 ↗</a>
-    <span class="tag">토스쇼핑 쉐어링크</span><span class="where">구매전환율</span>
+    <span class="tag">토스쇼핑 쉐어링크</span>
   </div>
 </article><article class="card" data-cat="식품" data-price="11900" data-order="61" data-key="프로프룻 햇 부사사과, 최대15brix, 5kg, 1박스 프로프룻 햇 부사사과 5kg, 최대 15브릭스">
   <a class="thumb" href="https://toss.shopping/_m/TDPCs0J1" target="_blank" rel="nofollow sponsored noopener" style="background:linear-gradient(150deg,#F6F1DC,#E9E2C2)" tabindex="-1" aria-hidden="true">
@@ -797,7 +797,7 @@
     <p class="d">프로프룻 햇 부사사과 5kg, 최대 15브릭스</p>
     <p class="price"><b>11,900원</b></p>
     <a class="buy" href="https://toss.shopping/_m/TDPCs0J1" target="_blank" rel="nofollow sponsored noopener">구매하기 ↗</a>
-    <span class="tag">토스쇼핑 쉐어링크</span><span class="where">기존발급(11-30)</span>
+    <span class="tag">토스쇼핑 쉐어링크</span><span class="where">11월 발급 링크</span>
   </div>
 </article></section>
   <div class="empty" id="nores" hidden>
@@ -827,3 +827,66 @@
   </div>
 </footer>
 <button class="totop" id="toTop" type="button" aria-label="맨 위로">↑</button>
+<script>
+(function(){
+  var grid = document.getElementById('grid');
+  if(grid){
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var q = document.getElementById('q'), clr = document.getElementById('clr');
+    var cnt = document.getElementById('cnt'), sortSel = document.getElementById('sort');
+    var nores = document.getElementById('nores');
+    var state = {cat:'전체', q:'', sort:'order'};
+
+    function filter(){
+      var tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      cards.forEach(function(c){
+        var ok = (state.cat === '전체' || c.getAttribute('data-cat') === state.cat);
+        if(ok && tokens.length){
+          var key = c.getAttribute('data-key') || '';
+          ok = tokens.every(function(t){ return key.indexOf(t) > -1; });
+        }
+        c.hidden = !ok;
+        if(ok) shown++;
+      });
+      cnt.innerHTML = (state.q ? '‘'+state.q.replace(/[<>&]/g,'')+'’ 결과 ' :
+                       (state.cat === '전체' ? '전체 ' : state.cat+' ')) + '<b>'+shown+'</b>개';
+      nores.hidden = shown !== 0;
+      clr.hidden = !state.q;
+    }
+
+    function sortCards(){
+      var v = state.sort;
+      var arr = cards.slice();
+      if(v === 'low') arr.sort(function(a,b){ return (+a.dataset.price||1e12) - (+b.dataset.price||1e12); });
+      else if(v === 'high') arr.sort(function(a,b){ return (+b.dataset.price||-1) - (+a.dataset.price||-1); });
+      else arr.sort(function(a,b){ return (+a.dataset.order) - (+b.dataset.order); });
+      arr.forEach(function(c){ grid.appendChild(c); });
+    }
+
+    if(q){
+      q.addEventListener('input', function(){ state.q = q.value; filter(); });
+      q.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ q.value=''; state.q=''; filter(); } });
+    }
+    if(clr) clr.addEventListener('click', function(){ q.value=''; state.q=''; filter(); q.focus(); });
+    document.getElementById('chips').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      state.cat = b.getAttribute('data-cat');
+      Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(x){
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      filter();
+    });
+    if(sortSel) sortSel.addEventListener('change', function(){ state.sort = this.value; sortCards(); filter(); });
+    filter();
+  }
+
+  var top = document.getElementById('toTop');
+  if(top){
+    window.addEventListener('scroll', function(){ top.classList.toggle('on', window.scrollY > 700); }, {passive:true});
+    top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  }
+})();
+</script>
+</body>
+</html>
