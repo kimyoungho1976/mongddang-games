@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))          # mall/ko
 MALL = os.path.dirname(HERE)                               # mall
 DATA = os.path.join(MALL, "data.json")
 BASE = "https://kimyoungho1976.github.io/mongddang-games/mall/ko/"
-CSSV = "20261208a"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
+CSSV = "20261208b"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
 
 # ── 카테고리 10개 정의 ───────────────────────────────────────────────
 # slug, 이름, 짧은 이름, 강조색, 한 줄 소개, 검색 안내어, 추가 안내(note), 함께 볼 카테고리(related)
@@ -265,9 +265,9 @@ def product_card(it, order, source_default):
         thumb = '<img src="%s" alt="%s" loading="lazy" width="300" height="300" />' % (
             esc(img), esc(it.get("imgAlt") or it["name"]))
     else:
-        thumb = ('<span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="#6C6455" '
-                 'fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
-                 '<small>%s</small></span>') % (ICONS.get(cat, ICONS["기타"]), esc(cat))
+        thumb = ('<span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="#7A7060" '
+                 'fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+                 '</span>') % ICONS.get(cat, ICONS["기타"])
 
     if it.get("price"):
         price = '<b>%s</b>' % won(it["price"]) + (
@@ -367,11 +367,14 @@ def products_section(cat, items, source_default, thin_ok=False):
         c = it.get("cat") or "기타"
         if c not in subcats:
             subcats.append(c)
-    chips = ['<button class="chip" data-cat="전체" aria-pressed="true">전체<em>%d</em></button>' % len(items)]
-    for c in subcats:
-        n = sum(1 for x in items if (x.get("cat") or "기타") == c)
-        chips.append('<button class="chip" data-cat="%s" aria-pressed="false">%s<em>%d</em></button>'
-                     % (esc(c), esc(c), n))
+    chips = []
+    if len(subcats) >= 2:
+        chips.append('<button class="chip" data-cat="전체" aria-pressed="true">전체<em>%d</em></button>' % len(items))
+        for c in subcats:
+            n = sum(1 for x in items if (x.get("cat") or "기타") == c)
+            chips.append('<button class="chip" data-cat="%s" aria-pressed="false">%s<em>%d</em></button>'
+                         % (esc(c), esc(c), n))
+    chips_html = ('<div class="chips" id="chips">%s</div>' % "".join(chips)) if chips else "" 
 
     cards = "".join(product_card(it, i, source_default) for i, it in enumerate(items))
 
@@ -407,7 +410,7 @@ def products_section(cat, items, source_default, thin_ok=False):
     <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이 사이트에서 찾기 (계란, 양말, 냄비…)" />
     <button class="clr" id="clr" type="button" hidden>지우기</button>
   </div>
-  <div class="chips" id="chips">{chips}</div>
+  {chips_html}
   <div class="cntrow">
     <p class="cnt" id="cnt" aria-live="polite">전체 <b>{n}</b>개</p>
     <label class="sr" for="sort">정렬</label>
@@ -425,7 +428,7 @@ def products_section(cat, items, source_default, thin_ok=False):
   {tip_html}
 </main>
 """.format(notice_top=notice_html_slot("top"), name=esc(cat["name"]), n=len(items),
-           lead=esc(cat["lead"]), chips="".join(chips), cards=cards, tip_html=tip_html)
+           lead=esc(cat["lead"]), chips_html=chips_html, cards=cards, tip_html=tip_html)
 
 
 def notice_html_slot(where):
@@ -494,7 +497,8 @@ SCRIPT = """<script>
       q.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ q.value=''; state.q=''; filter(); } });
     }
     if(clr) clr.addEventListener('click', function(){ q.value=''; state.q=''; filter(); q.focus(); });
-    document.getElementById('chips').addEventListener('click', function(e){
+    var chipsBox = document.getElementById('chips');
+    if(chipsBox) chipsBox.addEventListener('click', function(e){
       var b = e.target.closest('.chip'); if(!b) return;
       state.cat = b.getAttribute('data-cat');
       Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(x){
@@ -757,8 +761,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:0 12px 26px}
 .thumb{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#F3ECE1}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .ph{display:flex;flex-direction:column;align-items:center;gap:6px}
-.ph svg{width:30px;height:30px;background:rgba(255,255,255,.75);border-radius:50%;padding:5px;box-sizing:content-box}
-.ph small{font-size:10px;font-weight:800;color:#5C6472;letter-spacing:-.1px}
+.ph svg{width:46px;height:46px;opacity:.5}
 .thumb .off{position:absolute;top:6px;right:6px;background:var(--accent);color:#fff;font-size:10.5px;
   font-weight:900;padding:2.5px 6px;border-radius:6px;letter-spacing:-.2px}
 .body{padding:8px 9px 10px;display:flex;flex-direction:column;flex:1;min-width:0}
