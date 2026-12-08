@@ -661,7 +661,7 @@
       "featured": true,
       "badge": "LIVE",
       "cta": "토스에서 열기",
-      "meta": "토스 앱으로 연결됩니다",
+      "meta": "토스 앱으로 바로 연결",
       "url": "https://minion.toss.im/ZV4UQiyo"
     },
     {
@@ -677,10 +677,10 @@
         "루틴"
       ],
       "featured": false,
-      "badge": "토스 앱에서 검색",
-      "cta": "",
-      "meta": "토스 앱 → 검색창에 이름 입력",
-      "searchOnly": true
+      "badge": "LIVE",
+      "cta": "토스에서 열기",
+      "meta": "토스 앱으로 바로 연결",
+      "url": "../?app=mind-coloring-book"
     },
     {
       "id": "ts-건강-루틴",
@@ -695,10 +695,10 @@
         "체크"
       ],
       "featured": false,
-      "badge": "토스 앱에서 검색",
-      "cta": "",
-      "meta": "토스 앱 → 검색창에 이름 입력",
-      "searchOnly": true
+      "badge": "LIVE",
+      "cta": "토스에서 열기",
+      "meta": "토스 앱으로 바로 연결",
+      "url": "../?app=kegel-core-routine"
     },
     {
       "id": "ts-한-달-살기-절약왕",
@@ -713,10 +713,10 @@
         "챌린지"
       ],
       "featured": false,
-      "badge": "토스 앱에서 검색",
-      "cta": "",
-      "meta": "토스 앱 → 검색창에 이름 입력",
-      "searchOnly": true
+      "badge": "LIVE",
+      "cta": "토스에서 열기",
+      "meta": "토스 앱으로 바로 연결",
+      "url": "../?app=monthly-saving-challenge"
     },
     {
       "id": "ts-가족-수첩",
@@ -731,10 +731,10 @@
         "수첩"
       ],
       "featured": false,
-      "badge": "토스 앱에서 검색",
-      "cta": "",
-      "meta": "토스 앱 → 검색창에 이름 입력",
-      "searchOnly": true
+      "badge": "LIVE",
+      "cta": "토스에서 열기",
+      "meta": "토스 앱으로 바로 연결",
+      "url": "../?app=parent-massage-checklist"
     },
     {
       "id": "ts-살림-루틴",
@@ -749,10 +749,10 @@
         "루틴"
       ],
       "featured": false,
-      "badge": "토스 앱에서 검색",
-      "cta": "",
-      "meta": "토스 앱 → 검색창에 이름 입력",
-      "searchOnly": true
+      "badge": "LIVE",
+      "cta": "토스에서 열기",
+      "meta": "토스 앱으로 바로 연결",
+      "url": "../?app=laundry-fold-helper"
     },
     {
       "id": "ts-힐링-토이",
@@ -767,10 +767,10 @@
         "터치"
       ],
       "featured": false,
-      "badge": "토스 앱에서 검색",
-      "cta": "",
-      "meta": "토스 앱 → 검색창에 이름 입력",
-      "searchOnly": true
+      "badge": "LIVE",
+      "cta": "토스에서 열기",
+      "meta": "토스 앱으로 바로 연결",
+      "url": "../?app=upcycle-toy-studio"
     }
   ]
 }
