@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>몽땅 게임 — 설치형 웹 게임 5종</title>
+<title>몽땅 게임 — 설치형 웹 게임 5종 · 토스 미니앱 7종</title>
+<meta name="description" content="토스 앱 안에서 바로 열리는 미니앱 7종과, 설치 없이 브라우저에서 즐기는 웹 게임 5종을 한곳에 모았습니다." />
 <meta name="theme-color" content="#0B0F1C" />
 <link rel="icon" href="gold-coin-tower/icons/icon-192.png" />
 <style>
@@ -39,10 +40,151 @@
   .hubbar .dot { width: 7px; height: 7px; border-radius: 50%; background: #57E3B5; box-shadow: 0 0 8px #57E3B5; flex: 0 0 auto; }
   .hubbar .arw { margin-left: auto; color: #FFC45E; font-weight: 700; }
   .hubbar:hover { border-color: rgba(255,196,94,.6); background: linear-gradient(90deg, rgba(255,196,94,.2), rgba(255,196,94,.04)); }
+
+  /* ── 토스 인앱 바로가기 (최상단) ─────────────────────────── */
+  .toss {
+    position: relative; margin: 0 0 18px; padding: 20px 20px 16px; border-radius: 24px;
+    background:
+      radial-gradient(130% 120% at 0% 0%, rgba(0,100,255,.30), rgba(0,100,255,.05) 58%, rgba(17,26,46,.92)),
+      #101A31;
+    border: 1px solid rgba(90,140,255,.36);
+  }
+  .toss-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin: 0 0 4px; font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
+  .toss-h .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: .01em; color: #04122B;
+    background: #6EA6FF; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .toss-sub { margin: 0 0 15px; font-size: 13.5px; color: #B9C8E6; }
+  .toss-sub b { color: #CFE0FF; }
+  .toss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 10px; }
+  a.toss-btn {
+    display: flex; align-items: center; gap: 10px; padding: 12px 13px; border-radius: 15px;
+    background: #0E1830; border: 1px solid #24365C; text-decoration: none; color: inherit;
+    font: inherit; text-align: left; transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  a.toss-btn:hover, a.toss-btn:focus-visible { border-color: #4F8DFF; background: #122040; transform: translateY(-1px); outline: none; }
+  a.toss-btn .em { font-size: 23px; line-height: 1; flex: 0 0 auto; }
+  a.toss-btn .tx { min-width: 0; }
+  a.toss-btn b { display: block; font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.toss-btn span { display: block; font-size: 11.5px; color: #93A3C4; margin-top: 1px; }
+  a.toss-btn .go { margin-left: auto; font-size: 11px; font-weight: 700; color: #7FB0FF; white-space: nowrap; flex: 0 0 auto; }
+  a.toss-btn.hot { border-color: rgba(255,196,94,.46); background: linear-gradient(120deg, rgba(255,196,94,.12), #0E1830 60%); }
+  a.toss-btn.hot .go { color: #FFC45E; }
+  a.toss-btn.hot:hover { border-color: rgba(255,196,94,.8); }
+  .toss-note { margin: 13px 0 0; font-size: 12px; color: #8B9BBB; }
+  .toss-note b { color: #C7D6F2; font-weight: 600; }
+
+  /* ── 모달 ───────────────────────────────────────────────── */
+  .modal { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 18px; background: rgba(4,7,14,.74); }
+  .modal.on { display: grid; }
+  .sheet {
+    width: 100%; max-width: 400px; max-height: 88vh; overflow: auto; text-align: center;
+    background: #111A2E; border: 1px solid #2A3E68; border-radius: 24px; padding: 22px 20px 18px;
+    box-shadow: 0 26px 70px rgba(0,0,0,.55); animation: pop .16s ease-out;
+  }
+  @keyframes pop { from { transform: translateY(8px) scale(.98); opacity: .6; } to { transform: none; opacity: 1; } }
+  .sheet .x {
+    position: relative; float: right; top: -6px; right: -4px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #2A3E68; background: #0E1830; color: #B9C8E6; font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .sheet .x:hover { border-color: #4F8DFF; color: #fff; }
+  .sheet h2 { margin: 4px 0 2px; font-size: 19px; letter-spacing: -0.3px; }
+  .sheet .eml { font-size: 34px; line-height: 1; margin: 6px 0 2px; }
+  .sheet p { margin: 6px 0 0; font-size: 13px; color: #A9B8D8; }
+  .qr-tile { display: inline-block; margin: 14px 0 4px; padding: 11px; border-radius: 16px; background: #fff; line-height: 0; }
+  .qr-tile img { width: 196px; height: 196px; display: block; }
+  .linkbox {
+    display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 9px 11px;
+    background: #0B1426; border: 1px solid #24365C; border-radius: 12px; font-size: 12px; color: #8FB4FF;
+    word-break: break-all; text-align: left;
+  }
+  .linkbox code { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #CFE0FF; }
+  .btn {
+    display: block; width: 100%; margin: 9px 0 0; padding: 13px 14px; border-radius: 14px; cursor: pointer;
+    font: inherit; font-weight: 800; font-size: 15px; border: 1px solid transparent;
+  }
+  .btn-primary { background: #0F6BFF; color: #fff; }
+  .btn-primary:hover { background: #2C80FF; }
+  .btn-ghost { background: #0E1830; border-color: #2A3E68; color: #D6E2FA; font-weight: 700; font-size: 13.5px; }
+  .btn-ghost:hover { border-color: #4F8DFF; }
+  .steps { margin: 12px 0 0; padding: 0; list-style: none; text-align: left; font-size: 13px; color: #B9C8E6; }
+  .steps li { display: flex; gap: 8px; margin: 7px 0; }
+  .steps li i {
+    flex: 0 0 auto; width: 19px; height: 19px; border-radius: 50%; background: #1C2C4C; color: #8FB4FF;
+    font-size: 11px; font-style: normal; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .steps b { color: #EAF0FF; }
+  .tiny { margin: 12px 0 0; font-size: 11.5px; color: #7C89A8; line-height: 1.5; }
+
+  @media (max-width: 520px) {
+    body { padding: 24px 14px 56px; }
+    .toss { padding: 17px 15px 14px; border-radius: 20px; }
+    .toss-h { font-size: 18.5px; }
+    .toss-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    a.toss-btn { padding: 10px 11px; gap: 8px; border-radius: 13px; }
+    a.toss-btn .em { font-size: 19px; }
+    a.toss-btn b { font-size: 13px; }
+    a.toss-btn span { font-size: 10.5px; line-height: 1.35; }
+    a.toss-btn .go { display: none; }
+    .qr-tile img { width: 172px; height: 172px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <!-- 토스 인앱 바로가기 — 이 사이트의 주 목적 -->
+  <section class="toss" id="toss" aria-labelledby="toss-title">
+    <h2 class="toss-h" id="toss-title">📱 토스 앱에서 열기 <span class="badge">토스 인앱 바로가기</span></h2>
+    <p class="toss-sub">
+      토스 앱 안에서 <b>3초면 열리는 미니앱 7종</b>입니다. 설치도 회원가입도 없이 바로 쓰고, 기록은 토스 계정에 남습니다.
+    </p>
+
+    <div class="toss-grid">
+      <a class="toss-btn hot" href="intoss://today-fortune-tarot" data-app="today-fortune-tarot" data-share="https://minion.toss.im/ZV4UQiyo">
+        <span class="em" aria-hidden="true">🔮</span>
+        <span class="tx"><b>오늘 한 장 운세</b><span>세 장 중 한 장, 오늘의 운 카드</span></span>
+        <span class="go">열기 →</span>
+      </a>
+      <a class="toss-btn" href="intoss://mind-coloring-book" data-app="mind-coloring-book">
+        <span class="em" aria-hidden="true">🌿</span>
+        <span class="tx"><b>마음 케어</b><span>마음그리기·위로·명언 5탭</span></span>
+        <span class="go">열기 →</span>
+      </a>
+      <a class="toss-btn" href="intoss://kegel-core-routine" data-app="kegel-core-routine">
+        <span class="em" aria-hidden="true">💪</span>
+        <span class="tx"><b>건강 루틴</b><span>케겔·코어 1분 루틴</span></span>
+        <span class="go">열기 →</span>
+      </a>
+      <a class="toss-btn" href="intoss://monthly-saving-challenge" data-app="monthly-saving-challenge">
+        <span class="em" aria-hidden="true">💰</span>
+        <span class="tx"><b>한 달 살기 절약왕</b><span>생활비를 게임처럼 줄이기</span></span>
+        <span class="go">열기 →</span>
+      </a>
+      <a class="toss-btn" href="intoss://parent-massage-checklist" data-app="parent-massage-checklist">
+        <span class="em" aria-hidden="true">📒</span>
+        <span class="tx"><b>가족 수첩</b><span>가족 일정·준비물 한 장에</span></span>
+        <span class="go">열기 →</span>
+      </a>
+      <a class="toss-btn" href="intoss://laundry-fold-helper" data-app="laundry-fold-helper">
+        <span class="em" aria-hidden="true">🧹</span>
+        <span class="tx"><b>살림 루틴</b><span>집안일을 순서대로 체크</span></span>
+        <span class="go">열기 →</span>
+      </a>
+      <a class="toss-btn" href="intoss://upcycle-toy-studio" data-app="upcycle-toy-studio">
+        <span class="em" aria-hidden="true">🧸</span>
+        <span class="tx"><b>힐링 토이</b><span>만지작거리며 쉬어 가기</span></span>
+        <span class="go">열기 →</span>
+      </a>
+    </div>
+
+    <p class="toss-note">
+      <b>휴대폰</b>은 누르면 토스 앱이 바로 열립니다. <b>PC</b>에서는 QR이 뜨니 휴대폰 카메라로 스캔하세요.
+      토스 앱이 없으면 설치 안내가 나옵니다.
+    </p>
+  </section>
+
   <a class="hubbar" href="arcade/" style="border-color:rgba(72,227,195,.42);background:linear-gradient(90deg,rgba(72,227,195,.16),rgba(72,227,195,.02));margin-bottom:10px">
     <span class="dot"></span>
     <span><b>몽땅 오락실</b> — 키우기·방치형 800종, 설치 없이 바로 (PWA)</span>
@@ -92,5 +234,191 @@
       <a href="scissors-king-cut/privacy.html">가위왕</a></p>
   </footer>
 </div>
+
+<!-- PC용 QR 모달 -->
+<div class="modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <div class="eml" id="qr-em" aria-hidden="true">🔮</div>
+    <h2 id="qr-title">토스 앱에서 열기</h2>
+    <p id="qr-name">오늘 한 장 운세</p>
+    <div class="qr-tile"><img id="qr-img" alt="휴대폰으로 스캔하는 QR 코드" width="196" height="196" /></div>
+    <p>휴대폰 <b>카메라</b>로 QR을 비추면 이 페이지가 열리고,<br />토스 앱이 바로 실행됩니다.</p>
+    <div class="linkbox"><code id="qr-link">intoss://</code><button class="btn btn-ghost" type="button" id="qr-copy" style="width:auto;margin:0;padding:7px 10px;font-size:12px">복사</button></div>
+    <p class="tiny">토스 앱이 설치된 휴대폰에서만 열립니다. 앱이 없으면 설치 안내로 넘어갑니다.</p>
+  </div>
+</div>
+
+<!-- 휴대폰 안내(앱이 안 열릴 때) 모달 -->
+<div class="modal" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <div class="eml" id="guide-em" aria-hidden="true">🔮</div>
+    <h2 id="guide-title">토스 앱이 열리지 않았어요</h2>
+    <p id="guide-name">오늘 한 장 운세</p>
+    <ul class="steps">
+      <li><i>1</i><span>휴대폰에 <b>토스 앱</b>이 설치되어 있는지 확인해 주세요.</span></li>
+      <li><i>2</i><span>토스 앱을 열고 <b>검색창에 「<span id="guide-q">오늘 한 장 운세</span>」</b>을 입력해도 바로 나옵니다.</span></li>
+      <li><i>3</i><span>앱이 설치되어 있는데도 안 열리면 토스 앱을 <b>최신 버전으로 업데이트</b>해 주세요.</span></li>
+    </ul>
+    <button class="btn btn-primary" type="button" id="guide-retry">토스 앱에서 다시 열기</button>
+    <a class="btn btn-ghost" id="guide-share" href="https://minion.toss.im/ZV4UQiyo" target="_blank" rel="noopener" hidden>토스 공식 공유 링크로 열기</a>
+    <p class="tiny">토스 앱 → 검색 → 「<span id="guide-q2">오늘 한 장 운세</span>」 로도 들어올 수 있습니다.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SITE = "https://kimyoungho1976.github.io/mongddang-games/";
+
+  // 토스 인앱 딥링크 intoss://{appName} — 앱이 정식 출시된 뒤에만 열립니다(전 7종 출시 완료).
+  var APPS = {
+    "today-fortune-tarot":      { name: "오늘 한 장 운세", em: "🔮" },
+    "mind-coloring-book":       { name: "마음 케어", em: "🌿" },
+    "kegel-core-routine":       { name: "건강 루틴", em: "💪" },
+    "monthly-saving-challenge": { name: "한 달 살기 절약왕", em: "💰" },
+    "parent-massage-checklist": { name: "가족 수첩", em: "📒" },
+    "laundry-fold-helper":      { name: "살림 루틴", em: "🧹" },
+    "upcycle-toy-studio":       { name: "힐링 토이", em: "🧸" }
+  };
+
+  var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent) ||
+                 (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+
+  var linking = false;
+  var current = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function deepLink(app) { return "intoss://" + app; }
+
+  function openModal(el) {
+    document.querySelectorAll(".modal.on").forEach(function (m) { m.classList.remove("on"); });
+    el.classList.add("on");
+    document.body.style.overflow = "hidden";
+    var btn = el.querySelector("button, a[href]");
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  function closeModal(el) {
+    el.classList.remove("on");
+    if (!document.querySelector(".modal.on")) document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", function (e) {
+    var closer = e.target.closest("[data-close]");
+    if (closer) { closeModal(closer.closest(".modal")); return; }
+    if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") document.querySelectorAll(".modal.on").forEach(closeModal);
+  });
+
+  /* ── PC: QR 모달 ───────────────────────────────────────── */
+  function showQR(key) {
+    current = key;
+    var app = APPS[key];
+    $("qr-em").textContent = app.em;
+    $("qr-title").textContent = "토스 앱에서 열기";
+    $("qr-name").textContent = app.name;
+    $("qr-img").src = "toss-qr/" + key + ".png";
+    $("qr-img").alt = app.name + " 토스 미니앱 QR 코드";
+    $("qr-link").textContent = deepLink(key);
+    openModal($("qr-modal"));
+  }
+
+  $("qr-copy").addEventListener("click", function () {
+    var text = $("qr-link").textContent;
+    var done = function () {
+      var b = $("qr-copy");
+      b.textContent = "복사됨";
+      setTimeout(function () { b.textContent = "복사"; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var t = document.createElement("textarea");
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(t); done();
+    }
+  });
+
+  /* ── 휴대폰: 앱이 안 열렸을 때 안내 ──────────────────────── */
+  function showGuide(key) {
+    var app = APPS[key] || APPS["today-fortune-tarot"];
+    current = key;
+    $("guide-em").textContent = app.em;
+    $("guide-name").textContent = app.name;
+    $("guide-q").textContent = app.name;
+    $("guide-q2").textContent = app.name;
+    var btn = document.querySelector('[data-app="' + key + '"]');
+    var share = btn && btn.getAttribute("data-share");
+    var s = $("guide-share");
+    if (share) { s.href = share; s.hidden = false; } else { s.hidden = true; }
+    openModal($("guide-modal"));
+  }
+
+  $("guide-retry").addEventListener("click", function () {
+    closeModal($("guide-modal"));
+    if (current) launch(current);
+  });
+
+  /* ── 딥링크 실행 + 실패 감지 ────────────────────────────── */
+  function launch(key) {
+    if (!APPS[key] || linking) return;
+    linking = true;
+    var leftPage = false;
+
+    var onHide = function () { if (document.hidden) leftPage = true; };
+    var onBlur = function () { leftPage = true; };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("blur", onBlur);
+
+    // intoss:// 스킴으로 토스 앱 실행
+    window.location.href = deepLink(key);
+
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("blur", onBlur);
+      linking = false;
+      if (!leftPage && !document.hidden) showGuide(key);
+    }, 1600);
+  }
+
+  /* ── 버튼 클릭 ─────────────────────────────────────────── */
+  document.querySelectorAll("a.toss-btn").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var key = a.getAttribute("data-app");
+      if (!isMobile) {           // PC: QR 안내
+        e.preventDefault();
+        showQR(key);
+        return;
+      }
+      e.preventDefault();        // 휴대폰: 토스 앱으로 바로
+      launch(key);
+    });
+  });
+
+  /* ── QR로 들어왔을 때 (?app=앱이름) ─────────────────────── */
+  try {
+    var qs = new URLSearchParams(location.search);
+    var want = qs.get("app");
+    if (want && APPS[want]) {
+      var target = document.querySelector('[data-app="' + want + '"]');
+      if (target) {
+        setTimeout(function () { target.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
+        target.style.borderColor = "rgba(255,196,94,.8)";
+      }
+      setTimeout(function () {
+        if (isMobile) launch(want); else showQR(want);
+      }, 260);
+    }
+  } catch (err) {}
+})();
+</script>
 </body>
 </html>
