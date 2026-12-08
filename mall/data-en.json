@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-07",
  "brand": "Mongddang",
  "usdRate": 1317.6,
  "notices": {
@@ -201,7 +201,9 @@
    "price": "",
    "status": "published",
    "url": "https://www.amazon.com/dp/B0HT5R17PL",
-   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/magical-europe.jpg"
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/magical-europe.jpg",
+   "brand": "Mongddang",
+   "pairs": []
   },
   {
    "slug": "wonderful-asia",
@@ -212,7 +214,9 @@
    "price": "",
    "status": "published",
    "url": "https://www.amazon.com/dp/B0HTDQ97H6",
-   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/wonderful-asia.jpg"
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/wonderful-asia.jpg",
+   "brand": "Mongddang",
+   "pairs": []
   },
   {
    "slug": "animals-gods-dinosaurs",
@@ -223,7 +227,9 @@
    "price": "",
    "status": "published",
    "url": "https://www.amazon.com/s?k=Animals+Gods+Dinosaurs+Coloring+Book+Mongddang&i=stripbooks",
-   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/animals-gods-dinosaurs.jpg"
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/animals-gods-dinosaurs.jpg",
+   "brand": "Mongddang",
+   "pairs": []
   },
   {
    "slug": "unique-delicious-fruits",
@@ -234,7 +240,9 @@
    "price": "$9.99",
    "status": "coming_soon",
    "url": "",
-   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/unique-delicious-fruits.jpg"
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/unique-delicious-fruits.jpg",
+   "brand": "Mongddang",
+   "pairs": []
   },
   {
    "slug": "amazing-africa",
@@ -245,7 +253,9 @@
    "price": "$9.99",
    "status": "coming_soon",
    "url": "",
-   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/amazing-africa.jpg"
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/amazing-africa.jpg",
+   "brand": "Mongddang",
+   "pairs": []
   },
   {
    "slug": "cozy-valentine",
@@ -256,7 +266,22 @@
    "price": "$9.99",
    "status": "coming_soon",
    "url": "",
-   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/cozy-valentine.jpg"
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/cozy-valentine.jpg",
+   "brand": "Mongddang",
+   "pairs": [
+    {
+     "kind": "Heart candle",
+     "why": "A February prop to sit beside the heart pages"
+    },
+    {
+     "kind": "Pastel markers",
+     "why": "Six pastel markers are enough to fill the bold shapes"
+    },
+    {
+     "kind": "Heart bookmark",
+     "why": "Cut a coloured heart page into a bookmark"
+    }
+   ]
   },
   {
    "slug": "goodnight-little-cloud",
@@ -267,7 +292,134 @@
    "price": "$3.99 eBook · $12.99 paperback",
    "status": "coming_soon",
    "url": "",
-   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/goodnight-little-cloud.jpg"
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/goodnight-little-cloud.jpg",
+   "brand": "Mongddang",
+   "pairs": [
+    {
+     "kind": "Star night light",
+     "why": "The same stars Pip counts before he falls asleep"
+    },
+    {
+     "kind": "Baby blanket",
+     "why": "A cloud-soft blanket for the bedtime read-aloud"
+    },
+    {
+     "kind": "Cloud cushion",
+     "why": "Shaped like Pip, so the book carries into play"
+    }
+   ]
+  },
+  {
+   "slug": "cozy-nights",
+   "vol": 8,
+   "title": "Cozy Nights: Bold & Easy",
+   "sub": "48 big, bold and simple designs for calm evenings",
+   "spec": "100 pages · 8.5 × 8.5 in · teens, adults & beginners",
+   "price": "$9.99",
+   "status": "ready",
+   "url": "",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/cozy-nights.jpg",
+   "brand": "Moonlit Line · Daniel Moon",
+   "pairs": [
+    {
+     "kind": "LED candle & fairy lights",
+     "why": "Same candle as the cover, no open flame"
+    },
+    {
+     "kind": "Soft throw blanket",
+     "why": "A throw for your knees, like the blanket page"
+    },
+    {
+     "kind": "Sleep mask",
+     "why": "Colour, then sleep — the mask closes the routine"
+    },
+    {
+     "kind": "48 coloured pencils",
+     "why": "Bold lines fill beautifully with pencils alone"
+    }
+   ]
+  },
+  {
+   "slug": "little-corner-cafe",
+   "vol": 9,
+   "title": "Little Corner Café: Bold & Easy",
+   "sub": "48 big, bold designs of coffee, cake and cozy corners",
+   "spec": "100 pages · 8.5 × 8.5 in · teens, adults & beginners",
+   "price": "$9.99",
+   "status": "ready",
+   "url": "",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/little-corner-cafe.jpg",
+   "brand": "Little Corner Press · Clara Mo",
+   "pairs": [
+    {
+     "kind": "Ceramic mug",
+     "why": "The same mug you colour, in your hand"
+    },
+    {
+     "kind": "Pastel markers",
+     "why": "Cakes and lattes love pastel ink"
+    },
+    {
+     "kind": "Heart candle",
+     "why": "A heart candle for the café table"
+    },
+    {
+     "kind": "Bookmark set",
+     "why": "Cut a coloured page into a bookmark"
+    }
+   ]
+  },
+  {
+   "slug": "gift-of-ordinary-days",
+   "vol": 10,
+   "title": "The Gift of Ordinary Days",
+   "sub": "Essays on gratitude, family, and the small things that stay",
+   "spec": "112 pages · 6 × 9 in · hardcover · essays",
+   "price": "$18.99",
+   "status": "ready",
+   "url": "",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/gift-of-ordinary-days.jpg",
+   "brand": "Ordinary Days Essays · Vol. 1",
+   "pairs": [
+    {
+     "kind": "Bookmark set",
+     "why": "One essay a night, marked with a quiet bookmark"
+    },
+    {
+     "kind": "Reading light",
+     "why": "For one more essay after the lights go out"
+    },
+    {
+     "kind": "Note cards",
+     "why": "Turns the thank-you page into a real letter"
+    }
+   ]
+  },
+  {
+   "slug": "light-you-keep",
+   "vol": 11,
+   "title": "The Light You Keep",
+   "sub": "Essays on the people who made us",
+   "spec": "112 pages · 6 × 9 in · hardcover · essays",
+   "price": "$18.99",
+   "status": "ready",
+   "url": "",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/light-you-keep.jpg",
+   "brand": "Ordinary Days Essays · Vol. 2",
+   "pairs": [
+    {
+     "kind": "Small mood lamp",
+     "why": "The light in the title, kept on a bedside table"
+    },
+    {
+     "kind": "Tea lights",
+     "why": "One short essay, one small flame"
+    },
+    {
+     "kind": "Mug",
+     "why": "An evening tea next to the book"
+    }
+   ]
   }
  ],
  "items": []

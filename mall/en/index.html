@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mongddang — our English KDP books &amp; global English picks</title>
-<meta name="description" content="Seven coloring and picture books we write, draw and publish ourselves on Amazon KDP — in English. Ten global English category shelves are coming soon." />
+<meta name="description" content="Eleven books we write, draw and publish ourselves on Amazon KDP — bold &amp; easy colouring books, a bedtime picture book and hardcover essays, in English. Plus the small things we would pair with each one." />
 <meta name="theme-color" content="#FBF7F1" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://kimyoungho1976.github.io/mongddang-games/mall/assets/og-mall.png" />
@@ -132,6 +132,10 @@
   .bbody{padding:8px 9px 10px;display:flex;flex-direction:column;flex:1;gap:2px;min-width:0}
   .bbody h3{font-size:12px;line-height:1.3;margin:0;font-weight:800;letter-spacing:-.1px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bpairs{list-style:none;margin:6px 0 2px;padding:6px 0 0;border-top:1px dashed #E8DFD1;display:flex;flex-direction:column;gap:4px}
+  .bpairs li{font-size:10.5px;line-height:1.35;color:#6E7686}
+  .bpairs li b{color:#191F2B;font-weight:800}
+  .bpairs li span{display:block}
   .bbody .m{font-size:10.5px;color:var(--muted);line-height:1.35}
   .bbody .pr{font-size:11px;font-weight:800;color:var(--ink2)}
   .bbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;height:32px;border-radius:9px;
@@ -306,13 +310,21 @@
   function bookCard(b){
     var live = (b.status === 'published') && b.url;
     var cover = '<img src="'+esc(b.img)+'" alt="'+esc(b.title)+' book cover" width="400" height="530" loading="lazy" />';
-    var flag = live ? '<p class="bf pub">● On Amazon</p>' : '<p class="bf soon">○ Coming soon</p>';
+    var flag = live ? '<p class="bf pub">● On Amazon</p>'
+      : (b.status === 'ready' ? '<p class="bf soon">● Files ready · listing next</p>' : '<p class="bf soon">○ Coming soon</p>');
+    var pairs = (b.pairs && b.pairs.length)
+      ? '<ul class="bpairs">'+b.pairs.map(function(p){
+          return '<li><b>'+esc(p.kind)+'</b><span>'+esc(p.why)+'</span></li>';
+        }).join('')+'</ul>'
+      : '';
     return '<article class="bcard">'+
       (live?'<a class="bcov" href="'+esc(b.url)+'" target="_blank" rel="noopener">':'<span class="bcov">')+
         cover+
       (live?'</a>':'</span>')+
       '<div class="bbody">'+flag+'<h3>'+esc(b.title)+'</h3>'+
+        (b.brand?'<p class="brandline" style="font-size:10px;font-weight:800;color:#B07A3A;margin:0 0 2px">'+esc(b.brand)+'</p>':'')+
         '<p class="m">'+esc(b.spec)+'</p>'+
+        pairs+
         (b.price?'<p class="pr">'+esc(b.price)+'</p>':'')+
         (live?'<a class="bbtn" href="'+esc(b.url)+'" target="_blank" rel="noopener">Find on Amazon'+
               '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
@@ -335,7 +347,7 @@
       html += '<section class="booksec"><div class="bh"><h2>Our Original Books on Amazon KDP</h2>'+
         '<p class="bsub">'+bs.length+' books we wrote, drew and published ourselves. Coloring books for ages 4–8 and a bedtime picture book — covers open Amazon.</p></div>'+
         '<div class="bgrid">'+bs.map(bookCard).join('')+'</div>'+
-        '<p class="booknote">Published titles open Amazon directly — the two newest go straight to their listing, and Animals · Gods · Dinosaurs opens an Amazon search until its listing link is confirmed. Four more books are in preparation.</p>'+
+        '<p class="booknote">Published titles open Amazon directly. The four newest files (two 8.5 × 8.5 Bold &amp; Easy colouring books and two hardcover essay collections) are finished and pass our print checks — their Amazon listings are the next step. Each card also lists the small things we would pair with that book: a candle, a blanket, a bookmark.</p>'+
         '</section>';
     }
 
