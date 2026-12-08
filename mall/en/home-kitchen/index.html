@@ -133,6 +133,7 @@
   .bbody{padding:8px 9px 10px;display:flex;flex-direction:column;flex:1;gap:2px;min-width:0}
   .bbody h3{font-size:12px;line-height:1.3;margin:0;font-weight:800;letter-spacing:-.1px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bplabel{font-size:10px;font-weight:800;letter-spacing:.6px;color:#B07A3A;margin:6px 0 -2px;text-transform:uppercase}
   .bpairs{list-style:none;margin:6px 0 2px;padding:6px 0 0;border-top:1px dashed #E8DFD1;display:flex;flex-direction:column;gap:4px}
   .bpairs li{font-size:10.5px;line-height:1.35;color:#6E7686}
   .bpairs li b{color:#191F2B;font-weight:800}
@@ -314,7 +315,7 @@
     var flag = live ? '<p class="bf pub">● On Amazon</p>'
       : (b.status === 'ready' ? '<p class="bf soon">● Files ready · listing next</p>' : '<p class="bf soon">○ Coming soon</p>');
     var pairs = (b.pairs && b.pairs.length)
-      ? '<ul class="bpairs">'+b.pairs.map(function(p){
+      ? '<p class="bplabel">Pairs well with</p><ul class="bpairs">'+b.pairs.map(function(p){
           return '<li><b>'+esc(p.kind)+'</b><span>'+esc(p.why)+'</span></li>';
         }).join('')+'</ul>'
       : '';
@@ -329,7 +330,9 @@
         (b.price?'<p class="pr">'+esc(b.price)+'</p>':'')+
         (live?'<a class="bbtn" href="'+esc(b.url)+'" target="_blank" rel="noopener">Find on Amazon'+
               '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
-            :'<span class="bbtn off">Coming soon</span>')+
+            : (b.status === 'ready'
+                ? '<span class="bbtn off">Files ready · listing next</span>'
+                : '<span class="bbtn off">Coming soon</span>'))+
       '</div></article>';
   }
 
@@ -346,7 +349,7 @@
     var bs = D.books || [];
     if(bs.length){
       html += '<section class="booksec"><div class="bh"><h2>Our Original Books on Amazon KDP</h2>'+
-        '<p class="bsub">'+bs.length+' books we wrote, drew and published ourselves. Coloring books for ages 4–8 and a bedtime picture book — covers open Amazon.</p></div>'+
+        '<p class="bsub">'+bs.length+' books we wrote, drew and published ourselves: bold &amp; easy colouring books, a bedtime picture book and two hardcover essay collections. Covers open Amazon.</p></div>'+
         '<div class="bgrid">'+bs.map(bookCard).join('')+'</div>'+
         '<p class="booknote">Published titles open Amazon directly. The four newest files (two 8.5 × 8.5 Bold &amp; Easy colouring books and two hardcover essay collections) are finished and pass our print checks — their Amazon listings are the next step. Each card also lists the small things we would pair with that book: a candle, a blanket, a bookmark.</p>'+
         '</section>';
