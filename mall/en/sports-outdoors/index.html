@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sports &amp; Outdoors — Mongddang</title>
+<meta name="description" content="Cold-weather gear for walks, school runs and outdoor work." />
+<meta name="theme-color" content="#FBF7F1" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://kimyoungho1976.github.io/mongddang-games/mall/assets/og-mall.png" />
+<link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/mall/en/sports-outdoors/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D64A28'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23fff' font-family='Georgia,serif'%3EM%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --ink:#191F2B; --ink2:#404858; --muted:#6E7686; --line:#E8DFD1; --bg:#FBF7F1; --card:#fff;
+    --accent:#D64A28; --gold:#B98423; --r:16px;
+    --shadow:0 1px 2px rgba(25,31,43,.05), 0 10px 24px -20px rgba(25,31,43,.6);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 14px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  header.top{border-bottom:1px solid var(--line);background:rgba(251,247,241,.96);position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+  .top-in{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:var(--maxw);margin:0 auto}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#E4593A,#A93314);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-family:Georgia,serif;font-size:17px;flex:0 0 auto}
+  .brandline b{display:block;font-size:15.5px;letter-spacing:-.2px;line-height:1.2}
+  .brandline span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+
+  .disc{max-width:var(--maxw);margin:10px auto 0;padding:0 14px}
+  .disc p{margin:0;background:#FFF6E7;border:1px solid #F0DCBB;border-left:4px solid var(--gold);
+    border-radius:10px;padding:8px 11px;font-size:11.5px;line-height:1.45;color:#5E4B2B}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:14px 14px 26px}
+  .hero h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.8px}
+  .hero p{margin:0 0 12px;color:var(--muted);font-size:13.5px;max-width:56ch}
+  @media(min-width:700px){.hero h1{font-size:32px}}
+
+  .tools{position:relative;margin:0 0 8px}
+  .tools input{width:100%;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;
+    padding:0 90px 0 38px;font-size:15px;color:var(--ink);outline:none}
+  .tools input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(214,74,40,.12)}
+  .tools .ico{position:absolute;left:12px;top:22px;width:16px;height:16px;stroke:#8C93A1;fill:none;stroke-width:2.2}
+  .tools .clr{position:absolute;right:7px;top:7px;height:30px;border:0;background:#F1EADD;border-radius:8px;
+    padding:0 10px;font-size:12px;font-weight:700;color:var(--ink2);display:none;cursor:pointer}
+  .tools.has .clr{display:block}
+
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 10px}
+  .count{font-size:13px;color:var(--muted)}
+  .count b{color:var(--ink)}
+  select{height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;
+    font-weight:600;color:var(--ink2);padding:0 8px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+  @media(min-width:940px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease}
+  @media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 18px 30px -24px rgba(25,31,43,.7)}}
+  .thumb{position:relative;aspect-ratio:1/1;background:#F4EEE5;display:grid;place-items:center;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .thumb .ph .cir{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center}
+  .thumb .ph svg{width:26px;height:26px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .thumb .ph small{font-size:10px;font-weight:700;color:#6C6455;letter-spacing:.02em}
+  .thumb .off{position:absolute;top:7px;right:7px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;
+    padding:3px 7px;border-radius:7px}
+  .body{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1;min-width:0}
+  .body h3{font-size:13.5px;line-height:1.35;margin:0 0 4px;font-weight:700;letter-spacing:-.1px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .body .d{font-size:11.5px;color:var(--muted);line-height:1.45;margin:0 0 8px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .price{font-size:16px;font-weight:800;letter-spacing:-.4px;margin:0 0 2px}
+  .price small{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px}
+  .was{font-size:11px;color:#A3A9B5;margin:0 0 8px}
+  .cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;border-radius:11px;
+    background:var(--accent);color:#fff;font-size:13px;font-weight:800;letter-spacing:.1px}
+  .cta svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.6}
+  .tag{display:block;text-align:center;font-size:9.5px;color:#A9AFBA;margin-top:5px;letter-spacing:.02em}
+
+  .crumbs{font-size:12px;margin:2px 0 10px}
+  .crumbs a{color:var(--accent);font-weight:700}
+
+  .empty{border:1px dashed #E0D3BE;background:#FFFDF8;border-radius:14px;padding:22px 18px}
+  .empty h2{font-size:16px;margin:0 0 6px}
+  .empty p{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6}
+  .empty .now{font-size:12.5px;line-height:1.6;background:#F6F1E8;border-radius:10px;padding:10px 12px;color:var(--ink2)}
+
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:6px 0 18px}
+  @media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+  @media(min-width:960px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .tile{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px 12px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:3px;min-height:92px}
+  .tile .rk{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#A6ACB8}
+  .tile .nm{font-size:13px;font-weight:800;line-height:1.25;letter-spacing:-.2px}
+  .tile .cnt{font-size:11px;color:var(--muted);margin-top:auto}
+  .tile .bar{height:3px;border-radius:2px;background:currentColor;opacity:.85;margin-top:6px}
+
+  footer{border-top:1px solid var(--line);background:#fff;margin-top:20px;padding:18px 0 30px}
+  .f-in{max-width:var(--maxw);margin:0 auto;padding:0 14px;font-size:12px;color:var(--ink2);line-height:1.7}
+  .f-in .fb{margin-top:10px;background:#FFF6E7;border:1px solid #F0DCBB;border-radius:10px;padding:9px 11px;
+    font-size:11.5px;color:#5E4B2B}
+  .f-in .fine{font-size:10.5px;color:#9AA0AB;margin-top:10px;line-height:1.6}
+  .f-in a{color:var(--accent);font-weight:600}
+  h2.sec{font-size:15px;margin:22px 0 8px;letter-spacing:-.2px}
+  .loading{padding:40px 0;color:var(--muted);font-size:14px}
+
+  /* our own books (KDP) */
+  .booksec{margin:2px 0 20px;padding:13px 13px 12px;border:1px solid #EBDCC2;border-radius:18px;
+    background:linear-gradient(180deg,#FFFBF3,#FFF6E8)}
+  .booksec .bh{margin:0 0 10px}
+  .booksec h2{font-size:17px;margin:0;letter-spacing:-.3px;font-family:inherit;font-weight:800}
+  .booksec .bsub{font-size:12px;color:var(--muted);margin:3px 0 0;max-width:62ch;line-height:1.5}
+  .bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media(min-width:520px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:820px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+  @media(min-width:1040px){.bgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}}
+  .bcard{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;
+    flex-direction:column;box-shadow:0 8px 20px -18px rgba(25,31,43,.6)}
+  .bcov{position:relative;display:block;aspect-ratio:400/530;background:#F4EEE5;overflow:hidden}
+  .bcov img{width:100%;height:100%;object-fit:cover}
+  .bbody .bf{font-size:9.5px;font-weight:800;letter-spacing:.01em;margin:0 0 1px}
+  .bbody .bf.pub{color:#2F7A55}
+  .bbody .bf.soon{color:#9AA19A}
+  .bbody{padding:8px 9px 10px;display:flex;flex-direction:column;flex:1;gap:2px;min-width:0}
+  .bbody h3{font-size:12px;line-height:1.3;margin:0;font-weight:800;letter-spacing:-.1px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bbody .m{font-size:10.5px;color:var(--muted);line-height:1.35}
+  .bbody .pr{font-size:11px;font-weight:800;color:var(--ink2)}
+  .bbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;height:32px;border-radius:9px;
+    background:var(--accent);color:#fff;font-size:11.5px;font-weight:800}
+  .bbtn svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:2.6}
+  .bbtn.off{background:#EFE7D9;color:#8A919F}
+  .booknote{font-size:10.5px;color:#7C5A28;margin:10px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="./" aria-label="Mongddang home">M</a>
+    <div class="brandline">
+      <b id="siteName">Sports &amp; Outdoors</b>
+      <span id="siteSub">Mongddang · English picks</span>
+    </div>
+  </div>
+</header>
+
+<div class="disc" id="discTop" hidden><p id="discTopText"></p></div>
+
+<main id="main"><p class="loading">Loading picks…</p></main>
+
+<footer>
+  <div class="f-in">
+    <b>Mongddang</b> — everyday picks, one page at a time.<br />
+    <div class="fb" id="discBottom" hidden></div>
+    <div class="fine" id="fine"></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* GitHub Pages layout — every page of the mall lives under the same mall/ folder:
+       /mall/en/          → hub (all ten shelves)
+       /mall/en/<slug>/   → one category shelf
+     data-en.json sits in mall/, so we resolve it from the current path instead of
+     hard-coding a depth. No external host is needed anymore. */
+  var MALL_BASE = (function(){
+    var p = location.pathname, i = p.indexOf('/mall/');
+    return i >= 0 ? p.slice(0, i + 6) : '../';   /* '/…/mall/' — or '../' when opened from disk */
+  })();
+  var DATA_URL = MALL_BASE + 'data-en.json';
+  var ICONS = {
+    grocery:'<path d="M6 8h12l-1 11a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 19L6 8Z"/><path d="M9.5 8V6a2.5 2.5 0 0 1 5 0v2"/>',
+    beauty:'<path d="M12 3.5s5.5 6 5.5 9.5a5.5 5.5 0 0 1-11 0C6.5 9.5 12 3.5 12 3.5Z"/>',
+    household:'<path d="M4 9h16l-1.4 9.2A2 2 0 0 1 16.6 20H7.4a2 2 0 0 1-2-1.8L4 9Z"/><path d="M8.5 9 10.5-0M15.5 9 13.5 4" transform="translate(0,4)"/><path d="M9 13.5v3M15 13.5v3"/>',
+    homekitchen:'<path d="M3.5 10.5h11v2.8a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4v-2.8Z"/><path d="M14.5 11.5h3.2a2 2 0 0 1 0 4h-1.2"/>',
+    clothing:'<path d="M8.5 4 12 6l3.5-2L19 6.8l-2.6 2.6L14.8 8v12H9.2V8L7.6 9.4 5 6.8 8.5 4Z"/>',
+    outdoors:'<path d="M4 18.5 10 7l3.5 6 2-3 4.5 8.5H4Z"/>',
+    electronics:'<path d="M9 3.5v5M15 3.5v5M6 8.5h12v2.6a6 6 0 0 1-12 0V8.5Z"/><path d="M12 17v3.5"/>',
+    pets:'<circle cx="8" cy="8.5" r="1.6"/><circle cx="16" cy="8.5" r="1.6"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="18.5" cy="13" r="1.5"/><path d="M12 12.5c2.6 0 4.5 2 4.5 3.8 0 1.6-1.2 2.7-2.8 2.7-1 0-1.7-.5-1.7-.5s-.7.5-1.7.5c-1.6 0-2.8-1.1-2.8-2.7 0-1.8 1.9-3.8 4.5-3.8Z"/>',
+    patio:'<path d="M12 20V9"/><path d="M7 9h10a5 5 0 0 0-10 0Z"/><path d="M9.5 20h5"/>',
+    tools:'<path d="M14.5 3.5a4 4 0 0 0 5 5L21 7l-3.5-3.5-3 .5Z"/><path d="M13 6 4.5 14.5 6 19l4.5 1.5L19 12"/>'
+  };
+  var EMOJI_COLOR = {grocery:'#8A6D1B', beauty:'#A6396E', household:'#2F7A55', homekitchen:'#C05621',
+    clothing:'#8A4A16', outdoors:'#B4871B', electronics:'#2F55B5', pets:'#7A5AA8', patio:'#3F7D5A', tools:'#4A4E69'};
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function usd(n){return '$'+Number(n).toFixed(2);}
+  /* the shelf is the first folder under /en/: /mall/en/beauty/ → beauty */
+  function slug(){
+    var p = location.pathname.replace(/index\.html$/, '');
+    var m = p.match(/\/en\/([a-z0-9-]+)\/?$/);
+    if (m) return m[1];
+    return new URLSearchParams(location.search).get('site') || 'everything';
+  }
+
+  fetch(DATA_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(D){ (slug()==='everything' ? renderHub : renderSite)(D); })
+    .catch(function(e){
+      document.getElementById('main').innerHTML =
+        '<div class="empty"><h2>We could not load the picks</h2><p>Please refresh in a moment. ('+esc(e.message)+')</p></div>';
+    });
+
+  function setDisc(D){
+    var t = D.notices.affiliate;
+    document.getElementById('discTopText').textContent = t;
+    document.getElementById('discBottom').textContent = t;
+    document.getElementById('discTop').hidden = false;
+    document.getElementById('discBottom').hidden = false;
+    document.getElementById('fine').innerHTML =
+      'Prices, delivery and availability are the ones Amazon shows at checkout. Last updated ' + D.updated + '.' +
+      '<br />Ranking data: ' + esc(D.source.revenue) + ' · ' + esc(D.source.bestsellers) + '.';
+  }
+
+  function tile(s){
+    var cnt = s.links ? (s.links+' linked pick'+(s.links===1?'':'s')) : 'Coming Soon (Global English Picks)';
+    return '<a class="tile" href="'+esc(s.url)+'" style="color:'+s.accent+'">'+
+      '<span class="rk">#'+s.rank+'</span>'+
+      '<span class="nm" style="color:#191F2B">'+esc(s.name)+'</span>'+
+      '<span class="cnt" style="color:#6E7686">'+cnt+'</span>'+
+      '<span class="bar"></span></a>';
+  }
+
+  function card(x, accent){
+    var thumb = x.img
+      ? '<img src="'+esc(x.img)+'" alt="'+esc(x.name)+'" loading="lazy" width="300" height="300" />'
+      : '<span class="ph" aria-hidden="true"><span class="cir"><svg viewBox="0 0 24 24" stroke="'+(EMOJI_COLOR[x.site]||accent)+'">'+(ICONS[x.site]||ICONS.grocery)+'</svg></span></span>';
+    var price = x.usd ? '<p class="price">'+usd(x.usd)+'<small>approx.</small></p>' : '';
+    var was = x.origin ? '<p class="was">was '+usd(x.origin/ (x._rate||1))+'</p>' : '';
+    return '<article class="card">'+
+      '<div class="thumb">'+thumb+(x.disc?'<span class="off">-'+x.disc+'%</span>':'')+'</div>'+
+      '<div class="body"><h3>'+esc(x.name)+'</h3><p class="d">'+esc(x.desc)+'</p>'+
+      '<div style="margin-top:auto">'+price+'</div>'+
+      '<a class="cta" href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener">Shop this pick'+
+      '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'+
+      '<span class="tag">Affiliate link</span></div></article>';
+  }
+
+  function renderSite(D){
+    setDisc(D);
+    var s = D.sites.filter(function(x){ return x.slug===slug(); })[0];
+    if(!s){
+      document.getElementById('main').innerHTML = '<div class="empty"><h2>Category not found</h2><p><a href="https://kimyoungho1976.github.io/mongddang-games/mall/en/">Browse every category →</a></p></div>';
+      return;
+    }
+    document.title = s.name + ' — Mongddang';
+    document.querySelector('meta[name=description]').setAttribute('content', s.blurb);
+    document.getElementById('siteName').textContent = s.name;
+    document.getElementById('siteSub').textContent = 'Mongddang · English picks';
+
+    var items = D.items.filter(function(x){ return x.site===s.key; }).map(function(x){
+      x._rate = D.usdRate; return x;
+    });
+
+    document.querySelector('.logo').setAttribute('href','../');
+    var head = '<p class="crumbs"><a href="../">← All ten shelves &amp; our books</a></p>'+
+      '<div class="hero"><h1>'+esc(s.name)+'</h1><p>'+esc(s.blurb)+'</p></div>';
+
+    if(!items.length){
+      document.getElementById('main').innerHTML = head +
+        '<div class="empty"><h2>Coming Soon (Global English Picks)</h2>'+
+        '<p>This shelf is being restocked with English-market products we can link to directly. Nothing from the Korean store is listed here — our English books live on the hub page.</p>'+
+        (s.noLinkItems?'<div class="now">Selling in this category right now on Amazon US: '+esc(s.noLinkItems)+'</div>':'')+
+        '<p style="margin-top:12px;font-size:12px"><a href="https://kimyoungho1976.github.io/mongddang-games/mall/en/">See our English books and the other nine shelves →</a></p></div>';
+      return;
+    }
+
+    document.getElementById('main').innerHTML = head +
+      '<div class="tools" id="tools"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'+
+      '<label class="sr" for="q">Search picks</label>'+
+      '<input id="q" type="search" placeholder="Search '+esc(s.name.toLowerCase())+'…" autocomplete="off" />'+
+      '<button class="clr" id="clr" type="button">Clear</button></div>'+
+      '<div class="row"><p class="count" id="cnt"></p>'+
+      '<select id="sort"><option value="rec">Our picks</option><option value="low">Price: low to high</option>'+
+      '<option value="high">Price: high to low</option><option value="az">A–Z</option></select></div>'+
+      '<section class="grid" id="grid"></section>';
+
+    var state={q:'',sort:'rec'}, grid=document.getElementById('grid'), box=document.getElementById('tools'),
+        input=document.getElementById('q');
+
+    function paint(){
+      var q=state.q.trim().toLowerCase();
+      var list=items.filter(function(x){ return !q || (x.name+' '+x.desc).toLowerCase().indexOf(q)>-1; });
+      if(state.sort==='low') list.sort(function(a,b){return (a.price||1e12)-(b.price||1e12);});
+      else if(state.sort==='high') list.sort(function(a,b){return (b.price||-1)-(a.price||-1);});
+      else if(state.sort==='az') list.sort(function(a,b){return a.name.localeCompare(b.name);});
+      grid.innerHTML=list.map(function(x){return card(x,s.accent);}).join('');
+      document.getElementById('cnt').innerHTML='<b>'+list.length+'</b> of '+items.length+' picks';
+      if(!list.length) grid.innerHTML='<div class="empty" style="grid-column:1/-1"><h2>Nothing matches “'+esc(state.q)+'”</h2><p>Try a simpler word.</p></div>';
+    }
+    input.addEventListener('input',function(){state.q=input.value;box.classList.toggle('has',!!input.value);paint();});
+    document.getElementById('clr').addEventListener('click',function(){input.value='';state.q='';box.classList.remove('has');paint();});
+    document.getElementById('sort').addEventListener('change',function(){state.sort=this.value;paint();});
+    paint();
+  }
+
+  function bookCard(b){
+    var live = (b.status === 'published') && b.url;
+    var cover = '<img src="'+esc(b.img)+'" alt="'+esc(b.title)+' book cover" width="400" height="530" loading="lazy" />';
+    var flag = live ? '<p class="bf pub">● On Amazon</p>' : '<p class="bf soon">○ Coming soon</p>';
+    return '<article class="bcard">'+
+      (live?'<a class="bcov" href="'+esc(b.url)+'" target="_blank" rel="noopener">':'<span class="bcov">')+
+        cover+
+      (live?'</a>':'</span>')+
+      '<div class="bbody">'+flag+'<h3>'+esc(b.title)+'</h3>'+
+        '<p class="m">'+esc(b.spec)+'</p>'+
+        (b.price?'<p class="pr">'+esc(b.price)+'</p>':'')+
+        (live?'<a class="bbtn" href="'+esc(b.url)+'" target="_blank" rel="noopener">Find on Amazon'+
+              '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
+            :'<span class="bbtn off">Coming soon</span>')+
+      '</div></article>';
+  }
+
+  function renderHub(D){
+    setDisc(D);
+    document.title='Mongddang — our English KDP books & global English picks';
+    document.getElementById('siteName').textContent='Mongddang';
+    document.getElementById('siteSub').textContent='English books + ten shelves (coming soon)';
+
+    var html = '<div class="hero"><h1>Our books, in English</h1>'+
+      '<p>Books we write, draw and publish ourselves on Amazon — plus ten global English category shelves we are restocking. English only: nothing from the Korean store is listed here.</p></div>';
+
+    /* 우리가 직접 쓴 책 — 카테고리 타일보다 먼저 보이게 */
+    var bs = D.books || [];
+    if(bs.length){
+      html += '<section class="booksec"><div class="bh"><h2>Our Original Books on Amazon KDP</h2>'+
+        '<p class="bsub">'+bs.length+' books we wrote, drew and published ourselves. Coloring books for ages 4–8 and a bedtime picture book — covers open Amazon.</p></div>'+
+        '<div class="bgrid">'+bs.map(bookCard).join('')+'</div>'+
+        '<p class="booknote">Published titles open Amazon directly — the two newest go straight to their listing, and Animals · Gods · Dinosaurs opens an Amazon search until its listing link is confirmed. Four more books are in preparation.</p>'+
+        '</section>';
+    }
+
+    html += '<section class="tiles">'+D.sites.map(tile).join('')+'</section>';
+
+    D.sites.forEach(function(s){
+      var items=D.items.filter(function(x){return x.site===s.key;}).slice(0,4);
+      if(!items.length) return;
+      html += '<h2 class="sec" style="color:#191F2B"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+s.accent+';margin-right:8px"></span>'+
+        esc(s.name)+' <span style="color:#8A919F;font-weight:600;font-size:12px">· '+s.links+' picks</span></h2>'+
+        '<div class="grid">'+items.map(function(x){x._rate=D.usdRate;return card(x,s.accent);}).join('')+'</div>';
+    });
+    html += '<p style="margin-top:24px;font-size:13px"><a href="../" style="color:#D64A28;font-weight:700">Korean store ↗</a></p>';
+    document.getElementById('main').innerHTML = html;
+  }
+})();
+</script>
+</body>
+</html>

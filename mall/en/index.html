@@ -84,6 +84,9 @@
   .cta svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.6}
   .tag{display:block;text-align:center;font-size:9.5px;color:#A9AFBA;margin-top:5px;letter-spacing:.02em}
 
+  .crumbs{font-size:12px;margin:2px 0 10px}
+  .crumbs a{color:var(--accent);font-weight:700}
+
   .empty{border:1px dashed #E0D3BE;background:#FFFDF8;border-radius:14px;padding:22px 18px}
   .empty h2{font-size:16px;margin:0 0 6px}
   .empty p{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6}
@@ -164,7 +167,16 @@
 
 <script>
 (function(){
-  var DATA_URL = '../data-en.json';
+  /* GitHub Pages layout — every page of the mall lives under the same mall/ folder:
+       /mall/en/          → hub (all ten shelves)
+       /mall/en/<slug>/   → one category shelf
+     data-en.json sits in mall/, so we resolve it from the current path instead of
+     hard-coding a depth. No external host is needed anymore. */
+  var MALL_BASE = (function(){
+    var p = location.pathname, i = p.indexOf('/mall/');
+    return i >= 0 ? p.slice(0, i + 6) : '../';   /* '/…/mall/' — or '../' when opened from disk */
+  })();
+  var DATA_URL = MALL_BASE + 'data-en.json';
   var ICONS = {
     grocery:'<path d="M6 8h12l-1 11a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 19L6 8Z"/><path d="M9.5 8V6a2.5 2.5 0 0 1 5 0v2"/>',
     beauty:'<path d="M12 3.5s5.5 6 5.5 9.5a5.5 5.5 0 0 1-11 0C6.5 9.5 12 3.5 12 3.5Z"/>',
@@ -183,8 +195,13 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function usd(n){return '$'+Number(n).toFixed(2);}
-  function host(){return location.hostname;}
-  function slug(){return (host().match(/^mongddang-(.+?)\.netlify\.app$/)||[])[1] || new URLSearchParams(location.search).get('site') || 'everything';}
+  /* the shelf is the first folder under /en/: /mall/en/beauty/ → beauty */
+  function slug(){
+    var p = location.pathname.replace(/index\.html$/, '');
+    var m = p.match(/\/en\/([a-z0-9-]+)\/?$/);
+    if (m) return m[1];
+    return new URLSearchParams(location.search).get('site') || 'everything';
+  }
 
   fetch(DATA_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(D){ (slug()==='everything' ? renderHub : renderSite)(D); })
@@ -244,7 +261,9 @@
       x._rate = D.usdRate; return x;
     });
 
-    var head = '<div class="hero"><h1>'+esc(s.name)+'</h1><p>'+esc(s.blurb)+'</p></div>';
+    document.querySelector('.logo').setAttribute('href','../');
+    var head = '<p class="crumbs"><a href="../">← All ten shelves &amp; our books</a></p>'+
+      '<div class="hero"><h1>'+esc(s.name)+'</h1><p>'+esc(s.blurb)+'</p></div>';
 
     if(!items.length){
       document.getElementById('main').innerHTML = head +
@@ -329,7 +348,7 @@
         esc(s.name)+' <span style="color:#8A919F;font-weight:600;font-size:12px">· '+s.links+' picks</span></h2>'+
         '<div class="grid">'+items.map(function(x){x._rate=D.usdRate;return card(x,s.accent);}).join('')+'</div>';
     });
-    html += '<p style="margin-top:24px;font-size:13px"><a href="https://mongddang-mall.netlify.app" style="color:#D64A28;font-weight:700">Korean store ↗</a></p>';
+    html += '<p style="margin-top:24px;font-size:13px"><a href="../" style="color:#D64A28;font-weight:700">Korean store ↗</a></p>';
     document.getElementById('main').innerHTML = html;
   }
 })();
