@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))          # mall/ko
 MALL = os.path.dirname(HERE)                               # mall
 DATA = os.path.join(MALL, "data.json")
 BASE = "https://kimyoungho1976.github.io/mongddang-games/mall/ko/"
-CSSV = "20261208b"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
+CSSV = "20261208c"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
 
 # ── 카테고리 10개 정의 ───────────────────────────────────────────────
 # slug, 이름, 짧은 이름, 강조색, 한 줄 소개, 검색 안내어, 추가 안내(note), 함께 볼 카테고리(related)
@@ -77,6 +77,43 @@ IT_KW = ["노트북", "충전", "케이블", "콘센트", "스마트폰", "스�
 SOON_NOTE = ("지금은 이 카테고리에 상품이 {n}개뿐입니다. 새 상품이 들어오면 이 자리에 "
              "하나씩 더 채웁니다. 그동안은 아래 쿠팡 검색으로 먼저 둘러보셔도 됩니다.")
 
+# ── 🔥 자취·대학생·고시생 갓성비 : 10개 사이트 공통 코너 ──────────────
+# 상품·링크는 10곳이 똑같고, 사이트 주제에 맞춰 제목과 한 줄 소개만 다르게 씁니다.
+STARTER_COPY = {
+    "fashion": ("🛒 자취·고시생이 옷보다 먼저 사는 것",
+                "원룸 살림은 생활용품부터 시작합니다. 화장지·세제·멀티탭부터 빨래건조대까지, "
+                "쿠팡 리뷰가 수만 건 붙은 1인가구 필수템 20종입니다."),
+    "beauty": ("🛒 자취 첫 장보기 — 화장품보다 먼저",
+               "세안하고 설거지하고 빨래하는 데 쓰는 것부터 챙겼습니다. "
+               "혼자 살기 시작할 때 장바구니에 먼저 담기는 20종입니다."),
+    "food": ("🔥 자취·고시생 갓성비 먹거리",
+             "생수·즉석밥·라면·컵밥·카누까지. 혼자 사는 집 장바구니에 매달 다시 올라가는 "
+             "4,000원대~13,000원대 식품 20종입니다."),
+    "health": ("🔥 고시생 체력 장보기",
+               "끼니는 햇반·라면·계란으로 채우고, 잠은 귀마개로 지킵니다. "
+               "공부하는 혼자 살이 먼저 사는 20종입니다."),
+    "living": ("🔥 자취·대학생·고시생 갓성비 (1인가구 필수템)",
+               "혼자 사는 집·기숙사·고시원에서 매달 다시 사는 것만 20종 골랐습니다. "
+               "4,100원 귀마개부터 15,210원 빨래건조대까지, 리뷰 수만~수십만 건이 붙은 실제 인기 상품입니다."),
+    "tech": ("🔥 자취방 가전·책상 필수템",
+             "무선 전기주전자·LED 학습 스탠드·개별 멀티탭·900ml 텀블러까지, "
+             "원룸 주방과 책상에 바로 쓰는 20종입니다."),
+    "under10k": ("🔥 만원 안팎 자취 필수템",
+                 "4,100원 귀마개부터 15,210원 건조대까지. 대부분 만원 안팎인 1인가구 필수품 20종입니다. "
+                 "이 코너는 만원을 조금 넘는 상품도 함께 담았습니다."),
+    "toss": ("🔥 토스특가와 함께 보는 자취 필수템",
+             "토스특가 옆에 두면 좋은 생활 기본템 20종입니다. 이 코너 카드는 쿠팡 파트너스 링크로 연결됩니다."),
+    "books": ("🔥 책상 위 준비물 — 고시생·자취 필수템",
+              "책을 펴 놓을 독서대, 눈을 지키는 스탠드, 60자루 볼펜, 잠을 지키는 귀마개까지 "
+              "공부하는 방에 필요한 20종입니다."),
+    "games": ("🔥 게임만 하지 말고 — 자취 살림 장보기",
+              "게임하다 배고플 때 쓸 라면·햇반·컵밥부터 화장지·세제까지, "
+              "혼자 사는 집 살림 기본템 20종입니다."),
+}
+STARTER_NOTE = ("이 코너 상품은 쿠팡 파트너스 활동의 일환으로, 링크를 통한 구매가 발생하면 "
+                "일정액의 수수료를 제공받습니다. 가격·재고는 2026년 12월 8일 조회 값이니 "
+                "결제 전에 쿠팡에서 확인하세요.")
+
 
 def esc(s):
     return (str("" if s is None else s)
@@ -107,6 +144,8 @@ def classify(data):
     bucket = {c["slug"]: [] for c in CATS}
 
     for it in items:
+        if it.get("starter"):
+            continue          # 자취·고시생 코너 상품은 모든 사이트에 따로 붙이므로 카테고리 분류에서 뺀다
         cat = it.get("cat") or ""
         name = it.get("name") or ""
         if cat == "식품":
@@ -573,6 +612,21 @@ def games_section(cat, games, apps):
            lead=esc(cat["lead"]), gn=len(games), g=g, an=len(apps), a=a, liveapps=liveapps)
 
 
+def starter_section(cat, items):
+    """10개 사이트 공통 🔥 자취·고시생 코너 (상품은 같고 제목·소개만 사이트별)."""
+    if not items:
+        return ""
+    title, lead = STARTER_COPY.get(cat["slug"], ("🔥 자취·고시생 갓성비", ""))
+    cards = "".join(product_card(it, i, "coupang") for i, it in enumerate(items))
+    return """<section class="starter">
+  <h2 class="sec">{title} <small>{n}종 · 1인가구 필수</small></h2>
+  <p class="starter-lead">{lead}</p>
+  <div class="grid" id="starterGrid">{cards}</div>
+  <p class="starter-note">{note}</p>
+</section>
+""".format(title=esc(title), n=len(items), lead=esc(lead), cards=cards, note=esc(STARTER_NOTE))
+
+
 def hub_html(data, bucket):
     tracks = {"food": "쇼핑", "fashion": "쇼핑", "beauty": "쇼핑", "health": "쇼핑",
               "living": "쇼핑", "appliance": "쇼핑", "it-gear": "쇼핑",
@@ -588,7 +642,7 @@ def hub_html(data, bucket):
   <span class="tb">바로 열기 →</span>
 </a>""".format(slug=c["slug"], accent=c["accent"], name=esc(c["name"]), n=n, unit=unit,
                lead=esc(c["lead"])))
-    total = len(data["sections"][1]["items"])
+    total = len({s["id"]: s for s in data["sections"]}["all"]["items"])
     return """<!doctype html>
 <html lang="ko">
 <head>
@@ -622,12 +676,13 @@ def hub_html(data, bucket):
     <p class="crumb"><a href="../">통합몰</a></p>
     <h1>한국어 카테고리 10개 사이트</h1>
     <p class="lead">통합몰에 모아 둔 한국 상품 {n}개를 주제별로 나눴습니다.
-      보고 싶은 카테고리만 골라 들어가면, 그 주제 상품만 모여 있습니다.</p>
+      보고 싶은 카테고리만 골라 들어가면, 그 주제 상품만 모여 있습니다.
+      어느 사이트를 들어가도 <b>🔥 자취·고시생 갓성비 20종</b>은 함께 있습니다.</p>
   </div>
   <section class="tiles">{tiles}</section>
   <div class="tip">
     <b>찾는 상품이 없을 때</b>
-    <p>통합몰의 검색을 쓰면 163개를 한 번에 찾을 수 있습니다.
+    <p>통합몰의 검색을 쓰면 {n}개를 한 번에 찾을 수 있습니다.
        카테고리 사이트는 주제별로 좁혀 보는 용도입니다.</p>
     <a class="tip-btn" href="../">통합몰에서 전체 검색 ↗</a>
   </div>
@@ -655,6 +710,7 @@ def hub_html(data, bucket):
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
     bucket, secs = classify(data)
+    starter_items = secs.get("starter", {}).get("items", [])
 
     # style.css
     open(os.path.join(HERE, "style.css"), "w", encoding="utf-8").write(CSS)
@@ -670,6 +726,9 @@ def main():
         else:
             src = "toss" if slug == "toss" else "coupang"
             body = products_section(cat, bucket[slug], src)
+        block = starter_section(cat, starter_items)
+        if block:
+            body = body.replace("</main>", block + "</main>", 1)
         html = page(cat, body, data)
         out = os.path.join(HERE, slug)
         os.makedirs(out, exist_ok=True)
@@ -813,6 +872,12 @@ main{max-width:var(--maxw);margin:0 auto;padding:0 12px 26px}
 /* 게임·미니앱 */
 .sec{font-size:15px;margin:20px 0 9px;letter-spacing:-.3px}
 .sec small{font-size:11px;font-weight:700;color:var(--muted);margin-left:5px}
+
+/* 🔥 자취·고시생 공통 코너 */
+.starter{margin-top:24px;padding-top:16px;border-top:2px dashed #E3D6C0}
+.starter-lead{margin:-2px 0 11px;font-size:12px;color:var(--ink2);line-height:1.6;letter-spacing:-.15px}
+.starter-note{margin:12px 0 0;padding:9px 11px;background:#FFF7EA;border:1px solid #F0DBB8;border-radius:10px;
+  font-size:10.5px;color:#5D4A2C;line-height:1.5;letter-spacing:-.2px}
 .game{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
   box-shadow:var(--shadow);display:flex;flex-direction:column}
 .game .shot{position:relative;display:block;aspect-ratio:16/10;background:#1B2130;overflow:hidden}

@@ -238,54 +238,6 @@
   .booknote{margin:13px 0 0;padding:9px 11px;background:#FFF7EA;border:1px solid #F0DBB8;border-radius:10px;
     font-size:11px;color:#5D4A2C;line-height:1.5;letter-spacing:-.2px}
 
-  /* ───────── 👑 VIP 황제관 ───────── */
-  .vip-hero{position:relative;overflow:hidden;border-radius:16px;margin-top:11px;padding:15px 14px 13px;
-    background:radial-gradient(130% 150% at 10% 0%,#2C2318 0%,#191410 52%,#0B0908 100%);
-    border:1px solid #3E3120;box-shadow:0 20px 44px -30px #000, inset 0 1px 0 rgba(226,192,120,.16)}
-  .vip-hero:before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(58% 62% at 92% 4%,rgba(214,172,84,.34),transparent 72%)}
-  .vip-hero .vk{position:relative;margin:0;font-size:9.5px;font-weight:900;letter-spacing:1.6px;color:#D8B76A}
-  .vip-hero h2{position:relative;margin:3px 0 0;font-size:19.5px;line-height:1.2;letter-spacing:-.5px;
-    background:linear-gradient(92deg,#FFF3D4,#E8C57C 42%,#C79A44);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .vip-hero .vd{position:relative;margin:6px 0 0;font-size:11.5px;color:#C4B79C;letter-spacing:-.2px;line-height:1.5}
-  .vip-hero .vd b{color:#F0D697}
-  .vpills{position:relative;display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-  .vpills span{border:1px solid #4A3B22;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:700;
-    color:#E3CB98;background:rgba(214,172,84,.09);letter-spacing:-.1px}
-  .vip-hero .vn{position:relative;margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(214,172,84,.18);
-    font-size:10px;color:#9C9078;letter-spacing:-.15px;line-height:1.45}
-  .vipgrid{display:grid;gap:10px;margin-top:11px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  @media(min-width:680px){.vipgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
-  @media(min-width:980px){.vipgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
-  .vcard{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;
-    background:linear-gradient(180deg,#1C1712 0%,#12100D 100%);border:1px solid #3A2E1D;
-    box-shadow:0 14px 30px -26px #000}
-  .vcard:hover{border-color:#6B5426}
-  .vthumb{position:relative;aspect-ratio:1/1;background:radial-gradient(80% 80% at 50% 20%,#211C15,#0D0B09);
-    display:grid;place-items:center;overflow:hidden}
-  .vthumb img{width:100%;height:100%;object-fit:contain;padding:7px}
-  .vthumb .vcrown{position:absolute;left:6px;top:4px;font-size:14px;line-height:1;
-    filter:drop-shadow(0 1px 3px rgba(0,0,0,.85))}
-  .vthumb .voff{position:absolute;right:6px;top:6px;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:900;
-    color:#20180A;background:linear-gradient(135deg,#F0D59A,#C79A44);box-shadow:0 2px 6px rgba(0,0,0,.5)}
-  .vb{display:flex;flex-direction:column;gap:3px;flex:1;padding:9px 9px 10px;min-width:0}
-  .vb .vcat{margin:0;font-size:9px;font-weight:900;letter-spacing:.7px;color:#C9A24A}
-  .vb h3{margin:0;font-size:12.5px;line-height:1.3;font-weight:800;color:#F6EEDD;letter-spacing:-.3px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
-  .vb .vdesc{margin:0;font-size:10.5px;line-height:1.4;color:#B4A992;letter-spacing:-.2px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
-  .vprice{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:2px}
-  .vprice b{font-size:15px;font-weight:900;letter-spacing:-.6px;color:#F2D48A}
-  .vprice s{font-size:10px;color:#887E6E}
-  .vsave{margin:0;font-size:10px;font-weight:800;color:#9FD3A5;letter-spacing:-.2px}
-  .vsave.dim{color:#8C8272;font-weight:700}
-  .vbuy{margin-top:7px;display:flex;align-items:center;justify-content:center;height:33px;border-radius:9px;
-    background:linear-gradient(180deg,#EFD79C,#C79A44);color:#1E1708;font-size:12px;font-weight:900;letter-spacing:-.3px;
-    box-shadow:0 8px 18px -12px rgba(214,172,84,.9)}
-  .vip-note{margin:12px 0 0;padding:9px 11px;background:#FFF7EA;border:1px solid #F0DBB8;border-radius:10px;
-    font-size:10.5px;color:#5D4A2C;line-height:1.5;letter-spacing:-.2px}
-  .lnk-tag.vipmark{background:#1C1712;color:#E8C57C;border-color:#3A2E1D}
 </style>
 </head>
 <body>
@@ -429,7 +381,6 @@
       '</div>';
 
     if(s.kind === 'books') return renderBooks(s, head);
-    if(s.kind === 'vip') return renderVip(s, head);
     if(s.kind === 'pairs') return renderPairs(s, head);
     if(s.kind === 'products') return renderProducts(s, head);
     if(s.kind === 'links') return renderLinks(s, head);
@@ -610,87 +561,10 @@
         '<a class="buy" href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener">구매하기'+
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'+
         '<span class="lnk-tag">'+((x.source||s.source)==='toss'?'토스쇼핑 쉐어링크':'쿠팡 파트너스 링크')+'</span>'+
-        (x.vip?'<span class="lnk-tag vipmark">👑 VIP 황제관</span>':'')+
         ((x.source||s.source)==='toss'
           ? '<span class="lnk-where">'+esc(x.where||'토스쇼핑')+(x.fee?' · 수수료 '+x.fee+'%':'')+'</span>'
           : '')+
       '</div></article>';
-  }
-
-  /* ── 👑 VIP 황제관 ── */
-  function vipCard(x, s){
-    return '<article class="vcard">'+
-      '<div class="vthumb">'+
-        '<img src="'+esc(x.img)+'" alt="'+esc(x.imgAlt||x.name)+'" loading="lazy" />'+
-        '<span class="vcrown" aria-hidden="true">👑</span>'+
-        (x.disc?'<span class="voff">'+x.disc+'%</span>':'')+
-      '</div>'+
-      '<div class="vb">'+
-        '<p class="vcat">'+esc(x.cat)+'</p>'+
-        '<h3 title="'+esc(x.full||x.name)+'">'+esc(x.name)+'</h3>'+
-        (x.desc?'<p class="vdesc">'+esc(x.desc)+'</p>':'')+
-        '<div class="vprice"><b>'+won(x.price)+'</b>'+
-          (x.origin && x.origin > x.price ? '<s>'+won(x.origin)+'</s>' : '')+'</div>'+
-        (x.save ? '<p class="vsave">정가 대비 '+won(x.save)+' 이득</p>'
-                : '<p class="vsave dim">정가 그대로 판매 중</p>')+
-        '<a class="vbuy" href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener">'+
-          esc(s.cta||'VIP 특가 보기')+'</a>'+
-      '</div></article>';
-  }
-
-  function renderVip(s, head){
-    var items = s.items || [];
-    if(!items.length){ $('#view').innerHTML = head + emptyBox(s); return; }
-    var cats = s.cats || [];
-    var topSave = items.reduce(function(a,x){ return Math.max(a, x.save||0); }, 0);
-    var lowest = items.reduce(function(a,x){ return Math.min(a, x.price||Infinity); }, Infinity);
-    $('#view').innerHTML = head +
-      '<div class="vip-hero">'+
-        '<p class="vk">MONGDDANG VIP HALL</p>'+
-        '<h2>한 건이 묵직한 황제관</h2>'+
-        '<p class="vd">' + items.length + '종 · 정가 대비 최대 <b>' + won(topSave) + '</b> 인하 · 최저 <b>' + won(lowest) + '</b>부터</p>'+
-        '<div class="vpills"><span>🤖 로봇청소기</span><span>💻 노트북</span><span>📺 TV</span>'+
-          '<span>💺 안마의자</span><span>🧺 세탁·건조</span><span>☕ 커피머신</span></div>'+
-        (s.notice?'<p class="vn">'+esc(s.notice)+'</p>':'')+
-      '</div>'+
-      '<div class="chips" id="vchips">'+
-        '<button class="chip" data-cat="전체" aria-pressed="true">전체<em>'+items.length+'</em></button>'+
-        cats.map(function(c){
-          var cnt = items.filter(function(x){return x.cat===c;}).length;
-          return '<button class="chip" data-cat="'+esc(c)+'" aria-pressed="false">'+esc(c)+'<em>'+cnt+'</em></button>';
-        }).join('')+
-      '</div>'+
-      '<div class="cntrow"><p class="cnt" id="vcnt" aria-live="polite"></p>'+
-        '<label class="sr" for="vsort">정렬</label>'+
-        '<select id="vsort"><option value="high">가격 높은순</option>'+
-          '<option value="save">혜택 큰순</option><option value="low">가격 낮은순</option></select></div>'+
-      '<section class="vipgrid" id="vgrid"></section>'+
-      (s.note?'<p class="vip-note">'+esc(s.note)+'</p>':'');
-
-    var grid = $('#vgrid');
-    var vcat = '전체', vsort = 'high';
-
-    function paint(){
-      var list = items.filter(function(x){ return vcat==='전체' || x.cat===vcat; });
-      var a = list.slice();
-      if(vsort==='save') a.sort(function(p,q){ return (q.save||0)-(p.save||0) || q.price-p.price; });
-      else if(vsort==='low') a.sort(function(p,q){ return p.price-q.price; });
-      else a.sort(function(p,q){ return q.price-p.price; });
-      grid.innerHTML = a.map(function(x){ return vipCard(x, s); }).join('');
-      $('#vcnt').innerHTML = (vcat==='전체' ? '전체 ' : esc(vcat)+' ') + '<b>'+a.length+'</b>개' +
-        (vcat!=='전체' ? ' / 전체 '+items.length+'개' : '');
-    }
-
-    $('#vchips').addEventListener('click', function(e){
-      var b = e.target.closest('.chip'); if(!b) return;
-      vcat = b.dataset.cat;
-      document.querySelectorAll('#vchips .chip').forEach(function(x){
-        x.setAttribute('aria-pressed', String(x===b));
-      });
-      paint();
-    });
-    $('#vsort').addEventListener('change', function(){ vsort = this.value; paint(); });
-    paint();
   }
 
   function renderLinks(s, head){

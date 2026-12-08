@@ -127,6 +127,12 @@ main{max-width:var(--maxw);margin:0 auto;padding:0 12px 26px}
 /* 게임·미니앱 */
 .sec{font-size:15px;margin:20px 0 9px;letter-spacing:-.3px}
 .sec small{font-size:11px;font-weight:700;color:var(--muted);margin-left:5px}
+
+/* 🔥 자취·고시생 공통 코너 */
+.starter{margin-top:24px;padding-top:16px;border-top:2px dashed #E3D6C0}
+.starter-lead{margin:-2px 0 11px;font-size:12px;color:var(--ink2);line-height:1.6;letter-spacing:-.15px}
+.starter-note{margin:12px 0 0;padding:9px 11px;background:#FFF7EA;border:1px solid #F0DBB8;border-radius:10px;
+  font-size:10.5px;color:#5D4A2C;line-height:1.5;letter-spacing:-.2px}
 .game{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
   box-shadow:var(--shadow);display:flex;flex-direction:column}
 .game .shot{position:relative;display:block;aspect-ratio:16/10;background:#1B2130;overflow:hidden}
