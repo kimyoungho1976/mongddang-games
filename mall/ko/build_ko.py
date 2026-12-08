@@ -286,9 +286,8 @@ def product_card(it, order, source_default):
 
     tag = "토스쇼핑 쉐어링크" if src == "toss" else "쿠팡 파트너스 링크"
     where = ""
-    if src == "toss" and (it.get("where") or "") not in ("", "구매전환율"):
-        label = it["where"].replace("기존발급(11-30)", "11월 발급 링크")
-        where = '<span class="where">%s</span>' % esc(label)
+    if src == "toss" and (it.get("where") or "") not in ("", "구매전환율") and "기존발급" not in (it.get("where") or ""):
+        where = '<span class="where">%s</span>' % esc(it["where"])
     disc = '<span class="off">%s%%</span>' % it["disc"] if it.get("disc") else ""
 
     return """<article class="card" data-cat="{cat}" data-price="{price_n}" data-order="{order}" data-key="{key}">
