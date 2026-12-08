@@ -399,7 +399,9 @@
     var cta = live
       ? '<a class="bbuy" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(s.cta||'아마존에서 보기')+
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
-      : '<span class="bbuy off">'+esc(s.ctaSoon||'출간 준비 중')+'</span>';
+      : (x.status === 'ready'
+          ? '<span class="bbuy off">아마존 등록 준비</span>'
+          : '<span class="bbuy off">'+esc(s.ctaSoon||'출간 준비 중')+'</span>');
     return '<article class="book">'+
       (live ? '<a class="bcover" href="'+esc(x.url)+'" target="_blank" rel="noopener">' : '<span class="bcover">')+
         cover +
