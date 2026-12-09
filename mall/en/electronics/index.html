@@ -400,7 +400,10 @@
     for(var i=0;i<list.length;i++){ if(list[i].slug===slug) return list[i]; }
     return null;
   }
-  function shortTitle(t){ return String(t).replace(' Coloring Book','').replace(': Bold & Easy',''); }
+  function shortTitle(t){
+    var n = String(t).replace(' Coloring Book','').replace(': Bold & Easy','');
+    return n.length <= 20 ? n : n.slice(0,19).replace(/[\s,:-]+$/,'')+'…';
+  }
 
   function satHTML(b, pos){
     return '<a class="sat '+pos+'" href="'+esc(b.url)+'" target="_blank" rel="noopener">'+

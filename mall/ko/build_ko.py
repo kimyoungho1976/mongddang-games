@@ -305,8 +305,19 @@ def sat_book(b):
 
 
 def _short(name):
+    """마름모 배지 폭(약 105px, 8.5px 글자)에 한 줄로 들어가게 줄입니다."""
     n = name.replace(" Coloring Book", "").replace(": Bold & Easy", "")
-    return n if len(n) <= 26 else n[:24].rstrip() + "…"
+    n = re.sub(r",\s*\d+\s*(개|매|g|ml|L|cm|m|입|팩|세트|롤|장|정|호|kg|p|P).*$", "", n)
+    def w(t):
+        return sum(2 if ord(ch) > 0x2E80 else 1 for ch in t)
+    if w(n) <= 22:
+        return n
+    out = ""
+    for ch in n:
+        if w(out + ch) > 20:
+            break
+        out += ch
+    return out.rstrip(" ,·-") + "…"
 
 
 def sat_item(it, src_default="coupang"):
