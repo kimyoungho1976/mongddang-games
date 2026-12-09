@@ -493,6 +493,39 @@
       }
      ],
      "theme": "양장본 에세이 2권 · 우리를 만든 사람들"
+    },
+    {
+     "slug": "cozy-valentine",
+     "name": "Cozy Valentine: Bold & Easy Coloring Book",
+     "ko": "하트 머그 코코아·컵케이크·토끼와 곰 — 굵은 선 50장을 한 번에 한 장씩 끝내는 발렌타인 컬러링북",
+     "spec": "104쪽 · 8.5×11 in · 영어 · 굵은 선 50장",
+     "price": "$9.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HVCBGZDS",
+     "img": "assets/books/cozy-valentine.jpg",
+     "imgAlt": "Cozy Valentine: Bold & Easy Coloring Book 표지",
+     "brand": "Cozy Bold & Easy · Vol. 1",
+     "pairs": [
+      {
+       "name": "컬러링 색연필 세트",
+       "why": "굵은 선 안을 부드럽게 채우기 좋은 색연필 — 한 장을 한 자리에서 끝낼 때",
+       "url": "",
+       "search": "컬러링 색연필 세트"
+      },
+      {
+       "name": "하트 머그컵",
+       "why": "표지 속 토끼가 든 하트 머그 — 코코아 한 잔 옆에 펴 놓는 책",
+       "url": "",
+       "search": "하트 머그컵"
+      },
+      {
+       "name": "무릎 담요",
+       "why": "단면 인쇄라 한 장을 색칠하는 동안 무릎 위에 두는 담요",
+       "url": "",
+       "search": "무릎담요"
+      }
+     ],
+     "theme": "Cozy Bold & Easy · Vol. 1 · 발렌타인 컬러링"
     }
    ],
    "empty": "책 목록을 준비 중입니다."
@@ -595,6 +628,36 @@
        "url": "",
        "product": "",
        "search": "머그컵"
+      }
+     ]
+    },
+    {
+     "slug": "cozy-valentine",
+     "name": "Cozy Valentine: Bold & Easy Coloring Book",
+     "brand": "Cozy Bold & Easy · Vol. 1",
+     "theme": "Cozy Bold & Easy · Vol. 1 · 발렌타인 컬러링",
+     "img": "assets/books/cozy-valentine.jpg",
+     "props": [
+      {
+       "name": "컬러링 색연필 세트",
+       "why": "굵은 선 안을 부드럽게 채우기 좋은 색연필 — 한 장을 한 자리에서 끝낼 때",
+       "url": "",
+       "product": "",
+       "search": "컬러링 색연필 세트"
+      },
+      {
+       "name": "하트 머그컵",
+       "why": "표지 속 토끼가 든 하트 머그 — 코코아 한 잔 옆에 펴 놓는 책",
+       "url": "",
+       "product": "",
+       "search": "하트 머그컵"
+      },
+      {
+       "name": "무릎 담요",
+       "why": "단면 인쇄라 한 장을 색칠하는 동안 무릎 위에 두는 담요",
+       "url": "",
+       "product": "",
+       "search": "무릎담요"
       }
      ]
     }

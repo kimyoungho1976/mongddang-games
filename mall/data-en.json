@@ -294,6 +294,32 @@
      "why": "An evening tea next to the book"
     }
    ]
+  },
+  {
+   "slug": "cozy-valentine",
+   "vol": 6,
+   "title": "Cozy Valentine: Bold & Easy Coloring Book",
+   "sub": "Big, easy and adorable Valentine scenes to colour in one quiet sitting",
+   "spec": "104 pages · 8.5 × 11 in · 50 bold designs",
+   "price": "$9.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HVCBGZDS",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/cozy-valentine.jpg",
+   "brand": "Cozy Bold & Easy · Vol. 1",
+   "pairs": [
+    {
+     "kind": "Coloured pencils",
+     "why": "Soft pencils that fill the thick outlines without a single tiny spot"
+    },
+    {
+     "kind": "Heart mug",
+     "why": "The cocoa mug on the cover, brought to the table while you colour"
+    },
+    {
+     "kind": "Knee blanket",
+     "why": "One page at a time, single-sided, a whole quiet sitting"
+    }
+   ]
   }
  ],
  "items": [
