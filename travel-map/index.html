@@ -84,6 +84,9 @@
   .chip .n{font-size:10.5px;color:var(--dim);margin-left:4px}
   .chip.on .n{color:#9fc4ef}
   .rchip{font-size:11.5px;padding:6px 10px}
+  #regionFilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  #regionFilters::-webkit-scrollbar{display:none}
+  #regionFilters .chip{flex:0 0 auto}
   .rchip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 
   .listhead{display:flex;align-items:center;justify-content:space-between;padding:2px 14px 8px}
@@ -109,6 +112,8 @@
   .mapwrap{flex:1;position:relative;min-width:0}
   #map{position:absolute;inset:0;background:#0a111c}
   .leaflet-container{font-family:inherit;background:#0a111c}
+  #map.tiles-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.93) contrast(.92) saturate(.55)}
+  #map.tiles-dark{background:#0a111c}
   .leaflet-control-attribution{
     background:rgba(8,14,24,.72)!important;color:#7f93ae!important;font-size:10px!important;padding:3px 7px!important;
   }
@@ -431,12 +436,11 @@
   const map = L.map("map", { zoomControl:true, preferCanvas:false, worldCopyJump:false })
     .setView([36.4, 127.9], 7);
   const tiles = {
-    dark: L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-      { maxZoom:19, subdomains:"abcd", attribution:'&copy; OpenStreetMap &copy; CARTO' }),
-    light: L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-      { maxZoom:19, subdomains:"abcd", attribution:'&copy; OpenStreetMap &copy; CARTO' })
+    base: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      { maxZoom:19, attribution:'지도 &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자' })
   };
-  tiles.dark.addTo(map);
+  tiles.base.addTo(map);
+  map.getContainer().classList.add("tiles-dark");
 
   const lineLayer = L.layerGroup().addTo(map);
   const markerLayer = L.layerGroup().addTo(map);
@@ -750,8 +754,7 @@
   };
   $("#tileBtn").onclick = () => {
     state.light = !state.light;
-    map.removeLayer(state.light ? tiles.dark : tiles.light);
-    (state.light ? tiles.light : tiles.dark).addTo(map);
+    map.getContainer().classList.toggle("tiles-dark", !state.light);
     $("#tileBtn").textContent = state.light ? "🌙 다크 지도" : "🗺 라이트 지도";
   };
   $("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
@@ -778,7 +781,9 @@
   $("#subtitle").textContent = `전국 ${D.hubs.length}개 거점 · ${allStops.length}곳 검증 코스`;
   $("#mScope").textContent = `${D.hubs.length}개 거점 · ${allStops.length}곳`;
   const first = D.hubs[1];
-  setTimeout(() => { selectHub(first, {focus:true}); $("#hint").classList.remove("hide"); }, 450);
+  selectHub(first, { focus:false, quiet:true });
+  map.setView([36.35, 127.9], 7);
+  setTimeout(() => { $("#hint").classList.remove("hide"); }, 600);
   setTimeout(() => $("#hint").classList.add("hide"), 9000);
 })();
 </script>
