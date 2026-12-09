@@ -3,210 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>어도비 스톡 올인원 스튜디오 v3.1</title>
+<title>어도비 스톡 올인원 스튜디오 v3.2</title>
 <style>
 :root{
-  --bg:#eef1f7; --card:#ffffff; --line:#dfe4ee; --ink:#1b2231; --muted:#63708a;
-  --blue:#2563eb; --blue-d:#1d4ed8; --green:#15803d; --red:#dc2626; --amber:#b45309;
-  --r:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px rgba(16,24,40,.06);
+  --bg:#f5f6f9; --panel:#fff; --panel2:#fafbfd; --stage:#0b0f17;
+  --ink:#0e1524; --ink2:#4d5a6e; --ink3:#8794a8;
+  --line:#e5e9f1; --line2:#eef1f6;
+  --blue:#2563eb; --blue-d:#1d4ed8; --blue-soft:#eef3ff;
+  --green:#15803d; --red:#dc2626; --amber:#b45309;
+  --r:14px; --rl:18px;
+  --shadow:0 1px 2px rgba(14,21,36,.05), 0 12px 28px -18px rgba(14,21,36,.25);
+  --ff:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--ink);
-  font:14px/1.55 "Malgun Gothic","맑은 고딕",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
-  -webkit-text-size-adjust:100%;
-}
+body{background:var(--bg);color:var(--ink);font-family:var(--ff);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--blue);text-decoration:none}
 button{font-family:inherit}
 h1,h2,h3,h4{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
 /* ── 상단 ───────────────────────────── */
-header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.topin{max-width:1180px;margin:0 auto;padding:12px 16px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#ffe4d6,#ffd0c2);display:grid;place-items:center;font-size:24px;flex:none}
-.ttl h1{font-size:18px;letter-spacing:-.3px}
-.ttl h1 .ver{font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 7px;vertical-align:2px;margin-left:4px}
-.ttl p{margin:2px 0 0;font-size:12px;color:var(--muted)}
-.topact{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.tabs{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
-.tab{border:0;background:transparent;padding:10px 14px;font-size:13.5px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);backdrop-filter:saturate(150%) blur(10px)}
+.topin{max-width:1480px;margin:0 auto;padding:10px 22px 0;display:flex;align-items:center;gap:12px}
+.back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink2);font-size:15px;flex:none;transition:.15s}
+.back:hover{border-color:#c8d3e6;color:var(--ink)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#ffe3d4,#ffc7b4);display:grid;place-items:center;font-size:21px;flex:none}
+.ttl{min-width:0}
+.ttl h1{font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.ttl h1 .ver{font-size:10.5px;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:2px 7px;letter-spacing:.02em}
+.ttl p{margin:1px 0 0;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topact{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.tabbar{max-width:1480px;margin:0 auto;padding:9px 22px 0;display:flex;align-items:center;gap:10px}
+.tabs{display:inline-flex;gap:3px;padding:3px;background:#eef1f7;border:1px solid #e6eaf2;border-radius:11px}
+.tab{border:0;background:transparent;padding:7px 14px;font-size:12.8px;font-weight:700;color:var(--ink2);border-radius:8px;cursor:pointer;white-space:nowrap;transition:.15s}
+.tab:hover{color:var(--ink)}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(14,21,36,.08),0 2px 6px -2px rgba(14,21,36,.12)}
+.tabbar .hint{margin-left:auto;font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.tabbar .hint i{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
 
-main{max-width:1180px;margin:0 auto;padding:16px}
-.panel{display:none}
-.panel.active{display:block}
-
-/* ── 공통 ───────────────────────────── */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border:1px solid var(--line);background:#fff;color:var(--ink);
-  padding:9px 13px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;
-  transition:background .12s,border-color .12s,transform .05s;white-space:nowrap;
-}
-.btn:hover{background:#f6f8fc;border-color:#cdd5e4}
+/* ── 버튼 ───────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 11px;border-radius:9px;font-size:12.3px;font-weight:700;cursor:pointer;transition:background .12s,border-color .12s,transform .05s;white-space:nowrap}
+.btn:hover{background:#f7f9fd;border-color:#cdd7e8}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
-.btn.big{font-size:16px;padding:14px 26px;border-radius:13px}
-.btn.ghost{background:#f7f9fd;font-weight:600}
-.btn.danger-ghost{color:var(--red);border-color:#f3cfcf}
+.btn.big{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.ghost{background:#f7f9fd;font-weight:600;color:var(--ink2)}
+.btn.danger-ghost{color:var(--red);border-color:#f0d2d2}
 .btn.danger-ghost:hover{background:#fff5f5}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.mini{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:11.5px;padding:3px 8px;cursor:pointer;color:var(--muted)}
-.pill{display:inline-block;background:#eef3ff;color:#1e40af;border:1px solid #d6e0fb;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.mini{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:10.8px;padding:2px 7px;cursor:pointer;color:var(--ink3);font-weight:700}
+.mini:hover{color:var(--ink);border-color:#cdd7e8}
+.pill{display:inline-block;background:var(--blue-soft);color:#1e40af;border:1px solid #d9e2fb;border-radius:999px;padding:2px 9px;font-size:10.8px;font-weight:700}
 
-/* ── 안내 3단계 ─────────────────────── */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
-.step .n{width:26px;height:26px;border-radius:50%;background:#eef3ff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
-.step b{font-size:13px;display:block}
-.step span{font-size:11.5px;color:var(--muted)}
+/* ── 패널 / 스튜디오 ────────────────── */
+main{max-width:1480px;margin:0 auto;padding:16px 22px 60px}
+.panel{display:none}
+.panel.active{display:block}
+.studio{display:grid;grid-template-columns:296px minmax(0,1fr) 344px;gap:16px;align-items:start}
+.studio.prompts{grid-template-columns:minmax(0,1fr) 372px}
+.rail{background:var(--panel);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow);padding:15px}
+.rail.sticky{position:sticky;top:112px;max-height:calc(100vh - 128px);overflow:auto;scrollbar-width:thin}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.eyebrow{font-size:9.8px;font-weight:800;letter-spacing:.13em;color:var(--ink3);text-transform:uppercase}
+.rhead h2{font-size:13.5px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+.rail .sep{height:1px;background:var(--line2);margin:13px 0}
+.field{display:block;margin:0 0 11px}
+.field > label,.flabel{display:block;font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:5px;letter-spacing:.01em}
+input[type=text],select{width:100%;font-family:inherit;font-size:12.3px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;outline:none}
+input[type=text]:focus,select:focus{border-color:#9db6f5;box-shadow:0 0 0 3px rgba(37,99,235,.11)}
+.chk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink3);font-weight:700;cursor:pointer;margin-top:7px}
+.chk input{accent-color:var(--blue)}
+.steps{display:grid;gap:5px;margin-bottom:12px}
+.step{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:#f8fafd;border:1px solid #eef1f7}
+.step .n{width:19px;height:19px;border-radius:50%;background:#e8efff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:10.5px;flex:none}
+.step b{font-size:11.5px;font-weight:800;display:block;line-height:1.3}
+.step span{font-size:10.5px;color:var(--ink3);display:block;line-height:1.3}
 
-/* ── 드롭존 ─────────────────────────── */
-.drop{
-  background:#fff;border:2px dashed #c8d2e6;border-radius:18px;
-  padding:34px 18px;text-align:center;transition:.15s;margin-bottom:14px;
-}
-.drop.over{border-color:var(--blue);background:#f2f6ff;transform:scale(1.004)}
-.drop .ic{font-size:38px;line-height:1}
-.drop b{display:block;font-size:16px;margin-top:6px}
-.drop .sub{font-size:12.5px;color:var(--muted);margin:4px 0 14px}
-.dropbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* 드롭존 */
+.drop{position:relative;background:#fbfcff;border:1.5px dashed #c9d5ea;border-radius:12px;padding:14px 10px;text-align:center;transition:.15s;margin-bottom:13px;cursor:pointer}
+.drop.over{border-color:var(--blue);background:#f1f6ff}
+.drop .ic{font-size:23px;line-height:1}
+.drop b{display:block;font-size:12px;margin-top:4px;letter-spacing:-.01em}
+.drop .sub{font-size:10.3px;color:var(--ink3);margin:2px 0 9px;line-height:1.45}
+.dropbtns{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dropbtns .btn{font-size:11px;padding:6px 9px}
 
-/* ── 메타 일괄 채우기 ───────────────── */
-.metaBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
-.metaBar .hint{flex:1 1 280px;min-width:180px}
-.metaBar .chk{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:700;cursor:pointer}
-.metaBar .chk input{accent-color:var(--blue)}
-.progline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:-4px 0 10px;min-height:18px}
-.progline b{color:var(--blue);font-variant-numeric:tabular-nums}
-.progline .eta{margin-left:auto;color:#8b96ad;font-variant-numeric:tabular-nums}
-.ph .kwcount{font-size:10.5px;color:#8b96ad;margin-top:2px}
-.ph .kwcount b{color:#5b6a86}
-
-/* ── 도구막대 ───────────────────────── */
-.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
-.tgroup{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
-.tgroup label{font-weight:700;color:#404b63}
-select,input[type=text]{
-  font-family:inherit;font-size:13px;color:var(--ink);background:#fff;
-  border:1px solid var(--line);border-radius:9px;padding:7px 9px;outline:none;max-width:100%;
-}
-select:focus,input[type=text]:focus{border-color:#9db6f5;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.spacer{flex:1}
-
-.barwrap{height:5px;background:#e3e8f2;border-radius:99px;overflow:hidden;margin:0 0 10px}
+/* 진행 */
+.barwrap{height:4px;background:#e8ecf4;border-radius:99px;overflow:hidden;margin:10px 0 7px}
 .bar{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .2s}
-.summary{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.progline{display:flex;align-items:center;gap:8px;font-size:10.8px;color:var(--ink3);min-height:16px;line-height:1.4}
+.progline b{color:var(--blue);font-variant-numeric:tabular-nums}
+.progline .eta{margin-left:auto;color:#9aa6b9;font-variant-numeric:tabular-nums}
+.summary{font-size:11.8px;color:var(--ink2);line-height:1.5}
 .summary b{color:var(--ink)}
-
-/* ── 사진 카드 ──────────────────────── */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(410px,1fr));gap:12px;min-width:0}
-.grid:empty{display:none}
-.ph{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px;min-width:0;overflow:hidden}
-.ph.err{border-color:#f3cfcf;background:#fffafa}
-.ph .top{display:flex;gap:11px;align-items:flex-start}
-.ph .th{width:92px;height:92px;flex:none;border-radius:10px;overflow:hidden;background:#f1f4fa;position:relative;border:1px solid #e7ebf4}
-.ph .th img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
-.ph .th .ext{position:absolute;left:4px;bottom:4px;background:rgba(20,26,40,.72);color:#fff;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;letter-spacing:.3px}
-.ph .bod{flex:1;min-width:0}
-.ph .nm{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph .dim{font-size:11.5px;color:var(--muted);margin-top:2px}
-.ph .dim .arrow{color:#9aa6be}
-.ph .st{font-size:11.5px;margin-top:5px;font-weight:700}
-.ph .st.new{color:#8a6d3b}
-.ph .st.working{color:var(--blue)}
-.ph .st.done{color:var(--green)}
-.ph .st.error{color:var(--red);font-weight:600}
-.ph .acts{display:flex;gap:6px;margin-top:9px}
-.ph .acts button{flex:1;font-size:11.5px;padding:6px 8px;white-space:nowrap}
-.ph .fields{display:grid;grid-template-columns:1fr;gap:5px;margin-top:9px;border-top:1px dashed #e6eaf3;padding-top:9px}
-.ph .fields .row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:7px;align-items:center;min-width:0}
-.ph .fields .row label{font-size:11px;color:var(--muted);font-weight:700;width:58px;flex:none}
-.ph .fields input,.ph .fields select{font-size:11.5px;padding:4px 7px;min-width:0;width:100%}
-.ph .kw{font-size:10.5px;color:#8b96ad}
-
-/* ── 기록 ───────────────────────────── */
-.logbox{margin-top:16px;background:#101828;border-radius:12px;padding:10px 12px;color:#c9d3e6}
-.loghead{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#8fa0bd;margin-bottom:6px;font-weight:700}
-.log{font:11.5px/1.65 Consolas,"D2Coding",monospace;max-height:170px;overflow:auto;white-space:pre-wrap;word-break:break-all}
-.log .t{color:#6b7c9b;margin-right:6px}
+.logbox{margin-top:13px;border-top:1px solid var(--line2);padding-top:10px}
+.loghead{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:.04em;margin-bottom:5px}
+.log{height:104px;overflow:auto;background:#0f1520;border-radius:8px;padding:7px 8px;font-size:10.3px;line-height:1.5;color:#c7d3e6;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;scrollbar-width:thin}
+.log:empty::before{content:"작업 기록이 여기에 쌓입니다.";color:#5c6c85}
+.log .t{color:#7b8aa4;margin-right:5px}
+.log .ok{color:#5eead4}
 .log .warn{color:#fbbf24}
-.log .err{color:#f87171}
-.log .ok{color:#6ee7b7}
+.log .err{color:#fca5a5}
 
-/* ── 프롬프트 탭 ────────────────────── */
-.ptop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
-.who{display:flex;gap:6px;background:#f1f4fa;padding:3px;border-radius:11px}
-.who button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer}
-.who button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
-.who button.on[data-owner="S"]{color:#be185d}
-.prog{font-size:12px;color:var(--muted);margin-left:auto}
-.prog b{color:var(--green);font-size:13px}
-.day{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
-.day>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;background:#fff}
-.day>summary::-webkit-details-marker{display:none}
-.day>summary:hover{background:#f8fafd}
-.day>summary .caret{transition:transform .15s;color:#98a4bb;font-size:11px}
-.day[open]>summary .caret{transform:rotate(90deg)}
-.day>summary .theme{font-weight:600;color:var(--muted);font-size:12.5px}
-.day>summary .cnt{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:700}
-.day>summary .cnt b{color:var(--green)}
-.day .rows{padding:4px 8px 10px;border-top:1px solid #eef1f7}
-.prow{display:flex;gap:10px;padding:9px 6px;border-bottom:1px dashed #edf0f6;align-items:flex-start}
+/* ── 사진 그리드 ─────────────────────── */
+.center{min-width:0}
+.cbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-height:22px}
+.cbar .summary{flex:1}
+.cbar .pvnote{font-size:10.8px;color:var(--ink3);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.cbar .pvnote i{width:5px;height:5px;background:#22c55e;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:11px;min-width:0}
+.grid:empty{display:none}
+.ph{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:10px;min-width:0;overflow:hidden;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.ph:hover{border-color:#c9d5ea}
+.ph.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.11),var(--shadow)}
+.ph.err{border-color:#f1d0d0;background:#fffafa}
+.ph .top{display:flex;gap:9px;align-items:flex-start}
+.ph .th{width:58px;height:58px;flex:none;border-radius:8px;overflow:hidden;background:#f1f4fa;position:relative;border:1px solid #e7ebf4}
+.ph .th img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .th .ext{position:absolute;left:3px;bottom:3px;background:rgba(12,18,30,.78);color:#fff;font-size:8px;font-weight:800;padding:1px 4px;border-radius:4px;letter-spacing:.04em}
+.ph .bod{flex:1;min-width:0;padding-top:1px}
+.ph .nm{font-weight:800;font-size:11.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.ph .dim{font-size:10.6px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .dim .arrow{color:#aab5c8}
+.ph .st{display:inline-block;font-size:9.8px;margin-top:5px;font-weight:800;padding:1px 6px;border-radius:5px;background:#f1f4fa;color:#6b7a92}
+.ph .st.new{background:#fef7e6;color:#8a6d3b}
+.ph .st.working{background:#eaf0ff;color:var(--blue)}
+.ph .st.ok{background:#e9f7ef;color:#15803d}
+.ph .st.error{background:#fdecec;color:#b91c1c}
+.ph .acts{display:flex;gap:4px;margin:9px 0 8px;flex-wrap:wrap}
+.ph .acts .btn{font-size:10.3px;padding:4px 6px;border-radius:6px;flex:1 1 auto;min-width:0}
+.ph .fields{display:grid;gap:5px;border-top:1px dashed #edf0f6;padding-top:8px}
+.ph .row{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:6px}
+.ph .row label{font-size:9.6px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
+.ph .row input,.ph .row select{font-size:10.8px;padding:3px 6px;border-radius:6px;border-color:#e7ebf4}
+.ph .kwcount{font-size:9.5px;color:#93a0b4;margin-top:1px}
+.ph .kwcount b{color:#5b6a86}
+.empty{background:#fff;border:1.5px dashed #dbe2ee;border-radius:18px;padding:44px 20px;text-align:center}
+.empty .ic{font-size:34px}
+.empty b{display:block;font-size:14px;margin-top:8px}
+.empty p{margin:5px 0 0;font-size:12px;color:var(--ink3)}
+
+/* ── 오른쪽 미리보기 ─────────────────── */
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 0%,#182238 0%,#0b0f17 62%);border-radius:13px;padding:12px;height:336px;display:grid;place-items:center;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:14px 14px;opacity:.5}
+.stage .frame{position:relative;width:100%;height:auto;aspect-ratio:4/3;max-width:100%;max-height:100%;background:#0f1622;border-radius:6px;box-shadow:0 18px 34px -16px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12);overflow:hidden;transition:width .18s ease,height .18s ease}
+.stage .frame.nov{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.stage .pve{position:relative;z-index:2;color:#6d7d98;font-size:11.5px;line-height:1.6;text-align:center;padding:10px}
+.stage .frame.has .pve{display:none}
+.stage .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.stage .frame.nov{display:grid;place-items:center;color:#5b6a86;font-size:11px;text-align:center;padding:12px}
+.stage .guides{position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.34) calc(33.33% - .5px),rgba(255,255,255,.34) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.34) calc(66.66% - .5px),rgba(255,255,255,.34) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+  linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.34) calc(33.33% - .5px),rgba(255,255,255,.34) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.34) calc(66.66% - .5px),rgba(255,255,255,.34) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+.stage .safe{position:absolute;inset:7%;border:1px dashed rgba(125,211,252,.5);border-radius:2px;pointer-events:none}
+.stage .flabel{position:absolute;left:6px;bottom:6px;background:rgba(9,14,22,.72);color:#dbeafe;font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:4px;backdrop-filter:blur(4px)}
+.ratios{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1f4f9;border:1px solid #e7ebf3;border-radius:9px;padding:3px;margin:11px 0 10px}
+.rt{border:0;background:transparent;border-radius:6px;padding:5px 2px;font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer}
+.rt.on{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(14,21,36,.09)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.spec{background:#f8fafd;border:1px solid #edf1f7;border-radius:9px;padding:7px 9px}
+.spec .k{font-size:9.4px;font-weight:800;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.spec .v{font-size:11.6px;font-weight:800;margin-top:1px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.spec .s{font-size:9.8px;color:var(--ink3);margin-top:1px}
+.pvmeta{margin-top:10px;border-top:1px solid var(--line2);padding-top:9px}
+.pvmeta .row{display:grid;grid-template-columns:52px 1fr;gap:6px;font-size:11px;margin-bottom:5px}
+.pvmeta .row b{font-size:9.8px;color:var(--ink3);font-weight:800;padding-top:1px}
+.pvmeta .t{font-weight:700;color:var(--ink);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pvmeta .kws{color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.checklist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.checklist li{display:flex;align-items:flex-start;gap:6px;font-size:10.6px;color:var(--ink2);line-height:1.45}
+.checklist li .i{width:13px;height:13px;border-radius:4px;flex:none;display:grid;place-items:center;font-size:8.5px;font-weight:900;margin-top:1px;background:#eef1f7;color:#8b96a8}
+.checklist li.ok .i{background:#e7f7ee;color:#15803d}
+.checklist li.no .i{background:#fdecec;color:#b91c1c}
+.checklist li.warn .i{background:#fef4e2;color:#b45309}
+
+/* ── 프롬프트 탭 ─────────────────────── */
+.ptop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.who{display:inline-flex;gap:3px;padding:3px;background:#eef1f7;border:1px solid #e6eaf2;border-radius:10px}
+.who button{border:0;background:transparent;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer}
+.who button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(14,21,36,.09)}
+.prog{margin-left:auto;font-size:11.8px;color:var(--ink3)}
+.prog b{color:var(--blue);font-variant-numeric:tabular-nums}
+.day{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:8px;overflow:hidden}
+.day summary{display:flex;align-items:center;gap:9px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:800;font-size:12.5px}
+.day summary::-webkit-details-marker{display:none}
+.day .caret{font-size:8px;color:var(--ink3);transition:transform .15s}
+.day[open] .caret{transform:rotate(90deg)}
+.day .theme{font-weight:600;color:var(--ink3);font-size:11.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .cnt{margin-left:auto;font-size:10.8px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.day .cnt b{color:var(--ink)}
+.rows{border-top:1px solid var(--line2)}
+.prow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;padding:9px 12px;border-bottom:1px solid var(--line2);align-items:start;cursor:pointer;transition:background .12s}
 .prow:last-child{border-bottom:0}
-.prow.done{background:#f6fdf9;border-radius:8px}
-.pnum{width:22px;font-size:11px;color:#98a4bb;font-weight:800;padding-top:2px;flex:none;text-align:right}
-.pmain{flex:1;min-width:0}
-.pt{font-weight:800;font-size:13px}
-.pu{font-size:11.5px;color:#67728a;margin-top:1px}
-.pe{font-size:11px;color:#8a94aa;margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pe.open{display:block;-webkit-line-clamp:unset}
-.pacts{display:flex;flex-direction:column;gap:4px;flex:none}
-.pacts button{font-size:11px;padding:4px 7px}
-.pacts .okbtn.on{background:#dcfce7;border-color:#a7f3d0;color:#166534}
-.daynote{font-size:12px;color:var(--muted);padding:8px 6px 0}
+.prow:hover{background:#fafbff}
+.prow.sel{background:#f2f6ff;box-shadow:inset 3px 0 0 var(--blue)}
+.prow.done{background:#fbfdfb}
+.prow .pnum{font-size:9.8px;font-weight:800;color:#a8b3c4;padding-top:2px;font-variant-numeric:tabular-nums}
+.prow .pt{font-size:12.3px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.prow .pu{font-size:10.8px;color:var(--ink3);margin-top:1px;line-height:1.4}
+.prow .pe{display:none;font-size:10.6px;color:#5b6a86;margin-top:5px;line-height:1.55;background:#f7f9fd;border:1px solid #eef1f7;border-radius:7px;padding:7px 8px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.prow .pe.open{display:block}
+.pacts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:210px}
+.pacts .btn{font-size:9.8px;padding:3px 6px;border-radius:6px}
+.okbtn.on{background:#e9f7ef;border-color:#c7e8d4;color:#15803d}
+.daynote{font-size:10.8px;color:var(--ink3);margin-top:9px;line-height:1.6}
 
-/* ── 사용법 ─────────────────────────── */
-.doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:12px}
-.doc h2{font-size:16px;margin:0 0 8px}
-.doc h3{font-size:13.5px;margin:16px 0 6px;color:#2a3550}
-.doc p,.doc li{font-size:13px;color:#3c465c}
-.doc ol,.doc ul{padding-left:20px;margin:6px 0}
-.doc table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}
-.doc th,.doc td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-.doc th{background:#f7f9fd;font-weight:800}
-.doc .code{background:#f4f6fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12px/1.6 Consolas,monospace;white-space:pre-wrap}
+/* 프롬프트 미리보기 */
+.ppcard{background:linear-gradient(160deg,#131c2c,#0b0f17);border-radius:12px;padding:12px;color:#dbe6f6;margin-bottom:10px}
+.ppcard .id{font-size:9.8px;font-weight:800;letter-spacing:.1em;color:#7dd3fc}
+.ppcard h3{font-size:14px;color:#fff;margin:5px 0 2px;letter-spacing:-.01em;line-height:1.35}
+.ppcard .use{font-size:10.8px;color:#93a4bf;line-height:1.45}
+.ppen{background:#f7f9fd;border:1px solid #eaeef6;border-radius:10px;padding:9px 10px;font-size:10.5px;line-height:1.6;color:#46536a;max-height:150px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;margin-bottom:9px}
+.promptacts{display:flex;gap:5px;margin-bottom:11px}
+.promptacts .btn{flex:1;font-size:10.8px;padding:6px 8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+.gcard{background:#f8fafd;border:1px solid #eaeef6;border-radius:9px;padding:6px}
+.gcard .box{height:76px;display:grid;place-items:center;background:#f2f5fa;border-radius:5px;border:1px solid #e6ebf3}
+.gcard .box i{display:block;height:86%;max-width:92%;background:linear-gradient(145deg,#dbe6f8,#f4f1ea);border:1px solid #c8d5e8;border-radius:2px;position:relative}
+.gcard .box i::after{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,transparent 33.2%,rgba(37,99,235,.22) 33.2%,rgba(37,99,235,.22) 33.8%,transparent 33.8%,transparent 66.2%,rgba(37,99,235,.22) 66.2%,rgba(37,99,235,.22) 66.8%,transparent 66.8%),linear-gradient(to bottom,transparent 33.2%,rgba(37,99,235,.22) 33.2%,rgba(37,99,235,.22) 33.8%,transparent 33.8%,transparent 66.2%,rgba(37,99,235,.22) 66.2%,rgba(37,99,235,.22) 66.8%,transparent 66.8%)}
+.gcard .cap{font-size:9.2px;font-weight:800;color:var(--ink2);text-align:center;margin-top:4px;letter-spacing:.02em}
+.gcard .sub{font-size:8.6px;color:var(--ink3);text-align:center}
 
-/* ── 미리보기 모달 ──────────────────── */
+/* ── 가이드 ─────────────────────────── */
+.docs{column-count:2;column-gap:14px}
+.doc{display:inline-block;width:100%;break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px}
+.doc h2{font-size:15px;letter-spacing:-.02em;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.doc h2 .n{width:21px;height:21px;border-radius:6px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:11px;font-weight:900}
+.doc h3{font-size:12.5px;margin:14px 0 5px;color:var(--ink)}
+.doc ol,.doc ul{margin:7px 0 0;padding-left:18px}
+.doc li{font-size:12px;color:var(--ink2);line-height:1.65;margin-bottom:5px}
+.doc li b{color:var(--ink)}
+.doc p{font-size:12px;color:var(--ink2);line-height:1.65}
+.doc table{width:100%;border-collapse:collapse;margin:8px 0;font-size:11.5px}
+.doc th,.doc td{border-bottom:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}
+.doc th{font-size:10px;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase;background:#f9fafd}
+.doc td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.doc .callout{background:#f6f9ff;border:1px solid #e2ebff;border-radius:9px;padding:9px 11px;font-size:11.5px;color:#2c4470;margin-top:9px;line-height:1.6}
+
+/* ── 모달 ───────────────────────────── */
 .modal{position:fixed;inset:0;z-index:100;display:none}
 .modal.on{display:block}
-.mback{position:absolute;inset:0;background:rgba(10,14,22,.94)}
-.mbox{position:absolute;inset:18px;display:flex;flex-direction:column;background:#0f1420;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.mback{position:absolute;inset:0;background:rgba(8,12,20,.94)}
+.mbox{position:absolute;inset:16px;display:flex;flex-direction:column;background:#0f1420;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .mhead{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#e7edf9;border-bottom:1px solid #232c40;flex-wrap:wrap}
-.mhead .nmm{font-weight:800;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mhead .inf{font-size:11.5px;color:#93a1bd}
+.mhead .nmm{font-weight:800;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mhead .inf{font-size:11px;color:#93a1bd}
 .mhead .sp{flex:1}
-.mhead button{background:#1e2739;border:1px solid #33405a;color:#dbe4f5;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.mhead button{background:#1e2739;border:1px solid #33405a;color:#dbe4f5;border-radius:9px;padding:6px 11px;font-size:11.5px;font-weight:700;cursor:pointer}
 .mstage{flex:1;overflow:auto;display:grid;place-items:center;padding:10px;background:#0b0f18}
 .mstage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .mstage.actual{display:block;overflow:auto}
 .mstage.actual img{max-width:none;max-height:none;width:auto;height:auto}
-.mfoot{padding:8px 14px;color:#8c9ab8;font-size:11.5px;border-top:1px solid #232c40}
+.mfoot{padding:8px 14px;color:#8c9ab8;font-size:11px;border-top:1px solid #232c40}
 
-@media (max-width:760px){
-  .steps{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr}
-  .topact{width:100%;margin-left:0}
-  .ttl h1{font-size:16px}
-  .ph .acts{flex-wrap:wrap}
-  .ph .acts button{flex:1 1 30%}
-  .toolbar{gap:6px}
-  .toolbar select{max-width:180px}
-  .toolbar .btn{flex:1}
-  .prog{margin-left:0;width:100%}
+/* ── 반응형 ─────────────────────────── */
+@media (max-width:1320px){
+  .studio{grid-template-columns:270px minmax(0,1fr) 310px}
+  .studio.prompts{grid-template-columns:minmax(0,1fr) 330px}
+}
+@media (max-width:1140px){
+  .studio{grid-template-columns:270px minmax(0,1fr)}
+  .studio > .rail.right{grid-column:1 / -1;position:static;max-height:none}
+  .studio.prompts{grid-template-columns:minmax(0,1fr) 320px}
+  .stage .frame{max-width:420px}
+}
+@media (max-width:860px){
+  .docs{column-count:1}
+  .topin,.tabbar,main{padding-left:14px;padding-right:14px}
+  .studio,.studio.prompts{grid-template-columns:minmax(0,1fr)}
+  .studio > .rail.left{order:1}
+  .studio > .center{order:2}
+  .studio > .rail.right{order:3}
+  .rail.sticky{position:static;max-height:none;overflow:visible}
+  .topact a{display:none}
+  .ttl{min-width:0;flex:1}
+  .ttl p{display:none}
+  .ttl h1{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ttl h1 .ver{display:none}
+  .logo{width:34px;height:34px;font-size:18px}
+  .cbar .pvnote{display:none}
+  .tabbar .hint{display:none}
+  .prow{grid-template-columns:22px minmax(0,1fr)}
+  .pacts{grid-column:1 / -1;justify-content:flex-start;max-width:none}
 }
 </style>
 </head>
@@ -214,162 +294,258 @@ select:focus,input[type=text]:focus{border-color:#9db6f5;box-shadow:0 0 0 3px rg
 
 <header class="top">
   <div class="topin">
+    <a class="back" href="../" title="도구 런처로">←</a>
     <div class="logo">🎨</div>
     <div class="ttl">
-      <h1>어도비 스톡 올인원 스튜디오 <span class="ver">v3.1</span></h1>
-      <p>설치 없이 더블클릭으로 실행 · 인터넷 없이 작동 · 0원 · <b>장수 제한 없음(100장+)</b></p>
+      <h1>어도비 스톡 올인원 스튜디오 <span class="ver">v3.2</span></h1>
+      <p>설치 없이 · 0원 · 장수 제한 없음 · 오른쪽은 선택한 사진의 규격 미리보기</p>
     </div>
     <div class="topact">
-      <a class="btn ghost" href="https://contributor.stock.adobe.com/en/uploads" target="_blank" rel="noopener">어도비 업로드 페이지 ↗</a>
-      <a class="btn ghost" href="https://drive.google.com/drive/folders/1wTZ9--lpWFMGSCoIHNJo91npP9FbOR6E" target="_blank" rel="noopener">드라이브 폴더 ↗</a>
+      <a class="btn ghost" href="https://contributor.stock.adobe.com/en/uploads" target="_blank" rel="noopener">어도비 업로드 ↗</a>
+      <a class="btn ghost" href="https://drive.google.com/drive/folders/1wTZ9--lpWFMGSCoIHNJo91npP9FbOR6E" target="_blank" rel="noopener">드라이브 ↗</a>
     </div>
   </div>
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="work" type="button">① 사진 변환 · 폴더 저장</button>
-    <button class="tab" data-tab="prompts" type="button">② 210 프롬프트 챌린지</button>
-    <button class="tab" data-tab="guide" type="button">③ 사용법 · 규격</button>
-  </nav>
+  <div class="tabbar">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="work" type="button">① 사진 변환 · 저장</button>
+      <button class="tab" data-tab="prompts" type="button">② 210 프롬프트</button>
+      <button class="tab" data-tab="guide" type="button">③ 규격 · 사용법</button>
+    </nav>
+    <span class="hint"><i></i>모든 처리는 이 브라우저 안에서만 · 서버 전송 없음</span>
+  </div>
 </header>
 
 <main>
-  <!-- ═══════════ ① 작업 화면 ═══════════ -->
+  <!-- ══════════ ① 작업 ══════════ -->
   <section class="panel active" id="panel-work">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div><b>사진 열기</b><span>버튼을 누르거나 끌어다 놓기</span></div></div>
-      <div class="step"><div class="n">2</div><div><b>제목·키워드 자동 채우기</b><span>주제 힌트 한 줄이면 100장 전부</span></div></div>
-      <div class="step"><div class="n">3</div><div><b>그 폴더를 어도비에 업로드</b><span>JPG 100장 + CSV가 함께 저장됨</span></div></div>
-    </div>
+    <div class="studio">
+      <aside class="rail left sticky">
+        <div class="rhead"><div><span class="eyebrow">Setup</span><h2>작업 설정</h2></div><span class="pill">100장+</span></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div><b>사진 열기</b><span>끌어다 놓거나 폴더째</span></div></div>
+          <div class="step"><div class="n">2</div><div><b>제목·키워드 자동 채우기</b><span>주제 한 줄이면 전부</span></div></div>
+          <div class="step"><div class="n">3</div><div><b>JPG + CSV로 저장</b><span>그 폴더를 업로드</span></div></div>
+        </div>
 
-    <div class="drop" id="drop">
-      <div class="ic">📂</div>
-      <b>이미지 파일을 여기에 끌어다 놓으세요</b>
-      <div class="sub">JPG · PNG · WebP · SVG · <b>100장이든 200장이든 한 번에</b> · 폴더째 끌어다 놓아도 됨</div>
-      <div class="dropbtns">
-        <button class="btn primary big" id="openBtn" type="button">📂 이미지 파일 열기</button>
-        <button class="btn big" id="openFolderBtn" type="button">📁 폴더 통째로 열기</button>
-      </div>
-      <input type="file" id="picker" multiple hidden
-             accept="image/jpeg,image/png,image/webp,image/svg+xml,image/bmp,image/avif,.jpg,.jpeg,.png,.webp,.svg,.bmp,.avif">
-      <input type="file" id="folderPicker" webkitdirectory directory multiple hidden>
-    </div>
+        <div class="drop" id="drop">
+          <div class="ic">📂</div>
+          <b>이미지를 끌어다 놓으세요</b>
+          <div class="sub">JPG · PNG · WebP · SVG · 폴더째 가능</div>
+          <div class="dropbtns">
+            <button class="btn primary" id="openBtn" type="button">이미지 열기</button>
+            <button class="btn" id="openFolderBtn" type="button">폴더 열기</button>
+          </div>
+          <input type="file" id="picker" multiple hidden
+                 accept="image/jpeg,image/png,image/webp,image/svg+xml,image/bmp,image/avif,.jpg,.jpeg,.png,.webp,.svg,.bmp,.avif">
+          <input type="file" id="folderPicker" webkitdirectory directory multiple hidden>
+        </div>
 
-    <div class="metaBar">
-      <label for="hint" style="font-size:12.5px;font-weight:800;color:#404b63">공통 주제·스타일</label>
-      <input type="text" id="hint" class="hint" placeholder="예: minimalist coffee shop, 3d icon, business (한글 OK: 커피, 미니멀, 사무실)">
-      <button class="btn primary" id="fillBtn" type="button">✨ 전체 제목·키워드 자동 채우기</button>
-      <label class="chk"><input type="checkbox" id="overwriteEdited" checked> 직접 고친 카드도 다시 채움</label>
-    </div>
+        <div class="field">
+          <label for="hint">공통 주제 · 스타일</label>
+          <input type="text" id="hint" placeholder="예: minimalist coffee shop, warm beige (한글 OK)">
+          <button class="btn primary big" id="fillBtn" type="button" style="width:100%;margin-top:6px">✨ 전체 제목·키워드 채우기</button>
+          <label class="chk"><input type="checkbox" id="overwriteEdited" checked> 직접 고친 카드도 다시 채움</label>
+        </div>
 
-    <div class="toolbar">
-      <div class="tgroup">
-        <label for="mode">해상도</label>
-        <select id="mode">
-          <option value="rec">권장 4000px · 10MP 이상 (추천)</option>
-          <option value="min">최소 4MP · 원본 크기 유지</option>
-        </select>
-      </div>
-      <div class="tgroup"><label>JPG 품질</label><span class="pill">95% 고품질</span></div>
-      <div class="spacer"></div>
-      <button class="btn" id="convertBtn" type="button">⚡ 규격으로 변환</button>
-      <button class="btn primary" id="saveBtn" type="button">💾 변환 + 폴더에 저장</button>
-      <button class="btn" id="zipBtn" type="button">⬇ ZIP으로 저장</button>
-      <button class="btn danger-ghost" id="clearBtn" type="button">🗑 전체 비우기</button>
-    </div>
+        <div class="field">
+          <label for="mode">해상도 규격</label>
+          <select id="mode">
+            <option value="rec">권장 4000px · 10MP+ (추천)</option>
+            <option value="min">최소 4MP · 원본 비율 유지</option>
+          </select>
+        </div>
 
-    <div class="barwrap"><div class="bar" id="bar"></div></div>
-    <div class="progline"><span id="progText">대기 중 — 사진을 불러오고 [✨ 전체 자동 채우기]를 누르세요.</span><span class="eta" id="eta"></span></div>
-    <div class="summary" id="summary">아직 불러온 사진이 없습니다. 위의 <b>[📂 이미지 파일 열기]</b>를 누르세요.</div>
-    <div class="grid" id="grid"></div>
+        <div class="sep"></div>
 
-    <div class="logbox">
-      <div class="loghead"><span>작업 기록</span><button class="mini" id="logClear" type="button">지우기</button></div>
-      <div class="log" id="log"></div>
+        <div class="actions" style="display:grid;gap:6px">
+          <button class="btn primary big" id="saveBtn" type="button">💾 변환 + 폴더에 저장</button>
+          <div style="display:flex;gap:6px">
+            <button class="btn" id="convertBtn" type="button" style="flex:1">⚡ 규격 변환</button>
+            <button class="btn" id="zipBtn" type="button" style="flex:1">⬇ ZIP</button>
+          </div>
+          <button class="btn danger-ghost" id="clearBtn" type="button">🗑 전체 비우기</button>
+        </div>
+
+        <div class="barwrap"><div class="bar" id="bar"></div></div>
+        <div class="progline"><span id="progText">대기 중 — 사진을 불러오세요.</span><span class="eta" id="eta"></span></div>
+
+        <div class="logbox">
+          <div class="loghead"><span>작업 기록</span><button class="mini" id="logClear" type="button">지우기</button></div>
+          <div class="log" id="log"></div>
+        </div>
+      </aside>
+
+      <section class="center">
+        <div class="cbar">
+          <div class="summary" id="summary">아직 불러온 사진이 없습니다. 왼쪽에서 사진을 열어 주세요.</div>
+          <span class="pvnote"><i></i>선택한 사진이 오른쪽에 뜹니다</span>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="emptyState">
+          <div class="ic">🖼️</div>
+          <b>사진을 불러오면 여기에 카드가 쌓입니다</b>
+          <p>100장이든 200장이든 1장씩 처리하니 멈추지 않습니다.<br>카드를 누르면 오른쪽 미리보기에서 규격별 잘림을 확인할 수 있어요.</p>
+        </div>
+      </section>
+
+      <aside class="rail right sticky">
+        <div class="rhead"><div><span class="eyebrow">Live preview</span><h2>규격 미리보기</h2></div><span class="pill" id="pvBadge">선택 없음</span></div>
+
+        <div class="stage">
+          <div class="frame nov" id="pvFrame">
+            <div class="pve" id="pvPlaceholder">사진을 선택하면<br>규격별 잘림이 여기에 보입니다</div>
+            <img id="pvImg" alt="" hidden>
+            <div class="guides"></div>
+            <div class="safe"></div>
+            <span class="flabel" id="pvLabel">4MP+ · 4:3</span>
+          </div>
+        </div>
+
+        <div class="ratios" id="pvRatios" role="tablist" aria-label="비율 선택">
+          <button class="rt on" data-r="mp" type="button">4MP+</button>
+          <button class="rt" data-r="9:16" type="button">9:16</button>
+          <button class="rt" data-r="16:9" type="button">16:9</button>
+          <button class="rt" data-r="1:1" type="button">1:1</button>
+        </div>
+
+        <div class="specs">
+          <div class="spec"><div class="k">원본</div><div class="v" id="specOrig">—</div><div class="s" id="specOrigSub">사진을 선택하세요</div></div>
+          <div class="spec"><div class="k">저장 규격</div><div class="v" id="specOut">JPG 95%</div><div class="s" id="specOutSub">sRGB · 4000px 장변</div></div>
+          <div class="spec"><div class="k">키워드</div><div class="v" id="specKw">0 / 49</div><div class="s">5~49개 필요</div></div>
+          <div class="spec"><div class="k">카테고리</div><div class="v" id="specCat" style="font-size:10.8px">자동</div><div class="s">업로드 시 지정</div></div>
+        </div>
+
+        <div class="pvmeta">
+          <div class="row"><b>제목</b><div class="t" id="pvTitle">—</div></div>
+          <div class="row"><b>키워드</b><div class="kws" id="pvKw">—</div></div>
+        </div>
+
+        <ul class="checklist" id="pvCheck">
+          <li class="warn"><span class="i">!</span><span>사진을 선택하면 규격 점검이 시작됩니다.</span></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <!-- ═══════════ ② 프롬프트 ═══════════ -->
+  <!-- ══════════ ② 프롬프트 ══════════ -->
   <section class="panel" id="panel-prompts">
-    <div class="ptop">
-      <div class="who" id="who">
-        <button type="button" data-owner="Y" class="on">👨 남편 (김영호)</button>
-        <button type="button" data-owner="S">👩 아내 (모수연)</button>
+    <div class="studio prompts">
+      <div class="center">
+        <div class="ptop">
+          <div class="who" id="who">
+            <button type="button" data-owner="Y" class="on">👨 남편 (김영호)</button>
+            <button type="button" data-owner="S">👩 아내 (모수연)</button>
+          </div>
+          <button class="btn" id="todayBtn" type="button">📅 오늘 요일 펼치기</button>
+          <div class="prog" id="prog"></div>
+        </div>
+        <div id="days"></div>
+        <div class="daynote">✓ 표시는 이 브라우저에 저장됩니다. 프롬프트를 눌러 복사 → ChatGPT에 붙여 사진 생성 → ① 탭에서 변환하세요. 행을 누르면 오른쪽에 구도 가이드가 뜹니다.</div>
       </div>
-      <button class="btn" id="todayBtn" type="button">📅 오늘 요일 펼치기</button>
-      <a class="btn ghost" href="https://contributor.stock.adobe.com/en/uploads" target="_blank" rel="noopener">어도비 업로드 페이지 ↗</a>
-      <div class="prog" id="prog"></div>
+
+      <aside class="rail right sticky">
+        <div class="rhead"><div><span class="eyebrow">Prompt detail</span><h2>선택한 프롬프트</h2></div></div>
+        <div id="ppEmpty" style="color:var(--ink3);font-size:11.5px;line-height:1.6;padding:10px 2px">
+          왼쪽에서 프롬프트 행을 누르면<br>영문 프롬프트와 구도·비율 가이드가 여기에 표시됩니다.
+        </div>
+        <div id="ppBody" hidden>
+          <div class="ppcard">
+            <div class="id" id="ppId">W1-Y01</div>
+            <h3 id="ppKr">—</h3>
+            <div class="use" id="ppUse">—</div>
+          </div>
+          <div class="flabel">영문 프롬프트 (그대로 붙여넣기)</div>
+          <div class="ppen" id="ppEn"></div>
+          <div class="promptacts">
+            <button class="btn primary" id="ppCopy" type="button">📋 프롬프트 복사</button>
+            <button class="btn" id="ppMeta" type="button">🏷 제목+키워드</button>
+          </div>
+          <div class="flabel">구도 · 비율 가이드</div>
+          <div class="g3">
+            <div class="gcard"><div class="box"><i style="aspect-ratio:4/3"></i></div><div class="cap">4MP+</div><div class="sub">4:3 · 2400×1800+</div></div>
+            <div class="gcard"><div class="box"><i style="aspect-ratio:9/16"></i></div><div class="cap">9:16</div><div class="sub">릴스 · 쇼츠</div></div>
+            <div class="gcard"><div class="box"><i style="aspect-ratio:16/9"></i></div><div class="cap">16:9</div><div class="sub">가로 배너</div></div>
+          </div>
+          <div class="spec" style="background:#f8fafd">
+            <div class="k">업로드 규격</div>
+            <div class="v" style="font-size:11px;font-weight:700;line-height:1.5">JPG · sRGB · 4MP+ · 4000px 권장<br>키워드 5~49개 · 글자/로고 없음</div>
+          </div>
+        </div>
+      </aside>
     </div>
-    <div id="days"></div>
-    <div class="daynote">✓ 표시는 이 브라우저에 저장됩니다. 프롬프트를 눌러 복사 → ChatGPT에 붙여 사진을 만들고, 만든 사진을 ① 탭에서 변환하세요.</div>
   </section>
 
-  <!-- ═══════════ ③ 사용법 ═══════════ -->
+  <!-- ══════════ ③ 가이드 ══════════ -->
   <section class="panel" id="panel-guide">
-    <div class="doc">
-      <h2>30초 사용법</h2>
-      <ol>
-        <li><b>[📂 이미지 파일 열기]</b>(또는 <b>[📁 폴더 통째로 열기]</b>)로 ChatGPT로 만든 사진을 고릅니다. <b>장수 제한이 없어 100장·200장도 한 번에</b> 됩니다. (폴더째 끌어다 놓아도 됨)</li>
-        <li>위의 <b>[공통 주제·스타일]</b>에 한 줄만 적습니다. 예: <b>minimalist coffee shop, warm beige</b> (한글도 OK: 커피, 미니멀). 그리고 <b>[✨ 전체 제목·키워드 자동 채우기]</b>를 누르면 <b>100장 전부</b> 영문 제목·키워드(최대 49개)·카테고리가 채워집니다.</li>
-        <li>카드에서 필요 없는 사진은 <b>[✕ 빼기]</b>, 마음에 안 드는 제목은 직접 고칩니다. (직접 고친 카드는 [✨]를 다시 눌러도 유지하려면 체크를 끄세요)</li>
-        <li><b>[💾 변환 + 폴더에 저장]</b>을 누르고 나타나는 창에서 <b>업로드용 폴더</b>(예: 바탕화면 → 새 폴더 <b>어도비스톡_업로드</b>)를 고릅니다.</li>
-        <li>끝나면 그 폴더에 <b>4000px 고품질 JPG(100장이면 100장)</b>와 <b>adobe_stock_metadata.csv</b>가 함께 저장됩니다. 그 폴더를 어도비 스톡에 올리면 됩니다.</li>
-      </ol>
-      <h3>100장을 넣어도 안 멈추는 이유</h3>
-      <ul>
-        <li><b>1장씩 순차 변환</b>합니다. 100장을 동시에 canvas로 만들지 않습니다.</li>
-        <li>폴더 저장을 고르면 <b>변환한 즉시 그 폴더에 써 내려가고 메모리에서 비웁니다</b>. 100장 Blob을 쌓아 두지 않습니다. (ZIP 저장만 메모리에 모음)</li>
-        <li>진행률이 <b>“변환 중 37 / 100”</b>처럼 보이고 남은 시간도 나옵니다. 멈춘 건지 바로 알 수 있습니다.</li>
-        <li>변환 후 canvas·이미지 메모리를 바로 해제합니다.</li>
-      </ul>
-      <h3>폴더 선택 창이 안 뜨거나 저장이 안 될 때</h3>
-      <ul>
-        <li><b>[⬇ ZIP으로 저장]</b>을 누르면 JPG와 CSV가 <b>다운로드 폴더</b>에 ZIP 하나로 저장됩니다. 압축을 풀어 업로드하세요.</li>
-        <li>폴더 선택 창은 <b>Chrome / Edge</b>에서만 열립니다. (Internet Explorer·일부 구형 브라우저는 ZIP 저장으로 자동 전환)</li>
-        <li>창이 떠도 폴더가 안 보이면 창 안에서 <b>바탕화면</b>을 먼저 누른 뒤 새 폴더를 만드세요.</li>
-      </ul>
-      <h3>어도비 스톡 업로드 순서</h3>
-      <ol>
-        <li>어도비 기여자 포털 → <b>Uploads</b> → <b>Upload files</b>에서 변환된 JPG들을 한꺼번에 선택합니다.</li>
-        <li>같은 화면의 <b>CSV 업로드</b>에서 <b>adobe_stock_metadata.csv</b>를 함께 올리면 제목·키워드·카테고리가 자동으로 채워집니다.</li>
-        <li>검토 후 <b>Submit</b>. 심사는 보통 1~3일 걸립니다.</li>
-      </ol>
-    </div>
+    <div class="docs">
+      <div class="doc">
+        <h2><span class="n">1</span>30초 사용법</h2>
+        <ol>
+          <li><b>[이미지 열기]</b> 또는 <b>[폴더 열기]</b>로 ChatGPT로 만든 사진을 고릅니다. <b>장수 제한이 없어 100장·200장도 한 번에</b> 됩니다.</li>
+          <li><b>[공통 주제·스타일]</b>에 한 줄만 적고 <b>[✨ 전체 제목·키워드 채우기]</b>를 누르면 100장 전부 영문 제목·키워드(최대 49개)·카테고리가 채워집니다.</li>
+          <li>카드에서 필요 없는 사진은 <b>[✕ 빼기]</b>, 마음에 안 드는 제목은 직접 고칩니다. 직접 고친 카드를 유지하려면 체크를 끄세요.</li>
+          <li><b>[💾 변환 + 폴더에 저장]</b>을 누르고 <b>업로드용 폴더</b>(예: 바탕화면 → 어도비스톡_업로드)를 고릅니다.</li>
+          <li>끝나면 그 폴더에 <b>4000px 고품질 JPG</b>와 <b>adobe_stock_metadata.csv</b>가 함께 저장됩니다. 그 폴더를 어도비 스톡에 올리면 됩니다.</li>
+        </ol>
+        <div class="callout">오른쪽 미리보기의 <b>4MP+ / 9:16 / 16:9 / 1:1</b>을 누르면 실제 사진이 그 비율로 어떻게 잘리는지 바로 보입니다. 카드를 고르면 제목·키워드·카테고리까지 함께 표시됩니다.</div>
+      </div>
 
-    <div class="doc">
-      <h2>어도비 스톡 사진 규격 (이 프로그램이 자동으로 맞춤)</h2>
-      <table>
-        <tr><th>항목</th><th>어도비 요건</th><th>이 프로그램</th></tr>
-        <tr><td>형식</td><td>JPG (sRGB)</td><td>JPG · 품질 95% · sRGB</td></tr>
-        <tr><td>최소 해상도</td><td>4MP 이상</td><td>항상 4MP 이상 보장</td></tr>
-        <tr><td>권장 해상도</td><td>10MP 이상</td><td>장변 4000px로 자동 업스케일 (비율 유지)</td></tr>
-        <tr><td>최대 해상도</td><td>100MP 이하</td><td>100MP 넘으면 자동 축소</td></tr>
-        <tr><td>투명 배경</td><td>불가</td><td>흰색 배경으로 자동 합성</td></tr>
-        <tr><td>글자·로고·워터마크</td><td>금지</td><td>210개 프롬프트에 “no text, no logos, no watermark” 포함</td></tr>
-        <tr><td>CSV 열</td><td>Filename, Title, Keywords, Category, Releases</td><td>같은 5열 그대로 생성</td></tr>
-      </table>
-      <h3>제목·키워드 규칙 (자동으로 100% 채움)</h3>
-      <ul>
-        <li>제목은 <b>70자 이내, 쉼표 없이</b> 만듭니다. 키워드는 <b>최대 49개</b>(어도비 상한)까지, 중복 없이 넣습니다.</li>
-        <li>파일 이름이 <b>IMG_001.png</b>처럼 의미가 없어도, 위의 <b>공통 주제·스타일</b> + 파일명 단어 + 상업용 스톡 기본 키워드로 <b>빈칸이 남지 않습니다.</b></li>
-        <li>파일 이름에 프롬프트 번호(<b>W1-Y01</b> 처럼)가 있으면 그 프롬프트의 영어 설명에서 제목·키워드를 자동으로 뽑아 채웁니다.</li>
-        <li>카테고리도 1~21번 중 자동으로 골라 넣습니다. (카드마다 바꿀 수 있음)</li>
-        <li>카드에서 제목·키워드·카테고리를 직접 고칠 수 있고, 고친 내용이 CSV에 그대로 들어갑니다.</li>
-        <li>CSV의 <b>Filename</b>은 실제 저장된 <b>파일명_stock.jpg</b>와 1:1로 같습니다.</li>
-      </ul>
-    </div>
+      <div class="doc">
+        <h2><span class="n">2</span>어도비 스톡 사진 규격 (자동으로 맞춤)</h2>
+        <table>
+          <tr><th>항목</th><th>어도비 요건</th><th>이 프로그램</th></tr>
+          <tr><td>형식</td><td>JPG (sRGB)</td><td>JPG · 품질 95% · sRGB</td></tr>
+          <tr><td>최소 해상도</td><td>4MP 이상</td><td>항상 4MP 이상 보장</td></tr>
+          <tr><td>권장 해상도</td><td>10MP 이상</td><td>장변 4000px 자동 업스케일</td></tr>
+          <tr><td>최대 해상도</td><td>100MP 이하</td><td>100MP 넘으면 자동 축소</td></tr>
+          <tr><td>투명 배경</td><td>불가</td><td>흰색 배경 자동 합성</td></tr>
+          <tr><td>글자·로고</td><td>금지</td><td>프롬프트에 “no text” 포함</td></tr>
+          <tr><td>CSV 열</td><td>Filename, Title, Keywords, Category, Releases</td><td>같은 5열 그대로 생성</td></tr>
+        </table>
+        <h3>제목·키워드 규칙</h3>
+        <ul>
+          <li>제목은 <b>70자 이내, 쉼표 없이</b>. 키워드는 <b>최대 49개</b>까지 중복 없이.</li>
+          <li>파일명이 <b>IMG_001.png</b>처럼 의미가 없어도 공통 주제 + 파일명 + 상업용 기본 키워드로 빈칸이 남지 않습니다.</li>
+          <li>카드에서 직접 고친 값이 CSV에 그대로 들어가고, <b>Filename</b>은 실제 저장된 파일명과 1:1로 같습니다.</li>
+        </ul>
+      </div>
 
-    <div class="doc">
-      <h2>자주 막히는 곳</h2>
-      <ul>
-        <li><b>사진이 안 열려요</b> — HEIC(아이폰 원본)는 브라우저가 못 읽습니다. JPG·PNG로 변환해 주세요.</li>
-        <li><b>변환이 오래 걸려요</b> — 4000px 변환은 한 장에 1~3초 걸립니다. 100장이면 1~3분이 정상이고, 진행률과 남은 시간이 표시됩니다.</li>
-        <li><b>용량이 커요</b> — 4000px JPG는 한 장에 1~3MB입니다. 어도비 업로드는 장당 최대 100MB까지 받습니다.</li>
-        <li><b>같은 피사체가 반려돼요</b> — 210개 프롬프트는 피사체가 겹치지 않게 만들었습니다. 같은 프롬프트로 만든 사진을 여러 장 올리면 유사 이미지로 반려될 수 있습니다.</li>
-      </ul>
+      <div class="doc">
+        <h2><span class="n">3</span>100장을 넣어도 안 멈추는 이유</h2>
+        <ul>
+          <li><b>1장씩 순차 변환</b>합니다. 100장을 동시에 canvas로 만들지 않습니다.</li>
+          <li>폴더 저장을 고르면 <b>변환한 즉시 폴더에 써 내려가고 메모리에서 비웁니다</b>.</li>
+          <li>진행률이 <b>“변환 중 37 / 100”</b>처럼 보이고 남은 시간도 나옵니다.</li>
+          <li>변환 후 canvas·이미지 메모리를 바로 해제합니다.</li>
+        </ul>
+        <h3>저장이 안 될 때</h3>
+        <ul>
+          <li><b>[⬇ ZIP]</b>을 누르면 JPG와 CSV가 다운로드 폴더에 ZIP 하나로 저장됩니다.</li>
+          <li>폴더 선택 창은 <b>Chrome / Edge</b>에서만 열립니다. (구형 브라우저는 ZIP으로 자동 전환)</li>
+          <li>폴더가 안 보이면 창 안에서 <b>바탕화면</b>을 먼저 누른 뒤 새 폴더를 만드세요.</li>
+        </ul>
+      </div>
+
+      <div class="doc">
+        <h2><span class="n">4</span>자주 막히는 곳</h2>
+        <ul>
+          <li><b>사진이 안 열려요</b> — HEIC(아이폰 원본)는 브라우저가 못 읽습니다. JPG·PNG로 변환해 주세요.</li>
+          <li><b>변환이 오래 걸려요</b> — 4000px 변환은 한 장에 1~3초. 100장이면 1~3분이 정상입니다.</li>
+          <li><b>용량이 커요</b> — 4000px JPG는 장당 1~3MB. 어도비 업로드는 장당 최대 100MB까지 받습니다.</li>
+          <li><b>같은 피사체가 반려돼요</b> — 같은 프롬프트로 만든 사진을 여러 장 올리면 유사 이미지로 반려될 수 있습니다.</li>
+        </ul>
+        <h3>업로드 순서</h3>
+        <ol>
+          <li>어도비 기여자 포털 → <b>Uploads</b> → <b>Upload files</b>에서 JPG들을 한꺼번에 선택.</li>
+          <li>같은 화면의 <b>CSV 업로드</b>에서 <b>adobe_stock_metadata.csv</b>를 함께 올리면 제목·키워드·카테고리가 자동으로 채워집니다.</li>
+          <li>검토 후 <b>Submit</b>. 심사는 보통 1~3일.</li>
+        </ol>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- 미리보기 -->
+<!-- 미리보기 모달 -->
 <div class="modal" id="modal">
   <div class="mback" data-close="1"></div>
   <div class="mbox">
@@ -1798,7 +1974,7 @@ function copyText(text){
 $("#days").addEventListener("click", onPromptClick);
 renderDays();
 updateSummary();
-log("어도비 스톡 올인원 스튜디오 v3.1 준비 완료 — 장수 제한 없음, 사진을 불러오세요.", "ok");
+log("어도비 스톡 올인원 스튜디오 v3.2 준비 완료 — 장수 제한 없음, 사진을 불러오세요.", "ok");
 if(!canPickDir()) log("이 브라우저는 폴더 선택을 지원하지 않아 ZIP 저장으로 동작합니다. (Chrome·Edge 권장)", "warn");
 
 /* 바깥에서 상태를 확인할 수 있게 최소한만 노출 (검증용) */
@@ -1819,6 +1995,259 @@ window.__AS3__ = {
   },
   meta: function(name){ return buildMeta(name); }
 };
+})();
+</script>
+
+<script>
+/* ── 스튜디오 미리보기 (선택한 사진 · 프롬프트) ───────────── */
+(function(){
+  "use strict";
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ===== 사진 미리보기 ===== */
+  var ratio = "mp";
+  var RATIO = {
+    "mp":   { ar: 4/3,  label: "4MP+ · 4:3 기준" },
+    "9:16": { ar: 9/16, label: "9:16 세로" },
+    "16:9": { ar: 16/9, label: "16:9 가로" },
+    "1:1":  { ar: 1,    label: "1:1 정사각" }
+  };
+  var curId = null;
+
+  function txt(el){ return el ? (el.textContent || "").trim() : ""; }
+
+  function readCard(el){
+    var img = el.querySelector(".th img");
+    var sel = el.querySelector(".f-cat");
+    return {
+      id: el.dataset.id || "",
+      name: el.querySelector(".nm") ? el.querySelector(".nm").getAttribute("title") || txt(el.querySelector(".nm")) : "",
+      src: img ? img.getAttribute("src") : "",
+      dim: txt(el.querySelector(".dim")),
+      st: txt(el.querySelector(".st")),
+      title: el.querySelector(".f-title") ? el.querySelector(".f-title").value : "",
+      kw: el.querySelector(".f-kw") ? el.querySelector(".f-kw").value : "",
+      cat: sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].textContent : "",
+      kwline: txt(el.querySelector(".kwcount"))
+    };
+  }
+
+  function kwCount(kw){
+    return String(kw || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean).length;
+  }
+
+  function fitFrame(){
+    var stage = document.querySelector(".stage");
+    var frame = $("#pvFrame");
+    if(!stage || !frame) return;
+    var pad = 24;
+    var W = Math.max(120, stage.clientWidth - pad);
+    var H = Math.max(140, stage.clientHeight - pad);
+    var ar = RATIO[ratio].ar;
+    var w = W, h = W / ar;
+    if(h > H){ h = H; w = H * ar; }
+    frame.style.width = Math.round(w) + "px";
+    frame.style.height = Math.round(h) + "px";
+  }
+
+  function renderPhoto(){
+    var el = curId ? document.querySelector('#grid .ph[data-id="' + (window.CSS && CSS.escape ? CSS.escape(curId) : curId) + '"]') : null;
+    if(!el){
+      $("#pvFrame").classList.add("nov");
+      $("#pvFrame").classList.remove("has");
+      if($("#pvPlaceholder")) $("#pvPlaceholder").hidden = false;
+      $("#pvImg").hidden = true;
+      $("#pvImg").removeAttribute("src");
+      $("#pvBadge").textContent = "선택 없음";
+      $("#specOrig").textContent = "—";
+      $("#specOrigSub").textContent = "사진을 선택하세요";
+      $("#specKw").textContent = "0 / 49";
+      $("#specCat").textContent = "자동";
+      $("#pvTitle").textContent = "—";
+      $("#pvKw").textContent = "—";
+      $("#pvCheck").innerHTML = '<li class="warn"><span class="i">!</span><span>사진을 선택하면 규격 점검이 시작됩니다.</span></li>';
+      return;
+    }
+    var c = readCard(el);
+    curId = c.id;
+
+    var frame = $("#pvFrame");
+    var img = $("#pvImg");
+    frame.classList.remove("nov");
+    if($("#pvPlaceholder")) $("#pvPlaceholder").hidden = true;
+    fitFrame();
+    $("#pvLabel").textContent = RATIO[ratio].label;
+    if(c.src){
+      if(img.getAttribute("src") !== c.src) img.src = c.src;
+      img.hidden = false;
+      frame.classList.add("has");
+    }else{
+      img.hidden = true;
+      frame.classList.remove("has");
+    }
+    $("#pvBadge").textContent = "LIVE";
+
+    var m = c.dim.match(/(\d{2,5})\s*[×x]\s*(\d{2,5})/);
+    var w = m ? +m[1] : 0, h = m ? +m[2] : 0;
+    var mp = w && h ? (w*h/1e6) : 0;
+    $("#specOrig").textContent = w ? (w + "×" + h) : "확인 중";
+    $("#specOrigSub").textContent = w ? (mp.toFixed(1) + "MP · 장변 " + Math.max(w,h) + "px") : c.dim;
+
+    var rec = $("#mode").value === "rec";
+    $("#specOut").textContent = rec ? "4000px · 10MP+" : "4MP+";
+    $("#specOutSub").textContent = rec ? "JPG 95% · sRGB" : "원본 비율 유지";
+
+    var n = kwCount(c.kw);
+    $("#specKw").textContent = n + " / 49";
+    $("#specCat").textContent = c.cat || "자동";
+    $("#pvTitle").textContent = c.title || "(제목 없음 — ✨ 자동 채우기)";
+    $("#pvKw").textContent = c.kw ? c.kw.split(",").slice(0,14).map(function(s){return s.trim();}).filter(Boolean).join(", ") + (n>14 ? " … +" + (n-14) : "") : "(키워드 없음)";
+
+    var checks = [];
+    if(!w) checks.push(["warn","!","원본 크기 확인 중…"]);
+    else if(w*h >= 4000000) checks.push(["ok","✓","원본 " + mp.toFixed(1) + "MP — 4MP 이상 충족"]);
+    else checks.push(["no","✕","원본 " + mp.toFixed(1) + "MP — 4MP 미만, 업스케일 필요"]);
+    if(w && Math.max(w,h) >= 4000) checks.push(["ok","✓","장변 4000px 이상 — 권장 규격"]);
+    else if(w) checks.push(["warn","!","장변 " + Math.max(w,h) + "px — 저장 시 4000px로 확대"]);
+    if(c.title && c.title.length <= 70) checks.push(["ok","✓","제목 " + c.title.length + "자 — 70자 이내"]);
+    else if(c.title) checks.push(["no","✕","제목 " + c.title.length + "자 — 70자 초과"]);
+    else checks.push(["warn","!","제목 없음 — ✨ 자동 채우기"]);
+    if(n >= 5 && n <= 49) checks.push(["ok","✓","키워드 " + n + "개 — 5~49개 충족"]);
+    else checks.push(["no","✕","키워드 " + n + "개 — 5~49개 필요"]);
+    if(c.cat) checks.push(["ok","✓","카테고리 · " + c.cat]);
+    else checks.push(["warn","!","카테고리 자동 지정"]);
+    $("#pvCheck").innerHTML = checks.map(function(x){
+      return '<li class="' + x[0] + '"><span class="i">' + x[1] + '</span><span>' + x[2] + '</span></li>';
+    }).join("");
+  }
+
+  function selectCard(el, silent){
+    if(!el) return;
+    curId = el.dataset.id || null;
+    $$("#grid .ph").forEach(function(x){ x.classList.toggle("sel", x === el); });
+    renderPhoto();
+    if(!silent && window.matchMedia("(max-width:860px)").matches){
+      var r = $(".rail.right");
+      if(r) r.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+  }
+
+  document.addEventListener("click", function(e){
+    var card = e.target.closest("#grid .ph");
+    if(!card) return;
+    if(e.target.closest("button,input,select,label")) return;
+    selectCard(card);
+  }, true);
+
+  document.addEventListener("input", function(e){
+    if(e.target.closest("#grid .ph")) renderPhoto();
+  });
+  document.addEventListener("change", function(e){
+    if(e.target.id === "mode") renderPhoto();
+    if(e.target.closest("#grid .ph")) renderPhoto();
+  });
+
+  /* 비율 탭 */
+  $$("#pvRatios .rt").forEach(function(b){
+    b.addEventListener("click", function(){
+      ratio = b.dataset.r;
+      $$("#pvRatios .rt").forEach(function(x){ x.classList.toggle("on", x === b); });
+      renderPhoto();
+    });
+  });
+
+  /* 그리드 변화 감지 → 첫 카드 자동 선택 · 삭제 시 정리 */
+  var lastSig = "", syncQueued = false;
+  function signature(cards){
+    return cards.map(function(c){
+      return c.dataset.id + ":" + (c.querySelector(".st") ? c.querySelector(".st").textContent : "") + ":" +
+             (c.querySelector(".dim") ? c.querySelector(".dim").textContent : "") + ":" +
+             (c.querySelector(".kwcount") ? c.querySelector(".kwcount").textContent : "");
+    }).join("|");
+  }
+  function syncGrid(){
+    var cards = $$("#grid .ph");
+    var empty = $("#emptyState");
+    if(empty) empty.style.display = cards.length ? "none" : "";
+    if(!cards.length){ curId = null; lastSig = ""; renderPhoto(); return; }
+    var still = curId && cards.some(function(c){ return c.dataset.id === curId; });
+    var sig = signature(cards) + "#" + (still ? curId : "");
+    if(!still){ selectCard(cards[0], true); lastSig = signature(cards) + "#" + curId; return; }
+    if(sig === lastSig) return;
+    lastSig = sig;
+    renderPhoto();
+  }
+  var gridEl = $("#grid");
+  if(gridEl){
+    new MutationObserver(function(){
+      if(syncQueued) return;
+      syncQueued = true;
+      requestAnimationFrame(function(){ syncQueued = false; syncGrid(); });
+    }).observe(gridEl, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:["class"]});
+  }
+
+  /* ===== 프롬프트 미리보기 ===== */
+  var pp = null;
+  function selectPrompt(row){
+    if(!row) return;
+    var id = row.dataset.id || "";
+    var kr = txt(row.querySelector(".pt"));
+    var use = txt(row.querySelector(".pu"));
+    var en = txt(row.querySelector(".pe"));
+    pp = { id: id, kr: kr, use: use, en: en };
+    $("#ppId").textContent = id;
+    $("#ppKr").textContent = kr;
+    $("#ppUse").textContent = use || "상업용 스톡 이미지";
+    $("#ppEn").textContent = en;
+    $("#ppBody").hidden = false;
+    $("#ppEmpty").hidden = true;
+    $$("#days .prow").forEach(function(x){ x.classList.toggle("sel", x === row); });
+  }
+
+  document.addEventListener("click", function(e){
+    var row = e.target.closest("#days .prow");
+    if(!row) return;
+    if(e.target.closest("button")) return;
+    selectPrompt(row);
+  }, true);
+
+  $("#ppCopy") && $("#ppCopy").addEventListener("click", function(){
+    if(!pp) return;
+    var btn = this, old = btn.textContent;
+    function done(){ btn.textContent = "✅ 복사됨"; setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pp.en).then(done, function(){
+        var ta = document.createElement("textarea"); ta.value = pp.en; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); done(); }catch(x){ btn.textContent = "복사 실패"; }
+        document.body.removeChild(ta);
+      });
+    }else{
+      var ta = document.createElement("textarea"); ta.value = pp.en; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(x){ btn.textContent = "복사 실패"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 프롬프트 탭 처음 열 때 첫 행 선택 */
+  $("#tabs") && $("#tabs").addEventListener("click", function(e){
+    var t = e.target.closest("[data-tab]");
+    if(!t || t.dataset.tab !== "prompts") return;
+    setTimeout(function(){
+      if(pp) return;
+      var first = $("#days .prow");
+      if(first) selectPrompt(first);
+    }, 30);
+  });
+
+  var rt;
+  window.addEventListener("resize", function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ if(curId) fitFrame(); }, 120);
+  });
+
+  syncGrid();
+  renderPhoto();
 })();
 </script>
 </body>

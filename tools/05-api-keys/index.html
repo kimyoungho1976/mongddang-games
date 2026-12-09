@@ -1,46 +1,162 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>내사랑 AI 스튜디오 — 무료 자료 총정리</title><style>
- :root{--bg:#faf9f5;--panel:#fff;--line:#e6e2d8;--txt:#1f1e1d;--muted:#6f6a60;--acc:#c96442;--ok:#2f7d5b;--warn:#b07a12;--bad:#c04a3f}
- *{box-sizing:border-box}
- body{margin:0;background:var(--bg);color:var(--txt);font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;line-height:1.75}
- .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 90px}
- h1{font-size:27px;letter-spacing:-.6px;margin:0 0 6px}
- .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
- h2{font-size:20px;margin:38px 0 12px;letter-spacing:-.4px;border-bottom:2px solid var(--line);padding-bottom:6px}
- h3{font-size:15.5px;margin:22px 0 6px}
- h4{font-size:14px;margin:16px 0 4px}
- p,li{font-size:14px}
- .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
- .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
- .step{counter-increment:st;position:relative;padding-left:44px}
- .step:before{content:counter(st);position:absolute;left:12px;top:14px;width:24px;height:24px;border-radius:50%;
-   background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
- .steps{counter-reset:st}
- table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;margin:10px 0}
- th,td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
- th{background:#f4f2ec;font-size:12px;color:var(--muted)}
- tr.grp td{background:#f7f4ec;font-weight:800;font-size:12.5px;color:#8a5a3f}
- .ev{color:var(--muted);font-size:11.5px}
- .env{font-family:'Cascadia Code',Consolas,monospace;font-size:11px;color:var(--muted)}
- a{color:var(--acc)}
- code{background:#f1eee6;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px;font-family:'Cascadia Code',Consolas,monospace}
- pre{background:#1f1e1d;color:#f7f4ec;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6}
- .warn{background:#fdf7e6;border:1px solid #f0e2bd;border-radius:12px;padding:12px 14px;font-size:13px;color:#7a5a11;margin:10px 0}
- .ok{background:#eef6f1;border:1px solid #cfe6da;border-radius:12px;padding:12px 14px;font-size:13px;color:#25614a;margin:10px 0}
- .bad{background:#fdeeed;border:1px solid #f0cfcb;border-radius:12px;padding:12px 14px;font-size:13px;color:#8d342b;margin:10px 0}
- .pill{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid #cfe6da;background:#eef6f1;color:var(--ok);white-space:nowrap}
- nav{position:sticky;top:0;background:rgba(250,249,245,.95);border-bottom:1px solid var(--line);padding:9px 20px;font-size:13px;
-   display:flex;gap:14px;flex-wrap:wrap;backdrop-filter:blur(6px);z-index:5}
- nav a{text-decoration:none}
- figure{margin:10px 0}
- figcaption{font-size:12px;color:var(--muted)}
- details{margin:8px 0} summary{cursor:pointer;font-weight:700;font-size:14px}
- .kbd{display:inline-block;border:1px solid var(--line2,#d8d3c5);border-bottom-width:2px;border-radius:6px;padding:0 5px;font-size:12px;background:#fff}
-</style></head><body>
-<nav><a href="#free">무료 LLM 34곳</a><a href="#image">이미지</a><a href="#video">AI 영상 30곳</a>
-<a href="#voice">음성</a><a href="#bgm">음악</a><a href="#stock">스톡</a><a href="#upload">업로드</a><a href="#limit">한계</a></nav>
-<div class="wrap">
-<h1>내사랑 AI 스튜디오 — 무료 자료 총정리</h1>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 AI 자료 총정리 · 무료 LLM 34곳 · 영상 30곳</title>
+<style>
+:root{
+  --bg:#f6f5f2; --panel:#fff; --panel2:#faf9f6; --panel3:#f3f1ec;
+  --ink:#171512; --ink2:#4e4a44; --ink3:#8b857c;
+  --line:#e6e2da; --line2:#efebe4;
+  --accent:#c96442; --accent-d:#a94f30; --accent-soft:#fbf0eb; --accent-line:#f0d5c9;
+  --ok:#2f7d5b; --okbg:#eef6f1; --warn:#8a6414; --warnbg:#fdf7e6; --bad:#b3453a; --badbg:#fdeeed;
+  --r:14px;
+  --ff:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.93);border-bottom:1px solid var(--line);backdrop-filter:saturate(150%) blur(10px)}
+.top-in{max-width:1320px;margin:0 auto;padding:0 22px;min-height:58px;display:flex;align-items:center;gap:11px}
+.back{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink2);font-size:14px;flex:none}
+.back:hover{color:var(--ink);border-color:#d5cec3;text-decoration:none}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;font-size:18px;flex:none;border:1px solid var(--accent-line)}
+.ttl h1{margin:0;font-size:15.5px;letter-spacing:-.02em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl p{margin:0;font-size:10.5px;color:var(--ink3)}
+.top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--panel3);color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d)}
+
+/* layout */
+.shell{max-width:1320px;margin:0 auto;padding:20px 22px 60px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:26px;align-items:start}
+.toc{position:sticky;top:74px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin;padding-right:4px}
+.toc .cap{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase;margin:0 0 8px;padding-left:9px}
+.toc nav{display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--line);margin-left:4px}
+.toc a{display:block;font-size:11.8px;color:var(--ink2);padding:5px 9px;border-left:2px solid transparent;margin-left:-1px;line-height:1.45}
+.toc a:hover{color:var(--ink);background:#fff;text-decoration:none;border-radius:0 7px 7px 0}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);background:#fff;font-weight:800}
+.toc .back2{display:block;margin-top:14px;font-size:10.5px;color:var(--ink3);padding-left:9px}
+
+/* article */
+.doc{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(23,21,18,.04),0 16px 40px -30px rgba(23,21,18,.35);padding:30px 38px 36px;max-width:880px;min-width:0}
+.doc h1{font-size:24px;line-height:1.3;letter-spacing:-.03em;margin:0 0 8px;font-weight:800;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.doc > .sub{color:var(--ink2);font-size:12.5px;line-height:1.7;margin:0 0 8px}
+.doc h2{font-size:17.5px;letter-spacing:-.02em;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line2);display:flex;align-items:center;gap:8px;font-weight:800;scroll-margin-top:78px}
+.doc h2:first-of-type{border-top:0;padding-top:0;margin-top:26px}
+.doc h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent);flex:none}
+.doc h3{font-size:13.5px;margin:20px 0 6px;letter-spacing:-.01em;font-weight:800}
+.doc h4{font-size:12.5px;margin:12px 0 4px;font-weight:800;color:var(--ink)}
+.doc p,.doc li{font-size:12.6px;color:var(--ink2);line-height:1.78}
+.doc ul,.doc ol{margin:7px 0 10px;padding-left:18px}
+.doc li{margin-bottom:4px}
+.doc li b,.doc p b{color:var(--ink)}
+.doc code{background:var(--panel3);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:11px;font-family:var(--mono);color:#6b4433}
+.doc pre{background:#171512;color:#f4efe8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:11px;line-height:1.65;font-family:var(--mono);margin:9px 0}
+.doc pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit}
+.doc .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:10px 0}
+.doc .warn,.doc .ok,.doc .bad{border-radius:11px;padding:11px 14px;font-size:11.8px;line-height:1.7;margin:10px 0;border:1px solid}
+.doc .warn{background:var(--warnbg);border-color:#f0e2bd;color:#6f5210}
+.doc .ok{background:var(--okbg);border-color:#cfe6da;color:#25614a}
+.doc .bad{background:var(--badbg);border-color:#f0cfcb;color:#8d342b}
+.doc .pill{display:inline-block;font-size:9.5px;font-weight:800;padding:1.5px 7px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);white-space:nowrap;vertical-align:1px}
+.doc .pill.ok{background:var(--okbg);border-color:#cfe6da;color:var(--ok)}
+.doc .pill.no{background:var(--badbg);border-color:#f0cfcb;color:var(--bad)}
+.doc .pill.warn{background:var(--warnbg);border-color:#f0e2bd;color:var(--warn)}
+.doc .kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11px;background:#fff;font-family:var(--mono)}
+
+/* tables */
+.doc .tablewrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}
+.doc table{width:100%;border-collapse:collapse;font-size:11.4px;background:#fff;min-width:560px}
+.doc th{position:sticky;top:0;background:var(--panel3);color:#6b6358;font-size:9.8px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:800;vertical-align:bottom}
+.doc td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6;color:var(--ink2)}
+.doc tr:last-child td{border-bottom:0}
+.doc tbody tr:hover{background:#fcfbf8}
+.doc td b{color:var(--ink);font-size:11.8px}
+.doc tr.grp td{background:#f7f4ee;font-weight:800;font-size:10.8px;color:#8a5a3f;letter-spacing:.02em;border-bottom:1px solid #ece6dc}
+.doc .ev{color:var(--ink3);font-size:10px}
+.doc .env{font-family:var(--mono);font-size:9.6px;color:var(--ink3);margin-top:1px}
+
+/* steps */
+.doc .steps{counter-reset:st;display:grid;gap:8px}
+.doc .step{counter-increment:st;position:relative;padding:9px 12px 9px 44px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px}
+.doc .step::before{content:counter(st);position:absolute;left:12px;top:10px;width:21px;height:21px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:11px}
+.doc .step h4{margin:0 0 3px;font-size:12.3px}
+.doc .step p{margin:2px 0;font-size:11.8px}
+.doc figure{margin:10px 0}
+.doc figcaption{font-size:10.5px;color:var(--ink3)}
+.doc details{margin:8px 0;border:1px solid var(--line2);border-radius:9px;padding:8px 11px;background:var(--panel2)}
+.doc summary{cursor:pointer;font-weight:800;font-size:12px;color:var(--ink)}
+
+.doc .footline{margin-top:30px;padding-top:12px;border-top:1px solid var(--line2);font-size:10.5px;color:var(--ink3)}
+
+@media (max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:14px}
+  .toc{position:static;max-height:none;order:-1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .toc nav{flex-direction:row;flex-wrap:wrap;border-left:0;gap:4px;margin:0;overflow:visible}
+  .toc a{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;margin:0;background:var(--panel2)}
+  .toc a.on{background:var(--accent-soft);border-color:var(--accent-line)}
+  .toc .back2{display:none}
+  .doc{padding:22px 18px}
+}
+@media (max-width:640px){
+  .top-in,.shell{padding-left:12px;padding-right:12px}
+  .doc h1{font-size:20px}
+  .doc h2{font-size:15.5px}
+  .top-actions .btn:not(.primary){display:none}
+}
+@media print{
+  .top,.toc,.top-actions{display:none}
+  .shell{display:block;padding:0;max-width:none}
+  .doc{border:0;box-shadow:none;padding:0;max-width:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="../" title="도구 런처로">←</a>
+    <div class="logo">🔑</div>
+    <div class="ttl">
+      <h1>무료 AI 자료 총정리</h1>
+      <p>무료 LLM 34곳 · AI 영상 30곳 · 음성 8종 · API 키 발급처</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="../">도구 모음</a>
+      <button class="btn primary" type="button" onclick="window.print()">인쇄 / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" aria-label="목차">
+    <div class="cap">목차</div>
+    <nav id="tocnav">
+    <a href="#free">무료 LLM 34곳</a>
+    <a href="#image">이미지</a>
+    <a href="#video">AI 영상 30곳</a>
+    <a href="#voice">음성</a>
+    <a href="#bgm">음악</a>
+    <a href="#stock">스톡</a>
+    <a href="#upload">업로드</a>
+    <a href="#limit">한계</a>
+    </nav>
+    <a class="back2" href="./">맨 위로 ↑</a>
+  </aside>
+
+  <article class="doc" id="doc">
+    <h1>내사랑 AI 스튜디오 — 무료 자료 총정리</h1>
 <div class="sub">무료 LLM 34곳 · 이미지 7가지 · AI 영상 30곳 · 무료 음성 8종<br>
 <span class="pill">★ = 2026-12-01 공식 문서/라이브로 직접 확인</span> 나머지는 사용자가 2026-12 에 확인해 알려 준 목록입니다.</div>
 
@@ -109,4 +225,23 @@
 </ul></div>
 
 <div class="sub" style="margin-top:34px">이 문서는 프로그램 안의 제공자·음성 목록과 공개 자료로 만들어졌습니다. 마지막 생성: 2026-12-01.</div>
-</div></body></html>
+  </article>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocnav a"));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+  if(!secs.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var id = en.target.id;
+      links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#"+id); });
+    });
+  }, {rootMargin:"-70px 0px -70% 0px", threshold:0});
+  secs.forEach(function(s){ io.observe(s); });
+})();
+</script>
+</body>
+</html>
