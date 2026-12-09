@@ -124,7 +124,7 @@
   }
   .leaflet-bar a:hover{background:#182944!important}
 
-  /* hub pill */
+  /* hub pill · region pill */
   .hub-icon{background:none;border:0}
   .hpill{
     display:flex;align-items:center;gap:5px;transform:translate(-50%,-50%);
@@ -132,8 +132,19 @@
     font-size:11.5px;font-weight:800;color:#eaf1fb;white-space:nowrap;letter-spacing:-.2px;
     box-shadow:0 5px 14px rgba(0,0,0,.55);cursor:pointer;transition:.15s;
   }
+  .hpill:hover{background:#152640;transform:translate(-50%,-50%) scale(1.05)}
   .hpill .rd{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
-  .hpill .ics{font-size:9.5px;letter-spacing:-1px;opacity:.9}
+  .hpill .ds{display:flex;gap:2px;margin-left:3px}
+  .hpill .ds i{width:4px;height:4px;border-radius:50%;display:block}
+  .rpill{
+    display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);
+    background:rgba(11,19,32,.95);border:1.5px solid #2b405c;border-radius:999px;
+    padding:6px 12px 6px 9px;font-size:12.5px;font-weight:800;color:#f1f6ff;white-space:nowrap;
+    box-shadow:0 8px 20px rgba(0,0,0,.6);cursor:pointer;transition:.16s;letter-spacing:-.2px;
+  }
+  .rpill:hover{background:#16283f;transform:translate(-50%,-50%) scale(1.05)}
+  .rpill .rd{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .rpill b{font-size:10px;color:#9fb3ce;font-weight:800;background:#16233a;border-radius:5px;padding:1px 5px;margin-left:2px}
 
   /* ── map pins ── */
   .pin{
@@ -374,7 +385,7 @@
         <button class="btn" id="allLinesBtn">〰 전체 코스 라인</button>
         <button class="btn" id="tileBtn">🗺 라이트 지도</button>
       </div>
-      <div class="hint" id="hint">마커를 누르면 상세 카드 · ← → 로 코스 이동 · Space 자동 투어</div>
+      <div class="hint" id="hint">권역을 누르면 확대 · 마커를 누르면 상세 카드 · ← → 코스 이동 · Space 자동 투어</div>
       <div class="legend">
         <span><i style="color:#60a5fa">🏨</i>호텔</span>
         <span><i style="color:#fbbf24">♨️</i>사우나·온천</span>
@@ -456,23 +467,39 @@
   const lineLayer = L.layerGroup().addTo(map);
   const markerLayer = L.layerGroup().addTo(map);
   const hubLayer = L.layerGroup().addTo(map);
+  const regionLayer = L.layerGroup().addTo(map);
   const markerBy = new Map();   // stopKey -> marker
   const hubMarkerBy = new Map();
+  const regionMarkerBy = new Map();
 
   function stopKey(hubId, idx){ return hubId + "-" + idx; }
 
   function hubPillIcon(hub){
-    const ics = [...new Set(hub.stops.filter(typeVisible).map(s => TYPES[s.type].icon))].join("");
+    const dots = ["hotel","spa","food"].filter(t => hub.stops.some(s => s.type === t && typeVisible(s)))
+      .map(t => `<i style="background:${TYPES[t].color}"></i>`).join("");
     return L.divIcon({
       className:"hub-icon", iconSize:[0,0], iconAnchor:[0,0],
-      html:`<div class="hpill" style="border-color:${hexA(hubColor(hub),.55)}"><span class="rd" style="background:${hubColor(hub)}"></span>${hub.name}<span class="ics">${ics}</span></div>`
+      html:`<div class="hpill" style="border-color:${hexA(hubColor(hub),.55)}"><span class="rd" style="background:${hubColor(hub)}"></span>${hub.name}<span class="ds">${dots}</span></div>`
+    });
+  }
+
+  function centroidOf(hubs){
+    const n = hubs.length || 1;
+    return [hubs.reduce((a,h)=>a+h.stops[0].lat,0)/n, hubs.reduce((a,h)=>a+h.stops[0].lng,0)/n];
+  }
+
+  function regionPillIcon(reg, n){
+    return L.divIcon({
+      className:"hub-icon", iconSize:[0,0], iconAnchor:[0,0],
+      html:`<div class="rpill" style="border-color:${hexA(reg.color,.62)}"><span class="rd" style="background:${reg.color}"></span>${reg.name}<b>${n}</b></div>`
     });
   }
 
   function buildMarkers(){
     markerBy.clear(); markerLayer.clearLayers(); hubMarkerBy.clear(); hubLayer.clearLayers();
+    regionMarkerBy.clear(); regionLayer.clearLayers();
     D.hubs.forEach(hub => {
-      const c = hub.stops.reduce((a, s) => [a[0] + s.lat / hub.stops.length, a[1] + s.lng / hub.stops.length], [0, 0]);
+      const c = centroidOf([hub]);
       const hp = L.marker(c, { icon: hubPillIcon(hub), riseOnHover:true, zIndexOffset:600 });
       hp.on("click", () => selectHub(hub, { focus:true }));
       hubMarkerBy.set(hub.id, hp);
@@ -484,10 +511,35 @@
         markerLayer.addLayer(m);
       });
     });
+    D.regions.forEach(reg => {
+      const hubs = D.hubs.filter(h => h.region === reg.id);
+      const m = L.marker(centroidOf(hubs), { icon: regionPillIcon(reg, hubs.length), zIndexOffset:900 });
+      m.on("click", () => zoomRegion(reg.id));
+      regionMarkerBy.set(reg.id, m);
+      regionLayer.addLayer(m);
+    });
+  }
+
+  function zoomRegion(id){
+    const hubs = D.hubs.filter(h => h.region === id && hubVisible(h));
+    if (!hubs.length) return;
+    const pts = hubs.flatMap(h => h.stops.filter(typeVisible).map(s => [s.lat, s.lng]));
+    if (!pts.length) return;
+    map.flyToBounds(L.latLngBounds(pts).pad(0.22), { duration:.9, maxZoom:9 });
   }
 
   function updateMarkerVisibility(){
-    const detailZoom = map.getZoom() >= 10;
+    const z = map.getZoom();
+    const regional = z < 8;
+    const detail = z >= 10.4;
+    D.regions.forEach(reg => {
+      const m = regionMarkerBy.get(reg.id);
+      if (!m) return;
+      const n = D.hubs.filter(h => h.region === reg.id && hubVisible(h)).length;
+      m.setIcon(regionPillIcon(reg, n));
+      const el = m.getElement();
+      if (el) el.style.display = (regional && n > 0) ? "" : "none";
+    });
     D.hubs.forEach(hub => {
       const vis = hubVisible(hub);
       const isSel = state.hub && state.hub.id === hub.id;
@@ -495,15 +547,14 @@
       if (hp) {
         const el = hp.getElement();
         if (el) {
-          el.style.display = vis ? "" : "none";
-          el.style.opacity = (detailZoom && isSel) ? "0" : "1";
-          el.style.pointerEvents = (detailZoom && isSel) ? "none" : "";
+          const show = vis && !(regional || (detail && isSel));
+          el.style.display = show ? "" : "none";
         }
       }
       hub.stops.forEach((s, i) => {
         const rec = markerBy.get(stopKey(hub.id, i));
         if (!rec) return;
-        const show = vis && typeVisible(s) && (detailZoom || isSel);
+        const show = vis && typeVisible(s) && (detail || (isSel && z >= 8.5));
         const el = rec.marker.getElement();
         if (el) el.style.display = show ? "" : "none";
       });
@@ -832,7 +883,8 @@
   $("#mScope").textContent = `${D.hubs.length}개 거점 · ${allStops.length}곳`;
   const first = D.hubs[1];
   selectHub(first, { focus:false, quiet:true });
-  map.setView([36.35, 127.9], 7);
+  map.fitBounds([[33.05, 125.0], [38.62, 131.9]], { padding:[12, 12] });
+  setTimeout(updateMarkerVisibility, 60);
   setTimeout(() => { $("#hint").classList.remove("hide"); }, 600);
   setTimeout(() => $("#hint").classList.add("hide"), 9000);
 })();
