@@ -632,7 +632,7 @@
   function renderFilters(){
     const tf = $("#typeFilters");
     tf.innerHTML = "";
-    ["all","전체"],["hotel","호텔"],["spa","사우나·온천"],["sight","관광"],["food","먹방"]].forEach(([k,label]) => {
+    [["all","전체"],["hotel","호텔"],["spa","사우나·온천"],["sight","관광"],["food","먹방"]].forEach(([k,label]) => {
       const b = document.createElement("button");
       b.className = "chip" + (state.type === k ? " on" : "");
       b.innerHTML = (k === "all" ? "전체" : TYPES[k].icon + " " + label) + `<span class="n">${typeCount(k)}</span>`;
