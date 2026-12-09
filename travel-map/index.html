@@ -75,6 +75,9 @@
   .search span{position:absolute;left:11px;top:9px;font-size:14px;opacity:.6}
 
   .filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  #typeFilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  #typeFilters::-webkit-scrollbar{display:none}
+  #typeFilters .chip{flex:0 0 auto}
   .chip{
     padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;
     border:1px solid var(--line);background:#0b1524;color:#a9bbd4;
@@ -455,7 +458,8 @@
   let timer = null, stepTimer = null;
 
   /* ── map ── */
-  const map = L.map("map", { zoomControl:true, preferCanvas:false, worldCopyJump:false })
+  const map = L.map("map", { zoomControl:true, preferCanvas:false, worldCopyJump:false,
+    maxBounds:[[32.3, 123.5], [39.8, 133.0]], maxBoundsViscosity:0.9, minZoom:6 })
     .setView([36.4, 127.9], 7);
   const tiles = {
     base: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -882,7 +886,6 @@
   $("#subtitle").textContent = `전국 ${D.hubs.length}개 거점 · ${allStops.length}곳 검증 코스`;
   $("#mScope").textContent = `${D.hubs.length}개 거점 · ${allStops.length}곳`;
   const first = D.hubs[1];
-  selectHub(first, { focus:false, quiet:true });
   map.fitBounds([[33.05, 125.0], [38.62, 131.9]], { padding:[12, 12] });
   setTimeout(updateMarkerVisibility, 60);
   setTimeout(() => { $("#hint").classList.remove("hide"); }, 600);
