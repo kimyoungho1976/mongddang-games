@@ -18,6 +18,21 @@ window.TRAVEL_MAP = {
     mall: "https://kimyoungho1976.github.io/mongddang-games/mall/"
   },
 
+  /* 애드픽 제휴 링크 — 가격은 변동되므로 고정가 없이 "최저가·예약 보기" 버튼으로만 연결 */
+  affiliate: {
+    hotel: {
+      label: "🏨 트립닷컴 최저가·예약 보기",
+      short: "트립닷컴 예약",
+      url: "https://bitl.bz/UqdwVI"
+    },
+    tour: {
+      label: "🎫 마이리얼트립 투어·티켓 보기",
+      short: "투어·티켓",
+      url: "https://bitl.bz/OILkJM"
+    },
+    disclosure: "이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다."
+  },
+
   regions: [
     { id: "seoul",  name: "서울·경기·인천", short: "수도권", color: "#38bdf8" },
     { id: "gangwon", name: "강원",           short: "강원",   color: "#34d399" },

@@ -179,7 +179,33 @@
   .banner .why{flex:1;font-size:11.5px;color:#b9c9de;line-height:1.5;min-width:200px}
   .banner .cta{
     font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:9px;
-    background:linear-gradient(135deg,#f0c98a,#e0a94f);color:#221604;white-space:nowrap;
+    background:linear-gradient(135deg,#f0c98a,#e0a94f);color:#221604;white-space:nowrap;text-decoration:none;
+    display:inline-flex;align-items:center;
+  }
+  .banner .aff-row{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+  .banner .aff-row a{
+    flex:1 1 200px;text-align:center;text-decoration:none;font-size:11.5px;font-weight:800;
+    padding:9px 12px;border-radius:9px;white-space:nowrap;
+  }
+  .aff-trip{background:linear-gradient(135deg,#2a8cf0,#1a6fd0);color:#fff}
+  .aff-trip:hover{filter:brightness(1.08)}
+  .aff-tour{background:linear-gradient(135deg,#f4606c,#e0394a);color:#fff}
+  .aff-tour:hover{filter:brightness(1.08)}
+  .disc{
+    position:absolute;left:14px;bottom:14px;z-index:795;max-width:min(520px,calc(100% - 28px));
+    font-size:10.5px;line-height:1.45;color:#8ba0bb;background:rgba(9,16,27,.86);
+    border:1px solid #1e2c44;border-radius:8px;padding:6px 10px;backdrop-filter:blur(6px);
+  }
+  .disc b{color:#b9c9de;font-weight:700}
+  .aside-disc{
+    padding:9px 14px 12px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.45;color:#8399b4;
+    background:#0a1320;
+  }
+  .aside-disc b{color:#a9bbd4}
+  .aside-aff{display:flex;gap:6px;padding:9px 12px 0;flex-wrap:wrap}
+  .aside-aff a{
+    flex:1 1 44%;text-align:center;text-decoration:none;font-size:10.5px;font-weight:800;
+    padding:7px 8px;border-radius:8px;color:#fff;white-space:nowrap;
   }
 
   /* ── right detail sheet ── */
@@ -209,6 +235,18 @@
   }
   .sheet .links a:hover{background:#1c3050}
   .sheet .links a.aff{background:linear-gradient(135deg,#f0c98a,#e0a94f);color:#221604;border:0}
+  .sheet .rowaff{
+    display:inline-block;margin-top:7px;font-size:10.5px;font-weight:800;text-decoration:none;
+    padding:4px 9px;border-radius:6px;background:#17324f;color:#cfe4ff;border:1px solid #26456a;
+  }
+  .sheet .rowaff.tour{background:#3a1e24;color:#ffd3d8;border-color:#5d2a33}
+  .sheet .aff-big{
+    display:block;text-align:center;text-decoration:none;margin-top:12px;padding:11px;border-radius:10px;
+    font-size:12.5px;font-weight:800;color:#fff;
+  }
+  .sheet .aff-big.trip{background:linear-gradient(135deg,#2a8cf0,#1a6fd0)}
+  .sheet .aff-big.tour{background:linear-gradient(135deg,#f4606c,#e0394a)}
+  .sheet .aff-note{font-size:10px;color:#7c90aa;margin-top:6px;line-height:1.4}
 
   /* ── modal ── */
   .modal{position:fixed;inset:0;background:rgba(4,8,14,.72);display:none;place-items:center;z-index:2000;padding:20px}
@@ -228,7 +266,7 @@
 
   /* ── legend & misc ── */
   .legend{
-    position:absolute;left:14px;bottom:14px;z-index:790;display:flex;gap:12px;align-items:center;
+    position:absolute;left:14px;bottom:54px;z-index:790;display:flex;gap:12px;align-items:center;
     background:rgba(9,16,27,.82);border:1px solid #1e2c44;border-radius:10px;padding:7px 11px;
     font-size:11px;color:#a9bbd4;backdrop-filter:blur(6px);
   }
@@ -268,6 +306,9 @@
     .headtitle p{display:none}
     .hactions .btn span{display:none}
     #menuBtn{display:inline-flex!important}
+    .hint{display:none}
+    .disc{left:10px;right:10px;bottom:auto;top:8px;max-width:none;font-size:10px;padding:5px 8px}
+    .legend{bottom:auto;top:44px;font-size:10px}
   }
   #menuBtn{display:none}
 </style>
@@ -301,8 +342,13 @@
         <div class="filters" id="typeFilters"></div>
         <div class="filters" id="regionFilters"></div>
       </div>
+      <div class="aside-aff">
+        <a class="aff-trip" id="sideTrip" href="https://bitl.bz/UqdwVI" target="_blank" rel="noopener noreferrer sponsored">🏨 트립닷컴 최저가</a>
+        <a class="aff-tour" id="sideTour" href="https://bitl.bz/OILkJM" target="_blank" rel="noopener noreferrer sponsored">🎫 마이리얼트립 투어</a>
+      </div>
       <div class="listhead"><b>추천 코스</b><span id="listCount"></span></div>
       <div class="hublist" id="hubList"></div>
+      <div class="aside-disc" id="asideDisc"><b>광고</b> · 이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다.</div>
     </aside>
 
     <div class="mapwrap">
@@ -318,6 +364,7 @@
         <span><i style="color:#fbbf24">♨️</i>사우나·온천</span>
         <span><i style="color:#f87171">🍜</i>먹방</span>
       </div>
+      <div class="disc" id="disc"><b>광고</b> · 이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다.</div>
 
       <div class="banner" id="banner">
         <div class="b1">
@@ -326,9 +373,13 @@
           <span class="hsub" id="bnSub"></span>
         </div>
         <div class="set" id="bnSet"></div>
+        <div class="aff-row" id="bnAff">
+          <a class="aff-trip" id="bnTrip" href="https://bitl.bz/UqdwVI" target="_blank" rel="noopener noreferrer sponsored">🏨 트립닷컴 최저가·예약 보기</a>
+          <a class="aff-tour" id="bnTour" href="https://bitl.bz/OILkJM" target="_blank" rel="noopener noreferrer sponsored">🎫 마이리얼트립 투어·티켓 보기</a>
+        </div>
         <div class="foot">
           <div class="why" id="bnWhy"></div>
-          <button class="cta" id="bnCta">제휴 · B2B 촬영 문의 →</button>
+          <button class="cta" id="bnCta">B2B 촬영 문의 →</button>
         </div>
       </div>
 
@@ -350,6 +401,7 @@
       <div class="row"><span>사업자등록번호</span><b>708-24-01977</b></div>
       <div class="row"><span>수록 범위</span><b id="mScope">24개 거점 · 75곳</b></div>
     </div>
+    <p style="margin-top:12px;font-size:10.5px;color:#7c90aa;line-height:1.5">광고 · 이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다.</p>
     <a class="mail" id="mailLink" href="#">이메일로 문의하기</a>
   </div>
 </div>
@@ -365,6 +417,10 @@
     food: {label:"먹방", icon:"🍜", cls:"t-food", color:"#f87171"}
   };
   const REG = {}; D.regions.forEach(r => REG[r.id] = r);
+  const AFF = D.affiliate || { hotel:{label:"🏨 트립닷컴 최저가·예약 보기",short:"트립닷컴 예약",url:"https://bitl.bz/UqdwVI"},
+    tour:{label:"🎫 마이리얼트립 투어·티켓 보기",short:"투어·티켓",url:"https://bitl.bz/OILkJM"},
+    disclosure:"이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다." };
+  const affFor = t => (t === "hotel" ? AFF.hotel : AFF.tour);
   const $ = s => document.querySelector(s);
   const allStops = D.hubs.flatMap(h => h.stops);
 
@@ -517,7 +573,7 @@
     $("#bnSub").textContent = hub.sub;
     $("#bnWhy").textContent = hub.why;
     const set = $("#bnSet"); set.innerHTML = "";
-    hub.stops.filter(typeVisible).forEach((s, i) => {
+    hub.stops.map((s, i) => ({ s, i })).filter(o => typeVisible(o.s)).forEach(({ s, i }) => {
       const b = document.createElement("button");
       b.className = "s";
       b.dataset.idx = i;
@@ -564,7 +620,9 @@
 
   function renderSheet(hub){
     $("#shTitle").textContent = hub.name + " 코스";
-    const rows = hub.stops.filter(typeVisible).map((s, i) => `
+    const rows = hub.stops.map((s, i) => ({ s, i })).filter(o => typeVisible(o.s)).map(({ s }) => {
+      const a = affFor(s.type);
+      return `
       <div class="kv">
         <em>${TYPES[s.type].icon}</em>
         <div>
@@ -572,14 +630,20 @@
           <span class="v">${s.name}</span>
           <div class="addr">${s.addr}</div>
           <div class="d">${s.desc || ""}</div>
+          <a class="rowaff ${s.type === "hotel" ? "" : "tour"}" href="${a.url}" target="_blank" rel="noopener noreferrer sponsored">${a.label} ↗</a>
         </div>
-      </div>`).join("");
+      </div>`;
+    }).join("");
+    const trip = AFF.hotel, tour = AFF.tour;
     $("#shBody").innerHTML = `
       <div style="font-size:12px;color:#a8bbd3;line-height:1.6;margin-bottom:10px">${hub.why}</div>
       ${rows}
+      <a class="aff-big trip" href="${trip.url}" target="_blank" rel="noopener noreferrer sponsored">${trip.label}</a>
+      <a class="aff-big tour" style="margin-top:7px" href="${tour.url}" target="_blank" rel="noopener noreferrer sponsored">${tour.label}</a>
+      <div class="aff-note">광고 · ${AFF.disclosure}</div>
       <div style="display:flex;gap:6px;margin-top:12px">
         <button class="btn" style="flex:1;justify-content:center" id="shTour">▶ 이 코스 재생</button>
-        <button class="btn gold" style="flex:1;justify-content:center" id="shCta">제휴 문의</button>
+        <button class="btn gold" style="flex:1;justify-content:center" id="shCta">B2B 문의</button>
       </div>`;
     $("#shTour").onclick = () => playHub(hub);
     $("#shCta").onclick = openModal;
@@ -588,13 +652,13 @@
   /* ── stop detail modal (uses sheet for desktop, alert-free) ── */
   function openStop(hub, i){
     const s = hub.stops[i];
+    const a = affFor(s.type);
     const enc = encodeURIComponent(s.name);
     const links = `
       <div class="links">
         <a href="https://map.kakao.com/link/map/${enc},${s.lat},${s.lng}" target="_blank" rel="noopener">카카오맵</a>
         <a href="https://map.naver.com/p/search/${enc}" target="_blank" rel="noopener">네이버지도</a>
         <a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener">구글맵</a>
-        ${s.aff ? `<a class="aff" href="${s.aff}" target="_blank" rel="noopener sponsored">제휴 예약</a>` : ""}
       </div>`;
     $("#shTitle").textContent = s.name;
     $("#shBody").innerHTML = `
@@ -603,6 +667,8 @@
       <div class="addr" style="margin-bottom:8px">${s.addr}</div>
       <div style="font-size:12px;color:#b6c7dd;line-height:1.6">${s.desc || ""}</div>
       ${s.key ? `<div style="margin-top:9px;font-size:11.5px;color:#e8b96b">✔ ${s.key}</div>` : ""}
+      <a class="aff-big ${s.type === "hotel" ? "trip" : "tour"}" href="${a.url}" target="_blank" rel="noopener noreferrer sponsored">${a.label} ↗</a>
+      <div class="aff-note">광고 · ${AFF.disclosure}</div>
       ${links}
       <div style="display:flex;gap:6px;margin-top:12px">
         <button class="btn" style="flex:1;justify-content:center" id="backHub">← ${hub.name} 코스</button>
