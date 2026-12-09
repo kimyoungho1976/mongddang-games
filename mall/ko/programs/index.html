@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>프로그램 스토어 — 쇼츠로 쇼핑하기 PRO | 몽땅 컴퍼니몰</title>
+<meta name="description" content="쇼츠로 쇼핑하기 PRO — 집에서 0원으로 쇼핑쇼츠를 만드는 Windows 프로그램. STANDARD 99,000원 / DELUXE 199,000원 / PREMIUM 299,000원. 등급별 전용 실행 파일, 업그레이드 키로 즉시 잠금 해제." />
+<meta name="theme-color" content="#0B0B10" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="몽땅 컴퍼니몰" />
+<meta property="og:title" content="쇼츠로 쇼핑하기 PRO — 프로그램 스토어" />
+<meta property="og:description" content="숏폼 편집·떡상 검색·카피 생성 올인원 Windows 프로그램. 등급별 전용 실행 파일 + 업그레이드 키." />
+<meta property="og:url" content="https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/" />
+<link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F5C451'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23110d05' font-family='sans-serif'%3E몽%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --bg:#08080C; --card:#121218; --card2:#17171F; --line:#262631;
+  --txt:#F2F2F5; --mut:#A0A0AE; --gold:#F5C451; --gold-d:#8A6A1C;
+  --em:#12D48A; --em-d:#0C5F41; --blue:#8CB4EB; --red:#FF8A8A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(ellipse at 15% -10%, #14322A 0%, transparent 55%),
+             radial-gradient(ellipse at 90% 0%, #2A2210 0%, transparent 50%),
+             var(--bg);
+  color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  line-height:1.6; -webkit-text-size-adjust:100%;
+}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+header.hd{border-bottom:1px solid var(--line);background:rgba(8,8,12,.72);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+.hd-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--gold);color:#120D03;display:grid;place-items:center;font-weight:900;font-size:19px;text-decoration:none}
+.brand{display:flex;flex-direction:column;line-height:1.25}
+.brand .bn{font-weight:800;color:var(--txt);font-size:15px}
+.brand span{font-size:12px;color:var(--mut)}
+.hd .back{margin-left:auto;font-size:13px;color:var(--mut);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.hero{padding:54px 0 26px}
+.kick{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--em);border:1px solid var(--em-d);background:#0A211A;padding:5px 12px;border-radius:999px;margin:0 0 18px}
+h1{font-size:clamp(30px,5.2vw,46px);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+h1 .g{color:var(--gold)}
+.lead{color:var(--mut);font-size:16px;max-width:760px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font-size:12.5px;color:#CFCFDA;border:1px solid var(--line);background:#101017;border-radius:999px;padding:6px 12px}
+.tiers{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin:38px 0 10px}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}}
+.tier{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;position:relative;display:flex;flex-direction:column}
+.tier.hot{border-color:#4A3B12;box-shadow:0 0 0 1px #2E250E inset,0 18px 40px -26px #F5C451}
+.badge{position:absolute;top:-11px;left:20px;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--gold);color:#140F04}
+.tname{font-size:13px;letter-spacing:.14em;color:var(--mut);margin:0}
+.tname b{color:var(--txt);letter-spacing:.06em}
+.price{font-size:30px;font-weight:900;margin:6px 0 2px;letter-spacing:-.01em}
+.price small{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
+.tsub{font-size:13px;color:var(--mut);margin:0 0 14px;min-height:38px}
+.tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;color:#D6D6E0}
+.tier li{display:flex;gap:8px}
+.tier li i{color:var(--em);font-style:normal}
+.tier li.off{color:#6E6E7E}
+.tier li.off i{color:#4A4A58}
+.tier .go{margin-top:18px;display:block;text-align:center;padding:11px;border-radius:11px;font-weight:800;font-size:14px;border:1px solid var(--line);color:var(--txt);background:#1B1B24}
+.tier.hot .go{background:var(--gold);color:#140F04;border-color:var(--gold)}
+section{margin-top:52px}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 10px;border-bottom:1px solid #1E1E28;text-align:center}
+th:first-child,td:first-child{text-align:left;color:#D6D6E0}
+thead th{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.05em}
+td .y{color:var(--em);font-weight:800}
+td .n{color:#4C4C5A}
+tr:last-child td{border-bottom:0}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.key{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#0E0E14;border:1px dashed #3A3A48;border-radius:8px;padding:2px 7px;font-size:12.5px;color:var(--gold)}
+.note{font-size:12.5px;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{position:relative;padding-left:42px;color:#D6D6E0;font-size:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:9px;background:#1E1A0C;border:1px solid var(--gold-d);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none}
+.btn.gold{background:var(--gold);color:#140F04}
+.btn.ghost{border:1px solid var(--line);color:var(--txt);background:#14141C}
+.faq{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details p{margin:10px 0 0;color:var(--mut);font-size:13.5px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;color:var(--mut);font-size:12.5px}
+footer b{color:#CFCFDA}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <a class="mark" href="../../" aria-label="몽땅 컴퍼니몰">몽</a>
+    <div class="brand">
+      <a class="bn" href="../../">몽땅 컴퍼니몰</a>
+      <span>프로그램 스토어 · 직접 판매</span>
+    </div>
+    <a class="back" href="../">한국어 카테고리</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kick">DIRECT  ·  몽땅몰에서 바로 구매</p>
+    <h1>쇼츠로 쇼핑하기 <span class="g">PRO</span></h1>
+    <p class="lead">영상 찾기 → 자막 제거 → 4초 분할·편집 → 대본·목소리 → 후킹 제목·가격 배지 →
+      <b>1080×1920 60fps</b> 완성 쇼츠까지, 한 화면에서 끝내는 Windows 프로그램입니다.
+      설치 없이 실행 파일 하나로 동작하고, 구독료·유료 API 없이 0원 도구만 씁니다.</p>
+    <ul class="chips">
+      <li>Windows 10 / 11 (64비트)</li>
+      <li>설치 없음 · 한 번 사서 계속 사용</li>
+      <li>등급별 전용 실행 파일(.exe)</li>
+      <li>한글 사용설명서 포함</li>
+      <li>자막제거 3가지 무료</li>
+    </ul>
+  </section>
+
+  <div class="tiers">
+    <article class="tier">
+      <p class="tname"><b>STANDARD</b> · 쇼츠 제작기</p>
+      <p class="price">99,000<small>원</small></p>
+      <p class="tsub">쇼츠 제작 19개 메뉴 전부. 영상 만들기만 필요할 때.</p>
+      <ul>
+        <li><i>✓</i> 원클릭 제작 · 영상편집 · 자막제거 3가지</li>
+        <li><i>✓</i> 대본·무료 목소리(edge-tts)</li>
+        <li><i>✓</i> 디자인·가격 배지·업로드 문구</li>
+        <li><i>✓</i> 샤오홍슈·틱톡·유튜브 영상 저장</li>
+        <li class="off"><i>✕</i> 떡상 영상 검색기 — 🔒 잠김</li>
+        <li class="off"><i>✕</i> 스레드·쿠파스 인기글 — 🔒 잠김</li>
+      </ul>
+      <a class="go" href="mailto:koko5555ko@gmail.com?subject=%5B%EB%AA%BD%EB%95%85%EB%AA%B0%5D%20%EC%87%BC%EC%B8%A0%EB%A1%9C%20%EC%87%BC%ED%95%91%ED%95%98%EA%B8%B0%20PRO%20STANDARD%20%EA%B5%AC%EB%A7%A4%20%EB%AC%B8%EC%9D%98">STANDARD 구매 문의</a>
+    </article>
+
+    <article class="tier hot">
+      <span class="badge">가장 많이 선택</span>
+      <p class="tname"><b>DELUXE</b> · + 떡상 검색기</p>
+      <p class="price">199,000<small>원</small></p>
+      <p class="tsub">쇼츠 제작 + 지금 뜨는 영상을 찾는 검색기까지.</p>
+      <ul>
+        <li><i>✓</i> STANDARD 전체 기능</li>
+        <li><i>✓</i> 떡상 영상 검색기 (조회수·최신·떡상순, 쇼츠만)</li>
+        <li><i>✓</i> ⚡ 이 영상으로 바로 쇼츠 만들기</li>
+        <li><i>✓</i> 키·로그인 없이 유튜브 공개 검색</li>
+        <li class="off"><i>✕</i> 스레드·쿠파스 인기글 — 🔒 잠김</li>
+      </ul>
+      <a class="go" href="mailto:koko5555ko@gmail.com?subject=%5B%EB%AA%BD%EB%95%85%EB%AA%B0%5D%20%EC%87%BC%EC%B8%A0%EB%A1%9C%20%EC%87%BC%ED%95%91%ED%95%98%EA%B8%B0%20PRO%20DELUXE%20%EA%B5%AC%EB%A7%A4%20%EB%AC%B8%EC%9D%98">DELUXE 구매 문의</a>
+    </article>
+
+    <article class="tier">
+      <p class="tname"><b>PREMIUM</b> · 전체 기능</p>
+      <p class="price">299,000<small>원</small></p>
+      <p class="tsub">검색 → 영상 → 글까지 전부. 잠긴 메뉴 없음.</p>
+      <ul>
+        <li><i>✓</i> DELUXE 전체 기능</li>
+        <li><i>✓</i> 스레드·쿠파스 인기글 생성기</li>
+        <li><i>✓</i> 첫 글 10세트 · 대댓글 링크 문구</li>
+        <li><i>✓</i> 조합 21,600가지(중복 없이 뽑기)</li>
+        <li><i>✓</i> 모든 메뉴 열림 · 업그레이드 불필요</li>
+      </ul>
+      <a class="go" href="mailto:koko5555ko@gmail.com?subject=%5B%EB%AA%BD%EB%95%85%EB%AA%B0%5D%20%EC%87%BC%EC%B8%A0%EB%A1%9C%20%EC%87%BC%ED%95%91%ED%95%98%EA%B8%B0%20PRO%20PREMIUM%20%EA%B5%AC%EB%A7%A4%20%EB%AC%B8%EC%9D%98">PREMIUM 구매 문의</a>
+    </article>
+  </div>
+  <p class="note">가격은 부가세 포함 기준입니다. 크몽에서도 같은 상품을 판매하며, 크몽 가격은 수수료가 반영되어 다를 수 있습니다.</p>
+
+  <section>
+    <h2>등급별 차이</h2>
+    <p class="sub">낮은 등급에는 상위 기능이 실제로 잠깁니다. 목차에 🔒 표시가 붙고, 눌러도 열리지 않습니다.</p>
+    <div class="box">
+      <table>
+        <thead><tr><th>기능</th><th>STANDARD</th><th>DELUXE</th><th>PREMIUM</th></tr></thead>
+        <tbody>
+          <tr><td>쇼츠 제작 19개 메뉴</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+          <tr><td>1080×1920 · 60fps 출력</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+          <tr><td>자막 제거 3가지</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+          <tr><td>무료 목소리(edge-tts)</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+          <tr><td>떡상 영상 검색기</td><td class="n">—</td><td class="y">●</td><td class="y">●</td></tr>
+          <tr><td>⚡ 바로 쇼츠 만들기</td><td class="n">—</td><td class="y">●</td><td class="y">●</td></tr>
+          <tr><td>스레드·쿠파스 인기글 생성기</td><td class="n">—</td><td class="n">—</td><td class="y">●</td></tr>
+          <tr><td>한글 사용설명서</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>업그레이드 — 차액만 결제하고 키로 바로 열기</h2>
+    <p class="sub">프로그램을 다시 사지 않습니다. 해제 키를 넣으면 그 자리에서 잠금이 풀리고, 다시 실행해도 유지됩니다.</p>
+    <div class="two">
+      <div class="box">
+        <h3 style="margin:0 0 10px;font-size:16px">이렇게 하면 됩니다</h3>
+        <ol class="steps">
+          <li>올리고 싶은 등급의 <b>차액</b>만 결제합니다. (예: STANDARD → DELUXE = 100,000원)</li>
+          <li>회신으로 <b>해제 키</b>를 받습니다. <span class="key">SHOPPRO-DLX-XXXX-XXXX</span></li>
+          <li>프로그램의 잠긴 메뉴를 누르면 뜨는 창(또는 [설정 · API → 등급 · 업그레이드])에 키를 넣습니다.</li>
+          <li>잠금이 바로 풀립니다. 해제 기록은 그 컴퓨터에 저장됩니다.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3 style="margin:0 0 10px;font-size:16px">알아 두세요</h3>
+        <p class="note" style="margin:0">
+          · 해제 키는 등급별로 다릅니다. DELUXE 키로는 인기글 생성기가 열리지 않습니다.<br />
+          · 키는 컴퓨터 1대 기준입니다. 다른 컴퓨터에서도 같은 키를 한 번 넣으면 됩니다.<br />
+          · 설정 파일에는 키 원문이 아니라 지문만 저장됩니다.<br />
+          · 크몽에서 구매하신 분도 같은 키로 업그레이드할 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>구매 방법</h2>
+    <div class="box">
+      <ol class="steps">
+        <li>아래 버튼으로 <b>구매 문의 메일</b>을 보냅니다. (등급·이름만 적어 주세요)</li>
+        <li>입금 안내와 함께 <b>배송용 ZIP 링크</b>를 회신으로 보내 드립니다. (프로그램 실행 파일 + 한글 사용설명서)</li>
+        <li>압축을 풀고 exe를 더블클릭하면 끝. 설치 과정이 없습니다.</li>
+      </ol>
+      <div class="cta">
+        <a class="btn gold" href="mailto:koko5555ko@gmail.com?subject=%5B%EB%AA%BD%EB%95%85%EB%AA%B0%5D%20%EC%87%BC%EC%B8%A0%EB%A1%9C%20%EC%87%BC%ED%95%91%ED%95%98%EA%B8%B0%20PRO%20%EA%B5%AC%EB%A7%A4%20%EB%AC%B8%EC%9D%98">구매 문의 메일 보내기</a>
+        <a class="btn ghost" href="../../">몽땅 컴퍼니몰 통합몰</a>
+      </div>
+      <p class="note" style="margin:14px 0 0">· 영업일 기준 24시간 안에 회신드립니다. · 디지털 상품이라 결제 후 단순 변심 환불은 어렵습니다. 실행이 되지 않으면 원격 지원 1회 또는 환불로 도와드립니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>설치가 어렵지 않나요?</summary>
+        <p>설치 과정이 없습니다. 압축을 풀고 exe를 더블클릭하면 바로 실행됩니다. 첫 실행은 20~40초, 그다음부터는 빠릅니다.</p></details>
+      <details><summary>윈도우에서만 되나요?</summary>
+        <p>Windows 10 / 11 64비트에서 동작합니다. 맥(macOS)과 휴대폰에서는 실행되지 않습니다.</p></details>
+      <details><summary>따로 결제할 것이 있나요?</summary>
+        <p>없습니다. ffmpeg·yt-dlp·edge-tts 같은 무료 오픈소스 도구로 동작하고 목소리 합성도 무료입니다. Gemini 키는 선택 사항입니다.</p></details>
+      <details><summary>등급을 올리면 프로그램을 다시 받아야 하나요?</summary>
+        <p>아니요. 해제 키만 넣으면 같은 프로그램에서 잠긴 메뉴가 열립니다. 새 실행 파일을 받을 필요가 없습니다.</p></details>
+      <details><summary>남의 영상을 그대로 올려도 되나요?</summary>
+        <p>권리가 있는 소재인지 확인해야 합니다. 쇼핑 제휴 콘텐츠에는 광고(제휴) 표시를 꼭 넣으세요 — 프로그램이 [광고] 표시를 넣어 줍니다.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>몽땅 컴퍼니몰</b> — 운영 (주)몽땅컴퍼니 · 문의 <a href="mailto:koko5555ko@gmail.com">koko5555ko@gmail.com</a></p>
+    <p>상품 가격·구성은 바뀔 수 있습니다. 프로그램은 무료 오픈소스 도구(ffmpeg, yt-dlp, edge-tts, OpenCV)를 사용하며 각 라이선스를 따릅니다.</p>
+    <p><a href="../">한국어 카테고리</a> · <a href="../../">통합몰</a></p>
+  </footer>
+</main>
+</body>
+</html>
