@@ -362,8 +362,8 @@
    "tabShort": "📚 우리 책",
    "kind": "books",
    "title": "우리가 직접 만든 아마존 KDP 도서 {n}권",
-   "lead": "영어권 독자가 아마존에서 바로 살 수 있는 우리 책입니다. 표지를 누르면 아마존으로 넘어갑니다.",
-   "note": "판매 중 3권은 아마존으로 연결됩니다. 파일이 완성된 4권(정사각 컬러링북 2권·양장본 에세이 2권)은 검증 PASS를 마치고 등록만 남았습니다. 나머지 4권은 출간 준비 중입니다.",
+   "lead": "지금 아마존에서 살 수 있는 우리 책 4권입니다. 표지를 누르면 아마존 책 페이지로 넘어갑니다.",
+   "note": "지금 아마존에서 실제로 살 수 있는 4권만 올려 두었습니다. 표지를 누르면 아마존 책 페이지로 넘어갑니다. 출간 준비 중인 책은 아마존에 판매 페이지가 생긴 뒤에 이 목록에 올립니다.",
    "cta": "아마존에서 찾기",
    "ctaSoon": "출간 준비 중",
    "items": [
@@ -396,88 +396,13 @@
      "theme": ""
     },
     {
-     "slug": "animals-gods-dinosaurs",
-     "name": "Animals – Gods - Dinosaurs Coloring Book",
-     "ko": "동물·신·공룡을 큼직한 선으로 그린 컬러링북",
-     "spec": "8.5×11 in · 만 4~8세",
-     "price": "",
-     "status": "published",
-     "url": "https://www.amazon.com/s?k=Animals+Gods+Dinosaurs+Coloring+Book+Mongddang&i=stripbooks",
-     "img": "assets/books/animals-gods-dinosaurs.jpg",
-     "imgAlt": "Animals – Gods - Dinosaurs Coloring Book 표지",
-     "brand": "Mongddang",
-     "pairs": [],
-     "theme": ""
-    },
-    {
-     "slug": "unique-delicious-fruits",
-     "name": "Unique and Delicious Fruits",
-     "ko": "두리안·망고스틴까지, 과일 41종 + 보너스 9쪽",
-     "spec": "104쪽 · 8.5×11 in · 만 4~8세",
-     "price": "$9.99",
-     "status": "coming_soon",
-     "url": "",
-     "img": "assets/books/unique-delicious-fruits.jpg",
-     "imgAlt": "Unique and Delicious Fruits 표지",
-     "brand": "Mongddang",
-     "pairs": [],
-     "theme": ""
-    },
-    {
-     "slug": "amazing-africa",
-     "name": "Amazing Africa: 50 Coloring Pages",
-     "ko": "사자·코끼리·바오바브나무, 아프리카 사파리 50쪽",
-     "spec": "104쪽 · 8.5×11 in · 만 4~8세",
-     "price": "$9.99",
-     "status": "coming_soon",
-     "url": "",
-     "img": "assets/books/amazing-africa.jpg",
-     "imgAlt": "Amazing Africa: 50 Coloring Pages 표지",
-     "brand": "Mongddang",
-     "pairs": [],
-     "theme": ""
-    },
-    {
-     "slug": "cozy-valentine",
-     "name": "Cozy Valentine: Bold & Easy",
-     "ko": "1~2월 겨냥, 굵고 쉬운 선의 코지 발렌타인 컬러링북",
-     "spec": "104쪽 · 8.5×11 in · 10대·성인·아이",
-     "price": "$9.99",
-     "status": "coming_soon",
-     "url": "",
-     "img": "assets/books/cozy-valentine.jpg",
-     "imgAlt": "Cozy Valentine: Bold & Easy 표지",
-     "brand": "Mongddang",
-     "pairs": [
-      {
-       "name": "하트 캔들",
-       "why": "하트 도안을 채우는 손끝 옆에 두기 좋은 2월 소품",
-       "url": "https://link.coupang.com/a/i4SEPEiH7Y",
-       "search": "하트 캔들"
-      },
-      {
-       "name": "파스텔 마카",
-       "why": "굵은 선 도안은 파스텔 6색만으로도 면이 고르게 채워진다",
-       "url": "",
-       "search": "파스텔 마카"
-      },
-      {
-       "name": "하트 책갈피",
-       "why": "색칠한 하트 페이지를 책갈피로 오려 쓰는 재미",
-       "url": "",
-       "search": "하트 책갈피"
-      }
-     ],
-     "theme": "하트 · 굵고 쉬운 선 · 1~2월"
-    },
-    {
      "slug": "goodnight-little-cloud",
      "name": "Goodnight, Little Cloud",
      "ko": "아기 구름 핍의 잠자리 그림책 1권 (32쪽 풀컬러)",
      "spec": "32쪽 풀컬러 · 8.5×8.5 in · 만 2~6세",
      "price": "$3.99 eBook · $12.99 paperback",
-     "status": "coming_soon",
-     "url": "",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HV41FB7H",
      "img": "assets/books/goodnight-little-cloud.jpg",
      "imgAlt": "Goodnight, Little Cloud 표지",
      "brand": "Mongddang",
@@ -504,124 +429,13 @@
      "theme": "잠자리 그림책 · 아기 구름 핍"
     },
     {
-     "slug": "cozy-nights",
-     "name": "Cozy Nights: Bold & Easy",
-     "ko": "저녁·잠자리 소재 48쪽, 정사각 8.5×8.5 굵은 선 컬러링북",
-     "spec": "100쪽 · 8.5×8.5 in · 10대·성인·초보",
-     "price": "$9.99",
-     "status": "ready",
-     "url": "",
-     "img": "assets/books/cozy-nights.jpg",
-     "imgAlt": "Cozy Nights: Bold & Easy 표지",
-     "brand": "Moonlit Line · Daniel Moon",
-     "pairs": [
-      {
-       "name": "LED 캔들·무드등",
-       "why": "표지의 촛불 도안과 같은 모양, 불 없이 안전한 저녁 등",
-       "url": "",
-       "search": "LED 캔들 무드등"
-      },
-      {
-       "name": "극세사 담요",
-       "why": "《Cozy Nights》의 담요 도안처럼 무릎 위에 덮는 소품",
-       "url": "",
-       "search": "극세사 담요"
-      },
-      {
-       "name": "수면 안대",
-       "why": "색칠하고 바로 잠드는 루틴을 만들어 주는 소품",
-       "url": "",
-       "search": "수면 안대"
-      },
-      {
-       "name": "색연필 48색",
-       "why": "굵은 선 도안이라 색연필만으로 충분히 채워진다",
-       "url": "",
-       "search": "색연필 48색"
-      }
-     ],
-     "theme": "정사각 Bold & Easy · 저녁과 잠자리"
-    },
-    {
-     "slug": "little-corner-cafe",
-     "name": "Little Corner Café: Bold & Easy",
-     "ko": "카페 소재 48쪽, 정사각 8.5×8.5 굵은 선 컬러링북",
-     "spec": "100쪽 · 8.5×8.5 in · 10대·성인·초보",
-     "price": "$9.99",
-     "status": "ready",
-     "url": "",
-     "img": "assets/books/little-corner-cafe.jpg",
-     "imgAlt": "Little Corner Café: Bold & Easy 표지",
-     "brand": "Little Corner Press · Clara Mo",
-     "pairs": [
-      {
-       "name": "머그컵",
-       "why": "표지의 머그와 같은 모양으로 실제로 쓰는 소품",
-       "url": "",
-       "search": "머그컵"
-      },
-      {
-       "name": "파스텔 마카",
-       "why": "케이크·라떼 도안은 파스텔 색이 가장 잘 어울린다",
-       "url": "",
-       "search": "파스텔 마카"
-      },
-      {
-       "name": "하트 캔들",
-       "why": "《Cozy Valentine》과 이어지는 하트 소품, 카페 테이블 위에",
-       "url": "https://link.coupang.com/a/i4SEPEiH7Y",
-       "search": "하트 캔들"
-      },
-      {
-       "name": "책갈피",
-       "why": "색칠한 페이지를 오려 책갈피로 쓰는 재미",
-       "url": "",
-       "search": "책갈피"
-      }
-     ],
-     "theme": "정사각 Bold & Easy · 카페와 작은 행복"
-    },
-    {
-     "slug": "gift-of-ordinary-days",
-     "name": "The Gift of Ordinary Days",
-     "ko": "감사와 가족에 대한 양장본 에세이 1권 (24편)",
-     "spec": "112쪽 · 6×9 in · 하드커버 · 영어",
-     "price": "$18.99",
-     "status": "ready",
-     "url": "",
-     "img": "assets/books/gift-of-ordinary-days.jpg",
-     "imgAlt": "The Gift of Ordinary Days 표지",
-     "brand": "Ordinary Days Essays · Vol. 1",
-     "pairs": [
-      {
-       "name": "감성 책갈피",
-       "why": "24편을 한 편씩 읽으며 표시해 두는 느린 독서",
-       "url": "",
-       "search": "감성 책갈피"
-      },
-      {
-       "name": "독서등(북라이트)",
-       "why": "불을 끄고 침대에서 한 편 더 읽는 시간",
-       "url": "",
-       "search": "독서등 북라이트"
-      },
-      {
-       "name": "편지지·카드",
-       "why": "책 마지막의 '고마운 사람에게' 페이지를 실제 편지로 쓰는 소품",
-       "url": "",
-       "search": "편지지 세트"
-      }
-     ],
-     "theme": "양장본 에세이 · 감사와 가족"
-    },
-    {
      "slug": "light-you-keep",
      "name": "The Light You Keep",
      "ko": "양장본 에세이 2권, 우리를 만든 사람들에 대하여 (24편)",
      "spec": "112쪽 · 6×9 in · 하드커버 · 영어",
      "price": "$18.99",
-     "status": "ready",
-     "url": "",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HVB67NQP",
      "img": "assets/books/light-you-keep.jpg",
      "imgAlt": "The Light You Keep 표지",
      "brand": "Ordinary Days Essays · Vol. 2",
@@ -662,36 +476,6 @@
    "ctaSearch": "검색어 복사",
    "items": [
     {
-     "slug": "cozy-valentine",
-     "name": "Cozy Valentine: Bold & Easy",
-     "brand": "Mongddang",
-     "theme": "하트 · 굵고 쉬운 선 · 1~2월",
-     "img": "assets/books/cozy-valentine.jpg",
-     "props": [
-      {
-       "name": "하트 캔들",
-       "why": "하트 도안을 채우는 손끝 옆에 두기 좋은 2월 소품",
-       "url": "https://link.coupang.com/a/i4SEPEiH7Y",
-       "product": "양키캔들 라지자 캔들, 클린코튼, 623g",
-       "search": "하트 캔들"
-      },
-      {
-       "name": "파스텔 마카",
-       "why": "굵은 선 도안은 파스텔 6색만으로도 면이 고르게 채워진다",
-       "url": "",
-       "product": "",
-       "search": "파스텔 마카"
-      },
-      {
-       "name": "하트 책갈피",
-       "why": "색칠한 하트 페이지를 책갈피로 오려 쓰는 재미",
-       "url": "",
-       "product": "",
-       "search": "하트 책갈피"
-      }
-     ]
-    },
-    {
      "slug": "goodnight-little-cloud",
      "name": "Goodnight, Little Cloud",
      "brand": "Mongddang",
@@ -718,110 +502,6 @@
        "url": "",
        "product": "",
        "search": "구름 쿠션"
-      }
-     ]
-    },
-    {
-     "slug": "cozy-nights",
-     "name": "Cozy Nights: Bold & Easy",
-     "brand": "Moonlit Line · Daniel Moon",
-     "theme": "정사각 Bold & Easy · 저녁과 잠자리",
-     "img": "assets/books/cozy-nights.jpg",
-     "props": [
-      {
-       "name": "LED 캔들·무드등",
-       "why": "표지의 촛불 도안과 같은 모양, 불 없이 안전한 저녁 등",
-       "url": "",
-       "product": "",
-       "search": "LED 캔들 무드등"
-      },
-      {
-       "name": "극세사 담요",
-       "why": "《Cozy Nights》의 담요 도안처럼 무릎 위에 덮는 소품",
-       "url": "",
-       "product": "",
-       "search": "극세사 담요"
-      },
-      {
-       "name": "수면 안대",
-       "why": "색칠하고 바로 잠드는 루틴을 만들어 주는 소품",
-       "url": "",
-       "product": "",
-       "search": "수면 안대"
-      },
-      {
-       "name": "색연필 48색",
-       "why": "굵은 선 도안이라 색연필만으로 충분히 채워진다",
-       "url": "",
-       "product": "",
-       "search": "색연필 48색"
-      }
-     ]
-    },
-    {
-     "slug": "little-corner-cafe",
-     "name": "Little Corner Café: Bold & Easy",
-     "brand": "Little Corner Press · Clara Mo",
-     "theme": "정사각 Bold & Easy · 카페와 작은 행복",
-     "img": "assets/books/little-corner-cafe.jpg",
-     "props": [
-      {
-       "name": "머그컵",
-       "why": "표지의 머그와 같은 모양으로 실제로 쓰는 소품",
-       "url": "",
-       "product": "",
-       "search": "머그컵"
-      },
-      {
-       "name": "파스텔 마카",
-       "why": "케이크·라떼 도안은 파스텔 색이 가장 잘 어울린다",
-       "url": "",
-       "product": "",
-       "search": "파스텔 마카"
-      },
-      {
-       "name": "하트 캔들",
-       "why": "《Cozy Valentine》과 이어지는 하트 소품, 카페 테이블 위에",
-       "url": "https://link.coupang.com/a/i4SEPEiH7Y",
-       "product": "양키캔들 라지자 캔들, 클린코튼, 623g",
-       "search": "하트 캔들"
-      },
-      {
-       "name": "책갈피",
-       "why": "색칠한 페이지를 오려 책갈피로 쓰는 재미",
-       "url": "",
-       "product": "",
-       "search": "책갈피"
-      }
-     ]
-    },
-    {
-     "slug": "gift-of-ordinary-days",
-     "name": "The Gift of Ordinary Days",
-     "brand": "Ordinary Days Essays · Vol. 1",
-     "theme": "양장본 에세이 · 감사와 가족",
-     "img": "assets/books/gift-of-ordinary-days.jpg",
-     "props": [
-      {
-       "name": "감성 책갈피",
-       "why": "24편을 한 편씩 읽으며 표시해 두는 느린 독서",
-       "url": "",
-       "product": "",
-       "search": "감성 책갈피"
-      },
-      {
-       "name": "독서등(북라이트)",
-       "why": "불을 끄고 침대에서 한 편 더 읽는 시간",
-       "url": "",
-       "product": "",
-       "search": "독서등 북라이트"
-      },
-      {
-       "name": "편지지·카드",
-       "why": "책 마지막의 '고마운 사람에게' 페이지를 실제 편지로 쓰는 소품",
-       "url": "",
-       "product": "",
-       "search": "편지지 세트"
       }
      ]
     },

@@ -569,6 +569,15 @@ SCRIPT = """<script>
 def books_section(cat, books):
     cards = "".join(book_card(b) for b in books)
     live = sum(1 for b in books if b.get("status") == "published")
+    soon = len(books) - live
+    if soon:
+        tip = ("<b>지금 아마존에서 살 수 있는 책은 {live}권</b>\n"
+               "    <p>나머지 {soon}권은 출간 준비 중입니다. 표지를 누르면 아마존 책 페이지(또는 검색 결과)로 넘어갑니다.\n"
+               "       가격은 아마존에서 달러로 표시되고, 배송·환율은 아마존 안내를 따릅니다.</p>").format(live=live, soon=soon)
+    else:
+        tip = ("<b>지금 아마존에서 살 수 있는 책 {live}권</b>\n"
+               "    <p>표지를 누르면 아마존 책 페이지로 넘어갑니다. 가격은 아마존에서 달러로 표시되고, 배송·환율은 아마존 안내를 따릅니다.\n"
+               "       출간 준비 중인 책은 아마존에 판매 페이지가 생긴 뒤에 이 목록에 올립니다.</p>").format(live=live)
     return """<main>
   {notice}
   <div class="hero">
@@ -578,13 +587,11 @@ def books_section(cat, books):
   </div>
   <section class="bookgrid">{cards}</section>
   <div class="tip">
-    <b>지금 아마존에서 살 수 있는 책은 {live}권</b>
-    <p>나머지 {soon}권은 출간 준비 중입니다. 표지를 누르면 아마존 책 페이지(또는 검색 결과)로 넘어갑니다.
-       가격은 아마존에서 달러로 표시되고, 배송·환율은 아마존 안내를 따릅니다.</p>
+    {tip}
   </div>
 </main>
 """.format(notice=notice_html_slot("top"), name=esc(cat["name"]), n=len(books),
-           lead=esc(cat["lead"]), cards=cards, live=live, soon=len(books) - live)
+           lead=esc(cat["lead"]), cards=cards, tip=tip)
 
 
 def games_section(cat, games, apps):
