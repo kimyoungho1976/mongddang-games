@@ -182,7 +182,11 @@ def classify(data):
     cheap.sort(key=lambda x: (-(x.get("disc") or 0), x["price"], x.get("n") or 0))
     bucket["under10k"] = cheap
 
-    bucket["toss"] = secs["toss"]["items"]
+    for slug in bucket:
+        if slug in ("books", "games", "toss"):
+            continue
+        bucket[slug].sort(key=lambda x: (0 if x.get("img") else 1, x.get("n") or 0))
+    bucket["toss"] = sorted(secs["toss"]["items"], key=lambda x: (0 if x.get("img") else 1, x.get("n") or 0))
     bucket["books"] = secs["books"]["items"]
     bucket["games"] = secs["games"]["items"] + secs["apps"]["items"]
     return bucket, secs
@@ -268,8 +272,9 @@ def diamond_html(cat, center, sats):
     <span class="sat-t">{label}</span>
   </a>""".format(pos=pos[i], url=esc(s["url"]), thumb=s["thumb"], label=esc(s["label"])))
     return """<section class="show" aria-label="이 사이트의 주인공 책">
-  <p class="kick">◆ 오늘 이 사이트의 주인공 · 우리가 만든 책</p>
   <div class="hero-row">
+  <div class="leftcol">
+  <p class="kick">◆ 오늘 이 사이트의 주인공 · 우리가 만든 책</p>
   <div class="dm">
     {sats}
     <a class="core" href="{url}" target="_blank" rel="noopener nofollow sponsored">
@@ -277,7 +282,9 @@ def diamond_html(cat, center, sats):
       <span class="core-badge">◆ 아마존에서 판매 중</span>
     </a>
   </div>
+  </div>
   <div class="copy">
+    <p class="shelfname">{shelf}</p>
     <h2>{name}</h2>
     <p class="q">{line}</p>
     <p class="meta">{spec}{price_bit}</p>
@@ -286,7 +293,7 @@ def diamond_html(cat, center, sats):
   </div>
 </section>
 """.format(sats="".join(sat_html), url=esc(c["url"]), img=esc(c["img"]), alt=esc(c["alt"]),
-           name=esc(c["name"]), line=esc(c["line"]), spec=esc(c["spec"]),
+           shelf=esc(cat["name"]), name=esc(c["name"]), line=esc(c["line"]), spec=esc(c["spec"]),
            price_bit=(" · %s" % esc(c["price"])) if c["price"] else "")
 
 
@@ -316,20 +323,26 @@ def card_item(it, group, src_default="coupang"):
     """아래 광고 바의 상품 카드 (가로 슬라이드)."""
     src = it.get("source") or src_default
     img = img_path(it.get("img"))
-    thumb = ('<img src="%s" alt="%s" loading="lazy" width="300" height="300" />'
-             % (esc(img), esc(it.get("imgAlt") or it["name"]))) if img else \
-            '<span class="ph" aria-hidden="true">◆</span>'
+    if img:
+        thumb = '<img src="%s" alt="%s" loading="lazy" width="300" height="300" />' % (
+            esc(img), esc(it.get("imgAlt") or it["name"]))
+    else:
+        big = ("%s%%" % it["disc"]) if it.get("disc") else "특가"
+        small = won(it.get("price")) if it.get("price") else esc((it.get("cat") or "")[:6])
+        thumb = ('<span class="noimg"><b class="bigoff">%s</b><span class="pmini">%s</span></span>'
+                 % (esc(big), esc(small)))
     off = '<span class="aoff">%s%%</span>' % it["disc"] if it.get("disc") else ""
     price = ("<b>%s</b>" % won(it["price"])) if it.get("price") else "<i>가격 확인</i>"
     origin = "<s>%s</s>" % won(it["origin"]) if it.get("origin") and it.get("price") else ""
     tag = "토스쇼핑" if src == "toss" else "쿠팡"
     rel = "nofollow sponsored noopener"
     return """<a class="acard" data-group="{group}" href="{url}" target="_blank" rel="{rel}">
-  <span class="aimg">{thumb}{off}</span>
+  <span class="aimg{noimg_class}">{thumb}{off}</span>
   <span class="aname">{name}</span>
   <span class="aprice">{price}{origin}</span>
   <span class="asrc">{tag}</span>
 </a>""".format(group=group, url=esc(it["url"]), rel=rel, thumb=thumb, off=off,
+               noimg_class=" noimg-bg" if not img else "",
                name=esc(it["name"]), price=price, origin=origin, tag=tag)
 
 
@@ -689,6 +702,7 @@ body.fx main.stage{flex:1 1 auto;min-height:0;max-width:none;margin:0;padding:0;
   justify-content:center;gap:4px;padding:4px 10px 2px;position:relative;overflow:hidden;
   background:radial-gradient(120% 80% at 50% 0%,#FFF9EE 0%,rgba(255,249,238,0) 60%)}
 .hero-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
+.leftcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:0}
 .kick{margin:0;font-size:9.5px;font-weight:800;color:var(--accent-d);letter-spacing:.02em;
   background:#fff;border:1px solid var(--line);border-radius:999px;padding:2.5px 10px;white-space:nowrap}
 .dm{position:relative;flex:0 1 auto;min-height:0;display:grid;
@@ -724,6 +738,7 @@ body.fx main.stage{flex:1 1 auto;min-height:0;max-width:none;margin:0;padding:0;
 .sat.s-right{grid-area:2/3}
 .sat.s-bottom{grid-area:3/2}
 .copy{flex:0 0 auto;text-align:center;max-width:min(100%,560px);padding:0 4px}
+.copy .shelfname{margin:0 0 1px;font-size:8.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9AA0AB}
 .copy h2{margin:0;font-size:clamp(13px,3.6vw,19px);font-weight:900;letter-spacing:-.6px;line-height:1.22}
 .copy .q{margin:3px 0 0;font-size:clamp(10px,2.7vw,12.5px);color:var(--ink2);line-height:1.42;
   letter-spacing:-.2px;font-weight:600}
@@ -761,6 +776,11 @@ body.fx main.stage{flex:1 1 auto;min-height:0;max-width:none;margin:0;padding:0;
   background:linear-gradient(150deg,#F4EEE5,#EDE4D6);margin-bottom:2px}
 .aimg img{width:100%;height:100%;object-fit:cover}
 .aimg .ph{font-size:24px;color:var(--accent);opacity:.35}
+.aimg.noimg-bg{background:linear-gradient(150deg,#FFF3E3,#F2DDC4);display:flex;align-items:center;justify-content:center}
+.noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%}
+.bigoff{font-size:clamp(19px,5.4vw,28px);font-weight:900;color:var(--accent);letter-spacing:-1.2px;line-height:1}
+.pmini{font-size:9px;font-weight:800;color:#7C6A52;letter-spacing:-.3px;text-align:center;padding:0 4px;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .aoff{position:absolute;top:3px;right:3px;background:var(--accent);color:#fff;font-size:8.5px;font-weight:900;
   padding:1px 4px;border-radius:4px;letter-spacing:-.2px}
 .aname{font-size:9px;line-height:1.22;font-weight:800;letter-spacing:-.3px;padding:0 5px;height:2.44em;
