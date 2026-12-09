@@ -12,7 +12,7 @@
   :root{
     --bg:#070c14; --panel:#0d1626; --panel2:#111d31; --line:#1e2c44;
     --txt:#eaf1fb; --dim:#93a5c0; --gold:#e8b96b; --gold2:#f5d9a8;
-    --hotel:#3b82f6; --spa:#f59e0b; --food:#ef4444;
+    --hotel:#3b82f6; --spa:#f59e0b; --food:#ef4444; --sight:#22d3ee;
     --r:16px;
   }
   *{box-sizing:border-box}
@@ -110,6 +110,7 @@
   .tag{font-size:10.5px;padding:3px 7px;border-radius:6px;background:#0b1524;color:#9fb3ce;border:1px solid #1a2a41}
   .tag.hotel{color:#a9c9ff;border-color:#24406b}
   .tag.spa{color:#ffd79a;border-color:#5a441c}
+  .tag.sight{color:#a8f0ff;border-color:#1e5566}
   .tag.food{color:#ffb3b3;border-color:#5c2626}
 
   .mapwrap{flex:1;position:relative;min-width:0}
@@ -165,6 +166,7 @@
   }
   .pin.t-hotel{background:#12294a;border-color:var(--hotel)}
   .pin.t-spa{background:#3a2a10;border-color:var(--spa)}
+  .pin.t-sight{background:#0e2f38;border-color:var(--sight)}
   .pin.t-food{background:#3d1616;border-color:var(--food)}
   .pin.dim{opacity:.22;filter:grayscale(.7)}
   .pin.active{
@@ -195,9 +197,10 @@
   }
   .banner .hname{font-size:20px;font-weight:800;letter-spacing:-.4px}
   .banner .hsub{font-size:12px;color:var(--dim)}
-  .banner .set{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .banner .set{display:flex;gap:8px;margin-top:9px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .banner .set::-webkit-scrollbar{display:none}
   .banner .set .s{
-    flex:1 1 180px;display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:10px;
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:10px;
     background:#0e1a2b;border:1px solid #1d2f47;font-size:12.5px;transition:.18s;text-align:left;
   }
   .banner .set .s:hover{border-color:#3a5b86}
@@ -206,6 +209,10 @@
   .banner .set .s b{display:block;font-size:10px;color:var(--dim);font-weight:700;letter-spacing:.05em}
   .banner .set .s span{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
   .banner .foot{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
+  .banner .loopline{
+    display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:#9fc4ef;
+    background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);border-radius:7px;padding:3px 8px;
+  }
   .banner .why{flex:1;font-size:11.5px;color:#b9c9de;line-height:1.5;min-width:200px}
   .banner .cta{
     font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:9px;
@@ -392,6 +399,7 @@
       <div class="legend">
         <span><i style="color:#60a5fa">🏨</i>호텔</span>
         <span><i style="color:#fbbf24">♨️</i>사우나·온천</span>
+        <span><i style="color:#22d3ee">📍</i>관광</span>
         <span><i style="color:#f87171">🍜</i>먹방</span>
       </div>
       <div class="disc" id="disc"><b>광고</b> · 이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다.</div>
@@ -402,6 +410,7 @@
           <span class="hname" id="bnName">서울 강남</span>
           <span class="hsub" id="bnSub"></span>
         </div>
+        <div class="loopline" id="bnLoop">🔄 순환 코스</div>
         <div class="set" id="bnSet"></div>
         <div class="aff-row" id="bnAff">
           <a class="aff-trip" id="bnTrip" href="https://bitl.bz/UqdwVI" target="_blank" rel="noopener noreferrer sponsored">🏨 트립닷컴 최저가·예약 보기</a>
@@ -444,6 +453,7 @@
   const TYPES = {
     hotel:{label:"호텔", icon:"🏨", cls:"t-hotel", color:"#60a5fa"},
     spa:  {label:"사우나·온천", icon:"♨️", cls:"t-spa", color:"#fbbf24"},
+    sight:{label:"관광", icon:"📍", cls:"t-sight", color:"#22d3ee"},
     food: {label:"먹방", icon:"🍜", cls:"t-food", color:"#f87171"}
   };
   const REG = {}; D.regions.forEach(r => REG[r.id] = r);
@@ -479,7 +489,7 @@
   function stopKey(hubId, idx){ return hubId + "-" + idx; }
 
   function hubPillIcon(hub){
-    const dots = ["hotel","spa","food"].filter(t => hub.stops.some(s => s.type === t && typeVisible(s)))
+    const dots = ["hotel","spa","sight","food"].filter(t => hub.stops.some(s => s.type === t && typeVisible(s)))
       .map(t => `<i style="background:${TYPES[t].color}"></i>`).join("");
     return L.divIcon({
       className:"hub-icon", iconSize:[0,0], iconAnchor:[0,0],
@@ -576,14 +586,20 @@
 
   function hubColor(hub){ return REG[hub.region].color; }
 
+  function loopPts(hub, filterType){
+    const pts = hub.stops.filter(s => !filterType || typeVisible(s)).map(s => [s.lat, s.lng]);
+    if (pts.length > 2) pts.push(pts[0]);   // 호텔로 복귀 → 폐곡선
+    return pts;
+  }
+
   function drawHubLine(hub){
     lineLayer.clearLayers();
     if (!hub) return;
-    const pts = hub.stops.map(s => [s.lat, s.lng]);
-    if (pts.length < 2) return;
-    L.polyline(pts, { color:hubColor(hub), weight:11, opacity:.14, lineCap:"round", interactive:false }).addTo(lineLayer);
-    L.polyline(pts, { color:hubColor(hub), weight:3.2, opacity:.9, dashArray:"10 8",
-      className:"flow-line", lineCap:"round", interactive:false }).addTo(lineLayer);
+    const pts = loopPts(hub, true);
+    if (pts.length < 3) return;
+    L.polyline(pts, { color:hubColor(hub), weight:12, opacity:.13, lineCap:"round", lineJoin:"round", interactive:false }).addTo(lineLayer);
+    L.polyline(pts, { color:hubColor(hub), weight:3.2, opacity:.92, dashArray:"10 8",
+      className:"flow-line", lineCap:"round", lineJoin:"round", interactive:false }).addTo(lineLayer);
   }
 
   function drawAllLines(){
@@ -591,8 +607,8 @@
     if (!state.showAllLines) { if (state.hub) drawHubLine(state.hub); return; }
     D.hubs.forEach(hub => {
       if (!hubVisible(hub)) return;
-      const pts = hub.stops.filter(s => typeVisible(s)).map(s => [s.lat, s.lng]);
-      if (pts.length < 2) return;
+      const pts = loopPts(hub, true);
+      if (pts.length < 3) return;
       L.polyline(pts, { color:hubColor(hub), weight:1.6, opacity:.42, dashArray:"5 7", interactive:false }).addTo(lineLayer);
     });
     if (state.hub) drawHubLine(state.hub);
@@ -616,7 +632,7 @@
   function renderFilters(){
     const tf = $("#typeFilters");
     tf.innerHTML = "";
-    [["all","전체"],["hotel","호텔"],["spa","사우나·온천"],["food","먹방"]].forEach(([k,label]) => {
+    ["all","전체"],["hotel","호텔"],["spa","사우나·온천"],["sight","관광"],["food","먹방"]].forEach(([k,label]) => {
       const b = document.createElement("button");
       b.className = "chip" + (state.type === k ? " on" : "");
       b.innerHTML = (k === "all" ? "전체" : TYPES[k].icon + " " + label) + `<span class="n">${typeCount(k)}</span>`;
@@ -644,11 +660,14 @@
       const b = document.createElement("button");
       b.className = "hub" + (state.hub && state.hub.id === hub.id ? " on" : "");
       b.dataset.hub = hub.id;
-      const tags = hub.stops.filter(typeVisible).map(s =>
-        `<span class="tag ${s.type}">${TYPES[s.type].icon} ${s.name}</span>`).join("");
+      const vis = hub.stops.filter(typeVisible);
+      const tags = vis.slice(0, 4).map(s =>
+        `<span class="tag ${s.type}">${TYPES[s.type].icon} ${s.name}</span>`).join("") +
+        (vis.length > 4 ? `<span class="tag">+${vis.length - 4}곳</span>` : "");
       b.innerHTML = `<div class="top">
           <span class="rgn" style="color:${hubColor(hub)}">${REG[hub.region].short}</span>
           <span class="nm">${hub.name}</span>
+          <span style="margin-left:auto;font-size:10px;color:#7f93ae">🔄 ${vis.length}곳</span>
         </div>
         <div class="sub">${hub.sub}</div>
         <div class="types">${tags}</div>`;
@@ -679,6 +698,11 @@
     $("#bnName").textContent = hub.name;
     $("#bnSub").textContent = hub.sub;
     $("#bnWhy").textContent = hub.why;
+    const nH = hub.stops.filter(s=>s.type==="hotel").length;
+    const nS = hub.stops.filter(s=>s.type==="spa").length;
+    const nV = hub.stops.filter(s=>s.type==="sight").length;
+    const nF = hub.stops.filter(s=>s.type==="food").length;
+    $("#bnLoop").textContent = `🔄 순환 코스 · 호텔 출발 → 사우나${nV?"·관광":""} → 먹방 ${nF}곳 → 호텔 복귀 (총 ${hub.stops.length}곳)`;
     const set = $("#bnSet"); set.innerHTML = "";
     hub.stops.map((s, i) => ({ s, i })).filter(o => typeVisible(o.s)).forEach(({ s, i }) => {
       const b = document.createElement("button");
@@ -744,6 +768,7 @@
     }).join("");
     const trip = AFF.hotel, tour = AFF.tour;
     $("#shBody").innerHTML = `
+      <div style="font-size:11px;font-weight:700;color:#9fc4ef;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);border-radius:7px;padding:5px 8px;margin-bottom:9px">🔄 호텔 출발 → 사우나·관광 → 먹방 3선 → 호텔 복귀</div>
       <div style="font-size:12px;color:#a8bbd3;line-height:1.6;margin-bottom:10px">${hub.why}</div>
       ${rows}
       <a class="aff-big trip" href="${trip.url}" target="_blank" rel="noopener noreferrer sponsored">${trip.label}</a>
