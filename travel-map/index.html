@@ -206,7 +206,7 @@
   .banner .set .s.hot{border-color:var(--gold);background:#1a2333;box-shadow:0 0 0 1px rgba(232,185,107,.25)}
   .banner .set .s em{font-style:normal;font-size:15px}
   .banner .set .s b{display:block;font-size:10px;color:var(--dim);font-weight:700;letter-spacing:.05em}
-  .banner .set .s span{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+  .banner .set .s span{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
   .banner .foot{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
   .banner .loopline{
     display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:#9fc4ef;
@@ -329,7 +329,10 @@
   body.rec .banner{width:min(900px,calc(100% - 48px));bottom:30px}
   body.rec .banner .hname{font-size:24px}
   body.rec .legend{display:none}
+  body.rec .toolbar{display:none}
+  body.rec .leaflet-control-zoom{display:none}
   body.rec .hint{display:none}
+  body.rec .disc{font-size:10px;opacity:.85}
 
   @media(max-width:920px){
     aside{position:absolute;left:0;top:0;bottom:0;z-index:1100;width:300px;flex-basis:300px;
@@ -690,9 +693,14 @@
         <div class="sub">${hub.sub}</div>
         <div class="types">${tags}</div>`;
       b.onclick = () => { selectHub(hub, {focus:true}); if (window.innerWidth <= 920) $("#sidebar").classList.remove("open"); };
+      b.dataset.id = hub.id;
       box.appendChild(b);
     });
     if (!hubs.length) box.innerHTML = `<div style="padding:24px 12px;color:#7f93ae;font-size:12.5px">조건에 맞는 코스가 없어요. 필터를 풀어보세요.</div>`;
+    if (state.hub) {
+      const on = box.querySelector(`[data-id="${state.hub.id}"]`);
+      if (on) on.scrollIntoView({ block:"nearest" });
+    }
   }
 
   function applyFilter(){
