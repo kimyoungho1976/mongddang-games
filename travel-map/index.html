@@ -75,9 +75,8 @@
   .search span{position:absolute;left:11px;top:9px;font-size:14px;opacity:.6}
 
   .filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  #typeFilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  #typeFilters::-webkit-scrollbar{display:none}
-  #typeFilters .chip{flex:0 0 auto}
+  #typeFilters{flex-wrap:wrap}
+  #typeFilters .chip{padding:7px 10px}
   .chip{
     padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;
     border:1px solid var(--line);background:#0b1524;color:#a9bbd4;
@@ -519,7 +518,7 @@
       hubMarkerBy.set(hub.id, hp);
       hubLayer.addLayer(hp);
       hub.stops.forEach((s, i) => {
-        const m = L.marker([s.lat, s.lng], { icon: pinIcon(s, i), riseOnHover:true, title:s.name, zIndexOffset:i });
+        const m = L.marker([s.lat, s.lng], { icon: pinIcon(s, (hub._order || (hub._order = nnOrder(hub))).indexOf(i)), riseOnHover:true, title:s.name, zIndexOffset:i });
         m.on("click", () => { selectHub(hub, {focus:false, quiet:true}); openStop(hub, i); });
         markerBy.set(stopKey(hub.id, i), { marker:m, hub, idx:i });
         markerLayer.addLayer(m);
@@ -586,8 +585,27 @@
 
   function hubColor(hub){ return REG[hub.region].color; }
 
+  function nnOrder(hub){
+    const rest = hub.stops.map((_, i) => i).filter(i => i !== 0);
+    const order = [0];
+    while (rest.length) {
+      const cur = hub.stops[order[order.length - 1]];
+      let bi = 0, bd = Infinity;
+      rest.forEach((idx, k) => {
+        const s = hub.stops[idx];
+        const d = Math.pow(s.lat - cur.lat, 2) + Math.pow(s.lng - cur.lng, 2);
+        if (d < bd) { bd = d; bi = k; }
+      });
+      order.push(rest[bi]);
+      rest.splice(bi, 1);
+    }
+    return order;   // 호텔(0)에서 가장 가까운 곳부터 도는 순환 순서
+  }
+
   function loopPts(hub, filterType){
-    const pts = hub.stops.filter(s => !filterType || typeVisible(s)).map(s => [s.lat, s.lng]);
+    const order = hub._order || (hub._order = nnOrder(hub));
+    const pts = order.filter(i => !filterType || typeVisible(hub.stops[i]))
+      .map(i => [hub.stops[i].lat, hub.stops[i].lng]);
     if (pts.length > 2) pts.push(pts[0]);   // 호텔로 복귀 → 폐곡선
     return pts;
   }
@@ -747,7 +765,11 @@
     if (!rec) return;
     const el = rec.marker.getElement();
     if (el) { const p = el.querySelector(".pin"); if (p) p.classList.add("active"); }
-    document.querySelectorAll("#bnSet .s").forEach((b, k) => b.classList.toggle("hot", k === i));
+    document.querySelectorAll("#bnSet .s").forEach(b => {
+      const on = Number(b.dataset.idx) === i;
+      b.classList.toggle("hot", on);
+      if (on) b.scrollIntoView({ inline:"center", block:"nearest", behavior:"smooth" });
+    });
   }
 
   function renderSheet(hub){
