@@ -248,7 +248,7 @@
       '<div style="margin-top:auto">'+price+'</div>'+
       '<a class="cta" href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener">Shop this pick'+
       '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'+
-      '<span class="tag">Affiliate link</span></div></article>';
+      '<span class="tag">'+esc(x.tag||'Direct Amazon link')+'</span></div></article>';
   }
 
   function renderSite(D){
@@ -340,7 +340,7 @@
     setDisc(D);
     document.title='Mongddang — our English KDP books & global English picks';
     document.getElementById('siteName').textContent='Mongddang';
-    document.getElementById('siteSub').textContent='English books + ten shelves (coming soon)';
+    document.getElementById('siteSub').textContent='English books + ten shelves';
 
     var html = '<div class="hero"><h1>Our books, in English</h1>'+
       '<p>Books we write, draw and publish ourselves on Amazon — plus ten global English category shelves we are restocking. English only: nothing from the Korean store is listed here.</p></div>';
@@ -349,9 +349,10 @@
     var bs = D.books || [];
     if(bs.length){
       html += '<section class="booksec"><div class="bh"><h2>Our Original Books on Amazon KDP</h2>'+
-        '<p class="bsub">'+bs.length+' books we wrote, drew and published ourselves: bold &amp; easy colouring books, a bedtime picture book and two hardcover essay collections. Covers open Amazon.</p></div>'+
+        '<p class="bsub">'+bs.length+' books we wrote, drew and published ourselves: thirteen bedtime picture books, sixteen bold &amp; easy colouring books and two hardcover essay collections. Covers open Amazon.</p></div>'+
         '<div class="bgrid">'+bs.map(bookCard).join('')+'</div>'+
-        '<p class="booknote">Published titles open Amazon directly. The four newest files (two 8.5 × 8.5 Bold &amp; Easy colouring books and two hardcover essay collections) are finished and pass our print checks — their Amazon listings are the next step. Each card also lists the small things we would pair with that book: a candle, a blanket, a bookmark.</p>'+
+        '<p class="booknote">Three titles are live on Amazon and open straight to the listing. The rest are written, drawn and print-checked already, and each card says what stage its listing is at. Cards that carry a short pairing list also suggest the small things we would put beside that book: a candle, a blanket, a bookmark.</p>'+
+        '<p class="booknote" style="color:#6E7686">Looking for skincare? Seven K-beauty serums we price-checked against Amazon are on the <a href="beauty/" style="color:var(--accent);font-weight:700">Beauty &amp; Personal Care</a> shelf.</p>'+
         '</section>';
     }
 
