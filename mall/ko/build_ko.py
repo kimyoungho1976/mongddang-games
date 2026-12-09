@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))          # mall/ko
 MALL = os.path.dirname(HERE)                               # mall
 DATA = os.path.join(MALL, "data.json")
 BASE = "https://kimyoungho1976.github.io/mongddang-games/mall/ko/"
-CSSV = "20261209e"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
+CSSV = "20261210a"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
 
 # ── 카테고리 10개 정의 ───────────────────────────────────────────────
 CATS = [
