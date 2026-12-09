@@ -244,8 +244,34 @@
    ]
   },
   {
-   "slug": "light-you-keep",
+   "slug": "gift-of-ordinary-days",
    "vol": 4,
+   "title": "The Gift of Ordinary Days",
+   "sub": "Essays on gratitude, memory, and the quiet art of noticing your life",
+   "spec": "112 pages · 6 × 9 in · hardcover · essays",
+   "price": "$18.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HVCDF2ZF",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/gift-of-ordinary-days.jpg",
+   "brand": "Ordinary Days Essays · Vol. 1",
+   "pairs": [
+    {
+     "kind": "Letter cards",
+     "why": "To hand over with the book, for someone you are grateful to"
+    },
+    {
+     "kind": "Small photo album",
+     "why": "The days worth keeping, one photo at a time"
+    },
+    {
+     "kind": "Knee blanket",
+     "why": "For one short essay on a cold evening"
+    }
+   ]
+  },
+  {
+   "slug": "light-you-keep",
+   "vol": 5,
    "title": "The Light You Keep",
    "sub": "Essays on the people who made us",
    "spec": "112 pages · 6 × 9 in · hardcover · essays",

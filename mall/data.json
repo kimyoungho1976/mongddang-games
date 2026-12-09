@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "site": {
   "brand": "몽땅 컴퍼니몰",
   "operator": "(주)몽땅컴퍼니",
@@ -362,8 +362,8 @@
    "tabShort": "📚 우리 책",
    "kind": "books",
    "title": "우리가 직접 만든 아마존 KDP 도서 {n}권",
-   "lead": "지금 아마존에서 살 수 있는 우리 책 4권입니다. 표지를 누르면 아마존 책 페이지로 넘어갑니다.",
-   "note": "지금 아마존에서 실제로 살 수 있는 4권만 올려 두었습니다. 표지를 누르면 아마존 책 페이지로 넘어갑니다. 출간 준비 중인 책은 아마존에 판매 페이지가 생긴 뒤에 이 목록에 올립니다.",
+   "lead": "지금 아마존에서 실제로 살 수 있는 우리 책입니다. 표지를 누르면 아마존 책 페이지로 넘어갑니다.",
+   "note": "지금 아마존에서 실제로 살 수 있는 책만 올려 두었습니다. 표지를 누르면 아마존 책 페이지로 넘어갑니다. 출간 준비 중이거나 심사 중인 책은 아마존에 판매 페이지가 생긴 뒤에 이 목록에 올립니다.",
    "cta": "아마존에서 찾기",
    "ctaSoon": "출간 준비 중",
    "items": [
@@ -427,6 +427,39 @@
       }
      ],
      "theme": "잠자리 그림책 · 아기 구름 핍"
+    },
+    {
+     "slug": "gift-of-ordinary-days",
+     "name": "The Gift of Ordinary Days",
+     "ko": "양장본 에세이 1호, 감사와 기억 그리고 평범한 하루를 알아차리는 24편",
+     "spec": "112쪽 · 6×9 in · 하드커버 · 영어",
+     "price": "$18.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HVCDF2ZF",
+     "img": "assets/books/gift-of-ordinary-days.jpg",
+     "imgAlt": "The Gift of Ordinary Days 표지",
+     "brand": "Ordinary Days Essays · Vol. 1",
+     "pairs": [
+      {
+       "name": "손편지 카드 세트",
+       "why": "감사한 사람에게 책과 함께 건네는 카드 — 이 책의 헌정 페이지와 이어집니다",
+       "url": "",
+       "search": "손편지 카드 세트"
+      },
+      {
+       "name": "미니 포토 앨범",
+       "why": "기억에 남은 하루를 한 장씩 모으는 앨범, 책의 '기억'과 같은 결",
+       "url": "",
+       "search": "미니 포토앨범"
+      },
+      {
+       "name": "무릎 담요",
+       "why": "짧은 글 한 편을 읽는 저녁, 무릎 위에 두는 담요",
+       "url": "",
+       "search": "무릎담요"
+      }
+     ],
+     "theme": "양장본 에세이 1호 · 평범한 날들의 선물"
     },
     {
      "slug": "light-you-keep",
@@ -502,6 +535,36 @@
        "url": "",
        "product": "",
        "search": "구름 쿠션"
+      }
+     ]
+    },
+    {
+     "slug": "gift-of-ordinary-days",
+     "name": "The Gift of Ordinary Days",
+     "brand": "Ordinary Days Essays · Vol. 1",
+     "theme": "양장본 에세이 1호 · 평범한 날들의 선물",
+     "img": "assets/books/gift-of-ordinary-days.jpg",
+     "props": [
+      {
+       "name": "손편지 카드 세트",
+       "why": "감사한 사람에게 책과 함께 건네는 카드 — 이 책의 헌정 페이지와 이어집니다",
+       "url": "",
+       "product": "",
+       "search": "손편지 카드 세트"
+      },
+      {
+       "name": "미니 포토 앨범",
+       "why": "기억에 남은 하루를 한 장씩 모으는 앨범, 책의 '기억'과 같은 결",
+       "url": "",
+       "product": "",
+       "search": "미니 포토앨범"
+      },
+      {
+       "name": "무릎 담요",
+       "why": "짧은 글 한 편을 읽는 저녁, 무릎 위에 두는 담요",
+       "url": "",
+       "product": "",
+       "search": "무릎담요"
       }
      ]
     },
