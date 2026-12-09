@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>대한민국 호텔 · 사우나 · 먹방 지도 | (주)몽땅컴퍼니</title>
+<meta name="description" content="전국 24개 거점, 75곳의 호텔·온천·사우나·먹방 라인을 한 장의 지도에. (주)몽땅컴퍼니 여행 제휴 · B2B 홍보 지도." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1220'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{
+    --bg:#070c14; --panel:#0d1626; --panel2:#111d31; --line:#1e2c44;
+    --txt:#eaf1fb; --dim:#93a5c0; --gold:#e8b96b; --gold2:#f5d9a8;
+    --hotel:#3b82f6; --spa:#f59e0b; --food:#ef4444;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:Pretendard,"Pretendard Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#24344f;border-radius:9px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* ── layout ── */
+  .app{display:flex;flex-direction:column;height:100%}
+  header.top{
+    display:flex;align-items:center;gap:18px;padding:12px 20px;
+    background:linear-gradient(180deg,#0a1220,#080f1b);border-bottom:1px solid var(--line);
+    position:relative;z-index:1200;flex:0 0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .brand .logo{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#f5d9a8,#e8b96b 55%,#c98f3d);
+    color:#231607;font-weight:900;font-size:15px;letter-spacing:-.5px;
+    box-shadow:0 6px 18px rgba(232,185,107,.25);
+  }
+  .brand .txt b{display:block;font-size:14.5px;letter-spacing:.1px}
+  .brand .txt small{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--gold);margin-top:2px}
+  .headtitle{flex:1;min-width:0}
+  .headtitle h1{
+    margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .headtitle h1 em{font-style:normal;color:var(--gold)}
+  .headtitle p{margin:3px 0 0;font-size:11.5px;color:var(--dim)}
+  .hactions{display:flex;gap:8px;flex:0 0 auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:11px;
+    font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#101c2e;color:#dbe7f8;
+    transition:.15s;
+  }
+  .btn:hover{background:#16253c;border-color:#2c405e}
+  .btn.gold{background:linear-gradient(135deg,#f0c98a,#e0a94f);color:#221604;border:0}
+  .btn.gold:hover{filter:brightness(1.06)}
+  .btn.on{background:#1d3557;border-color:#3d6ea8;color:#cfe4ff}
+
+  main{display:flex;flex:1;min-height:0}
+  aside{
+    width:352px;flex:0 0 352px;display:flex;flex-direction:column;min-height:0;
+    background:var(--panel);border-right:1px solid var(--line);
+  }
+  .pad{padding:12px 14px}
+  .search{position:relative}
+  .search input{
+    width:100%;padding:10px 12px 10px 34px;border-radius:11px;border:1px solid var(--line);
+    background:#0a1421;color:var(--txt);font-size:13px;outline:none;
+  }
+  .search input:focus{border-color:#3a6ea5}
+  .search span{position:absolute;left:11px;top:9px;font-size:14px;opacity:.6}
+
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{
+    padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;
+    border:1px solid var(--line);background:#0b1524;color:#a9bbd4;
+  }
+  .chip:hover{border-color:#2f4664}
+  .chip.on{background:#15263d;border-color:#3a6ea5;color:#dcecff}
+  .chip .n{font-size:10.5px;color:var(--dim);margin-left:4px}
+  .chip.on .n{color:#9fc4ef}
+  .rchip{font-size:11.5px;padding:6px 10px}
+  .rchip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+  .listhead{display:flex;align-items:center;justify-content:space-between;padding:2px 14px 8px}
+  .listhead b{font-size:11.5px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+  .listhead span{font-size:11px;color:var(--dim)}
+  .hublist{flex:1;overflow-y:auto;padding:0 10px 14px}
+  .hub{
+    width:100%;text-align:left;padding:11px 12px;border-radius:13px;border:1px solid transparent;
+    display:block;margin-bottom:5px;transition:.14s;background:transparent;
+  }
+  .hub:hover{background:#101c2e}
+  .hub.on{background:#132238;border-color:#33517a;box-shadow:inset 3px 0 0 var(--gold)}
+  .hub .top{display:flex;align-items:center;gap:7px}
+  .hub .rgn{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--dim)}
+  .hub .nm{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+  .hub .sub{font-size:11.5px;color:var(--dim);margin-top:3px}
+  .hub .types{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+  .tag{font-size:10.5px;padding:3px 7px;border-radius:6px;background:#0b1524;color:#9fb3ce;border:1px solid #1a2a41}
+  .tag.hotel{color:#a9c9ff;border-color:#24406b}
+  .tag.spa{color:#ffd79a;border-color:#5a441c}
+  .tag.food{color:#ffb3b3;border-color:#5c2626}
+
+  .mapwrap{flex:1;position:relative;min-width:0}
+  #map{position:absolute;inset:0;background:#0a111c}
+  .leaflet-container{font-family:inherit;background:#0a111c}
+  .leaflet-control-attribution{
+    background:rgba(8,14,24,.72)!important;color:#7f93ae!important;font-size:10px!important;padding:3px 7px!important;
+  }
+  .leaflet-control-attribution a{color:#a9c1dd!important}
+  .leaflet-bar{border:1px solid var(--line)!important;box-shadow:none!important}
+  .leaflet-bar a{
+    background:#101c2e!important;color:#dbe7f8!important;border-bottom-color:var(--line)!important;
+  }
+  .leaflet-bar a:hover{background:#182944!important}
+
+  /* ── map pins ── */
+  .pin{
+    width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+    display:grid;place-items:center;position:relative;
+    background:#16253c;border:2px solid #33517a;
+    box-shadow:0 4px 12px rgba(0,0,0,.5);
+    transition:.18s;
+  }
+  .pin i{transform:rotate(45deg);font-style:normal;font-size:15px;line-height:1}
+  .pin b{
+    position:absolute;right:-7px;top:-7px;transform:rotate(45deg);
+    background:#0a1421;color:#cfe2fa;border:1px solid #3a5b86;border-radius:50%;
+    width:16px;height:16px;display:grid;place-items:center;font-size:9.5px;font-weight:800;
+  }
+  .pin.t-hotel{background:#12294a;border-color:var(--hotel)}
+  .pin.t-spa{background:#3a2a10;border-color:var(--spa)}
+  .pin.t-food{background:#3d1616;border-color:var(--food)}
+  .pin.dim{opacity:.22;filter:grayscale(.7)}
+  .pin.active{
+    transform:rotate(-45deg) scale(1.22);z-index:5;
+    box-shadow:0 0 0 6px rgba(232,185,107,.18),0 6px 18px rgba(0,0,0,.6);
+  }
+  .pin.active::after{
+    content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(232,185,107,.55);
+    animation:pulse 1.4s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+  .flow-line{animation:flow 1.6s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-40}}
+
+  /* ── bottom overlay (video / tour banner) ── */
+  .banner{
+    position:absolute;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);
+    width:min(760px,calc(100% - 36px));background:rgba(10,18,30,.9);
+    border:1px solid #2a3d59;border-radius:18px;padding:14px 18px;
+    backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:.32s;z-index:800;
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+  }
+  .banner.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  .banner .b1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .banner .rgn{
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:6px;
+    background:rgba(232,185,107,.14);color:var(--gold);border:1px solid rgba(232,185,107,.3);
+  }
+  .banner .hname{font-size:20px;font-weight:800;letter-spacing:-.4px}
+  .banner .hsub{font-size:12px;color:var(--dim)}
+  .banner .set{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .banner .set .s{
+    flex:1 1 180px;display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:10px;
+    background:#0e1a2b;border:1px solid #1d2f47;font-size:12.5px;transition:.18s;text-align:left;
+  }
+  .banner .set .s:hover{border-color:#3a5b86}
+  .banner .set .s.hot{border-color:var(--gold);background:#1a2333;box-shadow:0 0 0 1px rgba(232,185,107,.25)}
+  .banner .set .s em{font-style:normal;font-size:15px}
+  .banner .set .s b{display:block;font-size:10px;color:var(--dim);font-weight:700;letter-spacing:.05em}
+  .banner .set .s span{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+  .banner .foot{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
+  .banner .why{flex:1;font-size:11.5px;color:#b9c9de;line-height:1.5;min-width:200px}
+  .banner .cta{
+    font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:9px;
+    background:linear-gradient(135deg,#f0c98a,#e0a94f);color:#221604;white-space:nowrap;
+  }
+
+  /* ── right detail sheet ── */
+  .sheet{
+    position:absolute;right:16px;top:16px;width:326px;max-height:calc(100% - 32px);overflow-y:auto auto;
+    background:rgba(12,21,35,.94);border:1px solid #263a55;border-radius:var(--r);
+    backdrop-filter:blur(12px);z-index:850;box-shadow:0 18px 44px rgba(0,0,0,.5);
+    transform:translateX(16px);opacity:0;pointer-events:none;transition:.25s;
+  }
+  .sheet.show{transform:none;opacity:1;pointer-events:auto}
+  .sheet .sh-top{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #1c2b42}
+  .sheet .sh-top b{font-size:12px;letter-spacing:.06em;color:var(--gold)}
+  .sheet .sh-top button{font-size:16px;color:#7b8ea8;padding:2px 6px;border-radius:6px}
+  .sheet .sh-top button:hover{background:#16253c;color:#fff}
+  .sheet .sh-body{padding:14px}
+  .sheet .kv{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #1b2941;font-size:12.5px;text-align:left;width:100%}
+  .sheet .kv:last-of-type{border-bottom:0}
+  .sheet .kv em{font-style:normal;flex:0 0 26px;text-align:center;font-size:14px}
+  .sheet .kv .k{color:var(--dim);font-size:10.5px;font-weight:700;letter-spacing:.05em;display:block;margin-bottom:2px}
+  .sheet .kv .v{font-weight:700}
+  .sheet .kv .d{color:#9db0c9;font-size:11px;margin-top:3px;line-height:1.45;font-weight:400}
+  .sheet .addr{font-size:11.5px;color:#8fa3bd;margin-top:2px}
+  .sheet .links{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .sheet .links a{
+    font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:6px;text-decoration:none;
+    background:#152540;color:#bcd6f5;border:1px solid #26405f;
+  }
+  .sheet .links a:hover{background:#1c3050}
+  .sheet .links a.aff{background:linear-gradient(135deg,#f0c98a,#e0a94f);color:#221604;border:0}
+
+  /* ── modal ── */
+  .modal{position:fixed;inset:0;background:rgba(4,8,14,.72);display:none;place-items:center;z-index:2000;padding:20px}
+  .modal.show{display:grid}
+  .modal .box{
+    width:min(440px,100%);background:#0d1727;border:1px solid #2a3f5c;border-radius:18px;padding:22px;
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+  }
+  .modal h3{margin:0 0 4px;font-size:17px}
+  .modal p{margin:6px 0 0;font-size:12.5px;color:#a8bbd3;line-height:1.6}
+  .modal .rows{margin:14px 0}
+  .modal .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1b2941;font-size:12.5px}
+  .modal .row span:first-child{color:var(--dim)}
+  .modal .row b{font-weight:700}
+  .modal a.mail{display:block;text-align:center;margin-top:14px;padding:11px;border-radius:10px;
+    background:linear-gradient(135deg,#f0c98a,#e0a94f);color:#221604;font-weight:800;text-decoration:none;font-size:13px}
+
+  /* ── legend & misc ── */
+  .legend{
+    position:absolute;left:14px;bottom:14px;z-index:790;display:flex;gap:12px;align-items:center;
+    background:rgba(9,16,27,.82);border:1px solid #1e2c44;border-radius:10px;padding:7px 11px;
+    font-size:11px;color:#a9bbd4;backdrop-filter:blur(6px);
+  }
+  .legend i{font-style:normal;margin-right:4px}
+  .toolbar{
+    position:absolute;left:14px;top:14px;z-index:790;display:flex;flex-direction:column;gap:7px;
+  }
+  .toolbar .btn{padding:8px 11px;font-size:11.5px;background:rgba(12,21,35,.92);backdrop-filter:blur(6px)}
+  .hint{
+    position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:780;
+    font-size:11px;color:#8ea4c0;background:rgba(9,16,27,.8);border:1px solid #1e2c44;
+    padding:6px 12px;border-radius:999px;transition:.4s;
+  }
+  .hint.hide{opacity:0;pointer-events:none}
+
+  /* ── recording mode ── */
+  body.rec aside{display:none}
+  body.rec header.top{padding:9px 16px;background:rgba(8,15,26,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(30,44,68,.6)}
+  body.rec .headtitle h1{font-size:16px}
+  body.rec .headtitle p{display:none}
+  body.rec .brand .logo{width:32px;height:32px;font-size:13px}
+  body.rec .sheet{display:none}
+  body.rec .banner{width:min(900px,calc(100% - 48px));bottom:30px}
+  body.rec .banner .hname{font-size:24px}
+  body.rec .legend{display:none}
+  body.rec .hint{display:none}
+
+  @media(max-width:920px){
+    aside{position:absolute;left:0;top:0;bottom:0;z-index:1100;width:300px;flex-basis:300px;
+      transform:translateX(-100%);transition:.25s;box-shadow:14px 0 40px rgba(0,0,0,.5)}
+    aside.open{transform:none}
+    .sheet{display:none}
+    .banner{left:12px;right:12px;transform:none;width:auto}
+    .banner.show{transform:none}
+    .headtitle h1{font-size:15px}
+    .headtitle p{display:none}
+    .hactions .btn span{display:none}
+    #menuBtn{display:inline-flex!important}
+  }
+  #menuBtn{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button id="menuBtn" class="btn" aria-label="목록">☰</button>
+    <div class="brand">
+      <div class="logo">몽땅</div>
+      <div class="txt"><b>(주)몽땅컴퍼니</b><small>MONGDDANG TRAVEL MAP</small></div>
+    </div>
+    <div class="headtitle">
+      <h1>대한민국 <em>호텔 · 사우나 · 먹방</em> 지도</h1>
+      <p id="subtitle">전국 24개 거점 · 75곳 검증 코스</p>
+    </div>
+    <div class="hactions">
+      <button class="btn gold" id="tourBtn"><span>▶</span> 코스 자동 투어</button>
+      <button class="btn" id="recBtn">🎬 <span>영상 모드</span></button>
+      <button class="btn" id="ctaBtn">🤝 <span>제휴 문의</span></button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <div class="pad">
+        <div class="search">
+          <span>🔎</span>
+          <input id="q" type="search" placeholder="지역 · 호텔 · 온천 · 먹방 검색" autocomplete="off" />
+        </div>
+        <div class="filters" id="typeFilters"></div>
+        <div class="filters" id="regionFilters"></div>
+      </div>
+      <div class="listhead"><b>추천 코스</b><span id="listCount"></span></div>
+      <div class="hublist" id="hubList"></div>
+    </aside>
+
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="toolbar">
+        <button class="btn" id="fitBtn">🇰🇷 전국 보기</button>
+        <button class="btn" id="allLinesBtn">〰 전체 코스 라인</button>
+        <button class="btn" id="tileBtn">🗺 라이트 지도</button>
+      </div>
+      <div class="hint" id="hint">마커를 누르면 상세 카드 · ← → 로 코스 이동 · Space 자동 투어</div>
+      <div class="legend">
+        <span><i style="color:#60a5fa">🏨</i>호텔</span>
+        <span><i style="color:#fbbf24">♨️</i>사우나·온천</span>
+        <span><i style="color:#f87171">🍜</i>먹방</span>
+      </div>
+
+      <div class="banner" id="banner">
+        <div class="b1">
+          <span class="rgn" id="bnRgn">수도권</span>
+          <span class="hname" id="bnName">서울 강남</span>
+          <span class="hsub" id="bnSub"></span>
+        </div>
+        <div class="set" id="bnSet"></div>
+        <div class="foot">
+          <div class="why" id="bnWhy"></div>
+          <button class="cta" id="bnCta">제휴 · B2B 촬영 문의 →</button>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet">
+        <div class="sh-top"><b id="shTitle">코스 상세</b><button id="shClose" aria-label="닫기">✕</button></div>
+        <div class="sh-body" id="shBody"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3>제휴 · B2B 홍보 촬영 문의</h3>
+    <p>이 지도는 (주)몽땅컴퍼니의 여행 제휴 및 B2B 홍보 지도입니다. 호텔·온천·지역 먹방 라인의 제휴, 홍보 영상 촬영, 지도 삽입 문의를 받습니다.</p>
+    <div class="rows">
+      <div class="row"><span>상호</span><b>(주)몽땅컴퍼니</b></div>
+      <div class="row"><span>대표</span><b>김영호</b></div>
+      <div class="row"><span>사업자등록번호</span><b>708-24-01977</b></div>
+      <div class="row"><span>수록 범위</span><b id="mScope">24개 거점 · 75곳</b></div>
+    </div>
+    <a class="mail" id="mailLink" href="#">이메일로 문의하기</a>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="./data.js"></script>
+<script>
+(function () {
+  const D = window.TRAVEL_MAP;
+  const TYPES = {
+    hotel:{label:"호텔", icon:"🏨", cls:"t-hotel", color:"#60a5fa"},
+    spa:  {label:"사우나·온천", icon:"♨️", cls:"t-spa", color:"#fbbf24"},
+    food: {label:"먹방", icon:"🍜", cls:"t-food", color:"#f87171"}
+  };
+  const REG = {}; D.regions.forEach(r => REG[r.id] = r);
+  const $ = s => document.querySelector(s);
+  const allStops = D.hubs.flatMap(h => h.stops);
+
+  let state = { type:"all", region:"all", hub:null, q:"", touring:false, showAllLines:false, light:false };
+  let timer = null, stepTimer = null;
+
+  /* ── map ── */
+  const map = L.map("map", { zoomControl:true, preferCanvas:false, worldCopyJump:false })
+    .setView([36.4, 127.9], 7);
+  const tiles = {
+    dark: L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      { maxZoom:19, subdomains:"abcd", attribution:'&copy; OpenStreetMap &copy; CARTO' }),
+    light: L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+      { maxZoom:19, subdomains:"abcd", attribution:'&copy; OpenStreetMap &copy; CARTO' })
+  };
+  tiles.dark.addTo(map);
+
+  const lineLayer = L.layerGroup().addTo(map);
+  const markerLayer = L.layerGroup().addTo(map);
+  const markerBy = new Map();   // stopKey -> marker
+
+  function stopKey(hubId, idx){ return hubId + "-" + idx; }
+
+  function pinIcon(stop, i, active){
+    return L.divIcon({
+      className:"", iconSize:[34,34], iconAnchor:[17,34],
+      html:`<div class="pin ${TYPES[stop.type].cls}${active?" active":""}"><i>${TYPES[stop.type].icon}</i><b>${i+1}</b></div>`
+    });
+  }
+
+  function buildMarkers(){
+    markerBy.clear(); markerLayer.clearLayers();
+    D.hubs.forEach(hub => {
+      hub.stops.forEach((s, i) => {
+        const m = L.marker([s.lat, s.lng], { icon: pinIcon(s, i), riseOnHover:true, title:s.name, zIndexOffset:i });
+        m.on("click", () => { selectHub(hub, {focus:false, quiet:true}); openStop(hub, i); });
+        markerBy.set(stopKey(hub.id, i), { marker:m, hub, idx:i });
+        markerLayer.addLayer(m);
+      });
+    });
+  }
+
+  function hubColor(hub){ return REG[hub.region].color; }
+
+  function drawHubLine(hub){
+    lineLayer.clearLayers();
+    if (!hub) return;
+    const pts = hub.stops.map(s => [s.lat, s.lng]);
+    if (pts.length < 2) return;
+    L.polyline(pts, { color:hubColor(hub), weight:11, opacity:.14, lineCap:"round", interactive:false }).addTo(lineLayer);
+    L.polyline(pts, { color:hubColor(hub), weight:3.2, opacity:.9, dashArray:"10 8",
+      className:"flow-line", lineCap:"round", interactive:false }).addTo(lineLayer);
+  }
+
+  function drawAllLines(){
+    lineLayer.clearLayers();
+    if (!state.showAllLines) { if (state.hub) drawHubLine(state.hub); return; }
+    D.hubs.forEach(hub => {
+      if (!hubVisible(hub)) return;
+      const pts = hub.stops.filter(s => typeVisible(s)).map(s => [s.lat, s.lng]);
+      if (pts.length < 2) return;
+      L.polyline(pts, { color:hubColor(hub), weight:1.6, opacity:.42, dashArray:"5 7", interactive:false }).addTo(lineLayer);
+    });
+    if (state.hub) drawHubLine(state.hub);
+  }
+
+  function typeVisible(s){ return state.type === "all" || s.type === state.type; }
+  function hubVisible(hub){
+    if (state.region !== "all" && hub.region !== state.region) return false;
+    if (state.q) {
+      const q = state.q.toLowerCase();
+      const hit = (hub.name + " " + hub.sub + " " + REG[hub.region].name).toLowerCase().includes(q) ||
+        hub.stops.some(s => (s.name + " " + s.addr + " " + (s.key||"") + " " + (s.desc||"")).toLowerCase().includes(q));
+      if (!hit) return false;
+    }
+    return true;
+  }
+
+  /* ── sidebar ── */
+  function typeCount(t){ return allStops.filter(s => t === "all" || s.type === t).length; }
+
+  function renderFilters(){
+    const tf = $("#typeFilters");
+    tf.innerHTML = "";
+    [["all","전체"],["hotel","호텔"],["spa","사우나·온천"],["food","먹방"]].forEach(([k,label]) => {
+      const b = document.createElement("button");
+      b.className = "chip" + (state.type === k ? " on" : "");
+      b.innerHTML = (k === "all" ? "전체" : TYPES[k].icon + " " + label) + `<span class="n">${typeCount(k)}</span>`;
+      b.onclick = () => { state.type = k; renderFilters(); applyFilter(); };
+      tf.appendChild(b);
+    });
+    const rf = $("#regionFilters");
+    rf.innerHTML = "";
+    const mk = (id, name, color) => {
+      const b = document.createElement("button");
+      b.className = "chip rchip" + (state.region === id ? " on" : "");
+      b.innerHTML = (color ? `<span class="dot" style="background:${color}"></span>` : "") + name;
+      b.onclick = () => { state.region = id; renderFilters(); applyFilter(); };
+      rf.appendChild(b);
+    };
+    mk("all","전국",null);
+    D.regions.forEach(r => mk(r.id, r.short, r.color));
+  }
+
+  function renderList(){
+    const box = $("#hubList"); box.innerHTML = "";
+    const hubs = D.hubs.filter(hubVisible);
+    $("#listCount").textContent = hubs.length + "개 코스";
+    hubs.forEach(hub => {
+      const b = document.createElement("button");
+      b.className = "hub" + (state.hub && state.hub.id === hub.id ? " on" : "");
+      b.dataset.hub = hub.id;
+      const tags = hub.stops.filter(typeVisible).map(s =>
+        `<span class="tag ${s.type}">${TYPES[s.type].icon} ${s.name}</span>`).join("");
+      b.innerHTML = `<div class="top">
+          <span class="rgn" style="color:${hubColor(hub)}">${REG[hub.region].short}</span>
+          <span class="nm">${hub.name}</span>
+        </div>
+        <div class="sub">${hub.sub}</div>
+        <div class="types">${tags}</div>`;
+      b.onclick = () => { selectHub(hub, {focus:true}); if (window.innerWidth <= 920) $("#sidebar").classList.remove("open"); };
+      box.appendChild(b);
+    });
+    if (!hubs.length) box.innerHTML = `<div style="padding:24px 12px;color:#7f93ae;font-size:12.5px">조건에 맞는 코스가 없어요. 필터를 풀어보세요.</div>`;
+  }
+
+  function applyFilter(){
+    D.hubs.forEach(hub => {
+      hub.stops.forEach((s, i) => {
+        const rec = markerBy.get(stopKey(hub.id, i));
+        if (!rec) return;
+        const vis = hubVisible(hub) && typeVisible(s);
+        const el = rec.marker.getElement();
+        if (el) el.style.display = vis ? "" : "none";
+      });
+    });
+    renderList();
+    drawAllLines();
+    if (state.hub) renderBanner(state.hub);
+  }
+
+  /* ── banner ── */
+  function renderBanner(hub){
+    if (!hub) { $("#banner").classList.remove("show"); return; }
+    $("#bnRgn").textContent = REG[hub.region].name;
+    $("#bnRgn").style.color = hubColor(hub);
+    $("#bnRgn").style.background = hexA(hubColor(hub), .14);
+    $("#bnRgn").style.borderColor = hexA(hubColor(hub), .34);
+    $("#bnName").textContent = hub.name;
+    $("#bnSub").textContent = hub.sub;
+    $("#bnWhy").textContent = hub.why;
+    const set = $("#bnSet"); set.innerHTML = "";
+    hub.stops.filter(typeVisible).forEach((s, i) => {
+      const b = document.createElement("button");
+      b.className = "s";
+      b.dataset.idx = i;
+      b.innerHTML = `<em>${TYPES[s.type].icon}</em><div><b>${TYPES[s.type].label}</b><span>${s.name}</span></div>`;
+      b.onclick = () => { highlightStop(hub, i); openStop(hub, i); };
+      set.appendChild(b);
+    });
+    $("#banner").classList.add("show");
+  }
+
+  function hexA(hex, a){
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+  }
+
+  /* ── selection ── */
+  function selectHub(hub, opt){
+    opt = opt || {};
+    state.hub = hub;
+    renderList();
+    renderBanner(hub);
+    drawHubLine(hub);
+    clearActive();
+    if (opt.focus) {
+      const pts = hub.stops.filter(typeVisible).map(s => [s.lat, s.lng]);
+      if (pts.length) map.flyToBounds(L.latLngBounds(pts).pad(0.35), { duration: .8, maxZoom: 13 });
+    }
+    if (!opt.quiet) $("#hint").classList.add("hide");
+    renderSheet(hub);
+  }
+
+  function clearActive(){
+    document.querySelectorAll(".pin.active").forEach(el => el.classList.remove("active"));
+  }
+
+  function highlightStop(hub, i){
+    clearActive();
+    const rec = markerBy.get(stopKey(hub.id, i));
+    if (!rec) return;
+    const el = rec.marker.getElement();
+    if (el) { const p = el.querySelector(".pin"); if (p) p.classList.add("active"); }
+    document.querySelectorAll("#bnSet .s").forEach((b, k) => b.classList.toggle("hot", k === i));
+  }
+
+  function renderSheet(hub){
+    $("#shTitle").textContent = hub.name + " 코스";
+    const rows = hub.stops.filter(typeVisible).map((s, i) => `
+      <div class="kv">
+        <em>${TYPES[s.type].icon}</em>
+        <div>
+          <span class="k">${TYPES[s.type].label} · ${s.key || ""}</span>
+          <span class="v">${s.name}</span>
+          <div class="addr">${s.addr}</div>
+          <div class="d">${s.desc || ""}</div>
+        </div>
+      </div>`).join("");
+    $("#shBody").innerHTML = `
+      <div style="font-size:12px;color:#a8bbd3;line-height:1.6;margin-bottom:10px">${hub.why}</div>
+      ${rows}
+      <div style="display:flex;gap:6px;margin-top:12px">
+        <button class="btn" style="flex:1;justify-content:center" id="shTour">▶ 이 코스 재생</button>
+        <button class="btn gold" style="flex:1;justify-content:center" id="shCta">제휴 문의</button>
+      </div>`;
+    $("#shTour").onclick = () => playHub(hub);
+    $("#shCta").onclick = openModal;
+  }
+
+  /* ── stop detail modal (uses sheet for desktop, alert-free) ── */
+  function openStop(hub, i){
+    const s = hub.stops[i];
+    const enc = encodeURIComponent(s.name);
+    const links = `
+      <div class="links">
+        <a href="https://map.kakao.com/link/map/${enc},${s.lat},${s.lng}" target="_blank" rel="noopener">카카오맵</a>
+        <a href="https://map.naver.com/p/search/${enc}" target="_blank" rel="noopener">네이버지도</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener">구글맵</a>
+        ${s.aff ? `<a class="aff" href="${s.aff}" target="_blank" rel="noopener sponsored">제휴 예약</a>` : ""}
+      </div>`;
+    $("#shTitle").textContent = s.name;
+    $("#shBody").innerHTML = `
+      <div style="font-size:10.5px;letter-spacing:.06em;color:${TYPES[s.type].color};font-weight:800">${TYPES[s.type].icon} ${TYPES[s.type].label.toUpperCase()}</div>
+      <div style="font-size:16px;font-weight:800;margin:6px 0 2px">${s.name}</div>
+      <div class="addr" style="margin-bottom:8px">${s.addr}</div>
+      <div style="font-size:12px;color:#b6c7dd;line-height:1.6">${s.desc || ""}</div>
+      ${s.key ? `<div style="margin-top:9px;font-size:11.5px;color:#e8b96b">✔ ${s.key}</div>` : ""}
+      ${links}
+      <div style="display:flex;gap:6px;margin-top:12px">
+        <button class="btn" style="flex:1;justify-content:center" id="backHub">← ${hub.name} 코스</button>
+      </div>`;
+    $("#backHub").onclick = () => { renderSheet(hub); };
+    $("#sheet").classList.add("show");
+    highlightStop(hub, i);
+  }
+
+  /* ── tour ── */
+  function tourList(){ return D.hubs.filter(hubVisible); }
+
+  function playHub(hub){
+    stopTour(false);
+    selectHub(hub, {focus:true});
+    const idxs = hub.stops.map((s,i)=>i).filter(i => typeVisible(hub.stops[i]));
+    let k = 0;
+    highlightStop(hub, idxs[0]);
+    stepTimer = setInterval(() => {
+      k = (k + 1) % idxs.length;
+      highlightStop(hub, idxs[k]);
+    }, 2200);
+  }
+
+  function startTour(){
+    const list = tourList();
+    if (!list.length) return;
+    state.touring = true;
+    $("#tourBtn").classList.add("on");
+    $("#tourBtn").innerHTML = "⏸ 투어 정지";
+    let i = Math.max(0, list.findIndex(h => state.hub && h.id === state.hub.id));
+    const step = () => {
+      const hubs = tourList();
+      if (!hubs.length) return;
+      i = i % hubs.length;
+      playHub(hubs[i]);
+      i++;
+    };
+    step();
+    timer = setInterval(step, 9000);
+  }
+
+  function stopTour(updateBtn){
+    if (timer) clearInterval(timer), timer = null;
+    if (stepTimer) clearInterval(stepTimer), stepTimer = null;
+    if (updateBtn !== false) {
+      state.touring = false;
+      $("#tourBtn").classList.remove("on");
+      $("#tourBtn").innerHTML = "▶ 코스 자동 투어";
+    }
+  }
+
+  /* ── modal ── */
+  function openModal(){
+    $("#mScope").textContent = `${D.hubs.length}개 거점 · ${allStops.length}곳`;
+    $("#mailLink").href = "mailto:" + D.brand.contact +
+      "?subject=" + encodeURIComponent("[몽땅컴퍼니] 여행 지도 제휴·촬영 문의") +
+      "&body=" + encodeURIComponent("안녕하세요. 대한민국 호텔·사우나·먹방 지도 관련 문의드립니다.\n\n- 문의 지역/업체:\n- 문의 내용:\n");
+    $("#modal").classList.add("show");
+  }
+
+  /* ── wiring ── */
+  $("#tourBtn").onclick = () => state.touring ? stopTour(true) : startTour();
+  $("#recBtn").onclick = () => {
+    document.body.classList.toggle("rec");
+    const on = document.body.classList.contains("rec");
+    $("#recBtn").classList.toggle("on", on);
+    if (on && !state.touring) startTour();
+    setTimeout(() => map.invalidateSize(), 260);
+  };
+  $("#ctaBtn").onclick = openModal;
+  $("#bnCta").onclick = openModal;
+  $("#shClose").onclick = () => { $("#sheet").classList.remove("show"); clearActive(); };
+  $("#fitBtn").onclick = () => { map.flyTo([36.35, 127.9], 7, {duration:.7}); };
+  $("#allLinesBtn").onclick = () => {
+    state.showAllLines = !state.showAllLines;
+    $("#allLinesBtn").classList.toggle("on", state.showAllLines);
+    drawAllLines();
+  };
+  $("#tileBtn").onclick = () => {
+    state.light = !state.light;
+    map.removeLayer(state.light ? tiles.dark : tiles.light);
+    (state.light ? tiles.light : tiles.dark).addTo(map);
+    $("#tileBtn").textContent = state.light ? "🌙 다크 지도" : "🗺 라이트 지도";
+  };
+  $("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
+  $("#q").oninput = e => { state.q = e.target.value.trim(); applyFilter(); };
+  $("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.remove("show"); };
+
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT") return;
+    const hubs = tourList();
+    if (e.key === " ") { e.preventDefault(); state.touring ? stopTour(true) : startTour(); }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      if (!hubs.length) return;
+      const cur = hubs.findIndex(h => state.hub && h.id === state.hub.id);
+      const next = (cur + (e.key === "ArrowRight" ? 1 : hubs.length - 1)) % hubs.length;
+      playHub(hubs[next]);
+    }
+    if (e.key === "Escape") { $("#modal").classList.remove("show"); $("#sheet").classList.remove("show"); }
+  });
+
+  /* ── boot ── */
+  buildMarkers();
+  renderFilters();
+  applyFilter();
+  $("#subtitle").textContent = `전국 ${D.hubs.length}개 거점 · ${allStops.length}곳 검증 코스`;
+  $("#mScope").textContent = `${D.hubs.length}개 거점 · ${allStops.length}곳`;
+  const first = D.hubs[1];
+  setTimeout(() => { selectHub(first, {focus:true}); $("#hint").classList.remove("hide"); }, 450);
+  setTimeout(() => $("#hint").classList.add("hide"), 9000);
+})();
+</script>
+</body>
+</html>
