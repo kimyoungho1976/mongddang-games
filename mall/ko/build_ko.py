@@ -729,7 +729,7 @@ body.fx main.stage{flex:1 1 auto;min-height:0;max-width:none;margin:0;padding:0;
   box-shadow:0 6px 14px -8px rgba(22,28,43,.6);transition:transform .18s ease}
 .sat-img img{width:100%;height:100%;object-fit:cover}
 .sat-ph{display:block;line-height:1;font-size:18px;color:var(--accent);opacity:.45}
-.sat-t{display:block;font-size:7.5px;line-height:1.25;color:var(--ink2);font-weight:700;text-align:center;
+.sat-t{display:block;font-size:8.5px;line-height:1.25;color:var(--ink2);font-weight:700;text-align:center;
   letter-spacing:-.2px;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(hover:hover){.sat:hover .sat-img{transform:scale(1.07)}}
 .sat.s-top{grid-area:1/2;flex-direction:column-reverse}
