@@ -247,7 +247,7 @@
     border:1px solid var(--line);background:rgba(255,255,255,.95);color:var(--ink2);font-size:9px;
     display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.6)}
   .arw.l{left:1px}.arw.r{right:1px}
-  .ab-note{margin:0;padding:0 10px 2px;font-size:8.5px;color:#9AA0AB;line-height:1.3;flex:0 0 auto}
+  .shelfnote{margin:6px 0 0;font-size:8.5px;color:#9AA0AB;line-height:1.35}
 
   @media(min-width:900px){
     body.fx{--sat:62px;--core:min(17vw,178px);--bar:238px}
@@ -408,7 +408,7 @@
       '<span class="sat-t">'+esc(shortTitle(b.title))+'</span></a>';
   }
 
-  function showcaseHTML(s, center, sats, line){
+  function showcaseHTML(s, center, sats, line, note){
     var pos = ['s-top','s-left','s-right','s-bottom'];
     var satHtml = sats.map(function(b,i){ return satHTML(b, pos[i]); }).join('');
     return '<p class="crumbs"><a href="../">← All ten shelves &amp; our books</a></p>'+
@@ -426,12 +426,13 @@
           '</div>'+
           '</div>'+
           '<div class="copy">'+
-            '<p class="shelfname">'+esc(s.name)+' · '+esc(s.audience||'')+'</p>'+
+            '<p class="shelfname">'+esc(s.name)+'</p>'+
             '<h1>'+esc(center.title)+'</h1>'+
             '<p class="q">'+esc(line||center.sub||'')+'</p>'+
             '<p class="meta">'+esc(center.spec)+(center.price?' · '+esc(center.price):'')+'</p>'+
             '<a class="cta" href="'+esc(center.url)+'" target="_blank" rel="noopener">View on Amazon'+
               '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'+
+            (note?'<p class="shelfnote">'+esc(note)+'</p>':'')+
           '</div>'+
         '</div>'+
       '</section>';
@@ -466,7 +467,6 @@
       '<div class="ab-body"><button class="arw l" type="button" aria-label="Left">◀</button>'+
         '<div class="track" id="track" tabindex="0">'+groups.map(function(g){return g.cards;}).join('')+'</div>'+
         '<button class="arw r" type="button" aria-label="Right">▶</button></div>'+
-      (items.length?'':'<p class="ab-note">English picks for this shelf are still being sourced — until then, our own books are below.</p>')+
       '</aside>';
   }
 
@@ -542,7 +542,7 @@
     for(var i=0; sats.length<4 && books.length; i++){ if(sats.indexOf(books[i%books.length])<0) sats.push(books[i%books.length]); }
 
     document.querySelector('.logo').setAttribute('href','../');
-    document.getElementById('main').innerHTML = showcaseHTML(s, center, sats, show.line) + adbarHTML(items, books, s);
+    document.getElementById('main').innerHTML = showcaseHTML(s, center, sats, show.line, items.length?'':'English picks for this shelf are still being sourced — our own books are below.') + adbarHTML(items, books, s);
     initSlider();
   }
 
