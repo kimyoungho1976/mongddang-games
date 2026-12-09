@@ -702,7 +702,7 @@ body.fx main.stage{flex:1 1 auto;min-height:0;max-width:none;margin:0;padding:0;
   justify-content:center;gap:4px;padding:4px 10px 2px;position:relative;overflow:hidden;
   background:radial-gradient(120% 80% at 50% 0%,#FFF9EE 0%,rgba(255,249,238,0) 60%)}
 .hero-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:0}
-.leftcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:0}
+.leftcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0}
 .kick{margin:0;font-size:9.5px;font-weight:800;color:var(--accent-d);letter-spacing:.02em;
   background:#fff;border:1px solid var(--line);border-radius:999px;padding:2.5px 10px;white-space:nowrap}
 .dm{position:relative;flex:0 1 auto;min-height:0;display:grid;
@@ -772,7 +772,7 @@ body.fx main.stage{flex:1 1 auto;min-height:0;max-width:none;margin:0;padding:0;
   display:flex;flex-direction:column;gap:0;padding-bottom:3px;background:#fff;border:1px solid var(--line);
   border-radius:11px;overflow:hidden;padding-bottom:3px;box-shadow:0 6px 14px -14px rgba(22,28,43,.7)}
 .acard[hidden]{display:none}
-.aimg{position:relative;flex:1 1 0;min-height:44px;display:grid;place-items:center;overflow:hidden;
+.aimg{position:relative;flex:1 1 0;min-height:0;display:grid;place-items:center;overflow:hidden;
   background:linear-gradient(150deg,#F4EEE5,#EDE4D6);margin-bottom:2px}
 .aimg img{width:100%;height:100%;object-fit:cover}
 .aimg .ph{font-size:24px;color:var(--accent);opacity:.35}
