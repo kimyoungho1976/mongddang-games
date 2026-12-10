@@ -552,7 +552,8 @@ function generate(nonce){
   ].join("\n");
 
   const tags = ["국내여행","여행코스","당일치기","1박2일","주말여행","여행지도","위성지도","여행스타그램",
-    `${ctx.city.replace(/\s/g,"")}여행`, `${ctx.city.replace(/\s/g,"")}맛집`, co.k.replace(/\s/g,""), "쇼츠", "여행브이로그"]
+    `${ctx.city.replace(/\s/g,"")}여행`, `${ctx.city.replace(/\s/g,"")}맛집`, ({ "핵심 당일치기": "당일치기", "반나절": "반나절여행", "야경": "야경여행", "맛집": "맛집여행",
+        "카페": "카페투어", "가족": "가족여행", "자연": "자연여행", "힐링": "힐링여행" }[co.k] || "당일치기"), "쇼츠", "여행브이로그"]
     .filter((v,i,a)=>a.indexOf(v)===i);
 
   return {c, ci, co, seq, dur, tone, frameKey, frame: FRAMES.find(f=>f.k===frameKey), titles, lines, desc, tags, mapUrl, memo};
