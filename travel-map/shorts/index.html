@@ -422,7 +422,7 @@ const BEATS = [
   {k:"기", label:"훅 · 첫 3초", key:"hook", shot:"정면 클로즈업, 말 시작 전 0.5초 뜸. 배경은 {s1} 입구."},
   {k:"승", label:"장면 · 왜 여기", key:"seung", shot:"{s1} 전경 → 걸어 들어가는 뒷모습. 천천히 패닝."},
   {k:"전", label:"반전 · 디테일", key:"turn", shot:"{spot}에서 손·음식·창가 등 작은 디테일 클로즈업."},
-  {k:"결", label:"마음 · 정리", key:"end", shot:"{s3}에서 멀어지는 뒷모습. 고정 카메라 3초."},
+  {k:"결", label:"마음 · 정리", key:"end", shot:"{last}에서 멀어지는 뒷모습. 고정 카메라 3초."},
   {k:"여운", label:"마무리 · 유도", key:"out", shot:"마지막 화면에 지도 캡처 또는 자막 카드. 1.5초 정지."}
 ];
 
@@ -567,7 +567,7 @@ function render(d){
     </div>`;
 
   $("#dlSrt").onclick = () => download(`${d.c.slug}-${d.frameKey}-${d.dur}s.srt`, d.srt, "application/x-subrip");
-  $("#dlTxt").onclick = () => download(scriptText(d), "text/plain");
+  $("#dlTxt").onclick = () => download(`${d.c.slug}-${d.frameKey}-${d.dur}s-대본.txt`, scriptText(d), "text/plain");
   $("#copyAll").onclick = () => copy(scriptText(d), "대본을 복사했습니다");
   $("#copyDesc").onclick = () => copy(d.desc + "\n\n" + d.tags.map(t=>"#"+t).join(" "), "설명과 해시태그를 복사했습니다");
   $("#copyTags").onclick = () => copy(d.tags.map(t=>"#"+t).join(" "), "해시태그를 복사했습니다");
