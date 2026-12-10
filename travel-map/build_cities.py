@@ -324,6 +324,12 @@ const road = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/R
   {maxZoom:13, maxNativeZoom:13, opacity:.9, attribution:"도로 © Esri"});
 const labels = L.layerGroup([lab, road]);
 sat.addTo(map); labels.addTo(map);
+/* 타일 한 장이 실패하면 잠깐 뒤 한 번만 다시 받는다(검은 사각형 방지) */
+[sat, lab, road].forEach(l => l.on("tileerror", (e) => {
+  const t = e.tile; if (!t || t.dataset.retry) return;
+  t.dataset.retry = "1";
+  setTimeout(() => { t.src = t.src.split("?")[0] + "?r=" + Date.now(); }, 900);
+}));
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   {maxZoom:19, attribution:"© OpenStreetMap contributors"});
 
@@ -331,7 +337,13 @@ function setBase(mode){
   base = mode;
   const on = mode === "sat";
   map.removeLayer(on ? osm : sat);
-  if (on) { sat.addTo(map); labels.addTo(map); } else { map.removeLayer(labels); osm.addTo(map); }
+  if (on) { sat.addTo(map); labels.addTo(map);
+/* 타일 한 장이 실패하면 잠깐 뒤 한 번만 다시 받는다(검은 사각형 방지) */
+[sat, lab, road].forEach(l => l.on("tileerror", (e) => {
+  const t = e.tile; if (!t || t.dataset.retry) return;
+  t.dataset.retry = "1";
+  setTimeout(() => { t.src = t.src.split("?")[0] + "?r=" + Date.now(); }, 900);
+})); } else { map.removeLayer(labels); osm.addTo(map); }
   $("#btnBase").textContent = on ? "🛰 위성" : "🗺 지도";
   $("#btnBase").setAttribute("aria-pressed", String(on));
   $("#legend").style.color = on ? "#9fb4cd" : "#33475f";
