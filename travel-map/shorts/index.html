@@ -277,9 +277,9 @@ const T = {
       "{s1}은 줄이 길어서 30분 기다렸습니다. 값어치 있었습니다."
     ],
     turn: [
-      "그다음 {s2}. 여기서 진짜가 나옵니다.",
-      "{s2}에서 국물까지 다 먹었습니다.",
-      "{s2}는 사진보다 냄새로 기억됩니다."
+      "그다음 {meal}. 여기서 진짜가 나옵니다.",
+      "{meal}에서 국물까지 다 먹었습니다.",
+      "{meal}는 사진보다 냄새로 기억됩니다."
     ],
     end: [
       "{s3}까지 갔더니 하루가 끝났습니다.",
@@ -511,15 +511,15 @@ function generate(nonce){
     const usedSlot = (raw.match(SLOT) || [])[1] || hint;
     let text = fill(raw);
     /* 두 번째 장면은 그 지점의 실제 한 줄 소개로 채운다 */
+    let spot = slotName[usedSlot] || ctx.s1;
     if (bk === "승" && hint !== "s1"){
-      const sp = c.spots.find(x => x.n === slotName[hint]);
-      const key = sp ? String(sp.k || "").split(" · ")[0] : "";
-      text = `다음은 ${slotName[hint]}입니다.` + (key ? ` ${key}.` : "");
+      const idx = seq.indexOf(slotName[hint]) + 1;
+      text = `다음은 ${slotName[hint]}. 코스 ${idx}번 지점입니다.`;
+      spot = slotName[hint];
     }
     if (memo && (bk === "결" || bk === "전") && i === lineCount - 2) text = text + " " + memo;
     if (tone === "punch") text = text.replace(/(습니다|입니다)\./g, "다.");
     text = fixJosaText(text, ctx);
-    const spot = slotName[usedSlot] || ctx.s1;
     const shotText = beat.shot.replace(/\{(s[1-4]|meal|cafe|view|last|spot)\}/g, (m, k) => k === "spot" ? spot : (slotName[k] || m));
     const len = i === 0 ? first : per;
     lines.push({
