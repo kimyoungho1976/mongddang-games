@@ -170,7 +170,7 @@ const T = {
     ],
     turn: [
       "그런데 {s2}에 도착하니 웃음이 났습니다.",
-      "{s2}에서 먹은 한 끼가 이상하게 따뜻했습니다.",
+      "{meal}에서 먹은 한 끼가 이상하게 따뜻했습니다.",
       "돌아보니 {s2}가 제일 기억에 남습니다."
     ],
     end: [
@@ -196,8 +196,8 @@ const T = {
       "{s1}에 오르니 아버지가 오래 서 계셨습니다."
     ],
     turn: [
-      "{s2}에서 드린 한 끼를 다 드시고 안 남기셨습니다.",
-      "점심은 {s2}. 평소 입맛이 없으시던 분이 다 드셨습니다.",
+      "{meal}에서 드린 한 끼를 다 드시고 안 남기셨습니다.",
+      "점심은 {meal}. 평소 입맛이 없으시던 분이 다 드셨습니다.",
       "{s2}에서 어머니가 '여기 좋다'고 처음 말하셨습니다."
     ],
     end: [
@@ -225,7 +225,7 @@ const T = {
     turn: [
       "그런데 {s2}에서 그때 이야기가 나왔습니다.",
       "{s2}에 앉아서야 겨우 웃었습니다.",
-      "{s2}에서 먹은 것이 그 시절 그 맛이었습니다."
+      "{meal}에서 먹은 것이 그 시절 그 맛이었습니다."
     ],
     end: [
       "결론은 없습니다. 그냥 그날이 좋았습니다.",
@@ -250,8 +250,8 @@ const T = {
       "{s1}에 오르는 길에 20년 전 이야기가 다 나왔습니다."
     ],
     turn: [
-      "저녁은 {s2}. 메뉴를 고르는 데 30분 걸렸습니다.",
-      "{s2}에서 계산은 늘 그렇듯 한 명이 했습니다.",
+      "저녁은 {meal}. 메뉴를 고르는 데 30분 걸렸습니다.",
+      "{meal}에서 계산은 늘 그렇듯 한 명이 했습니다.",
       "밤에 {s2}에서 한 시간 더 앉아 있었습니다."
     ],
     end: [
@@ -304,8 +304,8 @@ const T = {
       "{s1}에서 30분을 서서 한 장을 건졌습니다."
     ],
     turn: [
-      "해 질 무렵 {s2}로 이동했습니다.",
-      "{s2}에서 그림자가 길어질 때가 정답입니다.",
+      "해 질 무렵 {view}로 이동했습니다.",
+      "{view}에서 그림자가 길어질 때가 정답입니다.",
       "{s2}는 밤에 조명이 켜지면 완전히 달라집니다."
     ],
     end: [
@@ -331,9 +331,9 @@ const T = {
       "{s1}에서 한 시간을 비 피하며 보냈습니다."
     ],
     turn: [
-      "점심은 {s2}. 창가 자리에서 빗소리를 들었습니다.",
-      "{s2}에 들어가니 사람이 없어서 좋았습니다.",
-      "{s2}에서 우산을 접고 앉았습니다."
+      "점심은 {meal}. 창가 자리에서 빗소리를 들었습니다.",
+      "{cafe}에 들어가니 사람이 없어서 좋았습니다.",
+      "{cafe}에서 우산을 접고 앉았습니다."
     ],
     end: [
       "비가 와서 생긴 하루였습니다. 오히려 좋았습니다.",
@@ -421,7 +421,7 @@ fillCourses();
 const BEATS = [
   {k:"기", label:"훅 · 첫 3초", key:"hook", shot:"정면 클로즈업, 말 시작 전 0.5초 뜸. 배경은 {s1} 입구."},
   {k:"승", label:"장면 · 왜 여기", key:"seung", shot:"{s1} 전경 → 걸어 들어가는 뒷모습. 천천히 패닝."},
-  {k:"전", label:"반전 · 디테일", key:"turn", shot:"{s2}에서 손·음식·창가 등 작은 디테일 클로즈업."},
+  {k:"전", label:"반전 · 디테일", key:"turn", shot:"{spot}에서 손·음식·창가 등 작은 디테일 클로즈업."},
   {k:"결", label:"마음 · 정리", key:"end", shot:"{s3 or s2}에서 멀어지는 뒷모습. 고정 카메라 3초."},
   {k:"여운", label:"마무리 · 유도", key:"out", shot:"마지막 화면에 지도 캡처 또는 자막 카드. 1.5초 정지."}
 ];
@@ -449,7 +449,17 @@ function generate(nonce){
     s3: seq[2] || seq[1] || c.name, s4: seq[3] || seq[2] || seq[1] || c.name,
     n: seq.length, memo
   };
-  const fill = (tpl) => tpl.replace(/\{(city|cityFull|course|s1|s2|s3|s4|n|memo)\}/g, (m, k) => ctx[k] ?? m);
+  const byType = (types, fb) => {
+    const hit = co.seq.find(x => types.includes(x.t));
+    return hit ? hit.n : fb;
+  };
+  ctx.last = seq[seq.length - 1] || ctx.s1;
+  ctx.meal = byType(["food"], ctx.s3);
+  ctx.cafe = byType(["cafe"], ctx.meal);
+  ctx.view = byType(["night", "nature", "sight"], ctx.s1);
+  const slotName = {s1: ctx.s1, s2: ctx.s2, s3: ctx.s3, s4: ctx.s4,
+                    meal: ctx.meal, cafe: ctx.cafe, view: ctx.view, last: ctx.last};
+  const fill = (tpl) => tpl.replace(/\{(city|cityFull|course|s1|s2|s3|s4|meal|cafe|view|last|n|memo)\}/g, (m, k) => ctx[k] ?? m);
 
   /* 길이별 줄 수: 20초 4줄, 30초 5줄, 45초 7줄, 60초 9줄 */
   const lineCount = dur === 20 ? 4 : dur === 30 ? 5 : dur === 45 ? 7 : 9;
@@ -461,16 +471,16 @@ function generate(nonce){
   for (let i = 0; i < lineCount; i++){
     const bk = beatsFor[Math.min(i, beatsFor.length - 1)];
     const beat = BEATS.find(b => b.k === bk);
-    let text = pick(rand, bank[beat.key]);
+    const raw = pick(rand, bank[beat.key]);
+    const usedSlot = (raw.match(/\{(s[1-4]|meal|cafe|view|last)\}/) || [])[1] || "s1";
+    let text = fill(raw);
     if (memo && (bk === "결" || bk === "전") && i === lineCount - 2) text = text + " " + memo;
     if (tone === "punch") text = text.replace(/(습니다|입니다)\./g, "다.");
-    if (tone === "warm") text = text.replace(/^(\S+)/, (m) => m);
-    const beatSpot = bk === "기" ? ctx.s1 : bk === "승" ? ctx.s1 : bk === "전" ? ctx.s2 : bk === "결" ? ctx.s3 : (seq[seq.length-1] || ctx.s1);
+    const shotText = beat.shot.replace(/\{(s[1-4]|meal|cafe|view|last|spot)\}/g, (m, k) => k === "spot" ? (slotName[usedSlot] || ctx.s1) : (slotName[k] || m));
     const len = i === 0 ? first : per;
     lines.push({
       i: i + 1, beat: bk, beatLabel: beat.label, t0: t, t1: Math.min(dur, +(t + len).toFixed(1)),
-      text: fill(text), shot: beat.shot.replace("{s1}", ctx.s1).replace("{s2}", ctx.s2).replace("{s3}", ctx.s3).replace("{s2 or s1}", ctx.s2).replace("{s3 or s2}", ctx.s3),
-      spot: beatSpot
+      text, shot: shotText, spot: slotName[usedSlot] || ctx.s1
     });
     t = +(t + len).toFixed(1);
   }
