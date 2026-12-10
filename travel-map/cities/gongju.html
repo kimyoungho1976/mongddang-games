@@ -147,7 +147,7 @@ body.shoot aside{display:none!important}
 <body>
 <div class="app">
   <header class="top">
-    <a class="brand" href="../../" aria-label="몽땅 컴퍼니몰">몽땅</a>
+    <a class="brand" href="../../" aria-label="몽땅 컴퍼니 홈">몽땅</a>
     <div class="ttl">
       <h1>공주 <span class="chip">충청</span></h1>
       <p>공산성 · 무령왕릉 · 제민천 · 코스 4개 · 지점 7곳</p>
@@ -209,8 +209,8 @@ const $ = (s) => document.querySelector(s);
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1900); }
 
 /* ── 지도 ── */
-map = L.map("map", {zoomControl:true, scrollWheelZoom:true, worldCopyJump:false});
-L.control.zoom({position:"topright"}).addTo(map);
+const start = CITY.courses[0].seq[0];
+map = L.map("map", {center:[start.lat, start.lng], zoom:12, zoomControl:true, scrollWheelZoom:true, worldCopyJump:false});
 const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {maxZoom:19, maxNativeZoom:19, attribution:"위성사진 © Esri, Maxar, Earthstar Geographics"});
 const lab = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
