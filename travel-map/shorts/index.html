@@ -510,6 +510,12 @@ function generate(nonce){
     used[bk].push(chosen.k);
     const usedSlot = (raw.match(SLOT) || [])[1] || hint;
     let text = fill(raw);
+    /* 두 번째 장면은 그 지점의 실제 한 줄 소개로 채운다 */
+    if (bk === "승" && hint !== "s1"){
+      const sp = c.spots.find(x => x.n === slotName[hint]);
+      const key = sp ? String(sp.k || "").split(" · ")[0] : "";
+      text = `다음은 ${slotName[hint]}입니다.` + (key ? ` ${key}.` : "");
+    }
     if (memo && (bk === "결" || bk === "전") && i === lineCount - 2) text = text + " " + memo;
     if (tone === "punch") text = text.replace(/(습니다|입니다)\./g, "다.");
     text = fixJosaText(text, ctx);
