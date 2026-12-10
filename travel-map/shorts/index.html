@@ -422,7 +422,7 @@ const BEATS = [
   {k:"기", label:"훅 · 첫 3초", key:"hook", shot:"정면 클로즈업, 말 시작 전 0.5초 뜸. 배경은 {s1} 입구."},
   {k:"승", label:"장면 · 왜 여기", key:"seung", shot:"{s1} 전경 → 걸어 들어가는 뒷모습. 천천히 패닝."},
   {k:"전", label:"반전 · 디테일", key:"turn", shot:"{spot}에서 손·음식·창가 등 작은 디테일 클로즈업."},
-  {k:"결", label:"마음 · 정리", key:"end", shot:"{s3 or s2}에서 멀어지는 뒷모습. 고정 카메라 3초."},
+  {k:"결", label:"마음 · 정리", key:"end", shot:"{s3}에서 멀어지는 뒷모습. 고정 카메라 3초."},
   {k:"여운", label:"마무리 · 유도", key:"out", shot:"마지막 화면에 지도 캡처 또는 자막 카드. 1.5초 정지."}
 ];
 
@@ -472,7 +472,8 @@ function generate(nonce){
     const bk = beatsFor[Math.min(i, beatsFor.length - 1)];
     const beat = BEATS.find(b => b.k === bk);
     const raw = pick(rand, bank[beat.key]);
-    const usedSlot = (raw.match(/\{(s[1-4]|meal|cafe|view|last)\}/) || [])[1] || "s1";
+    const shotSlot = (beat.shot.match(/\{(s[1-4]|meal|cafe|view|last)\}/) || [])[1];
+    const usedSlot = (raw.match(/\{(s[1-4]|meal|cafe|view|last)\}/) || [])[1] || shotSlot || (bk === "여운" ? "last" : "s1");
     let text = fill(raw);
     if (memo && (bk === "결" || bk === "전") && i === lineCount - 2) text = text + " " + memo;
     if (tone === "punch") text = text.replace(/(습니다|입니다)\./g, "다.");
