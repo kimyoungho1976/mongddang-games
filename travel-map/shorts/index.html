@@ -382,6 +382,23 @@ function seedRandom(str){
 }
 function pick(rand, arr){ return arr[Math.floor(rand() * arr.length) % arr.length]; }
 
+function hasJong(word){
+  const c = word.charCodeAt(word.length - 1);
+  return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 !== 0 : false;
+}
+/* "이순신광장는" 처럼 받침과 조사가 어긋난 것을 바로잡는다 */
+function fixJosaText(text, ctx){
+  const names = [ctx.s1, ctx.s2, ctx.s3, ctx.s4, ctx.meal, ctx.cafe, ctx.view, ctx.last, ctx.cityFull]
+    .filter(Boolean).sort((a, b) => b.length - a.length);
+  names.forEach(n => {
+    const jong = hasJong(n);
+    const rep = (from, to) => { text = text.split(n + from).join(n + to); };
+    if (jong) { rep("는", "은"); rep("가", "이"); rep("를", "을"); rep("와", "과"); }
+    else      { rep("은", "는"); rep("이", "가"); rep("을", "를"); rep("과", "와"); }
+  });
+  return text;
+}
+
 /* ── 초기화 ── */
 const citySel = $("#city"), courseSel = $("#course");
 if (CITIES.length){
@@ -422,7 +439,7 @@ const BEATS = [
   {k:"기", label:"훅 · 첫 3초", key:"hook", shot:"정면 클로즈업, 말 시작 전 0.5초 뜸. 배경은 {s1} 입구."},
   {k:"승", label:"장면 · 왜 여기", key:"seung", shot:"{s1} 전경 → 걸어 들어가는 뒷모습. 천천히 패닝."},
   {k:"전", label:"반전 · 디테일", key:"turn", shot:"{spot}에서 손·음식·창가 등 작은 디테일 클로즈업."},
-  {k:"결", label:"마음 · 정리", key:"end", shot:"{last}에서 멀어지는 뒷모습. 고정 카메라 3초."},
+  {k:"결", label:"마음 · 정리", key:"end", shot:"{spot}에서 멀어지는 뒷모습. 고정 카메라 3초."},
   {k:"여운", label:"마무리 · 유도", key:"out", shot:"마지막 화면에 지도 캡처 또는 자막 카드. 1.5초 정지."}
 ];
 
@@ -461,27 +478,47 @@ function generate(nonce){
                     meal: ctx.meal, cafe: ctx.cafe, view: ctx.view, last: ctx.last};
   const fill = (tpl) => tpl.replace(/\{(city|cityFull|course|s1|s2|s3|s4|meal|cafe|view|last|n|memo)\}/g, (m, k) => ctx[k] ?? m);
 
-  /* 길이별 줄 수: 20초 4줄, 30초 5줄, 45초 7줄, 60초 9줄 */
-  const lineCount = dur === 20 ? 4 : dur === 30 ? 5 : dur === 45 ? 7 : 9;
-  const beatsFor = lineCount <= 4 ? ["기","승","전","결"] : ["기","승","전","결","여운"];
+  /* 길이별 줄 배치: 같은 구간이 겹치지 않게 지점을 나눠 쓴다 */
+  const PLAN = {
+    20: [["기","s1"],["승","s1"],["전","meal"],["결","last"]],
+    30: [["기","s1"],["승","s1"],["전","meal"],["결","last"],["여운","last"]],
+    45: [["기","s1"],["승","s1"],["승","s2"],["전","meal"],["결","s3"],["결","last"],["여운","last"]],
+    60: [["기","s1"],["기","s1"],["승","s1"],["승","s2"],["전","meal"],["전","view"],["결","s3"],["결","last"],["여운","last"]]
+  };
+  const plan = PLAN[dur] || PLAN[30];
+  const lineCount = plan.length;
+  const used = {};                       /* 구간별로 이미 쓴 문장은 다시 쓰지 않는다 */
   const lines = [];
   let t = 0;
   const first = Math.min(3, dur / lineCount);
   const per = +(((dur - first) / (lineCount - 1)).toFixed(1));
+  const SLOT = /\{(s[1-4]|meal|cafe|view|last)\}/;
+
   for (let i = 0; i < lineCount; i++){
-    const bk = beatsFor[Math.min(i, beatsFor.length - 1)];
+    const [bk, hint] = plan[i];
     const beat = BEATS.find(b => b.k === bk);
-    const raw = pick(rand, bank[beat.key]);
-    const shotSlot = (beat.shot.match(/\{(s[1-4]|meal|cafe|view|last)\}/) || [])[1];
-    const usedSlot = (raw.match(/\{(s[1-4]|meal|cafe|view|last)\}/) || [])[1] || shotSlot || (bk === "여운" ? "last" : "s1");
+    const pool = bank[beat.key];
+    const usedIdx = used[bk] || (used[bk] = []);
+    /* ① 지점이 맞는 문장 → ② 지점이 없는 문장 → ③ 남은 문장 */
+    let cands = pool.map((v, k) => ({v, k})).filter(x => !usedIdx.includes(x.k));
+    if (!cands.length) { used[bk] = []; cands = pool.map((v, k) => ({v, k})); }
+    const exact = cands.filter(x => ((x.v.match(SLOT) || [])[1]) === hint);
+    const neutral = cands.filter(x => !SLOT.test(x.v));
+    const pickFrom = exact.length ? exact : (neutral.length ? neutral : cands);
+    const chosen = pick(rand, pickFrom);
+    const raw = chosen.v;
+    used[bk].push(chosen.k);
+    const usedSlot = (raw.match(SLOT) || [])[1] || hint;
     let text = fill(raw);
     if (memo && (bk === "결" || bk === "전") && i === lineCount - 2) text = text + " " + memo;
     if (tone === "punch") text = text.replace(/(습니다|입니다)\./g, "다.");
-    const shotText = beat.shot.replace(/\{(s[1-4]|meal|cafe|view|last|spot)\}/g, (m, k) => k === "spot" ? (slotName[usedSlot] || ctx.s1) : (slotName[k] || m));
+    text = fixJosaText(text, ctx);
+    const spot = slotName[usedSlot] || ctx.s1;
+    const shotText = beat.shot.replace(/\{(s[1-4]|meal|cafe|view|last|spot)\}/g, (m, k) => k === "spot" ? spot : (slotName[k] || m));
     const len = i === 0 ? first : per;
     lines.push({
       i: i + 1, beat: bk, beatLabel: beat.label, t0: t, t1: Math.min(dur, +(t + len).toFixed(1)),
-      text, shot: shotText, spot: slotName[usedSlot] || ctx.s1
+      text, shot: shotText, spot
     });
     t = +(t + len).toFixed(1);
   }
