@@ -173,7 +173,7 @@ body.shoot aside{display:none!important}
           <a class="tour" href="https://bitl.bz/OILkJM" target="_blank" rel="noopener sponsored">🎫 마이리얼트립<br>투어·티켓</a>
         </div>
         <p class="disc">제휴 링크를 통해 예약이 이루어지면 일정액의 수수료를 받습니다. 가격은 예약 시점에 확인하세요.</p>
-        <div class="go"><a href="https://kimyoungho1976.github.io/mongddang-games/travel-map/">← 전국 30도시 지도</a><a href="../shorts/?city=gwangju">이 코스로 쇼츠 대본 →</a></div>
+        <div class="go"><a href="https://kimyoungho1976.github.io/mongddang-games/travel-map/">← 전국 30도시 지도</a><a id="affShorts" href="../shorts/?city=gwangju">이 코스로 쇼츠 대본 →</a></div>
       </div>
     </aside>
     <div class="mapwrap">
@@ -234,6 +234,21 @@ function setBase(mode){
 $("#btnBase").onclick = () => setBase(base === "sat" ? "street" : "sat");
 
 /* ── 마커 ── */
+/* 두 지점 사이를 살짝 휘는 곡선으로 잇는다(직선이 겹쳐 보이지 않게) */
+function arc(a, b){
+  const [la1, ln1] = a, [la2, ln2] = b;
+  const dx = ln2 - ln1, dy = la2 - la1;
+  const mx = (ln1 + ln2) / 2, my = (la1 + la2) / 2;
+  const bend = 0.14;
+  const cx = mx - dy * bend, cy = my + dx * bend;
+  const out = [];
+  for (let i = 0; i <= 18; i++){
+    const t = i / 18, u = 1 - t;
+    out.push([u*u*la1 + 2*u*t*cy + t*t*la2, u*u*ln1 + 2*u*t*cx + t*t*ln2]);
+  }
+  return out;
+}
+
 function numIcon(n, extra){
   return L.divIcon({className:"pin "+(extra||""), html:`<i>${n}</i>`, iconSize:[27,27], iconAnchor:[13,13]});
 }
@@ -251,9 +266,11 @@ function drawCourse(i, opts={}){
   const c = CITY.courses[i];
   document.querySelectorAll(".cbtn").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k===i)); });
   const pts = c.seq.map(s => [s.lat, s.lng]);
-  L.polyline(pts, {color:"#000000", weight:11, opacity:.32, lineCap:"round", lineJoin:"round", interactive:false}).addTo(map);
-  L.polyline(pts, {color:CITY.color, weight:5.5, opacity:.95, lineCap:"round", lineJoin:"round", interactive:false}).addTo(map);
-  L.polyline(pts, {color:"#ffffff", weight:1.8, opacity:.75, dashArray:"3 10", lineCap:"round", interactive:false}).addTo(map);
+  const curve = [];
+  for (let k = 0; k < pts.length - 1; k++) curve.push(...arc(pts[k], pts[k+1]));
+  L.polyline(curve, {color:"#000000", weight:12, opacity:.3, lineCap:"round", lineJoin:"round", interactive:false}).addTo(map);
+  L.polyline(curve, {color:CITY.color, weight:5.5, opacity:.95, lineCap:"round", lineJoin:"round", interactive:false}).addTo(map);
+  L.polyline(curve, {color:"#ffffff", weight:1.8, opacity:.7, dashArray:"2 9", lineCap:"round", interactive:false}).addTo(map);
   c.seq.forEach((s, k) => {
     const m = L.marker([s.lat, s.lng], {icon:numIcon(k+1), riseOnHover:true, title:`${k+1}. ${s.n}`, zIndexOffset: k}).addTo(map);
     m.on("click", () => focusStop(k));
@@ -261,6 +278,8 @@ function drawCourse(i, opts={}){
   });
   map.flyToBounds(L.latLngBounds(pts).pad(.24), {duration:.85, maxZoom:15});
   renderStops();
+  const sh = $("#affShorts");
+  if (sh) sh.href = "../shorts/?city=" + CITY.slug + "&course=" + i;
   $("#l3Title").textContent = c.t;
   $("#l3Sub").textContent = c.d;
   if (!opts.silent) toast(`코스 ${i+1} · ${c.t} — ${c.seq.length}곳`);
