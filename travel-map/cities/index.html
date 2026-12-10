@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>전국 30도시 위성지도 · 권역별 추천 코스 | 몽땅 컴퍼니</title>
+<meta name="description" content="서울·수도권, 강원, 충청, 전라, 경상, 제주 30곳을 실제 위성사진 위에 코스로 그렸습니다. 도시를 고르면 3~5개 코스가 번호 순서로 그려집니다." />
+<meta name="theme-color" content="#070d16" />
+<link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/" />
+<style>
+:root{--bg:#070d16;--panel:#0c1420;--line:#1d2b3e;--txt:#e9f1fb;--dim:#93a7c1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:13px;background:linear-gradient(140deg,#f0c98a,#d99b45);color:#231607}
+h1{margin:0;font-size:22px;letter-spacing:-.4px}
+p.sub{margin:4px 0 22px;color:var(--dim);font-size:13px;line-height:1.6}
+.reg{margin:26px 0 10px;display:flex;align-items:center;gap:9px}
+.reg b{font-size:15px}
+.reg .dot{width:10px;height:10px;border-radius:50%}
+.reg span{font-size:11.5px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{position:relative;display:block;padding:14px 15px 13px;border-radius:15px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.15s}
+.card:hover{border-color:#3a5a7d;transform:translateY(-2px)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.card .nm{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.card .sb{font-size:11.5px;color:var(--dim);margin-top:3px}
+.card .mt{display:flex;gap:10px;margin-top:9px;font-size:10.5px;color:var(--c)}
+.card .mt b{font-weight:800}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--dim)}
+.foot a{text-decoration:underline;text-underline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:11px;font-size:12.5px;font-weight:700;background:#101c2b;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="logo">몽땅</span><h1>전국 30도시 위성지도</h1></div>
+  <p class="sub">권역마다 색을 달리해 30개 도시를 만들었습니다. 도시를 누르면 실제 위성사진 위에 추천 코스 3~5개가 번호 순서대로 그려지고, 촬영 모드로 바로 녹화할 수 있습니다.</p>
+  <div class="foot" style="margin:0 0 8px;border:0;padding:0">
+    <a class="btn" href="../">← 호텔·사우나·먹방 지도</a>
+    <a class="btn" href="../shorts/">🎬 여행 사연·코스 쇼츠 생성기</a>
+  </div>
+  <div class="reg"><span class="dot" style="background:#38bdf8"></span><b style="color:#38bdf8">서울·수도권</b><span>4개 도시</span></div>
+  <div class="grid">
+    <a class="card" style="--c:#38bdf8" href="./seoul-palace.html">
+      <div class="nm">서울 궁궐·도심</div>
+      <div class="sb">경복궁 · 북촌 · 광장시장</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>9</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#38bdf8" href="./seoul-hangang.html">
+      <div class="nm">서울 한강·야경</div>
+      <div class="sb">여의도 · 반포 · 성수</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>9</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#38bdf8" href="./incheon.html">
+      <div class="nm">인천</div>
+      <div class="sb">월미도 · 차이나타운 · 송도</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#38bdf8" href="./suwon.html">
+      <div class="nm">수원</div>
+      <div class="sb">수원화성 · 행궁동</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a>
+  </div>
+  <div class="reg"><span class="dot" style="background:#34d399"></span><b style="color:#34d399">강원</b><span>4개 도시</span></div>
+  <div class="grid">
+    <a class="card" style="--c:#34d399" href="./chuncheon.html">
+      <div class="nm">춘천</div>
+      <div class="sb">소양강 · 남이섬 · 닭갈비</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#34d399" href="./gangneung.html">
+      <div class="nm">강릉</div>
+      <div class="sb">경포 · 안목 · 커피</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#34d399" href="./sokcho.html">
+      <div class="nm">속초</div>
+      <div class="sb">설악산 · 영랑호 · 중앙시장</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#34d399" href="./pyeongchang.html">
+      <div class="nm">평창</div>
+      <div class="sb">대관령 · 봉평 · 월정사</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a>
+  </div>
+  <div class="reg"><span class="dot" style="background:#fbbf24"></span><b style="color:#fbbf24">충청</b><span>5개 도시</span></div>
+  <div class="grid">
+    <a class="card" style="--c:#fbbf24" href="./daejeon.html">
+      <div class="nm">대전</div>
+      <div class="sb">성심당 · 유성온천 · 대청호</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#fbbf24" href="./cheongju.html">
+      <div class="nm">청주</div>
+      <div class="sb">상당산성 · 수암골 · 청남대</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#fbbf24" href="./cheonan.html">
+      <div class="nm">천안</div>
+      <div class="sb">독립기념관 · 각원사 · 호두과자</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#fbbf24" href="./gongju.html">
+      <div class="nm">공주</div>
+      <div class="sb">공산성 · 무령왕릉 · 제민천</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#fbbf24" href="./chungju.html">
+      <div class="nm">충주</div>
+      <div class="sb">충주호 · 탄금대 · 수안보</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a>
+  </div>
+  <div class="reg"><span class="dot" style="background:#f472b6"></span><b style="color:#f472b6">전라</b><span>6개 도시</span></div>
+  <div class="grid">
+    <a class="card" style="--c:#f472b6" href="./jeonju.html">
+      <div class="nm">전주</div>
+      <div class="sb">한옥마을 · 남부시장 · 비빔밥</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#f472b6" href="./gunsan.html">
+      <div class="nm">군산</div>
+      <div class="sb">근대건축 · 이성당 · 선유도</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#f472b6" href="./mokpo.html">
+      <div class="nm">목포</div>
+      <div class="sb">유달산 · 갓바위 · 해상케이블카</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#f472b6" href="./yeosu.html">
+      <div class="nm">여수</div>
+      <div class="sb">여수밤바다 · 오동도 · 향일암</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#f472b6" href="./suncheon.html">
+      <div class="nm">순천</div>
+      <div class="sb">순천만 · 낙안읍성 · 국가정원</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#f472b6" href="./gwangju.html">
+      <div class="nm">광주</div>
+      <div class="sb">무등산 · ACC · 양림동</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a>
+  </div>
+  <div class="reg"><span class="dot" style="background:#a78bfa"></span><b style="color:#a78bfa">경상</b><span>7개 도시</span></div>
+  <div class="grid">
+    <a class="card" style="--c:#a78bfa" href="./busan.html">
+      <div class="nm">부산</div>
+      <div class="sb">해운대 · 광안리 · 감천</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#a78bfa" href="./daegu.html">
+      <div class="nm">대구</div>
+      <div class="sb">서문시장 · 근대골목 · 팔공산</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#a78bfa" href="./gyeongju.html">
+      <div class="nm">경주</div>
+      <div class="sb">불국사 · 첨성대 · 황리단길</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#a78bfa" href="./pohang.html">
+      <div class="nm">포항</div>
+      <div class="sb">호미곶 · 죽도시장 · 스페이스워크</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#a78bfa" href="./andong.html">
+      <div class="nm">안동</div>
+      <div class="sb">하회마을 · 도산서원 · 찜닭</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#a78bfa" href="./tongyeong.html">
+      <div class="nm">통영</div>
+      <div class="sb">동피랑 · 케이블카 · 한산도</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#a78bfa" href="./jinju.html">
+      <div class="nm">진주</div>
+      <div class="sb">진주성 · 남강 · 유등</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>6</b>곳 지점</span><span>위성지도 →</span></div>
+    </a>
+  </div>
+  <div class="reg"><span class="dot" style="background:#fb923c"></span><b style="color:#fb923c">제주</b><span>4개 도시</span></div>
+  <div class="grid">
+    <a class="card" style="--c:#fb923c" href="./jeju-city.html">
+      <div class="nm">제주시</div>
+      <div class="sb">용두암 · 동문시장 · 사려니숲</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#fb923c" href="./seogwipo.html">
+      <div class="nm">서귀포</div>
+      <div class="sb">천지연폭포 · 올레시장 · 새연교</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#fb923c" href="./seongsan.html">
+      <div class="nm">성산</div>
+      <div class="sb">성산일출봉 · 우도 · 섭지코지</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>6</b>곳 지점</span><span>위성지도 →</span></div>
+    </a><a class="card" style="--c:#fb923c" href="./aewol.html">
+      <div class="nm">애월</div>
+      <div class="sb">해안도로 · 한담 · 새별오름</div>
+      <div class="mt"><span><b>4</b>개 코스</span><span><b>7</b>곳 지점</span><span>위성지도 →</span></div>
+    </a>
+  </div>
+  <div class="foot"><a href="https://kimyoungho1976.github.io/mongddang-games/">몽땅 컴퍼니</a><a href="https://kimyoungho1976.github.io/mongddang-games/travel-map/">전국 지도</a><a href="https://litt.ly/habasa" target="_blank" rel="noopener">문의</a><span>사진 출처 · Esri World Imagery</span></div>
+</div>
+</body>
+</html>

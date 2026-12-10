@@ -15,7 +15,7 @@ window.TRAVEL_MAP = {
     name: "(주)몽땅컴퍼니",
     biz: "708-24-01977",
     rep: "김영호",
-    contact: "koko5555ko@gmail.com",
+    contactUrl: "https://litt.ly/habasa",
     mall: "https://kimyoungho1976.github.io/mongddang-games/mall/"
   },
 

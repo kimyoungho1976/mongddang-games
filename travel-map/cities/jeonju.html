@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>전주 위성지도 · 추천 코스 4개 | 몽땅 컴퍼니</title>
+<meta name="description" content="전주(한옥마을 · 남부시장 · 비빔밥) 실제 위성사진 위에 그린 추천 코스 4개. 지점을 누르면 번호 순서대로 경로가 그려지고, 촬영 모드로 바로 녹화할 수 있습니다." />
+<meta name="theme-color" content="#070d16" />
+<link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/jeonju.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='#f472b6'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='#3a0c22' font-family='sans-serif'%3E%E2%97%8F%3C/text%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="전주 위성지도 · 추천 코스 4개" />
+<meta property="og:description" content="실제 위성사진 위에 1→2→3 코스 경로. 촬영 모드로 쇼츠·롱폼 녹화에 바로 씁니다." />
+<meta property="og:url" content="https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/jeonju.html" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+:root{
+  --accent:#f472b6; --ink:#3a0c22; --bg:#070d16; --panel:#0c1420; --panel2:#111c2b;
+  --line:#1d2b3e; --txt:#e9f1fb; --dim:#93a7c1; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#25374e;border-radius:8px}
+.app{display:flex;flex-direction:column;height:100%}
+.top{display:flex;align-items:center;gap:14px;padding:11px 18px;flex:0 0 auto;
+  background:linear-gradient(180deg,#0b1421,#080f18);border-bottom:1px solid var(--line);z-index:1100}
+.brand{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;font-weight:900;font-size:13px;
+  background:linear-gradient(140deg,var(--accent),#ffffff22);color:var(--ink);text-decoration:none;flex:0 0 auto}
+.ttl{flex:1;min-width:0}
+.ttl h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl h1 em{font-style:normal;color:var(--accent)}
+.ttl p{margin:2px 0 0;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);vertical-align:2px}
+.acts{display:flex;gap:7px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:11px;font-size:12.5px;font-weight:700;
+  border:1px solid var(--line);background:#101c2b;transition:.15s}
+.btn:hover{background:#16253a;border-color:#2c425e}
+.btn.on{background:color-mix(in srgb,var(--accent) 20%,#101c2b);border-color:var(--accent);color:#fff}
+.btn.acc{background:var(--accent);color:var(--ink);border:0}
+main{display:flex;flex:1;min-height:0}
+aside{width:378px;flex:0 0 378px;display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line)}
+.lead{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.lead .intro{margin:0 0 10px;font-size:12.8px;line-height:1.65;color:#c7d6e8}
+.lead .meta{display:flex;gap:12px;font-size:11px;color:var(--dim)}
+.lead .meta b{color:var(--accent);font-size:12.5px}
+.ck{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 6px}
+.ck b{font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.ck span{font-size:11px;color:var(--dim)}
+.courses{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.cbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:10px;font-size:12.3px;font-weight:700;
+  border:1px solid var(--line);background:#0a1320;color:#b7c8dd;transition:.14s}
+.cbtn:hover{border-color:#35506f}
+.cbtn.on{background:color-mix(in srgb,var(--accent) 16%,#0a1320);border-color:var(--accent);color:#fff}
+.cbtn .kx{font-size:10px;color:var(--dim)}
+.cbtn.on .kx{color:color-mix(in srgb,var(--accent) 75%,#fff)}
+.stops{flex:1;overflow-y:auto;padding:0 12px 10px}
+.stop{display:flex;gap:11px;width:100%;text-align:left;padding:10px;border-radius:12px;border:1px solid transparent;margin-bottom:4px;transition:.14s}
+.stop:hover{background:#101c2b}
+.stop.on{background:#122033;border-color:#33506f}
+.stop .num{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:900;
+  background:var(--accent);color:var(--ink);margin-top:1px}
+.stop .txt{min-width:0}
+.stop .nm{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.stop .k{font-size:11.5px;color:var(--accent);margin-top:1px}
+.stop .d{font-size:11.5px;color:#9fb2c9;line-height:1.5;margin-top:3px}
+.aff{flex:0 0 auto;padding:10px 12px 11px;border-top:1px solid var(--line);background:#0a1220}
+.aff .two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.aff a{display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border-radius:11px;font-size:12.2px;font-weight:800;
+  text-decoration:none;border:1px solid transparent;text-align:center;line-height:1.25}
+.aff a.trip{background:linear-gradient(135deg,#2f6df6,#1b4fd1);color:#fff}
+.aff a.tour{background:linear-gradient(135deg,#ff7a3d,#ef4f2b);color:#fff}
+.aff a:hover{filter:brightness(1.07)}
+.aff .disc{margin:7px 0 0;font-size:10px;color:#7d90a8;line-height:1.45;text-align:center}
+.aff .go{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--dim)}
+.aff .go a{background:none;padding:0;border:0;color:var(--dim);font-weight:600;text-decoration:underline;text-underline-offset:2px;justify-content:flex-start;font-size:11px}
+.mapwrap{flex:1;position:relative;min-width:0}
+#map{position:absolute;inset:0;background:#0a1119}
+.leaflet-container{font-family:inherit;background:#0a1119}
+.leaflet-control-attribution{background:#000000aa!important;color:#93a7c1!important;font-size:9.5px!important}
+.leaflet-control-attribution a{color:#b9cbe0!important}
+.leaflet-bar a{background:#0e1a29!important;color:#dbe7f6!important;border-color:#20304a!important}
+.legend{position:absolute;left:12px;bottom:22px;z-index:600;background:#0b1524dd;border:1px solid #22344d;border-radius:10px;
+  padding:7px 10px;font-size:10.5px;color:#9fb4cd;backdrop-filter:blur(6px);max-width:min(62%,360px)}
+.legend b{color:var(--accent);font-size:11px}
+.pin{background:none;border:0}
+.pin i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;font-style:normal;font-size:12.5px;font-weight:900;
+  background:var(--accent);color:var(--ink);border:2px solid #ffffffcc;box-shadow:0 4px 12px #000a;transition:transform .15s}
+.pin.on i{transform:scale(1.24);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent),0 6px 16px #000b}
+.pin.done i{opacity:.9}
+/* ── 촬영 모드 ── */
+.shootbar{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:none;padding:0 0 22px;
+  pointer-events:none;background:linear-gradient(0deg,#000b 0%,#0000 100%)}
+body.shoot .shootbar{display:block}
+body.shoot .top,body.shoot aside,body.shoot .legend{display:none}
+body.shoot .mapwrap{position:fixed;inset:0}
+body.shoot .leaflet-control-zoom,body.shoot .leaflet-control-attribution{display:none}
+body.shoot .watermark{display:flex}
+.l3{pointer-events:auto;margin:0 auto;max-width:760px;padding:0 20px;text-align:center}
+.l3 .city{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;
+  text-shadow:0 2px 10px #000}
+.l3 .big{font-size:clamp(26px,5.4vw,44px);font-weight:900;letter-spacing:-1px;line-height:1.12;margin:6px 0 4px;
+  text-shadow:0 3px 18px #000,0 0 2px #000}
+.l3 .sub{font-size:clamp(12px,2.2vw,15px);color:#dbe7f6;text-shadow:0 2px 10px #000}
+.l3 .bar{display:flex;gap:6px;justify-content:center;margin-top:12px;pointer-events:auto}
+.l3 .bar button{pointer-events:auto;padding:7px 12px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:#0b1524cc;border:1px solid #ffffff2e;color:#e9f1fb;backdrop-filter:blur(6px)}
+.l3 .bar button:hover{background:#16253acc}
+.watermark{position:fixed;top:16px;left:18px;z-index:1200;display:none;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#ffffffd9;text-shadow:0 2px 8px #000}
+.watermark .dot{width:22px;height:22px;border-radius:7px;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:11px}
+.guide{position:fixed;inset:0;z-index:1100;display:none;pointer-events:none}
+.guide::before,.guide::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#ffffff26}
+.guide::before{left:calc(50% - 28.125vh)}.guide::after{left:calc(50% + 28.125vh)}
+body.guideOn .guide{display:block}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:1300;background:#0b1524ee;border:1px solid #2a3f5c;
+  color:#e9f1fb;font-size:12px;padding:9px 14px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:880px){
+  .top{padding:9px 12px;gap:9px}
+  .ttl h1{font-size:16px}.ttl p{font-size:10.5px}
+  .btn{padding:8px 10px;font-size:11.5px}
+  main{display:block;position:relative}
+  aside{position:fixed;left:0;right:0;bottom:0;width:auto;height:46vh;border-right:0;border-top:1px solid var(--line);
+    border-radius:18px 18px 0 0;z-index:900;box-shadow:0 -12px 32px #0008;padding-bottom:env(safe-area-inset-bottom)}
+  aside.collapsed{height:auto}
+  aside.collapsed .stops,aside.collapsed .ck,aside.collapsed .courses,aside.collapsed .aff .disc,aside.collapsed .aff .go{display:none}
+  .lead{padding:10px 14px 8px}
+  .lead .intro{font-size:12px;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .aff{padding:8px 12px 10px}
+  .mapwrap{position:absolute;inset:0;bottom:46vh}
+  .legend{left:10px;bottom:calc(46vh + 12px);font-size:10px}
+  body.collapsedMap .mapwrap{bottom:96px}
+  .grab{display:block}
+}
+@media (min-width:881px){.grab{display:none}}
+.grab{width:100%;padding:6px 0 2px;text-align:center}
+.grab span{display:inline-block;width:42px;height:4px;border-radius:4px;background:#2b405c}
+body.shoot aside{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="../../" aria-label="몽땅 컴퍼니몰">몽땅</a>
+    <div class="ttl">
+      <h1>전주 <span class="chip">전라</span></h1>
+      <p>한옥마을 · 남부시장 · 비빔밥 · 코스 4개 · 지점 8곳</p>
+    </div>
+    <div class="acts">
+      <button class="btn" id="btnBase" type="button" aria-pressed="true">🛰 위성</button>
+      <button class="btn acc" id="btnShoot" type="button">🎬 촬영 모드</button>
+    </div>
+  </header>
+  <main>
+    <aside id="aside">
+      <button class="grab" id="grab" type="button" aria-label="목록 접기·펼치기"><span></span></button>
+      <div class="lead">
+        <p class="intro">한옥 700채가 모인 마을과 맛의 도시. 경기전에서 시작해 골목, 벽화마을, 야시장으로 이어진다.</p>
+        <div class="meta"><span><b>4</b>개 코스</span><span><b>8</b>곳 지점</span><span>사진 출처 · Esri 위성</span></div>
+      </div>
+      <div class="ck"><b>추천 코스</b><span>누르면 지도에 순서대로 그립니다</span></div>
+      <div class="courses" id="courses"></div>
+      <div class="stops" id="stops"></div>
+      <div class="aff">
+        <div class="two">
+          <a class="trip" href="https://bitl.bz/UqdwVI" target="_blank" rel="noopener sponsored">🏨 트립닷컴<br>최저가·예약</a>
+          <a class="tour" href="https://bitl.bz/OILkJM" target="_blank" rel="noopener sponsored">🎫 마이리얼트립<br>투어·티켓</a>
+        </div>
+        <p class="disc">제휴 링크를 통해 예약이 이루어지면 일정액의 수수료를 받습니다. 가격은 예약 시점에 확인하세요.</p>
+        <div class="go"><a href="https://kimyoungho1976.github.io/mongddang-games/travel-map/">← 전국 30도시 지도</a><a href="../shorts/?city=jeonju">이 코스로 쇼츠 대본 →</a></div>
+      </div>
+    </aside>
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </main>
+</div>
+<div class="watermark"><span class="dot">M</span> 몽땅 컴퍼니 · <span id="wmCity">전주</span></div>
+<div class="shootbar">
+  <div class="l3">
+    <div class="city" id="l3City">전주 · 전라</div>
+    <div class="big" id="l3Title">코스를 고르세요</div>
+    <div class="sub" id="l3Sub">한옥마을 · 남부시장 · 비빔밥</div>
+    <div class="bar">
+      <button id="btnPlay" type="button">▶ 코스 재생</button>
+      <button id="btnPrev" type="button">◀ 이전</button>
+      <button id="btnNext" type="button">다음 ▶</button>
+      <button id="btnGuide" type="button">9:16 가이드</button>
+      <button id="btnExit" type="button">✕ 나가기</button>
+    </div>
+  </div>
+</div>
+<div class="guide"></div>
+<div class="toast" id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const CITY = {"slug":"jeonju","name":"전주","short":"전주","sub":"한옥마을 · 남부시장 · 비빔밥","intro":"한옥 700채가 모인 마을과 맛의 도시. 경기전에서 시작해 골목, 벽화마을, 야시장으로 이어진다.","region":"jeolla","regionName":"전라","color":"#f472b6","ink":"#3a0c22","spots":[{"n":"경기전","t":"sight","k":"태조 어진 봉안","d":"조선 태조 이성계의 어진을 모신 전각. 마당의 은행나무가 오래됐다.","lat":35.815349,"lng":127.149794},{"n":"전동성당","t":"sight","k":"호남 첫 성당","d":"1918년 지은 로마네스크 양식 성당. 한옥마을 입구에 있다.","lat":35.813363,"lng":127.149261},{"n":"전주한옥마을","t":"sight","k":"한옥 골목","d":"기와집이 이어지는 마을. 한복 대여와 길거리 음식이 많다.","lat":35.817538,"lng":127.152042},{"n":"자만벽화마을","t":"sight","k":"언덕 벽화","d":"한옥마을 뒤 언덕의 벽화 마을. 마을 사람이 살고 있어 조용히 걷는다.","lat":35.814215,"lng":127.157212},{"n":"남부시장","t":"food","k":"야시장 · 콩나물국밥","d":"낮에는 재래시장, 밤에는 청년몰과 야시장이 열린다.","lat":35.812687,"lng":127.146857},{"n":"덕진공원","t":"nature","k":"연꽃 · 호수","d":"여름 연꽃으로 유명한 도심 공원. 다리와 정자가 있다.","lat":35.847573,"lng":127.121895},{"n":"오목대","t":"night","k":"한옥마을 전망","d":"한옥마을과 전주 시내를 내려다보는 언덕. 해 질 무렵이 좋다.","lat":35.814387,"lng":127.154601},{"n":"전주 비빔밥","t":"food","k":"비빔밥 · 콩나물국밥","d":"전주는 비빔밥과 콩나물국밥의 고장. 한옥마을 안에도 전문점이 많다.","lat":35.839717,"lng":127.129325}],"courses":[{"t":"한옥마을 하루","k":"핵심 당일치기","d":"경기전·성당·한옥마을·오목대·남부시장을 도보로 잇는 표준 코스.","seq":[{"n":"경기전","lat":35.815349,"lng":127.149794,"t":"sight"},{"n":"전동성당","lat":35.813363,"lng":127.149261,"t":"sight"},{"n":"전주한옥마을","lat":35.817538,"lng":127.152042,"t":"sight"},{"n":"오목대","lat":35.814387,"lng":127.154601,"t":"night"},{"n":"남부시장","lat":35.812687,"lng":127.146857,"t":"food"}]},{"t":"야시장 먹방","k":"맛집","d":"저녁에 남부시장 야시장을 중심으로 도는 코스.","seq":[{"n":"전주 비빔밥","lat":35.839717,"lng":127.129325,"t":"food"},{"n":"전주한옥마을","lat":35.817538,"lng":127.152042,"t":"sight"},{"n":"남부시장","lat":35.812687,"lng":127.146857,"t":"food"},{"n":"전동성당","lat":35.813363,"lng":127.149261,"t":"sight"}]},{"t":"골목 사진 산책","k":"카페","d":"벽화마을과 오목대 전망을 담는 사진 코스.","seq":[{"n":"자만벽화마을","lat":35.814215,"lng":127.157212,"t":"sight"},{"n":"오목대","lat":35.814387,"lng":127.154601,"t":"night"},{"n":"전주한옥마을","lat":35.817538,"lng":127.152042,"t":"sight"},{"n":"덕진공원","lat":35.847573,"lng":127.121895,"t":"nature"}]},{"t":"아이와 하루","k":"가족","d":"공원과 시장, 한복 체험을 섞은 가족 코스.","seq":[{"n":"덕진공원","lat":35.847573,"lng":127.121895,"t":"nature"},{"n":"전주한옥마을","lat":35.817538,"lng":127.152042,"t":"sight"},{"n":"남부시장","lat":35.812687,"lng":127.146857,"t":"food"},{"n":"경기전","lat":35.815349,"lng":127.149794,"t":"sight"}]}]};
+const AFF = {trip:"https://bitl.bz/UqdwVI", tour:"https://bitl.bz/OILkJM"};
+let map, active = 0, activeStop = -1, layers = [], playing = false, timer = null, base = "sat";
+const $ = (s) => document.querySelector(s);
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1900); }
+
+/* ── 지도 ── */
+map = L.map("map", {zoomControl:true, scrollWheelZoom:true, worldCopyJump:false});
+L.control.zoom({position:"topright"}).addTo(map);
+const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom:19, maxNativeZoom:19, attribution:"위성사진 © Esri, Maxar, Earthstar Geographics"});
+const lab = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom:13, maxNativeZoom:13, opacity:.95, attribution:"지명 © Esri"});
+const road = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom:13, maxNativeZoom:13, opacity:.9, attribution:"도로 © Esri"});
+const labels = L.layerGroup([lab, road]);
+sat.addTo(map); labels.addTo(map);
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {maxZoom:19, attribution:"© OpenStreetMap contributors"});
+
+function setBase(mode){
+  base = mode;
+  const on = mode === "sat";
+  map.removeLayer(on ? osm : sat);
+  if (on) { sat.addTo(map); labels.addTo(map); } else { map.removeLayer(labels); osm.addTo(map); }
+  $("#btnBase").textContent = on ? "🛰 위성" : "🗺 지도";
+  $("#btnBase").setAttribute("aria-pressed", String(on));
+  $("#legend").style.color = on ? "#9fb4cd" : "#33475f";
+}
+$("#btnBase").onclick = () => setBase(base === "sat" ? "street" : "sat");
+
+/* ── 마커 ── */
+function numIcon(n, extra){
+  return L.divIcon({className:"pin "+(extra||""), html:`<i>${n}</i>`, iconSize:[27,27], iconAnchor:[13,13]});
+}
+
+function clearLayers(){
+  layers.forEach(l => map.removeLayer(l));
+  layers = [];
+  playing = false; if (timer) { clearInterval(timer); timer = null; }
+  $("#btnPlay").textContent = "▶ 코스 재생";
+}
+
+function drawCourse(i, opts={}){
+  clearLayers();
+  active = i; activeStop = -1;
+  const c = CITY.courses[i];
+  document.querySelectorAll(".cbtn").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k===i)); });
+  const pts = c.seq.map(s => [s.lat, s.lng]);
+  L.polyline(pts, {color:"#000000", weight:11, opacity:.32, lineCap:"round", lineJoin:"round", interactive:false}).addTo(map);
+  L.polyline(pts, {color:CITY.color, weight:5.5, opacity:.95, lineCap:"round", lineJoin:"round", interactive:false}).addTo(map);
+  L.polyline(pts, {color:"#ffffff", weight:1.8, opacity:.75, dashArray:"3 10", lineCap:"round", interactive:false}).addTo(map);
+  c.seq.forEach((s, k) => {
+    const m = L.marker([s.lat, s.lng], {icon:numIcon(k+1), riseOnHover:true, title:`${k+1}. ${s.n}`, zIndexOffset: k}).addTo(map);
+    m.on("click", () => focusStop(k));
+    layers.push(m);
+  });
+  map.flyToBounds(L.latLngBounds(pts).pad(.24), {duration:.85, maxZoom:15});
+  renderStops();
+  $("#l3Title").textContent = c.t;
+  $("#l3Sub").textContent = c.d;
+  if (!opts.silent) toast(`코스 ${i+1} · ${c.t} — ${c.seq.length}곳`);
+}
+
+function focusStop(k){
+  activeStop = k;
+  const c = CITY.courses[active], s = c.seq[k];
+  map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 16), {duration:.8});
+  renderStops();
+  document.querySelectorAll(".pin").forEach((el, idx) => el.classList.toggle("on", idx === k));
+  const sp = CITY.spots.find(x => x.n === s.n) || s;
+  $("#l3Title").textContent = `${k+1}. ${s.n}`;
+  $("#l3Sub").textContent = (sp.k ? sp.k + " · " : "") + c.t;
+}
+
+/* ── 목록 ── */
+function renderStops(){
+  const c = CITY.courses[active];
+  $("#stops").innerHTML = c.seq.map((s, k) => {
+    const sp = CITY.spots.find(x => x.n === s.n) || s;
+    return `<button class="stop${k===activeStop?" on":""}" type="button" data-k="${k}">
+      <span class="num">${k+1}</span>
+      <span class="txt"><span class="nm">${s.n}</span>
+      <span class="k">${sp.k || ""}</span>
+      <span class="d">${sp.d || ""}</span></span></button>`;
+  }).join("");
+  $("#stops").querySelectorAll(".stop").forEach(b => b.onclick = () => focusStop(+b.dataset.k));
+  $("#legend").innerHTML = `<b>${c.t}</b> · ${c.k} — 1번부터 순서대로`;
+}
+
+/* ── 코스 버튼 ── */
+$("#courses").innerHTML = CITY.courses.map((c, i) =>
+  `<button class="cbtn" type="button" data-i="${i}" aria-pressed="false">${i+1}. ${c.t} <span class="kx">${c.k}</span></button>`).join("");
+$("#courses").querySelectorAll(".cbtn").forEach(b => b.onclick = () => drawCourse(+b.dataset.i));
+
+/* ── 재생(녹화용) ── */
+function play(){
+  if (playing) { playing = false; clearInterval(timer); timer = null; $("#btnPlay").textContent = "▶ 코스 재생"; return; }
+  playing = true; $("#btnPlay").textContent = "⏸ 멈춤";
+  let k = activeStop < 0 ? 0 : activeStop;
+  focusStop(k);
+  timer = setInterval(() => {
+    k = (k + 1) % CITY.courses[active].seq.length;
+    focusStop(k);
+  }, 4200);
+}
+$("#btnPlay").onclick = play;
+$("#btnNext").onclick = () => focusStop((activeStop + 1 + CITY.courses[active].seq.length) % CITY.courses[active].seq.length);
+$("#btnPrev").onclick = () => focusStop((activeStop - 1 + CITY.courses[active].seq.length) % CITY.courses[active].seq.length);
+
+/* ── 촬영 모드 ── */
+function enterShoot(){
+  document.body.classList.add("shoot");
+  if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+  setTimeout(() => map.invalidateSize(), 260);
+  map.flyToBounds(L.latLngBounds(CITY.courses[active].seq.map(s=>[s.lat,s.lng])).pad(.18), {duration:.8, maxZoom:14.6});
+  toast("촬영 모드 — 화면 녹화를 시작하세요");
+}
+function exitShoot(){
+  document.body.classList.remove("shoot"); document.body.classList.remove("guideOn");
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  setTimeout(() => map.invalidateSize(), 260);
+}
+$("#btnShoot").onclick = enterShoot;
+$("#btnExit").onclick = exitShoot;
+$("#btnGuide").onclick = () => { document.body.classList.toggle("guideOn"); $("#btnGuide").textContent = document.body.classList.contains("guideOn") ? "가이드 끄기" : "9:16 가이드"; };
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") exitShoot();
+  if (document.body.classList.contains("shoot")) {
+    if (e.key === " ") { e.preventDefault(); play(); }
+    if (e.key === "ArrowRight") $("#btnNext").click();
+    if (e.key === "ArrowLeft") $("#btnPrev").click();
+  }
+});
+
+/* ── 모바일 시트 ── */
+$("#grab").onclick = () => { $("#aside").classList.toggle("collapsed"); document.body.classList.toggle("collapsedMap"); setTimeout(()=>map.invalidateSize(),240); };
+
+/* ── 시작 ── */
+map.whenReady(() => setTimeout(() => map.invalidateSize(), 120));
+const qs = new URLSearchParams(location.search);
+const startCourse = Math.max(0, Math.min(CITY.courses.length - 1, (+qs.get("course") || 0)));
+setBase("sat");
+drawCourse(startCourse, {silent:true});
+if (location.hash === "#shoot") setTimeout(enterShoot, 800);
+</script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>여행 사연·코스 쇼츠 생성기 | 몽땅 컴퍼니</title>
+<meta name="description" content="전국 30도시 위성지도 코스를 그대로 쇼츠 대본으로. 사연 유형·길이를 고르면 훅부터 기승전결 자막·SRT·촬영 지시·업로드 문구까지 한 번에 나옵니다. 설치·결제·API 키 없이 브라우저에서 바로." />
+<meta name="theme-color" content="#070d16" />
+<link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/travel-map/shorts/" />
+<style>
+:root{--bg:#070d16;--panel:#0c1420;--panel2:#101c2b;--line:#1d2b3e;--txt:#e9f1fb;--dim:#93a7c1;--gold:#f0c98a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,select,input{font-family:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:13px;background:linear-gradient(140deg,#f5d9a8,#e0a94f);color:#231607}
+h1{margin:0;font-size:21px;letter-spacing:-.4px}
+h1 em{font-style:normal;color:var(--gold)}
+p.lead{margin:6px 0 18px;color:var(--dim);font-size:13px;line-height:1.65;max-width:760px}
+.layout{display:grid;grid-template-columns:352px 1fr;gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+label.f{display:block;margin-bottom:12px}
+label.f span{display:block;font-size:11.5px;color:var(--dim);margin-bottom:5px;font-weight:700}
+select,input[type=text]{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#0a1320;font-size:13px;outline:none}
+select:focus,input:focus{border-color:#3a6ea5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{padding:8px 11px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#0a1320;color:#b7c8dd;cursor:pointer}
+.pill.on{background:color-mix(in srgb,var(--accent,#f0c98a) 22%,#0a1320);border-color:var(--accent,#f0c98a);color:#fff}
+.go{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:0;font-size:14px;font-weight:900;cursor:pointer;
+  background:linear-gradient(135deg,#f5d9a8,#e0a94f);color:#221604}
+.go:hover{filter:brightness(1.05)}
+.go.ghost{background:#101c2b;border:1px solid var(--line);color:#dbe7f8;margin-top:8px;font-weight:800}
+.note{font-size:11px;color:#7d90a8;line-height:1.55;margin:10px 0 0}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1 / -1}
+.kv{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-bottom:8px}
+.kv b{color:#dbe7f8}
+.titlebox{padding:14px;border-radius:12px;background:linear-gradient(135deg,#101f33,#0b1421);border:1px solid #24395a}
+.titlebox .t0{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.06em}
+.titlebox ol{margin:6px 0 0;padding-left:18px}
+.titlebox li{font-size:14px;font-weight:800;line-height:1.5;margin-bottom:6px}
+.hook{padding:13px 14px;border-radius:12px;background:#131022;border:1px solid #3a2a5f;font-size:15px;font-weight:800;line-height:1.5}
+.hook small{display:block;font-size:10.5px;color:#b9a8ef;font-weight:700;letter-spacing:.08em;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 8px;border-bottom:1px solid #16243a;text-align:left;vertical-align:top}
+th{font-size:10.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+td.t{white-space:nowrap;color:#8fd6ff;font-weight:700;font-size:11.5px}
+td.beat{white-space:nowrap;font-weight:800;color:var(--gold);font-size:11.5px}
+td .sh{display:block;margin-top:3px;font-size:10.5px;color:#7d90a8}
+.subs{max-height:340px;overflow:auto;border:1px solid #16243a;border-radius:10px;padding:10px;background:#080f18}
+.subline{display:flex;gap:9px;padding:5px 0;font-size:12.5px;line-height:1.5}
+.subline .tt{flex:0 0 74px;color:#6fa8d8;font-size:11px;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.btns button,.btns a{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#101c2b;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none}
+.btns button:hover,.btns a:hover{background:#16253a}
+.tagline{font-size:12px;line-height:1.8;color:#c7d6e8;white-space:pre-wrap}
+.hash{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.hash span{font-size:11px;color:#9fc4ef;background:#0f1d30;border:1px solid #1e3450;border-radius:99px;padding:3px 8px}
+details.help{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+details.help summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:13px;color:var(--gold)}
+details.help .body{padding-bottom:16px;font-size:12.5px;line-height:1.75;color:#c2d1e4}
+details.help ol{padding-left:20px;margin:8px 0}
+.foot{margin-top:22px;font-size:11.5px;color:#7d90a8;display:flex;gap:14px;flex-wrap:wrap}
+.foot a{text-decoration:underline;text-underline-offset:2px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0e1a2b;border:1px solid #2c4463;color:#e9f1fb;padding:10px 15px;border-radius:10px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .out{grid-template-columns:1fr}
+  .wrap{padding:16px 13px 70px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo">몽땅</span>
+    <h1>여행 사연·<em>코스 쇼츠</em> 생성기</h1>
+  </div>
+  <p class="lead">전국 30도시 위성지도의 실제 코스를 그대로 쇼츠 대본으로 바꿉니다. 사연 유형과 길이만 고르면 <b>훅 → 기승전결 → 자막(SRT) → 장면별 촬영 지시 → 제목·설명·해시태그</b>가 한 번에 나옵니다. 설치·회원가입·API 키·결제 없이 브라우저에서 바로 돌아갑니다.</p>
+
+  <div class="layout">
+    <div class="card">
+      <h2>1. 무엇으로 만들까</h2>
+      <label class="f"><span>도시</span><select id="city"></select></label>
+      <label class="f"><span>코스</span><select id="course"></select></label>
+      <label class="f"><span>사연 유형</span><div class="pills" id="frames"></div></label>
+      <div class="row2" style="margin-top:12px">
+        <label class="f"><span>길이</span>
+          <select id="dur"><option value="20">20초 (쇼츠 최단)</option><option value="30" selected>30초 (기본)</option><option value="45">45초</option><option value="60">60초</option></select>
+        </label>
+        <label class="f"><span>말투</span>
+          <select id="tone"><option value="calm" selected>잔잔한 1인칭</option><option value="warm">다정한 안내</option><option value="punch">짧고 센 훅</option></select>
+        </label>
+      </div>
+      <label class="f"><span>영상에 넣을 말 (선택 · 있으면 대사에 섞습니다)</span><input id="memo" type="text" placeholder="예: 아버지가 처음 본 바다" maxlength="40" /></label>
+      <button class="go" id="make">대본 만들기 →</button>
+      <button class="go ghost" id="reroll">🎲 같은 설정으로 다시 뽑기</button>
+      <p class="note">※ 실제 지도·코스는 <a href="../cities/" style="text-decoration:underline">30도시 위성지도</a>에서 그려 볼 수 있습니다. 대본에 나오는 지점 순서는 그 코스와 똑같습니다.</p>
+    </div>
+
+    <div class="out" id="out">
+      <div class="card full" id="empty">
+        <h2>결과</h2>
+        <p class="note" style="margin:0">왼쪽에서 도시·코스·사연 유형을 고르고 <b>대본 만들기</b>를 누르세요. 목포·여수 같은 도시는 기본 코스가 이미 들어 있어 바로 뽑을 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="help">
+    <summary>사용설명서 — 처음이면 이것만 읽으세요</summary>
+    <div class="body">
+      <b>① 도시와 코스를 고릅니다.</b> 코스 목록은 그 도시 위성지도에 그려지는 코스와 같습니다(3~5개). 코스를 고르면 대본의 장면 순서가 그 코스의 1→2→3번 지점 순서로 나옵니다.<br>
+      <b>② 사연 유형을 고릅니다.</b> 같은 코스라도 이별·효도·첫사랑·우정·먹방·인생샷·비 오는 날·야경으로 이야기가 달라집니다.<br>
+      <b>③ 대본 만들기</b>를 누르면 오른쪽에 제목 3안, 첫 3초 훅, 시간표(기·승·전·결), 자막 줄, 장면별 촬영 지시가 나옵니다.<br>
+      <b>④ 내려받기.</b> <b>SRT 자막</b>은 편집 프로그램(프리미어·캡컷·다빈치)에 그대로 넣으면 됩니다. <b>대본 TXT</b>는 촬영장에서 보거나 다른 AI에 넣을 때 씁니다.<br>
+      <b>⑤ 촬영과 편집.</b> 위성지도 페이지에서 <b>🎬 촬영 모드</b>를 켜고, 대본의 시간표대로 화면을 녹화하세요. 지도 화면을 그대로 쓰면 실제 위성사진 위에 코스 선이 그려지는 화면이 남습니다.<br>
+      <b>⑥ 올리기.</b> 설명란과 해시태그는 그대로 복사해 쓰면 됩니다. 고정 댓글에는 위성지도 주소를 넣어 두세요.<br>
+      <span style="color:#8fa3bb">대본은 정해진 이야기 틀에 고른 도시·지점을 끼워 만듭니다. 사실과 다른 곳(없는 가게, 가지 않은 체험)을 지어내지 않도록 지점 이름과 코스만 사용합니다. 촬영한 실제 화면과 다른 내용이 되면 그 문장은 빼고 쓰세요.</span>
+    </div>
+  </details>
+
+  <div class="foot">
+    <a href="../cities/">← 30도시 위성지도</a>
+    <a href="../">호텔·사우나·먹방 지도</a>
+    <a href="https://kimyoungho1976.github.io/mongddang-games/">몽땅 컴퍼니</a>
+    <span>0원 도구 · 서버 없이 브라우저에서만 동작</span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="./city-data.js"></script>
+<script>
+/* ============================================================
+   여행 사연·코스 쇼츠 생성기
+   구조: 주제(사연 유형) 풀 → 훅 → 기승전결 시간표 → 자막/촬영 지시 → 업로드 문구
+   전부 브라우저에서 계산한다. 네트워크·유료 API 없음.
+   ============================================================ */
+const $ = (s) => document.querySelector(s);
+const CITIES = (window.TRAVEL_CITIES || []);
+let frameKey = "breakup", seedNonce = 0, last = null;
+
+const FRAMES = [
+  {k:"breakup", name:"이별 후 혼행", emo:"혼자서 정리하는 마음", tone:"조용한 회복"},
+  {k:"parents", name:"부모님 효도", emo:"늦기 전에 모시는 마음", tone:"따뜻한 기록"},
+  {k:"firstlove", name:"첫사랑 재회", emo:"그때 그 사람과 다시", tone:"설레는 회상"},
+  {k:"friends", name:"우정 여행", emo:"20년 지기와 1박", tone:"시끄러운 웃음"},
+  {k:"food", name:"먹방 원정", emo:"먹으러 간 하루", tone:"신나는 리듬"},
+  {k:"photo", name:"인생샷 원정", emo:"한 장을 위한 여행", tone:"감각적인 화면"},
+  {k:"rain", name:"비 오는 날 대안", emo:"날씨가 바꾼 계획", tone:"잔잔한 실내"},
+  {k:"night", name:"야경 로맨스", emo:"해 진 뒤의 도시", tone:"느린 밤"}
+];
+
+/* 사연 틀: 기(훅) · 승(장소) · 전(반전 디테일) · 결(마음) · 여운(CTA)
+   {city} {s1} {s2} {s3} {s4} {course} {memo} {n} 자리를 지점 이름으로 채운다. */
+const T = {
+  breakup: {
+    hook: [
+      "헤어진 다음 주에 {city} 표를 끊었습니다.",
+      "{city}행 기차를 탈 때까지 울었습니다.",
+      "이별은 {city}에서 끝내기로 했습니다."
+    ],
+    seung: [
+      "첫 목적지는 {s1}. 사람이 적어서 좋았습니다.",
+      "코스 1번은 {s1}. 아무한테도 말하지 않고 왔습니다.",
+      "{s1}에 서니까, 그 사람 생각이 잠깐 멈췄습니다."
+    ],
+    turn: [
+      "그런데 {s2}에 도착하니 웃음이 났습니다.",
+      "{s2}에서 먹은 한 끼가 이상하게 따뜻했습니다.",
+      "돌아보니 {s2}가 제일 기억에 남습니다."
+    ],
+    end: [
+      "돌아오는 길에 알았습니다. 저는 괜찮아지고 있었습니다.",
+      "이별은 잊는 게 아니라 {city}에서 다시 시작하는 것이었습니다.",
+      "{city}에서 하루를 보내고, 처음으로 편하게 잤습니다."
+    ],
+    out: [
+      "혼자 여행이 무섭다면, 이 코스부터.",
+      "같은 마음이면 저장해 두세요.",
+      "다음엔 누구와 오게 될지 모르겠습니다."
+    ]
+  },
+  parents: {
+    hook: [
+      "아버지가 {city}에 가 본 적이 없다고 하셨습니다.",
+      "부모님을 모시고 {city}에 다녀왔습니다.",
+      "어머니가 차 안에서 계속 창밖을 보셨습니다."
+    ],
+    seung: [
+      "첫 코스는 {s1}. 걸음이 느려서 천천히 갔습니다.",
+      "{s1}에서 사진을 찍어 드렸는데, 한 장만 찍으라고 하셨습니다.",
+      "{s1}에 오르니 아버지가 오래 서 계셨습니다."
+    ],
+    turn: [
+      "{s2}에서 드린 한 끼를 다 드시고 안 남기셨습니다.",
+      "점심은 {s2}. 평소 입맛이 없으시던 분이 다 드셨습니다.",
+      "{s2}에서 어머니가 '여기 좋다'고 처음 말하셨습니다."
+    ],
+    end: [
+      "다음에도 모시고 오겠다고, 그 말만 남겼습니다.",
+      "효도는 큰 게 아니라 하루였습니다.",
+      "이 하루를 10년 미뤘던 게 후회됩니다."
+    ],
+    out: [
+      "부모님 모시고 갈 코스, 저장해 두세요.",
+      "차로 다닐 수 있게 짜 두었습니다.",
+      "올해 안에 한 번은 모시고 가세요."
+    ]
+  },
+  firstlove: {
+    hook: [
+      "20년 만에 {city}에서 그 사람을 만났습니다.",
+      "첫사랑이 {city}에 산다는 말을 듣고 갔습니다.",
+      "{city}역에서 20년 만에 손을 잡았습니다."
+    ],
+    seung: [
+      "약속 장소는 {s1}. 그때 자주 가던 곳과 비슷했습니다.",
+      "{s1}까지 걷는 동안 할 말을 열 번쯤 바꿨습니다.",
+      "{s1}에서 만나서 한참 아무 말도 못 했습니다."
+    ],
+    turn: [
+      "그런데 {s2}에서 그때 이야기가 나왔습니다.",
+      "{s2}에 앉아서야 겨우 웃었습니다.",
+      "{s2}에서 먹은 것이 그 시절 그 맛이었습니다."
+    ],
+    end: [
+      "결론은 없습니다. 그냥 그날이 좋았습니다.",
+      "다시 만나지 않아도, {city}는 이제 다른 도시입니다.",
+      "그날 우리는 결론 대신 사진을 남겼습니다."
+    ],
+    out: [
+      "첫사랑이 떠오르면 이 코스.",
+      "그때 그 사람과 다시 걷는다면.",
+      "저장해 두고 언젠가."
+    ]
+  },
+  friends: {
+    hook: [
+      "20년 지기 4명, {city}에서 1박 했습니다.",
+      "{city}에 가자는 말이 나온 지 3일 만에 출발했습니다.",
+      "우리 넷이 {city}에 모였습니다. 1년 만에."
+    ],
+    seung: [
+      "첫날은 {s1}. 사진만 30장 찍었습니다.",
+      "{s1}에서 다 같이 '여기 진짜 좋다'만 반복했습니다.",
+      "{s1}에 오르는 길에 20년 전 이야기가 다 나왔습니다."
+    ],
+    turn: [
+      "저녁은 {s2}. 메뉴를 고르는 데 30분 걸렸습니다.",
+      "{s2}에서 계산은 늘 그렇듯 한 명이 했습니다.",
+      "밤에 {s2}에서 한 시간 더 앉아 있었습니다."
+    ],
+    end: [
+      "다음엔 {s3}도 가기로 했습니다. 이번엔 진짜로.",
+      "여행은 장소가 아니라 사람이었습니다.",
+      "돌아오는 차에서 다들 잠들었습니다. 좋은 하루였습니다."
+    ],
+    out: [
+      "친구들과 갈 코스, 저장.",
+      "1박 2일로 늘려도 됩니다.",
+      "다음 모임 장소는 여기로."
+    ]
+  },
+  food: {
+    hook: [
+      "{city}에 먹으러 갔습니다. 관광은 안 했습니다.",
+      "{city} 하루에 다섯 끼를 먹었습니다.",
+      "이 코스는 걷는 거리보다 먹는 양이 많습니다."
+    ],
+    seung: [
+      "1번은 {s1}. 여기서 시작해야 합니다.",
+      "{s1}에서 이미 배가 불렀습니다. 문제는 이제부터입니다.",
+      "{s1}은 줄이 길어서 30분 기다렸습니다. 값어치 있었습니다."
+    ],
+    turn: [
+      "그다음 {s2}. 여기서 진짜가 나옵니다.",
+      "{s2}에서 국물까지 다 먹었습니다.",
+      "{s2}는 사진보다 냄새로 기억됩니다."
+    ],
+    end: [
+      "{s3}까지 갔더니 하루가 끝났습니다.",
+      "결론: {city}는 하루로 부족합니다.",
+      "다음엔 아침부터 갈 겁니다."
+    ],
+    out: [
+      "먹으러 갈 사람 저장.",
+      "코스 순서대로 가면 동선이 안 꼬입니다.",
+      "댓글에 다음 후보 받습니다."
+    ]
+  },
+  photo: {
+    hook: [
+      "{city} 한 장을 위해 하루를 썼습니다.",
+      "이 코스는 사진 찍으러 만든 동선입니다.",
+      "빛이 좋은 시간만 골라 다녔습니다."
+    ],
+    seung: [
+      "첫 컷은 {s1}. 오전 빛이 좋습니다.",
+      "{s1}에서는 사람이 적은 쪽으로 서야 합니다.",
+      "{s1}에서 30분을 서서 한 장을 건졌습니다."
+    ],
+    turn: [
+      "해 질 무렵 {s2}로 이동했습니다.",
+      "{s2}에서 그림자가 길어질 때가 정답입니다.",
+      "{s2}는 밤에 조명이 켜지면 완전히 달라집니다."
+    ],
+    end: [
+      "하루에 스무 장 남기고 스무 장을 지웠습니다.",
+      "{city}는 사진보다 눈으로 봐야 합니다. 그런데 사진도 잘 나옵니다.",
+      "결국 남은 건 {s3}에서 찍은 한 장입니다."
+    ],
+    out: [
+      "사진 스팟 저장.",
+      "빛 시간대는 오전 9시 전, 해 지기 30분 전.",
+      "한 장만 건지러 가도 됩니다."
+    ]
+  },
+  rain: {
+    hook: [
+      "{city}에 갔는데 비가 왔습니다. 계획은 다 취소됐습니다.",
+      "비 오는 날 {city}에서 뭘 하냐고 물었습니다.",
+      "예보에 비가 없었는데, 도착하니 비였습니다."
+    ],
+    seung: [
+      "그래서 {s1}로 갔습니다. 실내라 괜찮았습니다.",
+      "{s1}은 비 오는 날이 오히려 조용했습니다.",
+      "{s1}에서 한 시간을 비 피하며 보냈습니다."
+    ],
+    turn: [
+      "점심은 {s2}. 창가 자리에서 빗소리를 들었습니다.",
+      "{s2}에 들어가니 사람이 없어서 좋았습니다.",
+      "{s2}에서 우산을 접고 앉았습니다."
+    ],
+    end: [
+      "비가 와서 생긴 하루였습니다. 오히려 좋았습니다.",
+      "{city}는 맑은 날보다 비 오는 날이 덜 붐빕니다.",
+      "계획이 틀어져도 괜찮다는 걸 배웠습니다."
+    ],
+    out: [
+      "비 오는 날 대안 코스, 저장.",
+      "실내 위주로 짜 두면 안 망합니다.",
+      "우산 하나면 충분합니다."
+    ]
+  },
+  night: {
+    hook: [
+      "{city}의 밤만 보고 왔습니다.",
+      "{city}는 해가 지고 나서가 진짜입니다.",
+      "낮의 {city}는 잊으세요. 이 코스는 밤입니다."
+    ],
+    seung: [
+      "첫 장면은 {s1}. 해 지기 20분 전에 도착했습니다.",
+      "{s1}에서 불이 켜지는 순간을 기다렸습니다.",
+      "{s1}의 밤은 사진과 다릅니다."
+    ],
+    turn: [
+      "그다음 {s2}. 밤에만 열리는 자리입니다.",
+      "{s2}에서 한 시간을 앉아 있었습니다.",
+      "{s2}는 조명이 다 켜진 뒤에 가야 합니다."
+    ],
+    end: [
+      "마지막은 {s3}. 여기서 하루를 닫았습니다.",
+      "{city}의 밤은 짧았습니다. 다음엔 1박입니다.",
+      "돌아오는 길에 뒤를 한 번 봤습니다."
+    ],
+    out: [
+      "야경 코스 저장.",
+      "해 지는 시간은 계절마다 다릅니다. 30분 전 도착.",
+      "1박으로 잡으면 여유 있습니다."
+    ]
+  }
+};
+
+function seedRandom(str){
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return function(){ h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
+}
+function pick(rand, arr){ return arr[Math.floor(rand() * arr.length) % arr.length]; }
+
+/* ── 초기화 ── */
+const citySel = $("#city"), courseSel = $("#course");
+if (CITIES.length){
+  const byRegion = {};
+  CITIES.forEach(c => (byRegion[c.regionName] = byRegion[c.regionName] || []).push(c));
+  citySel.innerHTML = Object.entries(byRegion).map(([rn, list]) =>
+    `<optgroup label="${rn}">${list.map(c => `<option value="${c.slug}">${c.name}</option>`).join("")}</optgroup>`).join("");
+} else {
+  citySel.innerHTML = `<option value="">(city-data.js 를 불러오지 못했습니다)</option>`;
+}
+
+function currentCity(){ return CITIES.find(c => c.slug === citySel.value) || CITIES[0]; }
+function fillCourses(){
+  const c = currentCity();
+  if (!c) return;
+  courseSel.innerHTML = c.courses.map((co, i) => `<option value="${i}">${i+1}. ${co.t} · ${co.k}</option>`).join("");
+  document.documentElement.style.setProperty("--accent", c.color);
+}
+$("#frames").innerHTML = FRAMES.map(f => `<button class="pill${f.k==="breakup"?" on":""}" type="button" data-k="${f.k}">${f.name}</button>`).join("");
+$("#frames").querySelectorAll(".pill").forEach(b => b.onclick = () => {
+  frameKey = b.dataset.k;
+  $("#frames").querySelectorAll(".pill").forEach(x => x.classList.toggle("on", x === b));
+});
+citySel.onchange = () => { fillCourses(); };
+fillCourses();
+
+/* URL 로 도시·코스 지정 (?city=mokpo&course=1) */
+(function fromUrl(){
+  const p = new URLSearchParams(location.search);
+  const cs = p.get("city"), co = p.get("course");
+  if (cs && CITIES.some(c => c.slug === cs)) { citySel.value = cs; fillCourses(); }
+  if (co !== null && courseSel.options.length > +co) courseSel.value = String(+co);
+  const f = p.get("frame"); if (f && T[f]) { frameKey = f; $("#frames").querySelectorAll(".pill").forEach(x => x.classList.toggle("on", x.dataset.k === f)); }
+})();
+
+/* ── 대본 생성 ── */
+const BEATS = [
+  {k:"기", label:"훅 · 첫 3초", key:"hook", shot:"정면 클로즈업, 말 시작 전 0.5초 뜸. 배경은 {s1} 입구."},
+  {k:"승", label:"장면 · 왜 여기", key:"seung", shot:"{s1} 전경 → 걸어 들어가는 뒷모습. 천천히 패닝."},
+  {k:"전", label:"반전 · 디테일", key:"turn", shot:"{s2}에서 손·음식·창가 등 작은 디테일 클로즈업."},
+  {k:"결", label:"마음 · 정리", key:"end", shot:"{s3 or s2}에서 멀어지는 뒷모습. 고정 카메라 3초."},
+  {k:"여운", label:"여운 · 유도", key:"out", shot:"마지막 화면에 지도 캡처 또는 자막 카드. 1.5초 정지."}
+];
+
+function fmt(t){ const m = Math.floor(t/60), s = (t%60); return `${String(m).padStart(2,"0")}:${s.toFixed(1).padStart(4,"0")}`; }
+function srtTime(t){ const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=Math.floor(t%60), ms=Math.round((t-Math.floor(t))*1000);
+  const p=(n,l=2)=>String(n).padStart(l,"0"); return `${p(h)}:${p(m)}:${p(s)},${String(ms).padStart(3,"0")}`; }
+
+function generate(nonce){
+  const c = currentCity(); if (!c) return;
+  const ci = +courseSel.value || 0;
+  const co = c.courses[ci];
+  const seq = co.seq.map(s => s.n);
+  const dur = +$("#dur").value;
+  const tone = $("#tone").value;
+  const memo = ($("#memo").value || "").trim();
+  const rand = seedRandom(`${c.slug}|${ci}|${frameKey}|${dur}|${tone}|${nonce}`);
+  const bank = T[frameKey];
+
+  const ctx = {
+    city: c.name.replace(/\s.*$/, "") || c.name,
+    cityFull: c.name,
+    course: co.t,
+    s1: seq[0] || c.name, s2: seq[1] || seq[0] || c.name,
+    s3: seq[2] || seq[1] || c.name, s4: seq[3] || seq[2] || seq[1] || c.name,
+    n: seq.length, memo
+  };
+  const fill = (tpl) => tpl.replace(/\{(city|cityFull|course|s1|s2|s3|s4|n|memo)\}/g, (m, k) => ctx[k] ?? m);
+
+  /* 길이별 줄 수: 20초 4줄, 30초 5줄, 45초 7줄, 60초 9줄 */
+  const lineCount = dur === 20 ? 4 : dur === 30 ? 5 : dur === 45 ? 7 : 9;
+  const beatsFor = lineCount <= 4 ? ["기","승","전","결"] : ["기","승","전","결","여운"];
+  const lines = [];
+  let t = 0;
+  const per = +((dur / lineCount).toFixed(1));
+  for (let i = 0; i < lineCount; i++){
+    const bk = beatsFor[Math.min(i, beatsFor.length - 1)];
+    const beat = BEATS.find(b => b.k === bk);
+    let text = pick(rand, bank[beat.key]);
+    if (memo && (bk === "결" || bk === "전") && i === lineCount - 2) text = text + " " + memo;
+    if (tone === "punch") text = text.replace(/(습니다|입니다)\./g, "다.");
+    if (tone === "warm") text = text.replace(/^(\S+)/, (m) => m);
+    const spotForShot = bk === "기" ? ctx.s1 : bk === "승" ? ctx.s1 : bk === "전" ? ctx.s2 : bk === "결" ? ctx.s3 : ctx.s3;
+    lines.push({
+      i: i + 1, beat: bk, beatLabel: beat.label, t0: t, t1: Math.min(dur, +(t + per).toFixed(1)),
+      text: fill(text), shot: beat.shot.replace("{s1}", ctx.s1).replace("{s2}", ctx.s2).replace("{s3}", ctx.s3).replace("{s2 or s1}", ctx.s2).replace("{s3 or s2}", ctx.s3),
+      spot: spotForShot
+    });
+    t = +(t + per).toFixed(1);
+  }
+  /* 줄마다 지점을 코스 순서대로 돌려 배치 (촬영 동선 안내) */
+  lines.forEach((l, i) => { l.spot = seq[Math.min(seq.length - 1, i)] || ctx.s1; });
+
+  const titles = [
+    `${ctx.s1}, 여기서 ${bank === T.night ? "밤이 진짜다" : "하루를 보냈다"} — ${ctx.city} ${co.k}`,
+    `${ctx.city} ${co.k} 코스 | ${seq.slice(0,3).join(" → ")}`,
+    `${co.t} · ${ctx.city}에서 이 순서로만 다니세요`
+  ].map(t => t.replace(/\s+/g, " ").trim());
+
+  const mapUrl = `https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/${c.slug}.html?course=${ci}`;
+  const desc = [
+    `${ctx.cityFull} ${co.t} (${co.k}) 실제 동선입니다.`,
+    `${co.d}`,
+    ``,
+    `코스: ${seq.map((s,i)=>`${i+1}. ${s}`).join(" → ")}`,
+    ``,
+    `지도에서 코스 선으로 보기 → ${mapUrl}`,
+    ``,
+    `#${ctx.city.replace(/\s/g,"")}여행 #${ctx.city.replace(/\s/g,"")}코스 #국내여행 #당일치기 #여행코스`
+  ].join("\n");
+
+  const tags = ["국내여행","여행코스","당일치기","1박2일","주말여행","여행지도","위성지도","여행스타그램",
+    `${ctx.city.replace(/\s/g,"")}여행`, `${ctx.city.replace(/\s/g,"")}맛집`, co.k, "쇼츠", "여행브이로그"]
+    .filter((v,i,a)=>a.indexOf(v)===i);
+
+  return {c, ci, co, seq, dur, tone, frameKey, frame: FRAMES.find(f=>f.k===frameKey), titles, lines, desc, tags, mapUrl, memo};
+}
+
+function render(d){
+  if (!d) return;
+  last = d;
+  const srt = d.lines.map((l, i) =>
+    `${i+1}\n${srtTime(l.t0)} --> ${srtTime(l.t1)}\n${l.text}\n`).join("\n");
+  d.srt = srt;
+
+  const rows = d.lines.map(l => `<tr>
+      <td class="t">${fmt(l.t0)}–${fmt(l.t1)}</td>
+      <td class="beat">${l.beat}<span class="sh">${l.beatLabel}</span></td>
+      <td>${esc(l.text)}<span class="sh">📍 ${esc(l.spot)} · ${esc(l.shot)}</span></td>
+    </tr>`).join("");
+
+  $("#out").innerHTML = `
+    <div class="card full">
+      <div class="kv"><span>도시 <b>${esc(d.c.name)}</b></span><span>코스 <b>${esc(d.co.t)}</b> (${esc(d.co.k)})</span>
+        <span>사연 <b>${esc(d.frame.name)}</b></span><span>길이 <b>${d.dur}초</b></span><span>지점 <b>${d.seq.length}곳</b></span></div>
+      <div class="titlebox">
+        <div class="t0">제목 3안</div>
+        <ol>${d.titles.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+      </div>
+      <div class="hook" style="margin-top:12px"><small>첫 3초 훅 — 여기서 이탈이 갈립니다</small>${esc(d.lines[0].text)}</div>
+    </div>
+
+    <div class="card full">
+      <h2>시간표 · 기승전결</h2>
+      <table><thead><tr><th>시간</th><th>구간</th><th>자막 · 장면</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="btns">
+        <button id="dlSrt">⬇ SRT 자막 내려받기</button>
+        <button id="dlTxt">⬇ 대본 TXT 내려받기</button>
+        <button id="copyAll">📋 대본 복사</button>
+        <a href="${d.mapUrl}" target="_blank" rel="noopener">🗺 이 코스 지도 열기</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>자막 줄 (읽기)</h2>
+      <div class="subs">${d.lines.map(l => `<div class="subline"><span class="tt">${fmt(l.t0)}</span><span>${esc(l.text)}</span></div>`).join("")}</div>
+    </div>
+
+    <div class="card">
+      <h2>업로드 문구</h2>
+      <div class="tagline" id="descText">${esc(d.desc)}</div>
+      <div class="hash">${d.tags.map(t => `<span>#${esc(t)}</span>`).join("")}</div>
+      <div class="btns"><button id="copyDesc">📋 설명·해시태그 복사</button>
+        <button id="copyTags">📋 해시태그만 복사</button></div>
+      <p class="note">고정 댓글 추천: “코스 전체 지도 → ${esc(d.mapUrl)}”</p>
+    </div>
+
+    <div class="card full">
+      <h2>촬영 체크</h2>
+      <p class="note" style="margin:0 0 8px">① 위성지도에서 <b>🎬 촬영 모드</b>를 켜면 지도만 남고 하단에 도시·코스 자막이 뜹니다. ② <b>코스 재생</b>을 누르면 4.2초마다 다음 지점으로 이동합니다(녹화용). ③ 9:16 가이드로 세로 프레임을 맞춥니다. ④ 대본의 시간표와 실제 화면이 다르면 자막을 화면에 맞추세요.</p>
+      <div class="btns"><a href="${d.mapUrl}#shoot" target="_blank" rel="noopener">🎬 ${esc(d.c.name)} 촬영 모드로</a></div>
+    </div>`;
+
+  $("#dlSrt").onclick = () => download(`${d.c.slug}-${d.frameKey}-${d.dur}s.srt`, d.srt, "application/x-subrip");
+  $("#dlTxt").onclick = () => download(scriptText(d), "text/plain");
+  $("#copyAll").onclick = () => copy(scriptText(d), "대본을 복사했습니다");
+  $("#copyDesc").onclick = () => copy(d.desc + "\n\n" + d.tags.map(t=>"#"+t).join(" "), "설명과 해시태그를 복사했습니다");
+  $("#copyTags").onclick = () => copy(d.tags.map(t=>"#"+t).join(" "), "해시태그를 복사했습니다");
+}
+
+function scriptText(d){
+  return [
+    `# ${d.c.name} · ${d.co.t} (${d.co.k})`,
+    `사연: ${d.frame.name} — ${d.frame.emo}`,
+    `길이: ${d.dur}초 / 지점: ${d.seq.join(" → ")}`,
+    ``,
+    `## 제목 3안`,
+    ...d.titles.map((t,i)=>`${i+1}. ${t}`),
+    ``,
+    `## 첫 3초 훅`,
+    d.lines[0].text,
+    ``,
+    `## 시간표`,
+    ...d.lines.map(l=>`[${fmt(l.t0)}–${fmt(l.t1)}] (${l.beat}) ${l.text}\n    📍 ${l.spot} — ${l.shot}`),
+    ``,
+    `## 자막 (SRT)`,
+    d.srt,
+    ``,
+    `## 업로드 문구`,
+    d.desc,
+    `해시태그: ${d.tags.map(t=>"#"+t).join(" ")}`,
+    ``,
+    `지도: ${d.mapUrl}`
+  ].join("\n");
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function download(name, text, type){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type: type + ";charset=utf-8"}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  toast(name + " 저장");
+}
+function copy(text, msg){
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>toast(msg)).catch(()=>{
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(msg); } catch(e){ toast("복사가 막혔습니다. 직접 선택해 복사하세요"); }
+    ta.remove();
+  });
+}
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove("show"), 1900); }
+
+$("#make").onclick = () => { seedNonce = 0; render(generate(seedNonce)); };
+$("#reroll").onclick = () => { seedNonce++; render(generate(seedNonce)); };
+
+/* 처음 들어오면 목포 샘플을 바로 보여 준다 */
+(function first(){
+  if (!CITIES.length) return;
+  const hasMokpo = CITIES.some(c => c.slug === "mokpo");
+  if (!new URLSearchParams(location.search).get("city") && hasMokpo){ citySel.value = "mokpo"; fillCourses(); }
+  render(generate(0));
+})();
+</script>
+</body>
+</html>

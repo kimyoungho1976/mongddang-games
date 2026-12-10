@@ -546,7 +546,7 @@ def hub_html(data, bucket):
     </div>
     <p class="f-meta">
       <b>몽땅 컴퍼니몰</b> — 운영 (주)몽땅컴퍼니 · 문의
-      <a href="mailto:koko5555ko@gmail.com">koko5555ko@gmail.com</a><br />
+      <a href="https://litt.ly/habasa" target="_blank" rel="noopener">litt.ly/habasa</a><br />
       <a href="../">통합몰(전체 상품)</a> · <a href="../en/">English store</a><br />
       {price}
     </p>

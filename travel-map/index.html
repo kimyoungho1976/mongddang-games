@@ -365,6 +365,8 @@
       <p id="subtitle">전국 24개 거점 · 75곳 검증 코스</p>
     </div>
     <div class="hactions">
+      <a class="btn" href="./cities/" style="text-decoration:none">🗺 <span>30개 도시</span></a>
+      <a class="btn" href="./shorts/" style="text-decoration:none">🎬 <span>쇼츠 생성기</span></a>
       <button class="btn gold" id="tourBtn"><span>▶</span> 코스 자동 투어</button>
       <button class="btn" id="recBtn">🎬 <span>영상 모드</span></button>
       <button class="btn" id="ctaBtn">🤝 <span>제휴 문의</span></button>
@@ -386,6 +388,11 @@
         <a class="aff-tour" id="sideTour" href="https://bitl.bz/OILkJM" target="_blank" rel="noopener noreferrer sponsored">🎫 마이리얼트립 투어</a>
         <a class="aff-trip" href="../qna/" style="flex:1 1 100%;background:linear-gradient(135deg,#3FB98C,#2A8F6A);color:#06211A">❓ 궁금증 해결 — 생활 질문 34개</a>
       </div>
+      <a href="./cities/" style="display:block;margin:10px 12px 0;padding:12px 13px;border-radius:12px;text-decoration:none;
+         background:linear-gradient(135deg,#12233a,#0d1a2b);border:1px solid #2a4566">
+        <b style="display:block;font-size:13px;color:#e8f0fb">🗺 전국 30도시 위성지도</b>
+        <span style="display:block;margin-top:3px;font-size:11px;color:#93a5c0;line-height:1.45">서울·수도권·강원·충청·전라·경상·제주 — 도시마다 실제 위성사진 위 코스 3~5개</span>
+      </a>
       <div class="listhead"><b>추천 코스</b><span id="listCount"></span></div>
       <div class="hublist" id="hubList"></div>
       <div class="aside-disc" id="asideDisc"><b>광고</b> · 이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다.</div>
@@ -397,6 +404,7 @@
         <button class="btn" id="fitBtn">🇰🇷 전국 보기</button>
         <button class="btn" id="allLinesBtn">〰 전체 코스 라인</button>
         <button class="btn" id="tileBtn">🗺 라이트 지도</button>
+        <a class="btn" href="./cities/" style="text-decoration:none">🏙 도시 위성지도 30</a>
       </div>
       <div class="hint" id="hint">권역을 누르면 확대 · 마커를 누르면 상세 카드 · ← → 코스 이동 · Space 자동 투어</div>
       <div class="legend">
@@ -444,7 +452,7 @@
       <div class="row"><span>수록 범위</span><b id="mScope">24개 거점 · 75곳</b></div>
     </div>
     <p style="margin-top:12px;font-size:10.5px;color:#7c90aa;line-height:1.5">광고 · 이 페이지의 제휴 링크를 통해 예약이 발생하면 일정액의 수수료를 제공받습니다.</p>
-    <a class="mail" id="mailLink" href="#">이메일로 문의하기</a>
+    <a class="mail" id="mailLink" href="https://litt.ly/habasa" target="_blank" rel="noopener">링크 허브에서 문의하기</a>
   </div>
 </div>
 
@@ -888,9 +896,6 @@
   /* ── modal ── */
   function openModal(){
     $("#mScope").textContent = `${D.hubs.length}개 거점 · ${allStops.length}곳`;
-    $("#mailLink").href = "mailto:" + D.brand.contact +
-      "?subject=" + encodeURIComponent("[몽땅컴퍼니] 여행 지도 제휴·촬영 문의") +
-      "&body=" + encodeURIComponent("안녕하세요. 대한민국 호텔·사우나·먹방 지도 관련 문의드립니다.\n\n- 문의 지역/업체:\n- 문의 내용:\n");
     $("#modal").classList.add("show");
   }
 

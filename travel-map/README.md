@@ -20,9 +20,44 @@
 | ← → | 이전·다음 코스, Space 로 투어 시작·정지 |
 | 🏨 트립닷컴 / 🎫 마이리얼트립 | 애드픽 제휴 링크 (가격은 변동되므로 고정가 없이 "최저가·예약 보기"로 연결) |
 
+
+## 전국 30도시 위성지도 (`/travel-map/cities/`)
+
+**https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/**
+
+- 6개 권역 30개 도시: 수도권 4(서울 궁궐·도심, 서울 한강·야경, 인천, 수원) · 강원 4 · 충청 5 · 전라 6 · 경상 7 · 제주 4.
+- 도시마다 **실제 위성사진**(Esri World Imagery, API 키 불필요) 위에 **코스 3~5개**, 지점 **219곳**.
+- 코스 버튼을 누르면 `1 → 2 → 3` 번호 핀과 경로 선이 그려지고 그 코스로 줌인한다.
+- 권역별 색: 수도권 `#38bdf8` · 강원 `#34d399` · 충청 `#fbbf24` · 전라 `#f472b6` · 경상 `#a78bfa` · 제주 `#fb923c`. 같은 권역 안의 도시는 색·레이아웃이 같다.
+- **🎬 촬영 모드**: 지도만 남기고 하단에 도시·코스 자막. `코스 재생`은 4.2초마다 다음 지점으로 이동(녹화용), `9:16 가이드`로 세로 프레임 확인.
+- 제휴 버튼(트립닷컴 `bitl.bz/UqdwVI`, 마이리얼트립 `bitl.bz/OILkJM`)은 30개 페이지 모두 같은 자리·같은 모양.
+- 좌표는 손으로 적지 않았다. `cities_spec_a/b.py` 의 검색어를 `maps geocode`로 실제 조회해 `geo_cache.json` 에 저장하고 페이지에 넣는다.
+
+### 고치는 법
+
+```
+cd travel-map
+# cities_spec_a.py(수도권·강원·충청) / cities_spec_b.py(전라·경상·제주) 에서 도시·지점·코스 수정
+python3 build_cities.py          # 새 지점만 지오코딩하고 30장 + cities/index.html + shorts/city-data.js 재생성
+python3 build_cities.py --render # 좌표는 그대로 두고 HTML만 다시 그림
+```
+
+## 여행 사연·코스 쇼츠 생성기 (`/travel-map/shorts/`)
+
+**https://kimyoungho1976.github.io/mongddang-games/travel-map/shorts/**
+
+- 30개 도시 데이터(`shorts/city-data.js`)를 그대로 읽어, 고른 코스의 지점 순서로 쇼츠 대본을 만든다.
+- 사연 유형 8종: 이별 후 혼행 · 부모님 효도 · 첫사랑 재회 · 우정 여행 · 먹방 원정 · 인생샷 원정 · 비 오는 날 대안 · 야경 로맨스.
+- 길이 20·30·45·60초. 출력: 제목 3안 → 첫 3초 훅 → 기승전결 시간표 → 자막 줄 → 장면별 촬영 지시 → SRT 자막 파일 → 설명·해시태그.
+- 서버·유료 API·계정 없음. 브라우저에서만 계산하며, `?city=mokpo&course=1` 처럼 도시·코스를 지정해 열 수 있다.
+- 구조는 `14. 페이블 5.2 드라마 쇼츠 마스터`(주제 풀 → 훅 → 기승전결 → 자막·자동 편집)의 틀을 여행 코스에 맞게 바꾼 것이다.
+
 ## 파일
 
 - `index.html` … 지도 화면 전체 (Leaflet + OpenStreetMap, 무료 CDN만 사용, 서버·유료 키 없음)
+- `cities/` … 30도시 위성지도 30장 + 목록(index.html)
+- `cities_spec_a.py`·`cities_spec_b.py`·`build_cities.py`·`geo_cache.json` … 30도시 데이터와 빌드 스크립트
+- `shorts/` … 여행 사연·코스 쇼츠 생성기(index.html + city-data.js)
 - `data.js` … 거점·장소 데이터. **장소를 고치거나 추가할 때는 이 파일만 수정하면 됩니다.**
 
 ### data.js 고치는 법
