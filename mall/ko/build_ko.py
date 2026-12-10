@@ -235,6 +235,7 @@ def header_html(cat):
             slug=c["slug"], name=esc(c["short"]),
             cur=' aria-current="page"' if c["slug"] == cat["slug"] else "")
         for c in CATS)
+    nav += '<a href="../../qna/">궁금증 해결</a>'
     return """<header class="hd">
   <div class="hd-in">
     <a class="mark" href="../../" aria-label="몽땅 컴퍼니몰 통합몰로">몽</a>

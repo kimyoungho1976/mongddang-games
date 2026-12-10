@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>지식iN 수집·글 생성기 — 궁금증을 해결합니다</title>
+<meta name="description" content="네이버 지식iN 질문을 붙여넣으면 지식iN 답변·네이버 블로그 HTML·게시판 JSON 초안을 한 번에 만들어 주는 무료 웹 도구." />
+<meta name="theme-color" content="#080B12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFC45E'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23241802' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../style.css?v=20261210a" />
+<style>
+  .th{padding:30px 0 0}
+  .th h1{margin:0;font-size:clamp(24px,6vw,32px);letter-spacing:-1.2px;
+    background:linear-gradient(180deg,#FFF6E4,#FFC45E 70%,#D69A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .th p{margin:8px 0 0;color:var(--ink2);font-size:13.5px;letter-spacing:-.3px;max-width:720px}
+  .free{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font-size:10.5px;font-weight:800;
+    color:var(--mint);border:1px solid rgba(95,227,176,.35);background:rgba(95,227,176,.07);border-radius:999px;padding:4px 10px}
+  .safety{margin:18px 0 0;padding:14px 15px;border:1px solid rgba(255,120,120,.28);border-radius:13px;
+    background:rgba(255,90,90,.05);font-size:12.5px;color:#F0C9C9;line-height:1.75;letter-spacing:-.25px}
+  .safety b{color:#FFB4B4}
+  .box{margin:18px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel),#0C131F)}
+  .box h2{margin:0 0 4px;font-size:16px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+  .box h2 i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:900;
+    color:#241802;background:linear-gradient(180deg,#FFD27A,#D99B2C)}
+  .box .desc{margin:0 0 12px;font-size:12px;color:var(--muted);letter-spacing:-.25px}
+  .row{display:flex;gap:7px}
+  .row input{flex:1}
+  input[type=text],input[type=search],textarea,select{
+    width:100%;border:1px solid var(--line2);background:#0A101A;color:var(--ink);border-radius:10px;
+    padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
+  input:focus,textarea:focus,select:focus{border-color:rgba(255,196,94,.6);box-shadow:0 0 0 3px rgba(255,196,94,.09)}
+  textarea{resize:vertical;line-height:1.65}
+  .btn{border:0;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;
+    background:linear-gradient(180deg,#FFD27A,#D99B2C);color:#241802;white-space:nowrap}
+  .btn.ghost{background:var(--panel2);color:var(--ink2);border:1px solid var(--line2)}
+  .btn.small{padding:7px 11px;font-size:11.5px}
+  .kwchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .kwchips button{font-size:11.5px;color:var(--ink2);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+  .kwchips button:hover{border-color:var(--gold);color:var(--gold)}
+  .field{margin:10px 0 0}
+  .field label{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px;letter-spacing:-.2px}
+  .field .hint{font-size:11px;color:#63708A;margin-top:4px}
+  .twocol{display:grid;grid-template-columns:1fr;gap:0 12px}
+  @media(min-width:640px){.twocol{grid-template-columns:1.4fr 1fr;align-items:end}}
+  .matchinfo{margin:0 0 12px;padding:11px 12px;border-radius:10px;font-size:12.5px;line-height:1.7;
+    background:rgba(127,179,255,.07);border:1px solid rgba(127,179,255,.25);color:#CFE0FA;letter-spacing:-.25px}
+  .matchinfo a{color:#9FC4FF;text-decoration:underline}
+  .matchinfo.warn{background:rgba(255,196,94,.07);border-color:rgba(255,196,94,.3);color:#F0DDB6}
+  .tabs{display:flex;gap:5px;overflow-x:auto;margin-bottom:9px}
+  .tabs button{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink2);background:var(--panel2);
+    border:1px solid var(--line);border-radius:9px;padding:7px 11px;cursor:pointer}
+  .tabs button.on{background:linear-gradient(180deg,#FFD27A,#D99B2C);border-color:transparent;color:#241802}
+  #out{min-height:300px;font-size:12.5px;line-height:1.7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Malgun Gothic",monospace}
+  .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center}
+  .acts .msg{font-size:11.5px;color:var(--mint)}
+  .small{font-size:11.5px;color:var(--muted);line-height:1.7;letter-spacing:-.2px;margin:10px 0 0}
+  .batchout{margin-top:10px}
+  .toolfoot{margin:26px 0 46px;font-size:11.5px;color:#6F7D96;line-height:1.8}
+  .toolfoot a{color:#9FB4D8}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <a class="mark" href="../" aria-label="게시판으로">?</a>
+    <div class="brand">
+      <a class="bn" href="../">궁금증을 해결합니다</a>
+      <span>지식iN 수집·글 생성기 · 0원</span>
+    </div>
+    <a class="all-btn" href="../">게시판</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="th">
+    <h1>지식iN 수집·글 생성기</h1>
+    <p>네이버 지식iN에서 찾은 질문을 붙여넣으면 <b>지식iN 답변</b>, <b>네이버 블로그 HTML</b>, <b>게시판 JSON</b> 초안을 한 번에 만들어 줍니다. 브라우저에서만 돌아가고 설치·서버·크레딧이 필요 없습니다.</p>
+    <span class="free">● 0원 · 로그인 없음 · 데이터는 이 기기 안에서만 처리</span>
+  </section>
+
+  <div class="safety">
+    <b>안전하게 쓰는 원칙</b><br />
+    ① 자동 수집(크롤링)과 자동 등록(매크로)은 하지 않습니다. 네이버 지식iN은 자동 수집을 제한하고, 같은 답변을 여러 질문에 반복 게시하면 어뷰징으로 제재될 수 있습니다.<br />
+    ② 질문은 브라우저에서 직접 찾아 <b>복사 → 붙여넣기</b>로 가져옵니다.<br />
+    ③ 초안은 그대로 올리지 말고 사실을 확인한 뒤 질문에 맞게 고쳐 주세요. 지식iN 답변에는 홍보 링크를 넣지 않았습니다.
+  </div>
+
+  <section class="box">
+    <h2><i>1</i> 지식iN에서 질문 찾기</h2>
+    <p class="desc">키워드로 검색해 답변이 없는 질문을 고르세요. 아래 버튼은 네이버 지식iN 검색을 새 창으로 엽니다.</p>
+    <div class="row">
+      <input id="kw" type="search" placeholder="예: 전세보증금 반환, 노트북 방전, 연말정산" aria-label="검색어" />
+      <button class="btn" id="goSearch" type="button">지식iN 검색</button>
+    </div>
+    <div class="kwchips" id="kwchips">
+      <button type="button" data-kw="냉장고 냄새 제거">냉장고 냄새</button>
+      <button type="button" data-kw="초파리 없애는 방법">초파리</button>
+      <button type="button" data-kw="층간소음 신고">층간소음</button>
+      <button type="button" data-kw="연말정산 소득공제">연말정산</button>
+      <button type="button" data-kw="프리랜서 3.3% 종합소득세">3.3% 세금</button>
+      <button type="button" data-kw="노트북 배터리 방전">노트북 방전</button>
+      <button type="button" data-kw="휴대폰 저장공간 부족">저장공간</button>
+      <button type="button" data-kw="에어컨 전기요금">에어컨 전기료</button>
+      <button type="button" data-kw="KTX SRT 차이">KTX·SRT</button>
+      <button type="button" data-kw="자동차 배터리 방전">자동차 배터리</button>
+    </div>
+    <p class="small">지식iN 검색 결과에서 <b>답변 0개</b>이거나 오래된 질문을 고르면 답변이 채택될 가능성이 높습니다. 질문 제목과 내용을 복사해 아래에 붙여넣으세요.</p>
+  </section>
+
+  <section class="box">
+    <h2><i>2</i> 질문 붙여넣기</h2>
+    <p class="desc">제목만 넣어도 되고, 질문 내용을 함께 넣으면 분야가 더 정확히 잡힙니다.</p>
+    <div class="field">
+      <label for="title">질문 제목</label>
+      <input id="title" type="text" placeholder="예: 전세 계약 만료 전에 나가면 보증금은 언제 받나요?" />
+    </div>
+    <div class="field">
+      <label for="body">질문 내용 (선택)</label>
+      <textarea id="body" rows="4" placeholder="지식iN 질문 본문을 붙여넣으세요."></textarea>
+    </div>
+    <div class="twocol">
+      <div class="field">
+        <label for="cat">분야</label>
+        <select id="cat">
+          <option value="auto">자동 분류</option>
+          <option value="life">생활·건강</option>
+          <option value="money">재테크·세금</option>
+          <option value="it">IT·컴퓨터</option>
+          <option value="shop">쇼핑·가전</option>
+          <option value="travel">여행·나들이</option>
+          <option value="car">자동차·운전</option>
+        </select>
+      </div>
+      <div class="field">
+        <button class="btn" id="make" type="button" style="width:100%">초안 만들기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="box" id="result" hidden>
+    <h2><i>3</i> 결과</h2>
+    <div class="matchinfo" id="matchinfo"></div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-tab="jisin" class="on">지식iN 답변</button>
+      <button type="button" data-tab="blog">블로그 HTML</button>
+      <button type="button" data-tab="json">게시판 JSON</button>
+    </div>
+    <textarea id="out" readonly spellcheck="false"></textarea>
+    <div class="acts">
+      <button class="btn small" id="copy" type="button">복사</button>
+      <button class="btn ghost small" id="download" type="button">JSON 파일로 저장</button>
+      <span class="msg" id="msg"></span>
+    </div>
+    <p class="small">지식iN 답변은 링크·홍보 문구 없이 만들었습니다. 블로그 HTML에는 게시판 링크와 해시태그가 들어갑니다. 게시판 JSON은 <b>qna/data.json</b>의 items 배열 끝에 붙이면 됩니다.</p>
+  </section>
+
+  <section class="box">
+    <h2><i>+</i> 여러 질문 한꺼번에</h2>
+    <p class="desc">질문 제목을 한 줄에 하나씩 붙여넣으면, 게시판에 넣을 JSON 초안을 한 번에 만듭니다. (최대 30개)</p>
+    <textarea id="batchIn" rows="5" placeholder="전세 계약 만료 전 퇴거&#10;노트북 팬 소음&#10;중고 냉장고 구매 확인"></textarea>
+    <div class="acts">
+      <button class="btn small" id="batchGo" type="button">JSON 만들기</button>
+      <button class="btn ghost small" id="batchCopy" type="button">복사</button>
+      <span class="msg" id="batchMsg"></span>
+    </div>
+    <textarea id="batchOut" class="batchout" rows="8" readonly spellcheck="false" hidden></textarea>
+  </section>
+
+  <p class="toolfoot">
+    이 도구는 질문을 저장하거나 전송하지 않습니다. 모든 처리는 브라우저 안에서 끝납니다.<br />
+    <a href="../">← 궁금증을 해결합니다 게시판</a> · <a href="../drafts/">답변 복사용 목록</a> · <a href="../../mall/">몽땅 컴퍼니몰</a>
+  </p>
+</main>
+
+<script>const DATA = /*__DATA__*/null;</script>
+<script src="../gen.js?v=20261210a"></script>
+<script>
+(function(){
+  var KB = DATA.items || [];
+  var CATS = DATA.cats || [];
+  var CATNAME = {}; CATS.forEach(function(c){ CATNAME[c.key] = c.name; });
+  var maxId = 0;
+  KB.forEach(function(it){ var n = parseInt(String(it.id).replace('q',''), 10); if (n > maxId) maxId = n; });
+
+  var $ = function(id){ return document.getElementById(id); };
+  var kw = $('kw'), title = $('title'), body = $('body'), catSel = $('cat');
+  var result = $('result'), out = $('out'), matchinfo = $('matchinfo'), msg = $('msg');
+  var current = null, tab = 'jisin';
+
+  function search(q){
+    if (!q) { kw.focus(); return; }
+    window.open('https://search.naver.com/search.naver?where=kin&query=' + encodeURIComponent(q), '_blank', 'noopener');
+  }
+  $('goSearch').addEventListener('click', function(){ search(kw.value.trim()); });
+  kw.addEventListener('keydown', function(e){ if (e.key === 'Enter') search(kw.value.trim()); });
+  $('kwchips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    kw.value = b.getAttribute('data-kw'); search(kw.value);
+  });
+
+  function textFor(item){
+    if (tab === 'blog') return QGen.blogHtml(item, item.q);
+    if (tab === 'json') return QGen.boardJson(item);
+    return QGen.jisin(item, item.q);
+  }
+  function paint(){
+    if (!current) return;
+    out.value = textFor(current);
+    var tabs = document.querySelectorAll('#tabs button');
+    for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === tab);
+  }
+  $('tabs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    tab = b.getAttribute('data-tab'); paint();
+  });
+
+  $('make').addEventListener('click', function(){
+    var t = title.value.trim();
+    if (!t) { title.focus(); msg.textContent = '질문 제목을 먼저 넣어 주세요.'; return; }
+    var b = body.value.trim();
+    var catKey = catSel.value === 'auto' ? QGen.detectCat(t + ' ' + b) : catSel.value;
+    var found = QGen.match(t + ' ' + b, KB, 3);
+    var best = found[0] && found[0].score >= 8 ? found[0].item : null;
+    var nextId = 'q' + (maxId + 1);
+    current = QGen.newItem(best, t, b, catKey, nextId, CATS);
+    if (best) {
+      matchinfo.className = 'matchinfo';
+      matchinfo.innerHTML = '게시판의 「<a href="../#' + best.id + '" target="_blank" rel="noopener">' + QGen.strip(best.q) + '</a>」 답변을 기준으로 만들었습니다. 질문과 다른 부분은 고쳐 주세요.';
+    } else {
+      matchinfo.className = 'matchinfo warn';
+      var sug = found.filter(function(x){ return x.score > 0; }).slice(0,3).map(function(x){
+        return '<a href="../#' + x.item.id + '" target="_blank" rel="noopener">' + QGen.strip(x.item.q) + '</a>';
+      });
+      matchinfo.innerHTML = '비슷한 답변이 없어 기본 틀로 만들었습니다. 내용을 직접 채워 주세요.' +
+        (sug.length ? '<br />참고할 기존 답변: ' + sug.join(' · ') : '');
+    }
+    msg.textContent = '';
+    result.hidden = false;
+    tab = 'jisin'; paint();
+    result.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  $('copy').addEventListener('click', function(){
+    var text = out.value;
+    var done = function(){ msg.textContent = '복사됨 ✓'; setTimeout(function(){ msg.textContent=''; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ out.select(); document.execCommand('copy'); done(); });
+    else { out.select(); document.execCommand('copy'); done(); }
+  });
+
+  $('download').addEventListener('click', function(){
+    if (!current) return;
+    var blob = new Blob([QGen.boardJson(current)], { type:'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = current.id + '-qna.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    msg.textContent = 'JSON 파일 저장됨 ✓';
+  });
+
+  /* 여러 질문 한꺼번에 */
+  $('batchGo').addEventListener('click', function(){
+    var lines = $('batchIn').value.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean).slice(0,30);
+    if (!lines.length) { $('batchIn').focus(); return; }
+    var items = lines.map(function(line, i){
+      var cat = QGen.detectCat(line);
+      return QGen.newItem(null, line, '', cat, 'q' + (maxId + 1 + i), CATS);
+    });
+    var outEl = $('batchOut');
+    outEl.value = JSON.stringify(items, null, 1);
+    outEl.hidden = false;
+    $('batchMsg').textContent = items.length + '개 초안 생성';
+    setTimeout(function(){ $('batchMsg').textContent=''; }, 2000);
+  });
+  $('batchCopy').addEventListener('click', function(){
+    var outEl = $('batchOut');
+    if (!outEl.value) { $('batchMsg').textContent = '먼저 JSON을 만들어 주세요.'; return; }
+    outEl.select(); document.execCommand('copy');
+    $('batchMsg').textContent = '복사됨 ✓';
+    setTimeout(function(){ $('batchMsg').textContent=''; }, 1600);
+  });
+
+  /* 질문 본문을 붙여넣으면 첫 줄을 제목으로 제안 */
+  body.addEventListener('paste', function(){
+    setTimeout(function(){
+      if (title.value.trim()) return;
+      var first = body.value.split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean)[0];
+      if (first && first.length <= 90) title.value = first;
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>

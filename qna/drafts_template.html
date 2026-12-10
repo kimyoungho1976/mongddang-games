@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>답변 복사용 목록 — 궁금증을 해결합니다</title>
+<meta name="theme-color" content="#080B12" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFC45E'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23241802' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../style.css?v=20261210a" />
+<style>
+  .dh{padding:30px 0 4px;font-size:26px;letter-spacing:-1px;margin:0}
+  .dlead{color:var(--ink2);font-size:13.5px;margin:8px 0 0;max-width:760px;letter-spacing:-.3px}
+  .dnotice{margin:16px 0 0;padding:13px 14px;border:1px solid rgba(255,196,94,.28);border-radius:12px;
+    background:rgba(255,196,94,.06);font-size:12.5px;color:#E6D3AC;line-height:1.7;letter-spacing:-.25px}
+  .dbar{display:flex;gap:8px;align-items:center;margin:18px 0 12px}
+  .dbar input{flex:1;height:42px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);
+    border-radius:11px;padding:0 13px;font-size:14px;outline:none}
+  .dbar span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .drow{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:9px}
+  .dtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .dtop b{font-size:14.5px;letter-spacing:-.45px;line-height:1.4}
+  .dbadge{font-size:10px;font-weight:800;color:var(--gold);border:1px solid rgba(255,196,94,.35);
+    background:rgba(255,196,94,.08);border-radius:6px;padding:2px 7px;white-space:nowrap}
+  .dacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .dacts button{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+  .dacts button:hover{border-color:var(--gold);color:var(--gold)}
+  .dacts button.copied{background:rgba(95,227,176,.14);border-color:rgba(95,227,176,.5);color:var(--mint)}
+  .dprev{margin:11px 0 0;padding:12px;background:#0A101A;border:1px solid var(--line);border-radius:10px;
+    font-size:12px;line-height:1.65;color:var(--ink2);white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}
+  .dempty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:14px}
+  .dguide{margin:22px 0 0;font-size:12px;color:var(--muted);line-height:1.8;letter-spacing:-.25px}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <a class="mark" href="../" aria-label="게시판으로">?</a>
+    <div class="brand">
+      <a class="bn" href="../">궁금증을 해결합니다</a>
+      <span>답변 복사용 목록 · <b>{{COUNT}}</b>개</span>
+    </div>
+    <a class="all-btn" href="../">게시판</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="dh">답변 복사용 목록</h1>
+  <p class="dlead">게시판에 정리한 답변을 지식iN·블로그에 붙여넣을 수 있는 형태로 준비했습니다. 버튼을 누르면 클립보드에 복사됩니다.</p>
+  <div class="dnotice">
+    <b>자동 등록은 하지 않습니다.</b> 네이버 지식iN과 블로그는 자동 등록(매크로)을 제한하고, 같은 답변을 여러 질문에 반복 게시하면 어뷰징으로 제재될 수 있습니다. 복사한 뒤 질문에 맞게 고쳐서 직접 올려 주세요. 지식iN 답변에는 홍보 링크를 넣지 않았습니다.
+  </div>
+
+  <div class="dbar">
+    <input id="dq" type="search" placeholder="질문 검색 (예: 냉장고, 세금, 노트북)" aria-label="질문 검색" />
+    <span id="dcnt"></span>
+  </div>
+  <div id="dlist"></div>
+
+  <p class="dguide">
+    · <b>블로그 HTML</b>은 네이버 블로그 글쓰기 화면에 붙여넣으면 소제목·목록이 유지됩니다. 서식이 깨지면 <b>블로그 텍스트</b>를 쓰세요.<br />
+    · <b>게시판 JSON</b>은 qna/data.json의 items 배열 끝에 붙이면 게시판에 새 질문으로 나타납니다(쉼표 확인).<br />
+    · 새 질문의 초안은 <a href="../tool/" style="color:#9FB4D8">글 생성기</a>에서 만들 수 있습니다.
+  </p>
+</main>
+
+<button class="top" id="top" type="button" aria-label="맨 위로"></button>
+<script>const DATA = /*__DATA__*/null;</script>
+<script src="../gen.js?v=20261210a"></script>
+<script>
+(function(){
+  var list = document.getElementById('dlist');
+  var input = document.getElementById('dq');
+  var cnt = document.getElementById('dcnt');
+  var CATS = {}; (DATA.cats||[]).forEach(function(c){ CATS[c.key]=c; });
+
+  function copyText(text, btn){
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = '복사됨 ✓'; btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+    } else { fallback(text); done(); }
+  }
+  function fallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) { window.prompt('복사하세요', text); }
+    document.body.removeChild(ta);
+  }
+
+  function row(it){
+    var cat = CATS[it.cat] || {name:it.cat, color:'#FFC45E'};
+    var el = document.createElement('div');
+    el.className = 'drow';
+    el.setAttribute('data-key', QGen.allText(it).toLowerCase());
+    var html = '<div class="dtop"><span class="dbadge" style="color:'+cat.color+';border-color:'+cat.color+'55;background:'+cat.color+'14">'+cat.name+'</span><b>'+QGen.strip(it.q)+'</b></div>' +
+      '<div class="dacts">' +
+      '<button type="button" data-act="jisin">지식iN 답변 복사</button>' +
+      '<button type="button" data-act="bloghtml">블로그 HTML 복사</button>' +
+      '<button type="button" data-act="blogtext">블로그 텍스트 복사</button>' +
+      '<button type="button" data-act="json">게시판 JSON 복사</button>' +
+      '<button type="button" data-act="prev">미리보기</button>' +
+      '</div><pre class="dprev" hidden></pre>';
+    el.innerHTML = html;
+    var prev = el.querySelector('.dprev');
+    el.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var act = b.getAttribute('data-act');
+      var text = act === 'jisin' ? QGen.jisin(it)
+        : act === 'bloghtml' ? QGen.blogHtml(it)
+        : act === 'blogtext' ? QGen.blogText(it)
+        : act === 'json' ? QGen.boardJson(it) : '';
+      if (act === 'prev') {
+        if (prev.hidden) { prev.textContent = QGen.jisin(it); prev.hidden = false; b.textContent = '미리보기 닫기'; }
+        else { prev.hidden = true; b.textContent = '미리보기'; }
+        return;
+      }
+      copyText(text, b);
+      prev.textContent = text; prev.hidden = false;
+    });
+    return el;
+  }
+
+  function render(){
+    var q = input.value.trim().toLowerCase();
+    var n = 0;
+    Array.prototype.forEach.call(list.children, function(el){
+      var ok = !q || el.getAttribute('data-key').indexOf(q) >= 0;
+      el.hidden = !ok; if (ok) n++;
+    });
+    cnt.textContent = n + ' / ' + DATA.items.length + '개';
+  }
+
+  DATA.items.forEach(function(it){ list.appendChild(row(it)); });
+  input.addEventListener('input', render);
+  render();
+
+  var top = document.getElementById('top');
+  window.addEventListener('scroll', function(){ top.classList.toggle('on', window.scrollY > 600); }, {passive:true});
+  top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>

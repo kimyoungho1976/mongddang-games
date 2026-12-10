@@ -255,6 +255,15 @@
   .travel-banner .tb-trip{background:linear-gradient(135deg,#2A8CF0,#1A6FD0)}
   .travel-banner .tb-tour{background:linear-gradient(135deg,#F4606C,#E0394A)}
   .travel-banner .tb-disc{margin:7px 1px 0;font-size:10px;color:#8C8371;line-height:1.45;letter-spacing:-.15px}
+  .qna-banner{display:flex;align-items:center;gap:11px;margin:12px 0 0;padding:12px 14px;border-radius:14px;
+    background:linear-gradient(135deg,#0F1A2B,#131F33);border:1px solid #22334D;color:#E8F0FF;text-decoration:none}
+  .qna-banner .qb-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#8FF0CC,#3FB98C);color:#06211A;font-weight:900;font-size:17px;flex:0 0 auto}
+  .qna-banner b{display:block;font-size:14px;letter-spacing:-.4px}
+  .qna-banner small{display:block;font-size:11.5px;color:#9FB0C8;margin-top:2px;letter-spacing:-.2px}
+  .qna-banner .qb-go{margin-left:auto;font-size:11px;font-weight:800;color:#06211A;
+    background:linear-gradient(180deg,#8FF0CC,#4FC79C);border-radius:8px;padding:6px 10px;white-space:nowrap}
+  @media(max-width:380px){.qna-banner .qb-go{display:none}}
   @media(max-width:380px){
     .travel-banner .tb-go{display:none}
     .travel-banner .tb-links a{flex:1 1 100%}
@@ -282,6 +291,11 @@
 </div>
 
 <main id="main">
+  <a class="qna-banner" href="../qna/">
+    <span class="qb-ic" aria-hidden="true">?</span>
+    <span><b>궁금증을 해결합니다</b><small>생활·세금·IT 질문 34개 — 바로 쓸 수 있는 답과 체크리스트</small></span>
+    <span class="qb-go">게시판 열기 →</span>
+  </a>
   <section class="travel-banner" aria-label="여행 제휴 지도">
     <a class="tb-main" href="../travel-map/index.html" target="_blank" rel="noopener">
       <span class="tb-ico" aria-hidden="true">🗺️</span>
