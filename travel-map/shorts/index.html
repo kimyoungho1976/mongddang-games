@@ -471,7 +471,9 @@ function generate(nonce){
     return hit ? hit.n : fb;
   };
   ctx.last = seq[seq.length - 1] || ctx.s1;
-  ctx.meal = byType(["food"], ctx.s3);
+  const foods = co.seq.filter(x => x.t === "food").map(x => x.n);
+  ctx.meal = foods.find(n => n !== ctx.s1) || foods[0] || ctx.s3;
+  if (ctx.meal === ctx.s1) ctx.meal = ctx.s2;   /* 시작 지점과 겹치면 두 번째 지점으로 */
   ctx.cafe = byType(["cafe"], ctx.meal);
   ctx.view = byType(["night", "nature", "sight"], ctx.s1);
   const slotName = {s1: ctx.s1, s2: ctx.s2, s3: ctx.s3, s4: ctx.s4,
