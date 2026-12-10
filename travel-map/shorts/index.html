@@ -358,7 +358,7 @@ const T = {
       "{s1}의 밤은 사진과 다릅니다."
     ],
     turn: [
-      "그다음 {s2}. 밤에만 열리는 자리입니다.",
+      "그다음 {s2}. 해가 진 뒤가 진짜입니다.",
       "{s2}에서 한 시간을 앉아 있었습니다.",
       "{s2}는 조명이 다 켜진 뒤에 가야 합니다."
     ],
@@ -486,8 +486,10 @@ function generate(nonce){
     t = +(t + len).toFixed(1);
   }
 
+  const nightSpot = co.seq.find(x => x.t === "night");
+  const leadSpot = nightSpot ? nightSpot.n : ctx.s1;
   const titles = [
-    `${ctx.s1}, 여기서 ${bank === T.night ? "밤이 진짜다" : "하루를 보냈다"} — ${ctx.city} ${co.k}`,
+    `${leadSpot}, 여기서 ${nightSpot ? "밤이 진짜다" : "하루를 보냈다"} — ${ctx.city} ${co.k}`,
     `${ctx.city} ${co.k} 코스 | ${seq.slice(0,3).join(" → ")}`,
     `${co.t} · ${ctx.city}에서 이 순서로만 다니세요`
   ].map(t => t.replace(/\s+/g, " ").trim());
