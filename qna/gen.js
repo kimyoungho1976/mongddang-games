@@ -43,8 +43,9 @@
   }
 
   /* ── 네이버 블로그용 HTML ── */
-  function blogHtml(item, title) {
+  function blogHtml(item, title, linkId) {
     var t = title || item.q;
+    var anchor = linkId || item.id;
     var h = [];
     h.push('<h3>질문</h3>');
     h.push('<p>' + esc(t) + '</p>');
@@ -59,13 +60,14 @@
       h.push('</ul>');
     }
     if (item.note) h.push('<p><em>※ ' + esc(strip(item.note)) + '</em></p>');
-    h.push('<p>이 답변은 <a href="' + SITE + '#' + item.id + '" target="_blank" rel="noopener">궁금증을 해결합니다</a>에 정리한 내용입니다.</p>');
+    h.push('<p>이 답변은 <a href="' + SITE + '#' + anchor + '" target="_blank" rel="noopener">궁금증을 해결합니다</a>에 정리한 내용입니다.</p>');
     h.push('<p>' + hashtags(item) + '</p>');
     return h.join('\n');
   }
 
-  function blogText(item, title) {
+  function blogText(item, title, linkId) {
     var t = title || item.q;
+    var anchor = linkId || item.id;
     var out = [t, ''];
     out.push('한 줄 답: ' + strip(item.one));
     out.push('');
@@ -80,7 +82,7 @@
       out.push('');
     }
     if (item.note) { out.push('※ ' + strip(item.note)); out.push(''); }
-    out.push('더 많은 질문과 답변: ' + SITE + '#' + item.id);
+    out.push('더 많은 질문과 답변: ' + SITE + '#' + anchor);
     return out.join('\n');
   }
 
@@ -107,7 +109,8 @@
   };
   function detectCat(text) {
     var c = compact(text), best = 'life', bestN = 0;
-    Object.keys(CATWORDS).forEach(function (k) {
+    /* 동점이면 더 구체적인 분야가 이기도록 순서를 둡니다. */
+    ['it', 'money', 'shop', 'travel', 'car', 'life'].forEach(function (k) {
       var n = 0;
       CATWORDS[k].forEach(function (w) { if (c.indexOf(compact(w)) >= 0) n++; });
       if (n > bestN) { bestN = n; best = k; }

@@ -186,7 +186,7 @@
   var $ = function(id){ return document.getElementById(id); };
   var kw = $('kw'), title = $('title'), body = $('body'), catSel = $('cat');
   var result = $('result'), out = $('out'), matchinfo = $('matchinfo'), msg = $('msg');
-  var current = null, tab = 'jisin';
+  var current = null, tab = 'jisin', lastSourceId = null;
 
   function search(q){
     if (!q) { kw.focus(); return; }
@@ -200,7 +200,7 @@
   });
 
   function textFor(item){
-    if (tab === 'blog') return QGen.blogHtml(item, item.q);
+    if (tab === 'blog') return QGen.blogHtml(item, item.q, lastSourceId || item.id);
     if (tab === 'json') return QGen.boardJson(item);
     return QGen.jisin(item, item.q);
   }
@@ -224,6 +224,7 @@
     var best = found[0] && found[0].score >= 8 ? found[0].item : null;
     var nextId = 'q' + (maxId + 1);
     current = QGen.newItem(best, t, b, catKey, nextId, CATS);
+    lastSourceId = best ? best.id : null;
     if (best) {
       matchinfo.className = 'matchinfo';
       matchinfo.innerHTML = '게시판의 「<a href="../#' + best.id + '" target="_blank" rel="noopener">' + QGen.strip(best.q) + '</a>」 답변을 기준으로 만들었습니다. 질문과 다른 부분은 고쳐 주세요.';
