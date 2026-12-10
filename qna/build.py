@@ -120,12 +120,12 @@ def faq_json():
 
 
 def build_index(cm, cnt):
-    chips = ['<button class="chip" type="button" data-cat="all" aria-pressed="true">전체 <em>%d</em></button>' % len(ITEMS)]
+    chips = ['<button class="chip" type="button" data-cat="all" aria-pressed="true" aria-label="전체 %d개">전체 <em>%d</em></button>' % (len(ITEMS), len(ITEMS))]
     for c in CATS:
         chips.append(
-            '<button class="chip" type="button" data-cat="%s" aria-pressed="false">'
+            '<button class="chip" type="button" data-cat="%s" aria-pressed="false" aria-label="%s %d개">'
             '<span aria-hidden="true">%s</span> %s <em>%d</em></button>'
-            % (c["key"], c["emoji"], esc(c["name"]), cnt[c["key"]])
+            % (c["key"], esc(c["name"]), cnt[c["key"]], c["emoji"], esc(c["name"]), cnt[c["key"]])
         )
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     out = (tpl.replace("{{FAQ_JSON}}", faq_json())
