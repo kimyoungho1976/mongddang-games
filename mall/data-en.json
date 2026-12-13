@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-13",
  "brand": "Mongddang",
  "usdRate": 1317.6,
  "notices": {
@@ -318,6 +318,36 @@
     {
      "kind": "Knee blanket",
      "why": "One page at a time, single-sided, a whole quiet sitting"
+    }
+   ]
+  },
+  {
+   "slug": "cozy-nights",
+   "vol": 8,
+   "title": "Cozy Nights: Bold & Easy Coloring Book",
+   "sub": "48 big, bold and simple designs for calm evenings",
+   "spec": "100 pages · 8.5 × 8.5 in · teens, adults & beginners",
+   "price": "$9.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HVWNHMZK",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/cozy-nights.jpg",
+   "brand": "Moonlit Line · Daniel Moon",
+   "pairs": [
+    {
+     "kind": "LED candle & fairy lights",
+     "why": "Same candle as the cover, no open flame"
+    },
+    {
+     "kind": "Soft throw blanket",
+     "why": "A throw for your knees, like the blanket page"
+    },
+    {
+     "kind": "Sleep mask",
+     "why": "Colour, then sleep — the mask closes the routine"
+    },
+    {
+     "kind": "48 coloured pencils",
+     "why": "Bold lines fill beautifully with pencils alone"
     }
    ]
   }
