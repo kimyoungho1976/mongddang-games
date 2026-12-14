@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "brand": "Mongddang",
  "usdRate": 1317.6,
  "notices": {
@@ -240,6 +240,32 @@
     {
      "kind": "Cloud cushion",
      "why": "Shaped like Pip, so the book carries into play"
+    }
+   ]
+  },
+  {
+   "slug": "sleepy-little-star",
+   "vol": 7,
+   "title": "Little Cloud and the Sleepy Little Star",
+   "sub": "Pip's second night — a bedtime story about finding your way home",
+   "spec": "14 full-colour scenes · ages 2–6 · Kindle eBook",
+   "price": "$3.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HTX7VJVP",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/sleepy-little-star.jpg",
+   "brand": "Mongddang",
+   "pairs": [
+    {
+     "kind": "Star night light",
+     "why": "The little star Pip catches, glowing on a bedside table"
+    },
+    {
+     "kind": "Cloud cushion",
+     "why": "Shaped like Pip, so the book carries into play"
+    },
+    {
+     "kind": "Baby blanket",
+     "why": "A cloud-soft blanket for the bedtime read-aloud"
     }
    ]
   },
