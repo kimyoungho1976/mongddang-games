@@ -28,6 +28,13 @@ BASE = "https://kimyoungho1976.github.io/mongddang-games/mall/ko/"
 CSSV = "20261210a"   # style.css 를 고치면 이 값을 바꿔 주세요(브라우저 옛 파일 방지)
 
 # ── 카테고리 10개 정의 ───────────────────────────────────────────────
+EXTRA_TILE = """<a class="tile" href="./car/" style="--accent:#2F6F4E">
+  <span class="tn">자동차 · 장기렌트 안내</span>
+  <span class="tc">읽을거리</span>
+  <span class="tl">상담 전에 정해야 하는 5가지 — 선납금·계약기간·주행거리·보험 포함 여부·심사 조건. 같은 조건으로 견적을 받아야 비교가 됩니다.</span>
+  <span class="tb">바로 열기 →</span>
+</a>"""
+
 CATS = [
     dict(slug="fashion", name="패션·잡화", short="패션·잡화", accent="#34568B",
          lead="겨울 패딩부터 양말·가방·운동화까지, 매일 손이 가는 것만 골랐습니다.",
@@ -555,7 +562,7 @@ def hub_html(data, bucket):
 </body>
 </html>
 """.format(base=BASE, cssv=CSSV, coupang=esc(data["notices"]["coupang"]),
-           toss=esc(data["notices"]["toss"]), n=total, tiles="".join(tiles),
+           toss=esc(data["notices"]["toss"]), n=total, tiles="".join(tiles) + EXTRA_TILE,
            price=esc(data["notices"].get("price", "")))
 
 
