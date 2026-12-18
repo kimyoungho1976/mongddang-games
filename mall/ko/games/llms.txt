@@ -1,0 +1,66 @@
+# 몽땅 컴퍼니몰 — 🎮 무료 게임·오락실 전문관 (llms.txt)
+
+> 설치도 회원가입도 없이 바로 하는 무료 게임 전문관. PWA 웹 게임 5종, 몽땅 오락실 800가지 변주, WASD 키보드 게임 20종, 토스 미니앱 7종 — 전부 무료. 기준일 2026-12-18.
+
+- 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/
+
+## PWA 웹 게임 5종 (무료)
+- [손끝의 왕국](https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/) — WASD 하나로 즐기는 전략·전술 오락실. 왕국을 지키는 5챕터 시나리오, 8×8 턴제 전술, 실시간 자원·거점 전략, 네온 스네이크·던전 아케이드까지 한 앱에.
+- [차도녀 마음 열기 챌린지](https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/) — 30초 안에 진심 하트만 골라 잡는 순발력 리액션 게임. 콤보와 피버 타임, 6단계 등급, 최고 기록 도전.
+- [황금 동전 쌓기](https://kimyoungho1976.github.io/mongddang-games/gold-coin-tower/) — 좌우로 흔들리는 황금 동전을 탭해서 한 층씩 쌓는 원터치 타이밍 게임. 10층 지갑부터 100층 재벌 타워까지.
+- [동물 비행기 임무](https://kimyoungho1976.github.io/mongddang-games/animal-pilot-mission/) — 귀여운 동물 파일럿이 되어 황금 별을 모으고 길 잃은 아기 동물을 구조하는 원터치 아케이드 비행 게임.
+- [가위왕](https://kimyoungho1976.github.io/mongddang-games/scissors-king-cut/) — 지나가는 리본·종이·선물끈의 황금 점선에 가위를 맞춰 자르는 원터치 타이밍 게임. 10콤보마다 황금 가위 피버.
+
+## 몽땅 오락실 — 800가지 변주
+- [몽땅 오락실](https://kimyoungho1976.github.io/mongddang-games/arcade/) — 키우기·방치형 4계열 × 200변주, 54가지 핵심 놀이 방식, 10,800가지 조합, 800가지 변주. 외부 서버·광고·CDN 없음.
+- [몽땅 키우기 (PWA)](https://kimyoungho1976.github.io/mongddang-games/arcade/apps/growth/) — 방치형 성장 게임 800
+- 대표 페이지: https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-farmidle-v01.html · https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-petcat-v01.html · https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-bakery-v01.html · https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-planet-v01.html · https://kimyoungho1976.github.io/mongddang-games/arcade/p/merge2048.html
+
+## WASD 키보드 게임 20종
+- [보스 러시](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-boss-rush/) — 세 명의 보스가 쏟아내는 탄막을 WASD로 흘리며 약점이 열린 순간에 반격하는 짧고 진한 회피 액션입니다. 보스마다 탄의 모양이 다릅니다. 원형으로 퍼지는 탄, 나선으로 조여오는 탄, 나를 조준해 날아오는 탄 — 패턴을 외우면 한 판이 확 달라집니다. 대시의 0.3초 …
+- [네온 벽돌깨기](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-brick-breaker/) — 패들 하나, 공 하나로 5개 스테이지를 부수는 네온 벽돌깨기입니다. 멀티볼·와이드·레이저·자석 파워업을 먹는 순간 화면이 확 트이고, 마지막에는 보스 벽돌이 기다립니다. 공을 놓칠 때마다 목숨이 하나씩 줄어드니 각도를 잘 보고 튕겨 보내세요.
+- [함정 미로](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-logic-dungeon/) — 밟으면 터지는 함정을 피해 보물 상자를 모두 챙기고 계단으로 내려가는 두뇌 퍼즐입니다. 칸마다 적힌 숫자가 주변 함정의 수를 알려줍니다. 한 번 밟으면 끝이니, 숫자를 읽고 지뢰찾기처럼 지워 나가세요. 층이 내려갈수록 함정이 촘촘해집니다.
+- [합체 성 쌓기](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-merge-castle/) — 같은 숫자의 블록을 밀어 붙여 성을 키우는 합치기 퍼즐입니다. 2·4·8… 숫자가 커질수록 성벽이 높아지고, 판이 꽉 차면 끝입니다. 한 수 한 수가 다음 수를 막으니, 큰 블록을 한쪽 구석에 몰아 두는 것이 요령입니다.
+- [네온 드리프트](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-neon-drift/) — 네온이 흐르는 야간 도로를 미끄러지듯 달리는 드리프트 레이싱입니다. 코너에서 브레이크와 가속을 번갈아 쓰면 차가 옆으로 흐르며 점수가 쌓입니다. 벽에 부딪히지 않고 트랙을 이어 붙이는 것이 이 게임의 전부입니다.
+- [픽셀 카페 경영](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-pixel-tycoon/) — 작은 카페를 90초 동안 혼자 돌리는 경영 타이쿤입니다. 손님 주문을 받고, 카운터에서 커피·케이크·주스·샌드위치를 만들고, 테이블에 서빙하세요. 손님이 화나기 전에 가져다주면 팁이 붙고, 번 돈으로 테이블과 머신을 늘릴 수 있습니다.
+- [리듬 베기](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-rhythm-blade/) — 날아오는 적을 박자에 맞춰 베어내는 리듬 액션입니다. 노트가 판정선에 닿는 순간 Space — 빠를수록 콤보가 길어지고, 콤보가 끊기면 처음부터 다시 쌓아야 합니다. 손끝으로 박자를 타는 맛에 한 판을 끝내고 또 시작하게 됩니다.
+- [지하 묘지 로그](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-rogue-crypt/) — 한 칸씩 움직이며 지하 묘지를 내려가는 턴제 로그라이크입니다. 몬스터도 내가 한 수 움직일 때 한 수씩 움직입니다. 층마다 아이템과 함정이 달라지고, 죽으면 처음부터 — 그래서 매번 다른 길을 찾게 됩니다.
+- [그림자 탈출](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-shadow-escape/) — 경비병의 시야 콘을 피해 그림자에 몸을 숙이고 출구까지 기어가는 잠입 액션입니다. 연막과 소음으로 경비의 고개를 돌리고, 시간 정지로 발각 직전을 빠져나가세요. 5개 구역, 매번 달라지는 경비 배치가 긴장을 놓지 못하게 합니다.
+- [좀비 서바이벌 아레나](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-survivor-arena/) — 사방에서 몰려오는 좀비를 90초 동안 버티는 생존 게임입니다. 이동만 하면 무기가 가장 가까운 적을 자동으로 쏘고, 초록 잼을 먹어 레벨이 오르면 무기가 굵어집니다. 충격파·회복·자석·화염장 스킬과 마지막 보스 웨이브까지, 90초가 길게 느껴집니다.
+- [볼링 스페어](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/bowling-spare/) — 각도와 힘을 맞춰 10프레임을 던지는 볼링입니다. A/D로 각도를, W/S로 힘을 정하고 Space로 투구합니다. 정확도에 따라 핀이 쓰러지는 방향이 달라지고, 커브 스킬을 쓰면 훅이 걸려 스플릿도 노릴 수 있습니다.
+- [사탕 뽑기](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/dalgona-candy/) — 바늘로 사탕의 홈을 따라 조심조심 선을 새겨 모양을 떼어내는 달고나 뽑기입니다. WASD로 바늘을 옮기고 Space로 새기기를 시작한 뒤, 점선을 따라 손을 움직입니다. 선을 벗어나면 사탕이 그 자리에서 깨집니다 — 별·하트·우산처럼 각이 많은 모양일수록 손끝이 떨립니…
+- [오목 대결](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/gomoku-duel/) — AI와 번갈아 돌을 놓으며 다섯 줄을 먼저 만드는 오목입니다. WASD로 바둑판 커서를 옮기고 Space로 돌을 놓습니다.
+- [미니 스도쿠](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/mini-sudoku/) — 4×4 격자에 1부터 4까지를 겹치지 않게 채우는 미니 스도쿠입니다. WASD로 칸을 고르고 Space를 누르면 숫자가 1→2→3→4로 바뀝니다(지우기 스킬로 비웁니다). 가로·세로·2×2 박스 어디에도 같은 숫자가 없어야 하고, 틀리면 빨갛게 표시됩니다. 빈칸을 다 …
+- [핀볼 스타](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/pinball-star/) — 범퍼와 별을 튕겨 점수를 쌓는 3구 핀볼입니다. A/D로 좌우 플리퍼를 쳐서 공을 되돌려 보내고, W/S로 살짝 흔들어 흐름을 바꾸고, Space로 새 공을 발사합니다. 공을 세 번 잃으면 끝 — 한 번의 발사로 얼마나 오래 버티는지가 점수입니다. 멀티볼 스킬이 터지면…
+- [사격 갤러리](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/shooting-gallery/) — 움직이는 표적을 맞히고 민간인 인형은 피하는 45초 사격 게임입니다. WASD로 조준선을 옮기고 Space로 발사합니다. 표적을 맞히면 점수가 오르고, 민간인 인형을 맞히면 크게 깎입니다. 탄약은 8발, 1번 키로 1.2초 동안 재장전합니다. 표적이 빨라지는 후반에는 …
+- [눈싸움 요새](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/snowball-fort/) — 눈벽을 엄폐물 삼아 라이벌과 1:1로 눈싸움하는 겨울 액션입니다. WASD로 눈벽 사이를 오가며 몸을 숨기고, Space로 눈덩이를 던집니다. W/S로 위아래를 바꿔 던지고 피합니다. 큰 눈덩이 스킬은 한 방이 크지만 느리고, 숙이기 스킬로 상대의 눈덩이를 흘려보낼 수…
+- [숨은 그림 찾기](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/spot-difference/) — 나란히 놓인 두 그림에서 다른 곳 다섯 군데를 찾아내는 그림 퍼즐입니다. WASD로 돋보기를 옮기고 Space로 짚으면, 맞힌 곳은 동그라미로 표시되고 틀리면 3초가 사라집니다. 집·나무·구름이 그려진 그림마다 달라진 곳이 새로 생기니, 한 번 풀고 또 풀어도 새 판입…
+- [땅따먹기 대작전](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/territory-king/) — 격자 판을 걸어 다니며 지나간 칸을 내 땅으로 칠하고, 라이벌보다 넓게 차지하는 70초 아케이드입니다. WASD로 사방을 누비면 발자국마다 땅이 칠해지고, Space를 누르면 주변 3×3칸에 페인트가 크게 번집니다. 빼앗긴 칸은 다시 칠하면 되니, 끝까지 손을 놀리는 …
+- [윷놀이 한판](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/yut-game/) — 윷가락 네 개를 던져 나온 만큼 말을 움직여, AI보다 먼저 결승에 보내는 윷놀이입니다. Space로 윷을 던지고, 걸·윷·모가 나오면 한 번 더 던집니다. 윷과 모가 한 번에 나오면 판이 순식간에 뒤집힙니다. 말을 고르고, 잡고, 업고 — 명절에 둘던 그 규칙 그대로…
+
+## 토스 미니앱 7종 (무료)
+- [오늘 한 장 운세](https://minion.toss.im/ZV4UQiyo) — 세 장 중 한 장, 오늘의 운 카드 (토스 앱 공유 링크, 딥링크 intoss://today-fortune-tarot)
+- 마음 케어 — 지친 날 1분 마음 정리 (토스 앱 검색에서 열기, 딥링크 intoss://mind-coloring-book)
+- 건강 루틴 — 매일 체크하는 건강 케어 루틴 (토스 앱 검색에서 열기, 딥링크 intoss://kegel-core-routine)
+- 한 달 살기 절약왕 — 한 달 생활비 절약 기록 (토스 앱 검색에서 열기, 딥링크 intoss://monthly-saving-challenge)
+- 가족 수첩 — 가족 일정과 준비물을 한곳에 (토스 앱 검색에서 열기, 딥링크 intoss://parent-massage-checklist)
+- 살림 루틴 — 집안일을 순서대로 체크 (토스 앱 검색에서 열기, 딥링크 intoss://laundry-fold-helper)
+- 힐링 토이 — 만지작거리며 쉬어 가는 힐링 장난감 (토스 앱 검색에서 열기, 딥링크 intoss://upcycle-toy-studio)
+
+## 그 밖의 무료 도구
+- [궁금증을 해결합니다](https://kimyoungho1976.github.io/mongddang-games/qna/) — 생활·세금·IT 질문 34개
+- [몽땅 라이프](https://kimyoungho1976.github.io/mongddang-games/hub/) — 무료 게임·토스 미니앱·알뜰 추천템 모음
+
+## 자주 묻는 질문
+- Q. 게임은 정말 무료인가요?
+  A. 네. 모든 게임·미니앱은 무료이며 회원가입·결제·앱 설치가 필요 없습니다.
+- Q. 휴대폰에서도 되나요?
+  A. 네. 노트북은 WASD·방향키 키보드, 휴대폰은 화면 방향패드로 조작합니다. PWA(홈 화면에 설치)로 오프라인에서도 열 수 있습니다.
+- Q. 몽땅 오락실은 얼마나 많은 게임이 있나요?
+  A. 800가지 변주를 제공합니다. 키우기·방치형 4계열 × 200변주 등 54가지 핵심 놀이 방식에 200슬롯을 곱한 10,800가지 조합이 데이터에 들어 있습니다.
+- Q. 토스 미니앱은 어디서 여나요?
+  A. 토스 앱 안에서 미니앱 이름을 검색해 바로 열 수 있습니다. ‘오늘 한 장 운세’는 공유 링크로도 열립니다.
+- Q. 개인정보를 수집하나요?
+  A. 게임은 계정·회원가입·개인정보 수집이 없고 최고 기록은 기기에만 저장됩니다.
+- Q. WASD 게임은 어떤 조작인가요?
+  A. 노트북에서는 WASD 키로 이동·조준하고 Space로 행동합니다. 휴대폰에서는 화면에 뜨는 방향패드를 쓰면 됩니다.

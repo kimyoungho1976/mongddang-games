@@ -3,20 +3,87 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>무료게임·미니앱 — 몽땅 컴퍼니몰</title>
-<meta name="description" content="설치도 회원가입도 없이 바로 하는 무료 게임 6종과, 토스 앱에서 여는 무료 미니앱 7종." />
+<title>🎮 무료 게임·오락실 전문관 — PWA 5종 · 오락실 800변주 · WASD 20종 · 토스 미니앱 7종 | 몽땅 컴퍼니몰</title>
+<meta name="description" content="설치도 회원가입도 없이 바로 하는 무료 게임을 한곳에. PWA 웹 게임 5종, 몽땅 오락실 800가지 변주, WASD 키보드 게임 20종, 토스 미니앱 7종을 모두 무료로 연결한 게임·오락실 전문관입니다." />
 <meta name="theme-color" content="#6A4CE0" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="몽땅 컴퍼니몰" />
-<meta property="og:title" content="무료게임·미니앱 — 몽땅 컴퍼니몰" />
-<meta property="og:description" content="설치도 회원가입도 없이 바로 하는 무료 게임 6종과, 토스 앱에서 여는 무료 미니앱 7종." />
+<meta property="og:title" content="🎮 무료 게임·오락실 전문관 — PWA 5종 · 오락실 800변주 · WASD 20종 · 토스 미니앱 7종 | 몽땅 컴퍼니몰" />
+<meta property="og:description" content="설치도 회원가입도 없이 바로 하는 무료 게임을 한곳에. PWA 웹 게임 5종, 몽땅 오락실 800가지 변주, WASD 키보드 게임 20종, 토스 미니앱 7종을 모두 무료로 연결한 게임·오락실 전문관입니다." />
 <meta property="og:url" content="https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/" />
 <meta property="og:image" content="https://kimyoungho1976.github.io/mongddang-games/mall/assets/og-mall.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/" />
+<link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D64A28'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E몽%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="../style.css?v=20261210a" />
-<style>:root{--accent:#6A4CE0;--accent-d:#563EB7}</style>
+<style>
+:root{--accent:#D64A28;--accent-d:#A93314;--bg:#FBF6EE;--card:#fff;--ink:#161C2B;--ink2:#3B4453;--muted:#6C7484;--line:#E9DECC;--r:16px;--shadow:0 1px 2px rgba(22,28,43,.05),0 12px 26px -20px rgba(22,28,43,.55)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:30;background:rgba(251,246,238,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.top-in{display:flex;align-items:center;gap:10px;padding:9px 14px;max-width:1060px;margin:0 auto}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--accent),var(--accent-d));color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 auto}
+.brandline b{display:block;font-size:16px;letter-spacing:-.4px;line-height:1.15}
+.brandline span{display:block;font-size:11px;color:var(--muted)}
+.hubbtn{margin-left:auto;font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:#fff;white-space:nowrap}
+.specnav{display:flex;gap:6px;overflow-x:auto;padding:0 14px 9px;max-width:1060px;margin:0 auto;scrollbar-width:none}
+.specnav::-webkit-scrollbar{display:none}
+.specnav a{flex:0 0 auto;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);white-space:nowrap}
+.specnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.disc{margin-top:10px}
+.disc p{margin:0 0 6px;background:#FFF6E7;border:1px solid #F0DCBB;border-left:4px solid #B98423;border-radius:10px;padding:8px 11px;font-size:11.5px;line-height:1.5;color:#5E4B2B}
+.crumb{font-size:12px;color:var(--muted);margin:12px 0 0}
+.crumb a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+.hero{padding:18px 0 4px}
+.eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:0 0 10px;font-size:30px;letter-spacing:-1.2px;line-height:1.2}
+.hero .lead{margin:0;font-size:14.5px;color:var(--ink2);max-width:780px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.stats li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.stats li b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.4px}
+section.blk{margin:28px 0 0}
+section.blk>h2{font-size:21px;letter-spacing:-.7px;margin:0 0 4px}
+section.blk>.sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.card .k{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--accent);text-transform:uppercase}
+.card b.t{font-size:15.5px;letter-spacing:-.35px;line-height:1.3}
+.card p{margin:0;font-size:12.5px;color:var(--ink2)}
+.card .meta{font-size:11.5px;color:var(--muted)}
+.card .foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:4px;background:var(--accent);color:#fff;font-weight:800;font-size:12px;border-radius:10px;padding:8px 11px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.badge{display:inline-block;font-size:11px;font-weight:700;background:rgba(214,74,40,.09);color:var(--accent-d);border-radius:999px;padding:2px 8px}
+.price{font-size:15px;font-weight:900;letter-spacing:-.3px}
+.bookcard .cover-wrap{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#F6F0E4;border-radius:12px;overflow:hidden}
+.bookcard .cover-wrap img{width:100%;height:100%;object-fit:contain}
+.prod-img{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#F6F0E4;border-radius:12px;overflow:hidden}
+.prod-img img{width:100%;height:100%;object-fit:contain}
+.game-img{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#F6F0E4}
+.game-img img{width:100%;height:100%;object-fit:cover}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:13.5px}
+.faq details p{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+.note{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink2)}
+.note b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0}
+.links li a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:0}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;color:var(--ink2)}
+footer{margin-top:34px;border-top:1px solid var(--line);background:#fff}
+.f-in{max-width:1060px;margin:0 auto;padding:16px 14px 30px;font-size:11.5px;color:var(--muted);line-height:1.75}
+.f-in b{color:var(--ink)}
+.f-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px;padding:0;list-style:none}
+.f-links a{font-weight:700;color:var(--ink2)}
+@media(min-width:720px){.hero h1{font-size:38px}}
+
+:root{--accent:#6A4CE0;--accent-d:#4A33A8}</style>
 <script type="application/ld+json" id="geo-jsonld">
 {
  "@context": "https://schema.org",
@@ -38,6 +105,7 @@
    "sameAs": [
     "https://litt.ly/habasa",
     "https://smartstore.naver.com/mongddang-ai",
+    "https://link.inpock.co.kr/mongddangcompany",
     "https://github.com/kimyoungho1976/mongddang-games"
    ]
   },
@@ -49,15 +117,14 @@
    "inLanguage": "ko",
    "publisher": {
     "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
-   },
-   "description": "(주)몽땅컴퍼니가 직접 만든 KDP 도서 8권, Windows 프로그램 3종, 무료 게임·미니앱과 생활 상품을 모은 통합몰."
+   }
   },
   {
    "@type": "CollectionPage",
    "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/#webpage",
    "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/",
-   "name": "무료게임·미니앱 — 몽땅 컴퍼니몰",
-   "description": "설치도 회원가입도 없이 바로 하는 무료 게임 6종과, 토스 앱에서 여는 무료 미니앱 7종.",
+   "name": "무료 게임·오락실 전문관 — 몽땅 컴퍼니몰",
+   "description": "설치도 회원가입도 없이 바로 하는 무료 게임을 한곳에. PWA 웹 게임 5종, 몽땅 오락실 800가지 변주, WASD 키보드 게임 20종, 토스 미니앱 7종을 모두 무료로 연결한 게임·오락실 전문관입니다.",
    "isPartOf": {
     "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/#website"
    },
@@ -65,8 +132,8 @@
   },
   {
    "@type": "ItemList",
-   "name": "무료 게임 6종",
-   "numberOfItems": 6,
+   "name": "PWA 웹 게임 5종",
+   "numberOfItems": 5,
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -74,7 +141,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "손끝의 왕국",
-      "description": "WASD로 움직이는 전략·전술 오락실. 설치 없이 바로.",
+      "description": "WASD 하나로 즐기는 전략·전술 오락실. 왕국을 지키는 5챕터 시나리오, 8×8 턴제 전술, 실시간 자원·거점 전략, 네온 스네이크·던전 아케이드까지 한 앱에.",
       "url": "https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any modern web browser",
@@ -96,7 +163,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "차도녀 마음 열기 챌린지",
-      "description": "대화로 마음을 여는 스토리 게임. 모바일 방향패드 지원.",
+      "description": "30초 안에 진심 하트만 골라 잡는 순발력 리액션 게임. 콤보와 피버 타임, 6단계 등급, 최고 기록 도전.",
       "url": "https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any modern web browser",
@@ -118,7 +185,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "황금 동전 쌓기",
-      "description": "동전을 쌓아 올리는 키우기 게임. 한 판 1분.",
+      "description": "좌우로 흔들리는 황금 동전을 탭해서 한 층씩 쌓는 원터치 타이밍 게임. 10층 지갑부터 100층 재벌 타워까지.",
       "url": "https://kimyoungho1976.github.io/mongddang-games/gold-coin-tower/",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any modern web browser",
@@ -140,7 +207,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "동물 비행기 임무",
-      "description": "동물 비행기를 조종하는 액션 게임. 설치 없이 브라우저에서.",
+      "description": "귀여운 동물 파일럿이 되어 황금 별을 모으고 길 잃은 아기 동물을 구조하는 원터치 아케이드 비행 게임.",
       "url": "https://kimyoungho1976.github.io/mongddang-games/animal-pilot-mission/",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any modern web browser",
@@ -162,30 +229,8 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "가위왕",
-      "description": "가위로 승부하는 캐주얼 게임. 폰에서 바로.",
+      "description": "지나가는 리본·종이·선물끈의 황금 점선에 가위를 맞춰 자르는 원터치 타이밍 게임. 10콤보마다 황금 가위 피버.",
       "url": "https://kimyoungho1976.github.io/mongddang-games/scissors-king-cut/",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Any modern web browser",
-      "isAccessibleForFree": true,
-      "inLanguage": "ko",
-      "publisher": {
-       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
-      },
-      "offers": {
-       "@type": "Offer",
-       "price": "0",
-       "priceCurrency": "KRW"
-      }
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 6,
-     "item": {
-      "@type": "SoftwareApplication",
-      "name": "몽땅 오락실",
-      "description": "대표 게임을 한 화면에 모은 오락실. 설치 없이 바로.",
-      "url": "https://kimyoungho1976.github.io/mongddang-games/arcade/",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any modern web browser",
       "isAccessibleForFree": true,
@@ -205,7 +250,529 @@
   },
   {
    "@type": "ItemList",
-   "name": "토스 앱에서 바로 쓰는 무료 미니앱 7종",
+   "name": "몽땅 오락실 800가지 변주",
+   "numberOfItems": 3,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "몽땅 오락실",
+      "description": "설치 없이 바로 하는 무료 웹 게임 800가지 변주 — 키우기·방치형 4계열 × 200변주, 54가지 놀이 방식, 10,800가지 조합.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/arcade/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "몽땅 키우기 (PWA)",
+      "description": "방치형 성장 게임 800가지. PWA로 설치해 오프라인에서도.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/arcade/apps/growth/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "숫자 합치기 2048",
+      "description": "숫자 블록을 합쳐 2048을 만드는 퍼즐.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/arcade/p/merge2048.html",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    }
+   ],
+   "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/"
+  },
+  {
+   "@type": "ItemList",
+   "name": "WASD 키보드 게임 20종",
+   "numberOfItems": 20,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "보스 러시",
+      "description": "세 명의 보스가 쏟아내는 탄막을 WASD로 흘리며 약점이 열린 순간에 반격하는 짧고 진한 회피 액션입니다. 보스마다 탄의 모양이 다릅니다. 원형으로 퍼지는 탄, 나선으로 조여오는 탄, 나를 조준해 날아오는 탄 — 패턴을 외우면 한 판이 확 달라집니다. 대시의 0.3초 …",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-boss-rush/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "네온 벽돌깨기",
+      "description": "패들 하나, 공 하나로 5개 스테이지를 부수는 네온 벽돌깨기입니다. 멀티볼·와이드·레이저·자석 파워업을 먹는 순간 화면이 확 트이고, 마지막에는 보스 벽돌이 기다립니다. 공을 놓칠 때마다 목숨이 하나씩 줄어드니 각도를 잘 보고 튕겨 보내세요.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-brick-breaker/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "함정 미로",
+      "description": "밟으면 터지는 함정을 피해 보물 상자를 모두 챙기고 계단으로 내려가는 두뇌 퍼즐입니다. 칸마다 적힌 숫자가 주변 함정의 수를 알려줍니다. 한 번 밟으면 끝이니, 숫자를 읽고 지뢰찾기처럼 지워 나가세요. 층이 내려갈수록 함정이 촘촘해집니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-logic-dungeon/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "합체 성 쌓기",
+      "description": "같은 숫자의 블록을 밀어 붙여 성을 키우는 합치기 퍼즐입니다. 2·4·8… 숫자가 커질수록 성벽이 높아지고, 판이 꽉 차면 끝입니다. 한 수 한 수가 다음 수를 막으니, 큰 블록을 한쪽 구석에 몰아 두는 것이 요령입니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-merge-castle/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "네온 드리프트",
+      "description": "네온이 흐르는 야간 도로를 미끄러지듯 달리는 드리프트 레이싱입니다. 코너에서 브레이크와 가속을 번갈아 쓰면 차가 옆으로 흐르며 점수가 쌓입니다. 벽에 부딪히지 않고 트랙을 이어 붙이는 것이 이 게임의 전부입니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-neon-drift/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "픽셀 카페 경영",
+      "description": "작은 카페를 90초 동안 혼자 돌리는 경영 타이쿤입니다. 손님 주문을 받고, 카운터에서 커피·케이크·주스·샌드위치를 만들고, 테이블에 서빙하세요. 손님이 화나기 전에 가져다주면 팁이 붙고, 번 돈으로 테이블과 머신을 늘릴 수 있습니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-pixel-tycoon/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "리듬 베기",
+      "description": "날아오는 적을 박자에 맞춰 베어내는 리듬 액션입니다. 노트가 판정선에 닿는 순간 Space — 빠를수록 콤보가 길어지고, 콤보가 끊기면 처음부터 다시 쌓아야 합니다. 손끝으로 박자를 타는 맛에 한 판을 끝내고 또 시작하게 됩니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-rhythm-blade/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "지하 묘지 로그",
+      "description": "한 칸씩 움직이며 지하 묘지를 내려가는 턴제 로그라이크입니다. 몬스터도 내가 한 수 움직일 때 한 수씩 움직입니다. 층마다 아이템과 함정이 달라지고, 죽으면 처음부터 — 그래서 매번 다른 길을 찾게 됩니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-rogue-crypt/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "그림자 탈출",
+      "description": "경비병의 시야 콘을 피해 그림자에 몸을 숙이고 출구까지 기어가는 잠입 액션입니다. 연막과 소음으로 경비의 고개를 돌리고, 시간 정지로 발각 직전을 빠져나가세요. 5개 구역, 매번 달라지는 경비 배치가 긴장을 놓지 못하게 합니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-shadow-escape/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "좀비 서바이벌 아레나",
+      "description": "사방에서 몰려오는 좀비를 90초 동안 버티는 생존 게임입니다. 이동만 하면 무기가 가장 가까운 적을 자동으로 쏘고, 초록 잼을 먹어 레벨이 오르면 무기가 굵어집니다. 충격파·회복·자석·화염장 스킬과 마지막 보스 웨이브까지, 90초가 길게 느껴집니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-survivor-arena/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "볼링 스페어",
+      "description": "각도와 힘을 맞춰 10프레임을 던지는 볼링입니다. A/D로 각도를, W/S로 힘을 정하고 Space로 투구합니다. 정확도에 따라 핀이 쓰러지는 방향이 달라지고, 커브 스킬을 쓰면 훅이 걸려 스플릿도 노릴 수 있습니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/bowling-spare/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "사탕 뽑기",
+      "description": "바늘로 사탕의 홈을 따라 조심조심 선을 새겨 모양을 떼어내는 달고나 뽑기입니다. WASD로 바늘을 옮기고 Space로 새기기를 시작한 뒤, 점선을 따라 손을 움직입니다. 선을 벗어나면 사탕이 그 자리에서 깨집니다 — 별·하트·우산처럼 각이 많은 모양일수록 손끝이 떨립니…",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/dalgona-candy/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "오목 대결",
+      "description": "AI와 번갈아 돌을 놓으며 다섯 줄을 먼저 만드는 오목입니다. WASD로 바둑판 커서를 옮기고 Space로 돌을 놓습니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/gomoku-duel/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "미니 스도쿠",
+      "description": "4×4 격자에 1부터 4까지를 겹치지 않게 채우는 미니 스도쿠입니다. WASD로 칸을 고르고 Space를 누르면 숫자가 1→2→3→4로 바뀝니다(지우기 스킬로 비웁니다). 가로·세로·2×2 박스 어디에도 같은 숫자가 없어야 하고, 틀리면 빨갛게 표시됩니다. 빈칸을 다 …",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/mini-sudoku/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "핀볼 스타",
+      "description": "범퍼와 별을 튕겨 점수를 쌓는 3구 핀볼입니다. A/D로 좌우 플리퍼를 쳐서 공을 되돌려 보내고, W/S로 살짝 흔들어 흐름을 바꾸고, Space로 새 공을 발사합니다. 공을 세 번 잃으면 끝 — 한 번의 발사로 얼마나 오래 버티는지가 점수입니다. 멀티볼 스킬이 터지면…",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/pinball-star/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "사격 갤러리",
+      "description": "움직이는 표적을 맞히고 민간인 인형은 피하는 45초 사격 게임입니다. WASD로 조준선을 옮기고 Space로 발사합니다. 표적을 맞히면 점수가 오르고, 민간인 인형을 맞히면 크게 깎입니다. 탄약은 8발, 1번 키로 1.2초 동안 재장전합니다. 표적이 빨라지는 후반에는 …",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/shooting-gallery/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "눈싸움 요새",
+      "description": "눈벽을 엄폐물 삼아 라이벌과 1:1로 눈싸움하는 겨울 액션입니다. WASD로 눈벽 사이를 오가며 몸을 숨기고, Space로 눈덩이를 던집니다. W/S로 위아래를 바꿔 던지고 피합니다. 큰 눈덩이 스킬은 한 방이 크지만 느리고, 숙이기 스킬로 상대의 눈덩이를 흘려보낼 수…",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/snowball-fort/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "숨은 그림 찾기",
+      "description": "나란히 놓인 두 그림에서 다른 곳 다섯 군데를 찾아내는 그림 퍼즐입니다. WASD로 돋보기를 옮기고 Space로 짚으면, 맞힌 곳은 동그라미로 표시되고 틀리면 3초가 사라집니다. 집·나무·구름이 그려진 그림마다 달라진 곳이 새로 생기니, 한 번 풀고 또 풀어도 새 판입…",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/spot-difference/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "땅따먹기 대작전",
+      "description": "격자 판을 걸어 다니며 지나간 칸을 내 땅으로 칠하고, 라이벌보다 넓게 차지하는 70초 아케이드입니다. WASD로 사방을 누비면 발자국마다 땅이 칠해지고, Space를 누르면 주변 3×3칸에 페인트가 크게 번집니다. 빼앗긴 칸은 다시 칠하면 되니, 끝까지 손을 놀리는 …",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/territory-king/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "윷놀이 한판",
+      "description": "윷가락 네 개를 던져 나온 만큼 말을 움직여, AI보다 먼저 결승에 보내는 윷놀이입니다. Space로 윷을 던지고, 걸·윷·모가 나오면 한 번 더 던집니다. 윷과 모가 한 번에 나오면 판이 순식간에 뒤집힙니다. 말을 고르고, 잡고, 업고 — 명절에 둘던 그 규칙 그대로…",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/ms-wave3/yut-game/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any modern web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "publisher": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
+      },
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "KRW"
+      }
+     }
+    }
+   ],
+   "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/"
+  },
+  {
+   "@type": "ItemList",
+   "name": "토스 미니앱 7종",
    "numberOfItems": 7,
    "itemListElement": [
     {
@@ -228,7 +795,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "마음 케어",
-      "description": "마음그리기·위로·명언 5탭",
+      "description": "지친 날 1분 마음 정리",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Toss app",
       "isAccessibleForFree": true,
@@ -241,7 +808,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "건강 루틴",
-      "description": "케겔·코어 1분 루틴",
+      "description": "매일 체크하는 건강 케어 루틴",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Toss app",
       "isAccessibleForFree": true,
@@ -254,7 +821,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "한 달 살기 절약왕",
-      "description": "생활비를 게임처럼 줄이기",
+      "description": "한 달 생활비 절약 기록",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Toss app",
       "isAccessibleForFree": true,
@@ -267,7 +834,7 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "가족 수첩",
-      "description": "가족 일정·준비물 한 장에",
+      "description": "가족 일정과 준비물을 한곳에",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Toss app",
       "isAccessibleForFree": true,
@@ -293,11 +860,68 @@
      "item": {
       "@type": "SoftwareApplication",
       "name": "힐링 토이",
-      "description": "만지작거리며 쉬어 가기",
+      "description": "만지작거리며 쉬어 가는 힐링 장난감",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Toss app",
       "isAccessibleForFree": true,
       "inLanguage": "ko"
+     }
+    }
+   ],
+   "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/#faq",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/",
+   "inLanguage": "ko",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "게임은 정말 무료인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 모든 게임·미니앱은 무료이며 회원가입·결제·앱 설치가 필요 없습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "휴대폰에서도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 노트북은 WASD·방향키 키보드, 휴대폰은 화면 방향패드로 조작합니다. PWA(홈 화면에 설치)로 오프라인에서도 열 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "몽땅 오락실은 얼마나 많은 게임이 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "800가지 변주를 제공합니다. 키우기·방치형 4계열 × 200변주 등 54가지 핵심 놀이 방식에 200슬롯을 곱한 10,800가지 조합이 데이터에 들어 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "토스 미니앱은 어디서 여나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "토스 앱 안에서 미니앱 이름을 검색해 바로 열 수 있습니다. ‘오늘 한 장 운세’는 공유 링크로도 열립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "개인정보를 수집하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "게임은 계정·회원가입·개인정보 수집이 없고 최고 기록은 기기에만 저장됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "WASD 게임은 어떤 조작인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "노트북에서는 WASD 키로 이동·조준하고 Space로 행동합니다. 휴대폰에서는 화면에 뜨는 방향패드를 쓰면 됩니다."
      }
     }
    ]
@@ -306,223 +930,99 @@
 }
 </script>
 </head>
-<body class="fx">
-<header class="hd">
-  <div class="hd-in">
-    <a class="mark" href="../../" aria-label="몽땅 컴퍼니몰 통합몰로">몽</a>
-    <div class="brand">
-      <a class="bn" href="../">몽땅 컴퍼니몰</a>
-      <span>한국어 카테고리 · <b>무료게임·미니앱</b></span>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="../" aria-label="몽땅 컴퍼니몰">몽</a>
+    <div class="brandline">
+      <b><a href="../">몽땅 컴퍼니몰</a></b>
+      <span>5대 분야 전문관 · 🎮 무료 게임·오락실</span>
     </div>
-    <a class="all-btn" href="../../">통합몰</a>
+    <a class="hubbtn" href="../">카테고리 허브</a>
   </div>
-  <nav class="cats" aria-label="카테고리 10개"><a href="../fashion/">패션·잡화</a><a href="../beauty/">뷰티</a><a href="../food/">식품·간식</a><a href="../health/">건강</a><a href="../living/">생활·주방</a><a href="../tech/">가전·IT</a><a href="../under10k/">만원이하</a><a href="../toss/">토스특가</a><a href="../books/">KDP 도서</a><a href="../games/" aria-current="page">게임·미니앱</a><a href="../../qna/">궁금증 해결</a></nav>
+  <nav class="specnav" aria-label="5대 분야 전문관"><a href="../shopping/">🛍️ 쇼핑·제휴</a><a href="../books/">📚 책·전자책</a><a href="../programs/">💻 프로그램</a><a href="../travel/">🗺️ 여행·지도</a><a href="../games/" aria-current="page">🎮 게임·오락실</a><a href="../">카테고리 허브</a></nav>
 </header>
-<div class="disc"><span>쿠팡 파트너스·토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 받습니다 · 가격·재고는 각 사이트에서 확인하세요</span></div>
-<section class="show" aria-label="이 사이트의 주인공 책">
-  <div class="hero-row">
-  <div class="leftcol">
-  <p class="kick">◆ 오늘 이 사이트의 주인공 · 우리가 만든 책</p>
-  <div class="dm">
-    <a class="sat s-top" href="https://www.amazon.com/dp/B0HVCBGZDS" target="_blank" rel="nofollow sponsored noopener">
-    <span class="sat-img"><img src="../../assets/books/cozy-valentine.jpg" alt="Cozy Valentine: Bold &amp; Easy Coloring Book 표지 표지" loading="lazy" width="200" height="265" /></span>
-    <span class="sat-t">Cozy Valentine</span>
-  </a><a class="sat s-left" href="https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/" target="_blank" rel="nofollow sponsored noopener">
-    <span class="sat-img"><img src="../../assets/game-wasd-strategy-arcade.jpg" alt="손끝의 왕국" loading="lazy" width="200" height="200" /></span>
-    <span class="sat-t">손끝의 왕국</span>
-  </a><a class="sat s-right" href="https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/" target="_blank" rel="nofollow sponsored noopener">
-    <span class="sat-img"><img src="../../assets/game-chadonya-heart-rush.jpg" alt="차도녀 마음 열기 챌린지" loading="lazy" width="200" height="200" /></span>
-    <span class="sat-t">차도녀 마음 열기 챌…</span>
-  </a><a class="sat s-bottom" href="https://www.amazon.com/dp/B0HV41FB7H" target="_blank" rel="nofollow sponsored noopener">
-    <span class="sat-img"><img src="../../assets/books/goodnight-little-cloud.jpg" alt="Goodnight, Little Cloud 표지 표지" loading="lazy" width="200" height="265" /></span>
-    <span class="sat-t">Goodnight, Little Cl…</span>
-  </a>
-    <a class="core" href="https://www.amazon.com/dp/B0HTDQ97H6" target="_blank" rel="noopener nofollow sponsored">
-      <span class="core-img"><img src="../../assets/books/wonderful-asia.jpg" alt="Wonderful Asia Coloring Book 표지 표지" width="400" height="530" /></span>
-      <span class="core-badge">◆ 아마존에서 판매 중</span>
-    </a>
-  </div>
-  </div>
-  <div class="copy">
-    <p class="shelfname">무료게임·미니앱</p>
-    <h2>Wonderful Asia Coloring Book</h2>
-    <p class="q">정자와 등불, 연못까지 — 104쪽 아시아 여행</p>
-    <p class="meta">104쪽 · 8.5×11 in · 만 4~8세 · 가격은 아마존에서 확인</p>
-    <a class="cta" href="https://www.amazon.com/dp/B0HTDQ97H6" target="_blank" rel="noopener nofollow sponsored">아마존에서 보기 <b>↗</b></a>
-  </div>
+<div class="wrap disc"><p><b>무료 고지</b> 이 페이지의 모든 게임·미니앱은 무료이며 회원가입·결제·앱 설치가 필요 없습니다. 최고 기록은 기기에만 저장되고 개인정보를 수집하지 않습니다.</p></div>
+<main class="wrap">
+
+<div class="crumb"><a href="../../">통합몰</a> › <a href="../">한국어 카테고리</a> › <span>무료 게임·오락실 전문관</span></div>
+<section class="hero">
+  <p class="eyebrow">Free Games &amp; Arcade Hall</p>
+  <h1>🎮 무료 게임·오락실 전문관</h1>
+  <p class="lead">설치도 회원가입도 없이 브라우저에서 바로 하는 무료 게임만 모았습니다.
+    PWA 웹 게임 5종, 몽땅 오락실 800가지 변주, WASD 키보드 게임 20종, 토스 미니앱 7종 — 전부 무료입니다.</p>
+  <ul class="stats">
+    <li><b>5종</b>PWA 웹 게임</li>
+    <li><b>800변주</b>몽땅 오락실</li>
+    <li><b>20종</b>WASD 키보드 게임</li>
+    <li><b>7종</b>토스 미니앱</li>
+  </ul>
+</section>
+
+<section class="blk" id="pwa">
+  <h2>PWA 웹 게임 5종</h2>
+  <p class="sub">설치 없이 바로 실행 — 홈 화면에 앱처럼 담아 오프라인에서도 할 수 있습니다.</p>
+  <div class="grid wide"><article class="card"><div class="game-img"><img src="../../assets/game-wasd-strategy-arcade.jpg" alt="손끝의 왕국 화면" loading="lazy" width="480" height="300" /></div><span class="k">WASD · PWA</span><b class="t">손끝의 왕국</b><p>WASD 하나로 즐기는 전략·전술 오락실. 왕국을 지키는 5챕터 시나리오, 8×8 턴제 전술, 실시간 자원·거점 전략, 네온 스네이크·던전 아케이드까지 한 앱에.</p><div class="foot"><a class="btn" href="https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/" target="_blank" rel="noopener">무료로 하기 ↗</a></div></article><article class="card"><div class="game-img"><img src="../../assets/game-chadonya-heart-rush.jpg" alt="차도녀 마음 열기 챌린지 화면" loading="lazy" width="480" height="300" /></div><span class="k">리액션 · PWA</span><b class="t">차도녀 마음 열기 챌린지</b><p>30초 안에 진심 하트만 골라 잡는 순발력 리액션 게임. 콤보와 피버 타임, 6단계 등급, 최고 기록 도전.</p><div class="foot"><a class="btn" href="https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/" target="_blank" rel="noopener">무료로 하기 ↗</a></div></article><article class="card"><div class="game-img"><img src="../../assets/game-gold-coin-tower.jpg" alt="황금 동전 쌓기 화면" loading="lazy" width="480" height="300" /></div><span class="k">타이밍 · PWA</span><b class="t">황금 동전 쌓기</b><p>좌우로 흔들리는 황금 동전을 탭해서 한 층씩 쌓는 원터치 타이밍 게임. 10층 지갑부터 100층 재벌 타워까지.</p><div class="foot"><a class="btn" href="https://kimyoungho1976.github.io/mongddang-games/gold-coin-tower/" target="_blank" rel="noopener">무료로 하기 ↗</a></div></article><article class="card"><div class="game-img"><img src="../../assets/game-animal-pilot-mission.jpg" alt="동물 비행기 임무 화면" loading="lazy" width="480" height="300" /></div><span class="k">액션 · PWA</span><b class="t">동물 비행기 임무</b><p>귀여운 동물 파일럿이 되어 황금 별을 모으고 길 잃은 아기 동물을 구조하는 원터치 아케이드 비행 게임.</p><div class="foot"><a class="btn" href="https://kimyoungho1976.github.io/mongddang-games/animal-pilot-mission/" target="_blank" rel="noopener">무료로 하기 ↗</a></div></article><article class="card"><div class="game-img"><img src="../../assets/game-scissors-king-cut.jpg" alt="가위왕 화면" loading="lazy" width="480" height="300" /></div><span class="k">정밀 · PWA</span><b class="t">가위왕</b><p>지나가는 리본·종이·선물끈의 황금 점선에 가위를 맞춰 자르는 원터치 타이밍 게임. 10콤보마다 황금 가위 피버.</p><div class="foot"><a class="btn" href="https://kimyoungho1976.github.io/mongddang-games/scissors-king-cut/" target="_blank" rel="noopener">무료로 하기 ↗</a></div></article></div>
+</section>
+
+<section class="blk" id="arcade">
+  <h2>몽땅 오락실 — 800가지 변주</h2>
+  <div class="note">
+    <p><b>키우기·방치형 4계열 × 200변주</b>(방치 농장 키우기, 고양이 키우기, 힐링 빵집 경영, 별 키우기)와 숫자 합치기 2048 등
+      모두 800가지 변주를 바로 할 수 있습니다. 데이터상 54가지 핵심 놀이 방식 × 200슬롯 = 10,800가지 조합.
+      외부 서버·광고·CDN 없이 동작합니다.</p>
+    <ul class="links" style="margin-top:10px">
+      <li><a href="https://kimyoungho1976.github.io/mongddang-games/arcade/" target="_blank" rel="noopener">몽땅 오락실 열기 ↗</a></li>
+      <li><a href="https://kimyoungho1976.github.io/mongddang-games/arcade/apps/growth/" target="_blank" rel="noopener">몽땅 키우기 (PWA) ↗</a></li>
+      <li><a href="https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-farmidle-v01.html" target="_blank" rel="noopener">방치 농장 키우기 v01</a></li>
+      <li><a href="https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-petcat-v01.html" target="_blank" rel="noopener">고양이 키우기 v01</a></li>
+      <li><a href="https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-bakery-v01.html" target="_blank" rel="noopener">힐링 빵집 경영 v01</a></li>
+      <li><a href="https://kimyoungho1976.github.io/mongddang-games/arcade/p/g1-planet-v01.html" target="_blank" rel="noopener">별 키우기 v01</a></li>
+      <li><a href="https://kimyoungho1976.github.io/mongddang-games/arcade/p/merge2048.html" target="_blank" rel="noopener">숫자 합치기 2048</a></li>
+    </ul>
   </div>
 </section>
-<aside class="adbar" aria-label="카테고리 인기 상품·우리 책 가로 슬라이드">
-  <div class="ab-hd">
-    <div class="chips" id="chips"><button class="chip on" type="button" data-g="games">무료 게임<em>6</em></button><button class="chip" type="button" data-g="apps">토스 미니앱<em>7</em></button><button class="chip" type="button" data-g="books">우리 책<em>6</em></button></div>
-    <span class="ab-cnt" id="abCnt"></span>
-    <div class="dots" id="dots"></div>
+
+<section class="blk" id="wasd">
+  <h2>WASD 키보드 게임 20종</h2>
+  <p class="sub">노트북은 WASD 키와 Space, 휴대폰은 화면 방향패드로 조작합니다.</p>
+  <div class="grid"><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-boss-rush/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">보스 러시</b><p>세 명의 보스가 쏟아내는 탄막을 WASD로 흘리며 약점이 열린 순간에 반격하는 짧고 진한 회피 액션입니다. 보스마다 탄의 모양이 다릅니다. 원형으로 퍼지는 탄, 나선으로 조여오는 탄, 나를 조준해 </p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-brick-breaker/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">네온 벽돌깨기</b><p>패들 하나, 공 하나로 5개 스테이지를 부수는 네온 벽돌깨기입니다. 멀티볼·와이드·레이저·자석 파워업을 먹는 순간 화면이 확 트이고, 마지막에는 보스 벽돌이 기다립니다. 공을 놓칠 때마다 목숨이 하</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-logic-dungeon/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">함정 미로</b><p>밟으면 터지는 함정을 피해 보물 상자를 모두 챙기고 계단으로 내려가는 두뇌 퍼즐입니다. 칸마다 적힌 숫자가 주변 함정의 수를 알려줍니다. 한 번 밟으면 끝이니, 숫자를 읽고 지뢰찾기처럼 지워 나가세</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-merge-castle/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">합체 성 쌓기</b><p>같은 숫자의 블록을 밀어 붙여 성을 키우는 합치기 퍼즐입니다. 2·4·8… 숫자가 커질수록 성벽이 높아지고, 판이 꽉 차면 끝입니다. 한 수 한 수가 다음 수를 막으니, 큰 블록을 한쪽 구석에 몰아</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-neon-drift/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">네온 드리프트</b><p>네온이 흐르는 야간 도로를 미끄러지듯 달리는 드리프트 레이싱입니다. 코너에서 브레이크와 가속을 번갈아 쓰면 차가 옆으로 흐르며 점수가 쌓입니다. 벽에 부딪히지 않고 트랙을 이어 붙이는 것이 이 게임</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-pixel-tycoon/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">픽셀 카페 경영</b><p>작은 카페를 90초 동안 혼자 돌리는 경영 타이쿤입니다. 손님 주문을 받고, 카운터에서 커피·케이크·주스·샌드위치를 만들고, 테이블에 서빙하세요. 손님이 화나기 전에 가져다주면 팁이 붙고, 번 돈으</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-rhythm-blade/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">리듬 베기</b><p>날아오는 적을 박자에 맞춰 베어내는 리듬 액션입니다. 노트가 판정선에 닿는 순간 Space — 빠를수록 콤보가 길어지고, 콤보가 끊기면 처음부터 다시 쌓아야 합니다. 손끝으로 박자를 타는 맛에 한 </p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-rogue-crypt/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">지하 묘지 로그</b><p>한 칸씩 움직이며 지하 묘지를 내려가는 턴제 로그라이크입니다. 몬스터도 내가 한 수 움직일 때 한 수씩 움직입니다. 층마다 아이템과 함정이 달라지고, 죽으면 처음부터 — 그래서 매번 다른 길을 찾게</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-shadow-escape/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">그림자 탈출</b><p>경비병의 시야 콘을 피해 그림자에 몸을 숙이고 출구까지 기어가는 잠입 액션입니다. 연막과 소음으로 경비의 고개를 돌리고, 시간 정지로 발각 직전을 빠져나가세요. 5개 구역, 매번 달라지는 경비 배치</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave2/wasd-survivor-arena/" target="_blank" rel="noopener"><span class="k">ms-wave2 · WASD</span><b class="t">좀비 서바이벌 아레나</b><p>사방에서 몰려오는 좀비를 90초 동안 버티는 생존 게임입니다. 이동만 하면 무기가 가장 가까운 적을 자동으로 쏘고, 초록 잼을 먹어 레벨이 오르면 무기가 굵어집니다. 충격파·회복·자석·화염장 스킬과</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/bowling-spare/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">볼링 스페어</b><p>각도와 힘을 맞춰 10프레임을 던지는 볼링입니다. A/D로 각도를, W/S로 힘을 정하고 Space로 투구합니다. 정확도에 따라 핀이 쓰러지는 방향이 달라지고, 커브 스킬을 쓰면 훅이 걸려 스플릿도</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/dalgona-candy/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">사탕 뽑기</b><p>바늘로 사탕의 홈을 따라 조심조심 선을 새겨 모양을 떼어내는 달고나 뽑기입니다. WASD로 바늘을 옮기고 Space로 새기기를 시작한 뒤, 점선을 따라 손을 움직입니다. 선을 벗어나면 사탕이 그 자</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/gomoku-duel/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">오목 대결</b><p>AI와 번갈아 돌을 놓으며 다섯 줄을 먼저 만드는 오목입니다. WASD로 바둑판 커서를 옮기고 Space로 돌을 놓습니다.</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/mini-sudoku/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">미니 스도쿠</b><p>4×4 격자에 1부터 4까지를 겹치지 않게 채우는 미니 스도쿠입니다. WASD로 칸을 고르고 Space를 누르면 숫자가 1→2→3→4로 바뀝니다(지우기 스킬로 비웁니다). 가로·세로·2×2 박스 어</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/pinball-star/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">핀볼 스타</b><p>범퍼와 별을 튕겨 점수를 쌓는 3구 핀볼입니다. A/D로 좌우 플리퍼를 쳐서 공을 되돌려 보내고, W/S로 살짝 흔들어 흐름을 바꾸고, Space로 새 공을 발사합니다. 공을 세 번 잃으면 끝 — </p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/shooting-gallery/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">사격 갤러리</b><p>움직이는 표적을 맞히고 민간인 인형은 피하는 45초 사격 게임입니다. WASD로 조준선을 옮기고 Space로 발사합니다. 표적을 맞히면 점수가 오르고, 민간인 인형을 맞히면 크게 깎입니다. 탄약은 </p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/snowball-fort/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">눈싸움 요새</b><p>눈벽을 엄폐물 삼아 라이벌과 1:1로 눈싸움하는 겨울 액션입니다. WASD로 눈벽 사이를 오가며 몸을 숨기고, Space로 눈덩이를 던집니다. W/S로 위아래를 바꿔 던지고 피합니다. 큰 눈덩이 스</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/spot-difference/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">숨은 그림 찾기</b><p>나란히 놓인 두 그림에서 다른 곳 다섯 군데를 찾아내는 그림 퍼즐입니다. WASD로 돋보기를 옮기고 Space로 짚으면, 맞힌 곳은 동그라미로 표시되고 틀리면 3초가 사라집니다. 집·나무·구름이 그</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/territory-king/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">땅따먹기 대작전</b><p>격자 판을 걸어 다니며 지나간 칸을 내 땅으로 칠하고, 라이벌보다 넓게 차지하는 70초 아케이드입니다. WASD로 사방을 누비면 발자국마다 땅이 칠해지고, Space를 누르면 주변 3×3칸에 페인트</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a><a class="card" href="https://kimyoungho1976.github.io/mongddang-games/ms-wave3/yut-game/" target="_blank" rel="noopener"><span class="k">ms-wave3 · WASD</span><b class="t">윷놀이 한판</b><p>윷가락 네 개를 던져 나온 만큼 말을 움직여, AI보다 먼저 결승에 보내는 윷놀이입니다. Space로 윷을 던지고, 걸·윷·모가 나오면 한 번 더 던집니다. 윷과 모가 한 번에 나오면 판이 순식간에</p><div class="foot"><span class="btn ghost">바로 하기 →</span></div></a></div>
+</section>
+
+<section class="blk" id="toss">
+  <h2>토스 미니앱 7종 (무료)</h2>
+  <p class="sub">토스 앱 안에서 바로 여는 무료 미니앱입니다.</p>
+  <div class="grid"><a class="card" href="https://minion.toss.im/ZV4UQiyo" target="_blank" rel="noopener"><span class="k">토스 미니앱 · 무료</span><b class="t">오늘 한 장 운세</b><p>세 장 중 한 장, 오늘의 운 카드</p><div class="foot"><span class="btn ghost">토스에서 열기 ↗</span></div></a><div class="card"><span class="k">토스 미니앱 · 무료</span><b class="t">마음 케어</b><p>지친 날 1분 마음 정리</p><div class="foot"><span class="meta">토스 앱에서 검색</span></div></div><div class="card"><span class="k">토스 미니앱 · 무료</span><b class="t">건강 루틴</b><p>매일 체크하는 건강 케어 루틴</p><div class="foot"><span class="meta">토스 앱에서 검색</span></div></div><div class="card"><span class="k">토스 미니앱 · 무료</span><b class="t">한 달 살기 절약왕</b><p>한 달 생활비 절약 기록</p><div class="foot"><span class="meta">토스 앱에서 검색</span></div></div><div class="card"><span class="k">토스 미니앱 · 무료</span><b class="t">가족 수첩</b><p>가족 일정과 준비물을 한곳에</p><div class="foot"><span class="meta">토스 앱에서 검색</span></div></div><div class="card"><span class="k">토스 미니앱 · 무료</span><b class="t">살림 루틴</b><p>집안일을 순서대로 체크</p><div class="foot"><span class="meta">토스 앱에서 검색</span></div></div><div class="card"><span class="k">토스 미니앱 · 무료</span><b class="t">힐링 토이</b><p>만지작거리며 쉬어 가는 힐링 장난감</p><div class="foot"><span class="meta">토스 앱에서 검색</span></div></div></div>
+</section>
+
+<section class="blk" id="more" style="margin-top:22px">
+  <h2>무료 도구·다른 전문관</h2>
+  <ul class="links">
+    <li><a href="https://kimyoungho1976.github.io/mongddang-games/qna/">❓ 궁금증을 해결합니다 (34문항)</a></li>
+    <li><a href="https://kimyoungho1976.github.io/mongddang-games/hub/">몽땅 라이프</a></li>
+    <li><a href="../shopping/">🛍️ 쇼핑·제휴 전문관</a></li>
+    <li><a href="../books/">📚 책·전자책 전문관</a></li>
+    <li><a href="../programs/">💻 프로그램·AI비서 전문관</a></li>
+    <li><a href="../travel/">🗺️ 여행·위성지도 전문관</a></li>
+  </ul>
+</section>
+
+<section class="blk faq" id="faq"><h2>자주 묻는 질문</h2>
+<details><summary>게임은 정말 무료인가요?</summary><p>네. 모든 게임·미니앱은 무료이며 회원가입·결제·앱 설치가 필요 없습니다.</p></details>
+<details><summary>휴대폰에서도 되나요?</summary><p>네. 노트북은 WASD·방향키 키보드, 휴대폰은 화면 방향패드로 조작합니다. PWA(홈 화면에 설치)로 오프라인에서도 열 수 있습니다.</p></details>
+<details><summary>몽땅 오락실은 얼마나 많은 게임이 있나요?</summary><p>800가지 변주를 제공합니다. 키우기·방치형 4계열 × 200변주 등 54가지 핵심 놀이 방식에 200슬롯을 곱한 10,800가지 조합이 데이터에 들어 있습니다.</p></details>
+<details><summary>토스 미니앱은 어디서 여나요?</summary><p>토스 앱 안에서 미니앱 이름을 검색해 바로 열 수 있습니다. ‘오늘 한 장 운세’는 공유 링크로도 열립니다.</p></details>
+<details><summary>개인정보를 수집하나요?</summary><p>게임은 계정·회원가입·개인정보 수집이 없고 최고 기록은 기기에만 저장됩니다.</p></details>
+<details><summary>WASD 게임은 어떤 조작인가요?</summary><p>노트북에서는 WASD 키로 이동·조준하고 Space로 행동합니다. 휴대폰에서는 화면에 뜨는 방향패드를 쓰면 됩니다.</p></details>
+</section>
+
+</main>
+<footer>
+  <div class="f-in">
+    <b>몽땅 컴퍼니몰</b> — 5대 분야 전문관 · 🎮 무료 게임·오락실<br />
+    <ul class="f-links"><li><a href="../shopping/">🛍️ 쇼핑·제휴</a></li><li><a href="../books/">📚 책·전자책</a></li><li><a href="../programs/">💻 프로그램</a></li><li><a href="../travel/">🗺️ 여행·지도</a></li><li><a href="../games/">🎮 게임·오락실</a></li><li><a href="../../">통합몰</a></li><li><a href="../../en/">English store</a></li><li><a href="../../../geo/">GEO 검수</a></li></ul>
+    운영 (주)몽땅컴퍼니 · 사업자등록번호 708-24-01977 · 문의는 프로그램 스토어의 구매·업그레이드 접수 폼으로 받습니다. 이 페이지의 개인 연락처는 두지 않았습니다.
   </div>
-  <div class="ab-body">
-    <button class="arw l" type="button" aria-label="왼쪽으로">◀</button>
-    <div class="track" id="track" tabindex="0"><a class="acard gm" data-group="games" href="https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/" target="_blank" rel="noopener"><span class="aimg"><img src="../../assets/game-wasd-strategy-arcade.jpg" alt="손끝의 왕국 화면" loading="lazy" width="300" height="188" /><span class="aoff">WASD</span></span>
-  <span class="aname">손끝의 왕국</span>
-  <span class="aprice"><i>WASD로 움직이는 전략·전술 오락실. 설치 없이 바로.</i></span>
-  <span class="asrc">무료 게임</span></a><a class="acard gm" data-group="games" href="https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/" target="_blank" rel="noopener"><span class="aimg"><img src="../../assets/game-chadonya-heart-rush.jpg" alt="차도녀 마음 열기 챌린지 화면" loading="lazy" width="300" height="188" /><span class="aoff">스토리</span></span>
-  <span class="aname">차도녀 마음 열기 챌린지</span>
-  <span class="aprice"><i>대화로 마음을 여는 스토리 게임. 모바일 방향패드 지원.</i></span>
-  <span class="asrc">무료 게임</span></a><a class="acard gm" data-group="games" href="https://kimyoungho1976.github.io/mongddang-games/gold-coin-tower/" target="_blank" rel="noopener"><span class="aimg"><img src="../../assets/game-gold-coin-tower.jpg" alt="황금 동전 쌓기 화면" loading="lazy" width="300" height="188" /><span class="aoff">키우기</span></span>
-  <span class="aname">황금 동전 쌓기</span>
-  <span class="aprice"><i>동전을 쌓아 올리는 키우기 게임. 한 판 1분.</i></span>
-  <span class="asrc">무료 게임</span></a><a class="acard gm" data-group="games" href="https://kimyoungho1976.github.io/mongddang-games/animal-pilot-mission/" target="_blank" rel="noopener"><span class="aimg"><img src="../../assets/game-animal-pilot-mission.jpg" alt="동물 비행기 임무 화면" loading="lazy" width="300" height="188" /><span class="aoff">액션</span></span>
-  <span class="aname">동물 비행기 임무</span>
-  <span class="aprice"><i>동물 비행기를 조종하는 액션 게임. 설치 없이 브라우저에서.</i></span>
-  <span class="asrc">무료 게임</span></a><a class="acard gm" data-group="games" href="https://kimyoungho1976.github.io/mongddang-games/scissors-king-cut/" target="_blank" rel="noopener"><span class="aimg"><img src="../../assets/game-scissors-king-cut.jpg" alt="가위왕 화면" loading="lazy" width="300" height="188" /><span class="aoff">캐주얼</span></span>
-  <span class="aname">가위왕</span>
-  <span class="aprice"><i>가위로 승부하는 캐주얼 게임. 폰에서 바로.</i></span>
-  <span class="asrc">무료 게임</span></a><a class="acard gm" data-group="games" href="https://kimyoungho1976.github.io/mongddang-games/arcade/" target="_blank" rel="noopener"><span class="aimg"><img src="../../assets/game-arcade.jpg" alt="몽땅 오락실 화면" loading="lazy" width="300" height="188" /><span class="aoff">모음</span></span>
-  <span class="aname">몽땅 오락실</span>
-  <span class="aprice"><i>대표 게임을 한 화면에 모은 오락실. 설치 없이 바로.</i></span>
-  <span class="asrc">무료 게임</span></a><a class="acard gm" data-group="apps" href="https://minion.toss.im/ZV4UQiyo" target="_blank" rel="noopener"><span class="aimg"><span class="ph" aria-hidden="true">◆</span></span>
-  <span class="aname">오늘 한 장 운세</span>
-  <span class="aprice"><i>오늘의 운세를 카드 한 장으로.</i></span>
-  <span class="asrc">토스 미니앱</span></a><div class="acard gm" data-group="apps"><span class="aimg"><span class="ph" aria-hidden="true">◆</span></span>
-  <span class="aname">마음 케어</span>
-  <span class="aprice"><i>지친 날 1분 마음 정리.</i></span>
-  <span class="asrc">토스 미니앱</span><span class="asrc">토스 앱에서 검색</span></div><div class="acard gm" data-group="apps"><span class="aimg"><span class="ph" aria-hidden="true">◆</span></span>
-  <span class="aname">건강 루틴</span>
-  <span class="aprice"><i>매일 체크하는 건강 습관.</i></span>
-  <span class="asrc">토스 미니앱</span><span class="asrc">토스 앱에서 검색</span></div><div class="acard gm" data-group="apps"><span class="aimg"><span class="ph" aria-hidden="true">◆</span></span>
-  <span class="aname">한 달 살기 절약왕</span>
-  <span class="aprice"><i>한 달 생활비 절약 기록.</i></span>
-  <span class="asrc">토스 미니앱</span><span class="asrc">토스 앱에서 검색</span></div><div class="acard gm" data-group="apps"><span class="aimg"><span class="ph" aria-hidden="true">◆</span></span>
-  <span class="aname">가족 수첩</span>
-  <span class="aprice"><i>가족 일정과 준비물을 한곳에.</i></span>
-  <span class="asrc">토스 미니앱</span><span class="asrc">토스 앱에서 검색</span></div><div class="acard gm" data-group="apps"><span class="aimg"><span class="ph" aria-hidden="true">◆</span></span>
-  <span class="aname">살림 루틴</span>
-  <span class="aprice"><i>집안일 순서를 정해 주는 루틴.</i></span>
-  <span class="asrc">토스 미니앱</span><span class="asrc">토스 앱에서 검색</span></div><div class="acard gm" data-group="apps"><span class="aimg"><span class="ph" aria-hidden="true">◆</span></span>
-  <span class="aname">힐링 토이</span>
-  <span class="aprice"><i>손으로 만지는 힐링 장난감.</i></span>
-  <span class="asrc">토스 미니앱</span><span class="asrc">토스 앱에서 검색</span></div><a class="acard bk" data-group="books" href="https://www.amazon.com/dp/B0HT5R17PL" target="_blank" rel="noopener nofollow sponsored">
-  <span class="aimg"><img src="../../assets/books/magical-europe.jpg" alt="Magical Europe Coloring Book 표지 표지" loading="lazy" width="300" height="397" /></span>
-  <span class="aname">Magical Europe Coloring Book</span>
-  <span class="aprice"><b>가격은 아마존에서 확인</b></span>
-  <span class="asrc">KDP · 아마존</span>
-</a><a class="acard bk" data-group="books" href="https://www.amazon.com/dp/B0HTDQ97H6" target="_blank" rel="noopener nofollow sponsored">
-  <span class="aimg"><img src="../../assets/books/wonderful-asia.jpg" alt="Wonderful Asia Coloring Book 표지 표지" loading="lazy" width="300" height="397" /></span>
-  <span class="aname">Wonderful Asia Coloring Book</span>
-  <span class="aprice"><b>가격은 아마존에서 확인</b></span>
-  <span class="asrc">KDP · 아마존</span>
-</a><a class="acard bk" data-group="books" href="https://www.amazon.com/dp/B0HV41FB7H" target="_blank" rel="noopener nofollow sponsored">
-  <span class="aimg"><img src="../../assets/books/goodnight-little-cloud.jpg" alt="Goodnight, Little Cloud 표지 표지" loading="lazy" width="300" height="397" /></span>
-  <span class="aname">Goodnight, Little Cloud</span>
-  <span class="aprice"><b>$3.99 eBook · $12.99 paperback</b></span>
-  <span class="asrc">KDP · 아마존</span>
-</a><a class="acard bk" data-group="books" href="https://www.amazon.com/dp/B0HVCDF2ZF" target="_blank" rel="noopener nofollow sponsored">
-  <span class="aimg"><img src="../../assets/books/gift-of-ordinary-days.jpg" alt="The Gift of Ordinary Days 표지 표지" loading="lazy" width="300" height="397" /></span>
-  <span class="aname">The Gift of Ordinary Days</span>
-  <span class="aprice"><b>$18.99</b></span>
-  <span class="asrc">KDP · 아마존</span>
-</a><a class="acard bk" data-group="books" href="https://www.amazon.com/dp/B0HVB67NQP" target="_blank" rel="noopener nofollow sponsored">
-  <span class="aimg"><img src="../../assets/books/light-you-keep.jpg" alt="The Light You Keep 표지 표지" loading="lazy" width="300" height="397" /></span>
-  <span class="aname">The Light You Keep</span>
-  <span class="aprice"><b>$18.99</b></span>
-  <span class="asrc">KDP · 아마존</span>
-</a><a class="acard bk" data-group="books" href="https://www.amazon.com/dp/B0HVCBGZDS" target="_blank" rel="noopener nofollow sponsored">
-  <span class="aimg"><img src="../../assets/books/cozy-valentine.jpg" alt="Cozy Valentine: Bold &amp; Easy Coloring Book 표지 표지" loading="lazy" width="300" height="397" /></span>
-  <span class="aname">Cozy Valentine: Bold &amp; Easy Coloring Book</span>
-  <span class="aprice"><b>$9.99</b></span>
-  <span class="asrc">KDP · 아마존</span>
-</a></div>
-    <button class="arw r" type="button" aria-label="오른쪽으로">▶</button>
-  </div>
-</aside>
-<script>
-(function(){
-  var track = document.getElementById('track');
-  if(!track) return;
-  var dots = document.getElementById('dots'), cnt = document.getElementById('abCnt');
-  var chips = document.getElementById('chips');
-  var cards = Array.prototype.slice.call(track.children);
-
-  function visible(){
-    return cards.filter(function(c){ return !c.hidden; });
-  }
-  function pageW(){ return Math.max(1, track.clientWidth - 2); }
-  function pageCount(){
-    var v = visible();
-    if(!v.length) return 1;
-    var per = Math.max(1, Math.floor(track.clientWidth / (v[0].offsetWidth + 8)));
-    return Math.max(1, Math.ceil(v.length / per));
-  }
-  function curPage(){
-    return Math.round(track.scrollLeft / pageW());
-  }
-  function paintDots(){
-    var n = pageCount(), i;
-    dots.innerHTML = '';
-    for(i = 0; i < n; i++){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'dot' + (i === curPage() ? ' on' : '');
-      b.setAttribute('aria-label', (i+1) + '번째 화면');
-      b.dataset.i = i;
-      dots.appendChild(b);
-    }
-    if(cnt) cnt.textContent = (Math.min(curPage()+1, n)) + ' / ' + n;
-  }
-  function goTo(i){
-    var n = pageCount();
-    i = Math.max(0, Math.min(n - 1, i));
-    track.scrollTo({left: i * pageW(), behavior: 'smooth'});
-  }
-  dots.addEventListener('click', function(e){
-    var d = e.target.closest('.dot'); if(d) goTo(+d.dataset.i);
-  });
-  var arrows = document.querySelectorAll('.arw');
-  Array.prototype.forEach.call(arrows, function(b){
-    b.addEventListener('click', function(){
-      goTo(curPage() + (b.classList.contains('r') ? 1 : -1));
-    });
-  });
-  track.addEventListener('scroll', function(){
-    var n = pageCount(), c = Math.max(0, Math.min(n - 1, curPage()));
-    Array.prototype.forEach.call(dots.children, function(d, i){ d.classList.toggle('on', i === c); });
-    if(cnt) cnt.textContent = (c + 1) + ' / ' + n;
-  }, {passive: true});
-
-  /* 마우스로 끌어서 넘기기 (터치 스와이프는 브라우저 기본 스크롤) */
-  var down = false, sx = 0, sl = 0;
-  track.addEventListener('mousedown', function(e){
-    down = true; sx = e.pageX; sl = track.scrollLeft; track.classList.add('grab');
-  });
-  window.addEventListener('mouseup', function(){ down = false; track.classList.remove('grab'); });
-  track.addEventListener('mousemove', function(e){
-    if(!down) return; e.preventDefault(); track.scrollLeft = sl - (e.pageX - sx);
-  });
-  track.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(curPage() + 1); }
-    if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(curPage() - 1); }
-  });
-
-  if(chips){
-    (function(){
-      var first = chips.querySelector('.chip.on') || chips.querySelector('.chip');
-      if(first){
-        var g0 = first.dataset.g;
-        cards.forEach(function(c){ c.hidden = (c.dataset.group !== g0); });
-      }
-    })();
-    chips.addEventListener('click', function(e){
-      var b = e.target.closest('.chip'); if(!b) return;
-      Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function(x){
-        x.classList.toggle('on', x === b);
-      });
-      var g = b.dataset.g;
-      cards.forEach(function(c){ c.hidden = (c.dataset.group !== g); });
-      track.scrollLeft = 0;
-      paintDots();
-    });
-  }
-  window.addEventListener('resize', paintDots);
-  paintDots();
-})();
-</script>
+</footer>
 </body>
 </html>

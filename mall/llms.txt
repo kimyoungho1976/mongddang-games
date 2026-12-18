@@ -53,6 +53,15 @@
 - [Mongddang — English Books & Picks](https://kimyoungho1976.github.io/mongddang-games/mall/en/)
 - https://kimyoungho1976.github.io/mongddang-games/mall/en/beauty/, https://kimyoungho1976.github.io/mongddang-games/mall/en/clothing/, https://kimyoungho1976.github.io/mongddang-games/mall/en/electronics/, https://kimyoungho1976.github.io/mongddang-games/mall/en/grocery/, https://kimyoungho1976.github.io/mongddang-games/mall/en/health-household/, https://kimyoungho1976.github.io/mongddang-games/mall/en/home-kitchen/, https://kimyoungho1976.github.io/mongddang-games/mall/en/patio-garden/, https://kimyoungho1976.github.io/mongddang-games/mall/en/pets/, https://kimyoungho1976.github.io/mongddang-games/mall/en/sports-outdoors/, https://kimyoungho1976.github.io/mongddang-games/mall/en/tools/
 
+## 5대 분야별 전문관 (독립 전문몰 · 개별 llms.txt)
+- [🛍️ 쇼핑·제휴 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/llms.txt)
+- [🛍️ Shopping & Affiliate (English)](https://kimyoungho1976.github.io/mongddang-games/mall/en/shopping/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/en/shopping/llms.txt)
+- [📚 책·전자책 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/llms.txt)
+- [📚 Books (English)](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/llms.txt)
+- [💻 프로그램·AI비서 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/llms.txt)
+- [🗺️ 여행·위성지도 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/llms.txt)
+- [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt)
+
 ## GEO 검수
 - [GEO 검수 페이지](https://kimyoungho1976.github.io/mongddang-games/geo/): AI 플랫폼별 수집·검색 열람 현황과 robots.txt·llms.txt·sitemap.xml·IndexNow 체크리스트
 

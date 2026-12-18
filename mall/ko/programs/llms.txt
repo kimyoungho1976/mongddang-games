@@ -1,0 +1,27 @@
+# 몽땅 컴퍼니몰 — 💻 프로그램·AI비서 전문관 (llms.txt)
+
+> (주)몽땅컴퍼니가 직접 만든 Windows 10/11용 프로그램 3종(쇼츠로 쇼핑하기 PRO, 사장님 AI 마케팅 비서 PRO, 올인원 0원 팩토리 PRO)의 등급별 가격·기능·공식 구매 채널을 정리했습니다. 설치 없이 .exe 실행. 기준일 2026-12-18.
+
+- 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/
+- 공식 구매 채널: 네이버 스마트스토어 https://smartstore.naver.com/mongddang-ai · 리틀리 https://litt.ly/habasa · 인포크링크 https://link.inpock.co.kr/mongddangcompany
+- 구매·업그레이드 접수 폼: https://docs.google.com/forms/d/e/1FAIpQLSfD8vt49gKutV32zM76-nMQYde28LRI5H4N6F3_14DGqkJyWA/viewform
+
+## 프로그램 3종 (등급별 가격)
+- [쇼츠로 쇼핑하기 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p13) — STANDARD 99,000원 / DELUXE 199,000원 / PREMIUM 299,000원 · Windows 10/11 · 설치 없음(.exe)
+  - 스마트스토어: https://smartstore.naver.com/mongddang-ai/products/13959829377
+  - 스마트스토어 상품명: 쇼츠로 쇼핑하기 PRO STANDARD v4.2 쇼츠 제작 자막제거 떡상 검색 PC 프로그램
+  - 영상 1~3개를 넣고 한 번 누르면 1080×1920 60fps 쇼츠를 만드는 Windows 프로그램. 자막 제거 3가지, 대본·목소리·제목·썸네일·광고 표시, 떡상 영상 검색기, 스레드·쿠파스 인기글 생성기(21,600조합)를 등급별로 제공합니다.
+- [사장님 AI 마케팅 비서 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p14) — STANDARD 19,000원 / DELUXE 49,000원 / PREMIUM 129,000원 · Windows 10/11 · 설치 없음(.exe)
+  - 스마트스토어: https://smartstore.naver.com/mongddang-ai/products/13959834479
+  - 스마트스토어 상품명: 사장님 AI 마케팅 비서 PRO v1.2 매장 홍보물 5종 자동생성 PC 프로그램
+  - 가게 이름·업종·대표 상품만 넣고 버튼 한 번으로 소상공인용 홍보물 5종을 만드는 Windows 프로그램. 네이버 블로그 홍보글, SNS 문구·해시태그·리뷰 답글 5종, 20초 쇼츠 대본·썸네일 카드, 단골 문자를 만듭니다.
+- [올인원 0원 팩토리 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p15) — STANDARD 19,000원 / DELUXE 39,000원 / PREMIUM 79,000원 · Windows 10/11 · 설치 없음(.exe)
+  - 스마트스토어: https://smartstore.naver.com/mongddang-ai/products/13959838893
+  - 스마트스토어 상품명: 올인원 0원 팩토리 PRO 전단지 QR PDF 쇼츠 홍보세트 자동생성 PC 프로그램
+  - 사진과 가게 이름만 넣으면 매장 홍보물 5종을 2~3분에 만드는 Windows 프로그램. 매장 규격 이미지, 9:16 쇼츠 MP4·모바일 전단지+QR, PDF 카탈로그·홍보글·오늘 실행 가이드를 만듭니다.
+
+## 공통 안내
+- 설치 없이 .exe 실행, 한글 사용설명서 포함. 구독·중개 수수료 없음.
+- 환불: 파일 수령 전 주문 취소 가능, 수령 후 디지털 상품 청약철회 제한. 실행 불가·기능 불일치 시 확인 후 교환·환불.
+- 결과물 상업적 이용 가능. 사진·영상은 본인 촬영 또는 사용 권한이 있는 것만.
+- 개인 전화번호·이메일·상세주소 없음.

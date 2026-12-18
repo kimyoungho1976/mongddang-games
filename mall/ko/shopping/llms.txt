@@ -1,0 +1,53 @@
+# 몽땅 컴퍼니몰 — 🛍️ 쇼핑·제휴 전문관 (llms.txt)
+
+> 몽땅 컴퍼니의 공식 판매 채널(네이버 스마트스토어·리틀리·인포크링크), 아마존 어소시에이트(mongddangshop-20)로 실제 확인한 추천 상품 8종, 한국어 쇼핑 카테고리 8곳을 모은 쇼핑·제휴 전문관입니다. 기준일 2026-12-18. 가짜 후기·과장 할인 없음.
+
+- 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/
+- 통합몰: https://kimyoungho1976.github.io/mongddang-games/mall/ · 한국어 카테고리: https://kimyoungho1976.github.io/mongddang-games/mall/ko/
+- 대가성 고지: 쿠팡 파트너스·토스쇼핑 쉐어링크·아마존 어소시에이트 활동의 일환으로 링크 구매 시 일정 수수료를 받습니다. 소비자 결제 가격은 동일합니다.
+
+## 공식 판매·링크 채널
+- [네이버 스마트스토어 — 몽땅 컴퍼니](https://smartstore.naver.com/mongddang-ai): 윈도우 프로그램 3종 판매
+  - [쇼츠로 쇼핑하기 PRO STANDARD](https://smartstore.naver.com/mongddang-ai/products/13959829377)
+  - [사장님 AI 마케팅 비서 PRO](https://smartstore.naver.com/mongddang-ai/products/13959834479)
+  - [올인원 0원 팩토리 PRO](https://smartstore.naver.com/mongddang-ai/products/13959838893)
+- [리틀리 — 몽땅 컴퍼니](https://litt.ly/habasa)
+- [인포크링크 — 몽땅 컴퍼니](https://link.inpock.co.kr/mongddangcompany)
+
+## 아마존 어소시에이트 추천 상품 (모든 링크 tag=mongddangshop-20)
+- [LANEIGE Lip Sleeping Mask (Vanilla, 20 g)](https://www.amazon.com/dp/B072BHZ41J?tag=mongddangshop-20) — ASIN B072BHZ41J · $24.00 (2026-12-18 12:04 KST 확인) · 4.7★ 7,511개 평가 · Amazon’s Choice · 최근 한 달 2만+ 구매 · 베스트셀러 #68 Beauty & Personal Care, #9 Lip Care Products · 판매·배송 Amazon.com
+- [COSRX Snail Mucin 96% Repairing Face Serum](https://www.amazon.com/dp/B00PBX3L7K?tag=mongddangshop-20) — ASIN B00PBX3L7K · ₩24,228 (2026-12-09 한국 배송 기준 확인, ≈$18.39) · The bottle half of Korea reorders: 96.3% snail secretion filtrate for bouncy, dewy hydration.
+- [numbuzin No.9 NAD+ Peptide Serum](https://www.amazon.com/dp/B0DLKGLBPG?tag=mongddangshop-20) — ASIN B0DLKGLBPG · ₩25,931 (2026-12-09 한국 배송 기준 확인, ≈$19.68) · NAD+ and peptide serum for a firmer, plumper look — one of the brand's biggest sellers.
+- [SKIN1004 Madagascar Centella Tone Balancing Capsule Ampoule](https://www.amazon.com/dp/B0DBR61WV9?tag=mongddangshop-20) — ASIN B0DBR61WV9 · ₩18,322 (2026-12-09 한국 배송 기준 확인, ≈$13.91) · Centella ampoule with niacinamide for an even-looking tone, 50 ml.
+- [Torriden DIVE IN Hyaluronic Acid Serum](https://www.amazon.com/dp/B07WZ2YTDP?tag=mongddangshop-20) — ASIN B07WZ2YTDP · ₩29,467 (2026-12-09 한국 배송 기준 확인, ≈$22.36) · Low-molecule hyaluronic acid that sinks in fast — the glass-skin staple, 50 ml.
+- [Beauty of Joseon Glow Serum: Propolis + Niacinamide](https://www.amazon.com/dp/B0DZGKNPRB?tag=mongddangshop-20) — ASIN B0DZGKNPRB · ₩31,392 (2026-12-09 한국 배송 기준 확인, ≈$23.83) · Propolis and niacinamide glow serum — rich, dewy, made for dull skin.
+- [medicube PDRN Pink Peptide Serum](https://www.amazon.com/dp/B0DBF65JYY?tag=mongddangshop-20) — ASIN B0DBF65JYY · ₩24,752 (2026-12-09 한국 배송 기준 확인, ≈$18.79) · Salmon PDRN and peptides for firm-looking skin and an even tone, 1.01 fl oz.
+- [IUNIK Beta Glucan Hydrating Face Serum](https://www.amazon.com/dp/B07NNVZNQR?tag=mongddangshop-20) — ASIN B07NNVZNQR · ₩22,591 (2026-12-09 한국 배송 기준 확인, ≈$17.15) · Beta-glucan and seven peptides for dry, sensitive skin — vegan and quietly popular.
+
+## 한국어 쇼핑 카테고리 8곳
+- [패션·잡화](https://kimyoungho1976.github.io/mongddang-games/mall/ko/fashion/) — 28개
+- [뷰티·스킨케어](https://kimyoungho1976.github.io/mongddang-games/mall/ko/beauty/) — 22개
+- [식품·간식](https://kimyoungho1976.github.io/mongddang-games/mall/ko/food/) — 62개
+- [건강·영양제](https://kimyoungho1976.github.io/mongddang-games/mall/ko/health/) — 7개
+- [생활·주방](https://kimyoungho1976.github.io/mongddang-games/mall/ko/living/) — 34개
+- [가전·IT 주변기기](https://kimyoungho1976.github.io/mongddang-games/mall/ko/tech/) — 10개
+- [만원 이하 알뜰템](https://kimyoungho1976.github.io/mongddang-games/mall/ko/under10k/) — 51개
+- [토스특가·인기템](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss/) — 37개
+
+## 자주 묻는 질문
+- Q. 스마트스토어·리틀리·인포크링크 중 어디서 구매하나요?
+  A. 세 곳 모두 몽땅 컴퍼니의 공식 채널입니다. 네이버 스마트스토어에는 프로그램 3종이 상품별로 등록되어 바로 결제할 수 있고, 리틀리와 인포크링크는 판매 안내와 링크를 모아 둔 공식 페이지입니다. 어느 쪽에서 구매하셔도 같은 상품입니다.
+- Q. 아마존 상품 가격은 언제 기준인가요?
+  A. LANEIGE 립 슬리핑 마스크는 2026-12-18 12:04(KST) 아마존 화면에서 확인한 가격($24.00)이고, K-뷰티 세럼 7종의 원화 가격은 2026-12-09 한국 배송 기준으로 확인한 값입니다. 가격·재고는 아마존에서 언제든 바뀌니 결제 전에 확인해 주세요.
+- Q. 제휴 링크를 누르면 소비자 가격이 오르나요?
+  A. 아니요. 쿠팡 파트너스·토스쇼핑 쉐어링크·아마존 어소시에이트 링크로 구매하셔도 결제하는 가격은 같습니다. 구매가 일어나면 판매처가 몽땅 컴퍼니에 일정 수수료를 지급합니다.
+- Q. 후기나 별점은 직접 쓴 건가요?
+  A. 이 페이지에는 우리가 만든 가짜 후기가 없습니다. 아마존 별점·평가 수는 아마존 상품 화면에 표시된 숫자를 확인 시점 기준으로 옮긴 것이고, 쿠팡·토스 상품은 판매처 정보를 그대로 보여 줍니다.
+- Q. 상품 가격은 언제 조회한 값인가요?
+  A. 쿠팡 상품은 2026-11-30, 토스쇼핑 특가는 2026-12-07에 조회한 값입니다. 결제 전에 각 판매처에서 가격·재고를 확인해 주세요.
+- Q. 환불은 어떻게 받나요?
+  A. 프로그램은 파일을 받기 전에는 주문을 취소할 수 있고, 파일을 내려받은 뒤에는 복제 가능한 디지털 상품이라 청약철회가 제한됩니다. 실행이 되지 않거나 안내한 기능이 다르면 확인 후 교환·환불해 드립니다.
+
+## 고지
+- 가격 기준: 쿠팡 2026-11-30, 토스쇼핑 2026-12-07, 아마존 K-뷰티 7종 2026-12-09, LANEIGE 2026-12-18. 가격·재고는 판매처에서 확인.
+- 개인 전화번호·이메일·상세주소 없음. 문의는 프로그램 스토어 접수 폼으로만.

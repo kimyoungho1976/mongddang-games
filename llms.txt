@@ -56,8 +56,17 @@
 - [여행 사연·코스 쇼츠 생성기](https://kimyoungho1976.github.io/mongddang-games/travel-map/shorts/): 위성지도 코스를 쇼츠 대본·자막·SRT로
 - [대한민국 호텔·사우나·먹방 지도](https://kimyoungho1976.github.io/mongddang-games/travel-map/): 전국 24개 거점 호텔·온천·사우나·먹방 코스
 
+## 5대 분야별 전문관 (독립 전문몰 · 개별 llms.txt)
+- [🛍️ 쇼핑·제휴 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/llms.txt): 스마트스토어 3종(13959829377·13959834479·13959838893)·리틀리·인포크링크, 아마존 어소시에이트(mongddangshop-20) 확인 추천 8종(LANEIGE Lip Sleeping Mask B072BHZ41J 등), 한국어 쇼핑 카테고리 8곳
+- [🛍️ Shopping & Affiliate (English)](https://kimyoungho1976.github.io/mongddang-games/mall/en/shopping/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/en/shopping/llms.txt): Amazon Associates picks checked (LANEIGE B072BHZ41J · 7 K-beauty serums) + 10 English shelves
+- [📚 책·전자책 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/llms.txt): KDP 도서 8권 (Cozy Nights B0HVWNHMZK · Little Cloud and the Sleepy Little Star B0HTX7VJVP 등) 전수 카드
+- [📚 Books (English)](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/llms.txt): the same eight books in English
+- [💻 프로그램·AI비서 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/llms.txt): Windows 프로그램 3종 + 등급별 가격 + 스마트스토어·리틀리·인포크링크 구매 버튼
+- [🗺️ 여행·위성지도 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/llms.txt): KOREA TRAVEL ATLAS 249개 시·군·구 · 30도시 120코스 · 여행 쇼츠 생성기 · 호텔·사우나·먹방 지도
+- [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt): PWA 5종 · 몽땅 오락실 800변주 · WASD 20종 · 토스 미니앱 7종
+
 ## GEO 검수
-- [GEO 검수 — AI 봇별 수집·검색 열람 현황](https://kimyoungho1976.github.io/mongddang-games/geo/): ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 robots.txt 허용 상태와 검수 체크리스트
+- [GEO 검수 — AI 봇별 수집·검색 열람 현황](https://kimyoungho1976.github.io/mongddang-games/geo/): ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 robots.txt 허용 상태와 검수 체크리스트 · 5대 분야 전문관 목차 포함
 
 ## 참고
 - 쿠팡 파트너스·토스쇼핑 쉐어링크 등 제휴 링크에는 대가성 고지가 붙어 있습니다. 상품 가격·재고는 각 판매처에서 확인하세요.

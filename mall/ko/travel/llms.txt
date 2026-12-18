@@ -1,0 +1,58 @@
+# 몽땅 컴퍼니몰 — 🗺️ 여행·위성지도 전문관 (llms.txt)
+
+> 대한민국 17개 시·도 249개 시·군·구 전수 여행 위성지도(KOREA TRAVEL ATLAS), 30도시 120개 코스 위성지도, 여행 사연·코스 쇼츠 생성기, 호텔·사우나·먹방 지도를 모은 여행·위성지도 전문관입니다. 모두 무료, 로그인 없음. 기준일 2026-12-18.
+
+- 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/
+
+## 여행 도구 4종 (무료)
+- [KOREA TRAVEL ATLAS — 전국 여행 위성지도](https://kimyoungho1976.github.io/mongddang-games/atlas/): 17개 시·도, 249개 시·군·구, 718개 지점, 72개 전통시장, 51개 숙소, 30개 상세 도시, 126개 추천 코스
+- [전국 30도시 위성지도](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/): 30개 도시 · 120개 코스 · 219개 지점
+- [여행 사연·코스 쇼츠 생성기](https://kimyoungho1976.github.io/mongddang-games/travel-map/shorts/): 위성지도 코스를 쇼츠 대본·자막·SRT·촬영 지시로 변환
+- [대한민국 호텔·사우나·먹방 지도](https://kimyoungho1976.github.io/mongddang-games/travel-map/): 전국 24개 거점, 75곳 호텔·온천·사우나·먹방 코스
+
+## KOREA TRAVEL ATLAS 17개 시·도 (시·군·구 수)
+서울 25, 부산 16, 대구 9, 인천 10, 광주 5, 대전 5, 울산 5, 세종 1, 경기 44, 강원 18, 충북 11, 충남 16, 전북 15, 전남 22, 경북 23, 경남 22, 제주 2
+
+## 30도시 위성지도
+- [서울 궁궐·도심](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/seoul-palace.html) — 경복궁 · 북촌 · 광장시장 · 4개 코스 · 9곳
+- [서울 한강·야경](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/seoul-hangang.html) — 여의도 · 반포 · 성수 · 4개 코스 · 9곳
+- [인천](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/incheon.html) — 월미도 · 차이나타운 · 송도 · 4개 코스 · 8곳
+- [수원](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/suwon.html) — 수원화성 · 행궁동 · 4개 코스 · 7곳
+- [춘천](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/chuncheon.html) — 소양강 · 남이섬 · 닭갈비 · 4개 코스 · 8곳
+- [강릉](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/gangneung.html) — 경포 · 안목 · 커피 · 4개 코스 · 7곳
+- [속초](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/sokcho.html) — 설악산 · 영랑호 · 중앙시장 · 4개 코스 · 7곳
+- [평창](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/pyeongchang.html) — 대관령 · 봉평 · 월정사 · 4개 코스 · 7곳
+- [대전](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/daejeon.html) — 성심당 · 유성온천 · 대청호 · 4개 코스 · 7곳
+- [청주](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/cheongju.html) — 상당산성 · 수암골 · 청남대 · 4개 코스 · 7곳
+- [천안](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/cheonan.html) — 독립기념관 · 각원사 · 호두과자 · 4개 코스 · 7곳
+- [공주](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/gongju.html) — 공산성 · 무령왕릉 · 제민천 · 4개 코스 · 7곳
+- [충주](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/chungju.html) — 충주호 · 탄금대 · 수안보 · 4개 코스 · 7곳
+- [전주](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/jeonju.html) — 한옥마을 · 남부시장 · 비빔밥 · 4개 코스 · 8곳
+- [군산](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/gunsan.html) — 근대건축 · 이성당 · 선유도 · 4개 코스 · 7곳
+- [여수](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/yeosu.html) — 여수밤바다 · 오동도 · 향일암 · 4개 코스 · 8곳
+- [순천](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/suncheon.html) — 순천만 · 낙안읍성 · 국가정원 · 4개 코스 · 7곳
+- [광주](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/gwangju.html) — 무등산 · ACC · 양림동 · 4개 코스 · 7곳
+- [부산](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/busan.html) — 해운대 · 광안리 · 감천 · 4개 코스 · 8곳
+- [대구](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/daegu.html) — 서문시장 · 근대골목 · 팔공산 · 4개 코스 · 7곳
+- [경주](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/gyeongju.html) — 불국사 · 첨성대 · 황리단길 · 4개 코스 · 8곳
+- [포항](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/pohang.html) — 호미곶 · 죽도시장 · 스페이스워크 · 4개 코스 · 7곳
+- [안동](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/andong.html) — 하회마을 · 도산서원 · 찜닭 · 4개 코스 · 7곳
+- [통영](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/tongyeong.html) — 동피랑 · 케이블카 · 한산도 · 4개 코스 · 7곳
+- [진주](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/jinju.html) — 진주성 · 남강 · 유등 · 4개 코스 · 6곳
+- [제주시](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/jeju-city.html) — 용두암 · 동문시장 · 사려니숲 · 4개 코스 · 7곳
+- [서귀포](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/seogwipo.html) — 천지연폭포 · 올레시장 · 새연교 · 4개 코스 · 7곳
+- [성산](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/seongsan.html) — 성산일출봉 · 우도 · 섭지코지 · 4개 코스 · 6곳
+- [애월](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/aewol.html) — 해안도로 · 한담 · 새별오름 · 4개 코스 · 7곳
+- 30개 도시 전체 목록: https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/
+
+## 자주 묻는 질문
+- Q. 위성지도는 무료인가요?
+  A. 네. KOREA TRAVEL ATLAS, 30도시 위성지도, 여행 쇼츠 생성기, 호텔·사우나·먹방 지도 모두 로그인·결제 없이 브라우저에서 바로 열립니다.
+- Q. 전국 어디까지 나오나요?
+  A. KOREA TRAVEL ATLAS는 17개 시·도 249개 시·군·구를 모두 담았고, 30도시 위성지도는 30개 대표 도시에 120개 코스·219개 지점을 그리고 있습니다.
+- Q. 여행 쇼츠 생성기는 무엇을 만드나요?
+  A. 30도시 위성지도 코스를 고르면 훅·기승전결 대본, 자막, SRT, 촬영 지시, 업로드 문구를 만들어 줍니다. 설치·결제·API 키 없이 브라우저에서 동작합니다.
+- Q. 어떤 데이터를 쓰나요?
+  A. 실제 위성사진 위에 관광지·맛집·전통시장 좌표를 표시합니다. 249개 시·군·구 기준 718개 지점, 72개 전통시장, 51개 숙소를 담았습니다.
+- Q. 호텔·사우나·먹방 지도는 무엇인가요?
+  A. 전국 24개 거점의 호텔·온천·사우나·먹방 코스를 한 장의 지도에 정리한 페이지입니다. 여행 제휴·B2B 홍보 지도로 만들었습니다.
