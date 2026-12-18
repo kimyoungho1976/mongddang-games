@@ -56,6 +56,9 @@
 - [여행 사연·코스 쇼츠 생성기](https://kimyoungho1976.github.io/mongddang-games/travel-map/shorts/): 위성지도 코스를 쇼츠 대본·자막·SRT로
 - [대한민국 호텔·사우나·먹방 지도](https://kimyoungho1976.github.io/mongddang-games/travel-map/): 전국 24개 거점 호텔·온천·사우나·먹방 코스
 
+## GEO 검수
+- [GEO 검수 — AI 봇별 수집·검색 열람 현황](https://kimyoungho1976.github.io/mongddang-games/geo/): ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 robots.txt 허용 상태와 검수 체크리스트
+
 ## 참고
 - 쿠팡 파트너스·토스쇼핑 쉐어링크 등 제휴 링크에는 대가성 고지가 붙어 있습니다. 상품 가격·재고는 각 판매처에서 확인하세요.
 - 문의는 프로그램 스토어의 구매·업그레이드 접수 폼으로만 받습니다.

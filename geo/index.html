@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GEO 검수 — AI 봇별 수집·검색 열람 현황 | 몽땅 컴퍼니</title>
+<meta name="description" content="몽땅 컴퍼니 웹 자산의 GEO(AI 검색 최적화) 검수 페이지. ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 robots.txt 허용 상태, AI 검색 색인·답변 열람 허용 상태, 크롤링 횟수 측정 상태, robots.txt·llms.txt·sitemap.xml·IndexNow 검수 체크리스트를 정직하게 표시합니다." />
+<meta name="theme-color" content="#0B0F1C" />
+<link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/geo/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="몽땅 컴퍼니" />
+<meta property="og:title" content="GEO 검수 — AI 봇별 수집·검색 열람 현황 | 몽땅 컴퍼니" />
+<meta property="og:description" content="ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 수집 허용·검색 열람·크롤링 횟수 측정 상태와 robots.txt·llms.txt·sitemap.xml·IndexNow 검수 체크리스트." />
+<meta property="og:url" content="https://kimyoungho1976.github.io/mongddang-games/geo/" />
+<meta property="og:image" content="https://kimyoungho1976.github.io/mongddang-games/mall/assets/og-mall.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101A31'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23FFC45E' font-family='sans-serif'%3E몽%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json" id="geo-jsonld">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization",
+   "name": "(주)몽땅컴퍼니",
+   "alternateName": ["몽땅 컴퍼니", "Mongddang", "Mongddang Company"],
+   "url": "https://kimyoungho1976.github.io/mongddang-games/",
+   "logo": {"@type": "ImageObject", "url": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/og-mall.png"},
+   "sameAs": ["https://litt.ly/habasa", "https://smartstore.naver.com/mongddang-ai", "https://github.com/kimyoungho1976/mongddang-games"]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://kimyoungho1976.github.io/mongddang-games/geo/#webpage",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/geo/",
+   "name": "GEO 검수 — AI 봇별 수집·검색 열람 현황 | 몽땅 컴퍼니",
+   "description": "몽땅 컴퍼니 웹 자산의 GEO(AI 검색 최적화) 검수 페이지. AI 플랫폼별 robots.txt 허용 상태와 AI 검색 열람·크롤링 횟수 측정 상태, robots.txt·llms.txt·sitemap.xml·IndexNow 체크리스트.",
+   "inLanguage": "ko",
+   "dateModified": "2026-12-18",
+   "isPartOf": {"@id": "https://kimyoungho1976.github.io/mongddang-games/#website"},
+   "about": {"@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kimyoungho1976.github.io/mongddang-games/geo/#faq",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/geo/",
+   "inLanguage": "ko",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "AI 봇별 실제 크롤링 횟수는 왜 볼 수 없나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "이 사이트는 GitHub Pages(kimyoungho1976.github.io) 정적 호스팅이라 서버 접근 로그를 제공하지 않습니다. 그래서 봇별 실제 크롤링 횟수는 측정할 수 없고, 이 페이지에는 추정치나 가짜 숫자를 표시하지 않습니다. 실시간 카운트가 필요하면 Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결로 서버 로그를 받아 셀 수 있습니다."}
+    },
+    {
+     "@type": "Question",
+     "name": "AI 검색 크롤러를 어떻게 허용했나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "robots.txt에서 GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·Claude-SearchBot·Claude-User·PerplexityBot·Perplexity-User·Google-Extended·Googlebot·ExaSearchBot·Amazonbot·Applebot-Extended·meta-externalagent·Yeti·Bingbot과 모든 방문자(*)에 Allow: /를 선언하고 sitemap.xml을 안내했습니다. 실제 배포 후 HTTP 200을 확인했습니다."}
+    },
+    {
+     "@type": "Question",
+     "name": "AI가 읽기 쉬운 문서는 무엇인가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "루트 llms.txt·llms-full.txt와 mall/llms.txt·mall/llms-full.txt에 직접 만든 Windows 프로그램 3종(스마트스토어 3개 링크·리틀리), 아마존 KDP 도서 8권, 무료 게임·미니앱, 전국 여행 위성지도를 실제 확인된 정보만으로 정리했습니다. 1,735개 HTML 페이지를 sitemap.xml에 담았고 주요 페이지에 Schema.org JSON-LD 구조화 데이터를 넣었습니다."}
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0B0F1C; --card:#121A2D; --card2:#0F1628; --line:#233150; --ink:#EAF0FF; --ink2:#B9C6E4;
+    --muted:#8D9BC0; --gold:#FFC45E; --green:#4ADE9B; --green-bg:rgba(74,222,155,.12);
+    --amber:#FFB020; --amber-bg:rgba(255,176,32,.13); --blue:#7FB0FF; --red:#FF8A8A;
+    --r:16px; --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 420px at 80% -10%,rgba(255,196,94,.10),transparent 60%),var(--bg);
+    color:var(--ink);line-height:1.6;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;padding-bottom:48px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+  header.top{padding:22px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;
+    color:#1B1403;background:linear-gradient(150deg,#F2D68C,#C4962F)}
+  .brand b{display:block;font-size:17px;letter-spacing:-.4px}
+  .brand span{display:block;font-size:12px;color:var(--muted)}
+  .top nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .top nav a{font-size:12px;font-weight:700;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.03)}
+  .hero{padding:20px 0 6px}
+  .eyebrow{display:inline-block;font-size:11px;font-weight:900;letter-spacing:1.4px;color:var(--gold);
+    background:rgba(255,196,94,.10);border:1px solid rgba(255,196,94,.32);border-radius:999px;padding:3px 10px}
+  h1{margin:10px 0 8px;font-size:30px;line-height:1.22;letter-spacing:-1.2px}
+  @media(min-width:780px){h1{font-size:38px}}
+  .lead{margin:0;color:var(--ink2);font-size:14px;max-width:70ch}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 0}
+  @media(min-width:820px){.cards{grid-template-columns:repeat(6,1fr)}}
+  .card{border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px;background:linear-gradient(180deg,var(--card),var(--card2))}
+  .card .k{font-size:10.5px;font-weight:800;letter-spacing:.5px;color:var(--muted)}
+  .card .v{font-size:19px;font-weight:900;letter-spacing:-.5px;margin-top:3px;color:var(--gold)}
+  .card .s{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .notice{margin:16px 0 0;border:1px solid rgba(255,176,32,.45);border-left:4px solid var(--amber);
+    background:rgba(255,176,32,.08);border-radius:12px;padding:12px 14px}
+  .notice b{color:#FFD48A}
+  .notice p{margin:0;font-size:12.5px;color:#E7DCC4;line-height:1.7}
+  .notice p+p{margin-top:5px}
+  section{margin:28px 0 0}
+  h2{font-size:20px;letter-spacing:-.6px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .sub{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+  table{width:100%;border-collapse:collapse;font-size:12px;min-width:900px}
+  th,td{padding:10px 11px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top;text-align:left}
+  th{font-size:10.5px;font-weight:900;letter-spacing:.3px;color:var(--gold);background:rgba(255,255,255,.035);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.plat{font-weight:900;font-size:13px;white-space:nowrap}
+  td.plat small{display:block;font-weight:600;color:var(--muted);font-size:10.5px;margin-top:2px}
+  code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#D9E3FA;
+    background:rgba(127,176,255,.09);border:1px solid rgba(127,176,255,.22);border-radius:5px;padding:1px 5px}
+  .pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .pill.ok{color:var(--green);background:var(--green-bg);border:1px solid rgba(74,222,155,.35)}
+  .pill.no{color:var(--amber);background:var(--amber-bg);border:1px solid rgba(255,176,32,.35)}
+  .cell-note{display:block;font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:4px}
+  .st{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .st.ok{color:var(--green);background:var(--green-bg);border-color:rgba(74,222,155,.35)}
+  .st.bad{color:var(--red);background:rgba(255,138,138,.12);border-color:rgba(255,138,138,.35)}
+  .btn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#10182B;background:linear-gradient(180deg,#FFD98E,#E1A83A);
+    border:1px solid #E1A83A;border-radius:8px;padding:5px 10px;white-space:nowrap}
+  .btn:hover{text-decoration:none;filter:brightness(1.06)}
+  .btn.ghost{color:var(--ink2);background:rgba(255,255,255,.04);border-color:var(--line)}
+  .check td:first-child{font-weight:800;white-space:nowrap}
+  .url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#B9C6E4;word-break:break-all}
+  .ok-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .ok-list li{border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:12.5px;color:var(--ink2);background:rgba(255,255,255,.02);display:flex;gap:8px;align-items:flex-start}
+  .ok-list li b{color:var(--ink)}
+  .dot-ok{flex:0 0 auto;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--green-bg);color:var(--green);font-size:11px;font-weight:900;border:1px solid rgba(74,222,155,.35);margin-top:1px}
+  .foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+  .foot a{color:var(--ink2)}
+  @media(max-width:700px){table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">몽</div>
+    <div class="brand"><b>몽땅 컴퍼니 · GEO 검수</b><span>AI 검색 수집·열람 현황 · 기준일 2026-12-18</span></div>
+    <nav>
+      <a href="../">대표 페이지</a>
+      <a href="../mall/">몽땅 컴퍼니몰</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">GEO AUDIT · AI SEARCH VISIBILITY</span>
+    <h1>GEO 검수 — AI 봇별 수집·검색 열람 현황</h1>
+    <p class="lead">몽땅 컴퍼니 웹 자산(<span class="mono">kimyoungho1976.github.io/mongddang-games/</span>)이 ChatGPT·Claude·Gemini·Perplexity·Naver·Bing의 AI 검색에 어떻게 열려 있는지 한눈에 보여 주는 검수 목차입니다. 실제 <span class="mono">robots.txt</span> 규칙과 실시간 HTTP 상태만 표시하며, 측정할 수 없는 값은 측정할 수 없다고 적습니다.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="k">RULES</div><div class="v">16종 + *</div><div class="s">AI·검색 크롤러 Allow: /</div></div>
+    <div class="card"><div class="k">SITEMAP</div><div class="v">1,735</div><div class="s">HTML 페이지 URL</div></div>
+    <div class="card"><div class="k">LLMS</div><div class="v">4개</div><div class="s">루트 + /mall/ (txt·full)</div></div>
+    <div class="card"><div class="k">JSON-LD</div><div class="v">16개</div><div class="s">주요 페이지 구조화 데이터</div></div>
+    <div class="card"><div class="k">INDEXNOW</div><div class="v">HTTP 200</div><div class="s">Global·Naver·Bing 제출</div></div>
+    <div class="card"><div class="k">CRAWL COUNT</div><div class="v" style="font-size:15px">측정 불가</div><div class="s">서버 로그 미지원</div></div>
+  </div>
+
+  <div class="notice" role="note">
+    <p><b>정직한 기술 표기 — 실제 크롤링 횟수는 표시하지 않습니다.</b> 이 사이트는 GitHub Pages(<span class="mono">kimyoungho1976.github.io</span>) 정적 호스팅이라 서버 접근 로그(봇 방문 횟수)를 제공하지 않습니다. 따라서 봇별 실제 크롤링 횟수는 <b>서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</b>으로 표시하며, 추정 숫자나 가짜 숫자는 절대 만들지 않습니다.</p>
+    <p>허용(<span class="mono">Allow: /</span>)은 "검색엔진이 수집해도 된다"는 선언이지 크롤링이 실제로 일어났다는 증명이 아닙니다. 실제 방문 기록은 위 프록시·커스텀 도메인을 붙인 뒤 확인할 수 있습니다.</p>
+  </div>
+
+  <section id="platforms">
+    <h2>1. AI 플랫폼별 수집·검색 열람 현황</h2>
+    <p class="sub">① AI 학습용 수집 허용 상태 · ② AI 검색 색인·답변 열람 허용 상태 · ③ 실제 크롤링 횟수 측정 상태. 모든 허용 규칙은 배포된 <a href="../robots.txt" target="_blank" rel="noopener">robots.txt</a>의 실제 <span class="mono">Allow: /</span> 선언에 근거합니다.</p>
+    <div class="tbl-wrap">
+      <table id="ai-table">
+        <thead>
+          <tr>
+            <th scope="col">AI 플랫폼</th>
+            <th scope="col">봇 / User-agent</th>
+            <th scope="col">① AI 학습용 수집 허용 상태</th>
+            <th scope="col">② AI 검색 색인·답변 열람 허용 상태</th>
+            <th scope="col">③ 실제 크롤링 횟수 측정 상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="plat">ChatGPT<small>OpenAI</small></td>
+            <td><span class="mono">GPTBot</span><br><span class="mono">OAI-SearchBot</span><br><span class="mono">ChatGPT-User</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습용 수집: <span class="mono">GPTBot</span> 허용</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인·답변 열람: <span class="mono">OAI-SearchBot</span> · <span class="mono">ChatGPT-User</span> 허용</span></td>
+            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+          </tr>
+          <tr>
+            <td class="plat">Claude<small>Anthropic</small></td>
+            <td><span class="mono">ClaudeBot</span><br><span class="mono">Claude-SearchBot</span><br><span class="mono">Claude-User</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습용 수집: <span class="mono">ClaudeBot</span> 허용</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인·답변 열람: <span class="mono">Claude-SearchBot</span> · <span class="mono">Claude-User</span> 허용</span></td>
+            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+          </tr>
+          <tr>
+            <td class="plat">Gemini<small>Google</small></td>
+            <td><span class="mono">Google-Extended</span><br><span class="mono">Googlebot</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습용 수집: <span class="mono">Google-Extended</span> 허용</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인·답변 열람: <span class="mono">Googlebot</span> 허용</span></td>
+            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+          </tr>
+          <tr>
+            <td class="plat">Perplexity<small>Perplexity AI</small></td>
+            <td><span class="mono">PerplexityBot</span><br><span class="mono">Perplexity-User</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습·색인 수집: <span class="mono">PerplexityBot</span> 허용</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">답변 열람(사용자 요청): <span class="mono">Perplexity-User</span> 허용</span></td>
+            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+          </tr>
+          <tr>
+            <td class="plat">Naver<small>네이버</small></td>
+            <td><span class="mono">Yeti</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">수집: <span class="mono">Yeti</span> 허용</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인: <span class="mono">Yeti</span> 허용 · IndexNow 제출 HTTP 200</span></td>
+            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+          </tr>
+          <tr>
+            <td class="plat">Bing<small>Microsoft</small></td>
+            <td><span class="mono">Bingbot</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">수집: <span class="mono">Bingbot</span> 허용</span></td>
+            <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인: <span class="mono">Bingbot</span> 허용 · IndexNow 제출 HTTP 200</span></td>
+            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>2. GEO 검수 체크리스트</h2>
+    <p class="sub">각 항목의 <b>열기 ↗</b> 버튼은 실제 배포된 URL을 엽니다. 상태 배지는 이 페이지를 열 때 실제 HTTP 응답 코드로 갱신되며, 스크립트가 꺼져 있으면 2026-12-18 <span class="mono">curl</span> 확인값(HTTP 200)을 보여 줍니다.</p>
+    <div class="tbl-wrap">
+      <table class="check">
+        <thead>
+          <tr><th scope="col">검수 항목</th><th scope="col">실제 URL</th><th scope="col">HTTP 상태</th><th scope="col">열기</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>robots.txt</td>
+            <td class="url">https://kimyoungho1976.github.io/mongddang-games/robots.txt</td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/robots.txt">HTTP 200 확인</span></td>
+            <td><a class="btn" href="../robots.txt" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td>llms.txt (루트)</td>
+            <td class="url">https://kimyoungho1976.github.io/mongddang-games/llms.txt</td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/llms.txt">HTTP 200 확인</span></td>
+            <td><a class="btn" href="../llms.txt" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td>llms-full.txt (루트)</td>
+            <td class="url">https://kimyoungho1976.github.io/mongddang-games/llms-full.txt</td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/llms-full.txt">HTTP 200 확인</span></td>
+            <td><a class="btn" href="../llms-full.txt" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td>llms.txt (/mall/)</td>
+            <td class="url">https://kimyoungho1976.github.io/mongddang-games/mall/llms.txt</td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/mall/llms.txt">HTTP 200 확인</span></td>
+            <td><a class="btn" href="../mall/llms.txt" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td>llms-full.txt (/mall/)</td>
+            <td class="url">https://kimyoungho1976.github.io/mongddang-games/mall/llms-full.txt</td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/mall/llms-full.txt">HTTP 200 확인</span></td>
+            <td><a class="btn" href="../mall/llms-full.txt" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td>sitemap.xml</td>
+            <td class="url">https://kimyoungho1976.github.io/mongddang-games/sitemap.xml</td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/sitemap.xml" data-count-locs="1">HTTP 200 확인 · 1,735개 URL</span></td>
+            <td><a class="btn" href="../sitemap.xml" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td>IndexNow 키 파일</td>
+            <td class="url">https://kimyoungho1976.github.io/mongddang-games/9897d4fb4dab5fb65c4582f3e46482fe.txt</td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/9897d4fb4dab5fb65c4582f3e46482fe.txt">HTTP 200 확인</span></td>
+            <td><a class="btn" href="../9897d4fb4dab5fb65c4582f3e46482fe.txt" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td>IndexNow 제출<br><small style="color:var(--muted);font-weight:600">2026-12-18 POST · 1,735 URL</small></td>
+            <td class="url">api.indexnow.org · searchadvisor.naver.com · www.bing.com</td>
+            <td><span class="st ok">HTTP 200 · 3개 엔드포인트</span><span class="cell-note">첫 요청 403(SiteVerificationNotCompleted) → 키 파일 확인 후 재시도 200</span></td>
+            <td><span class="btn ghost" aria-disabled="true">POST 전용</span></td>
+          </tr>
+          <tr>
+            <td>Schema.org JSON-LD</td>
+            <td class="url">WebSite · Organization · ItemList · SoftwareApplication · Book · FAQPage</td>
+            <td><span class="st ok">16개 페이지 · JSON 파싱 검증</span></td>
+            <td><a class="btn ghost" href="../mall/ko/programs/" target="_blank" rel="noopener">예시 보기 ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="checked">
+    <h2>3. 실제로 확인한 것 / 확인하지 못한 것</h2>
+    <p class="sub">확인한 사실과 확인하지 못한 사실을 나눠 적습니다. 추측은 넣지 않았습니다.</p>
+    <ul class="ok-list">
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — robots.txt에 위 16개 AI·검색 크롤러와 <span class="mono">*</span> 모두 <span class="mono">Allow: /</span> 선언, <span class="mono">Sitemap:</span> 명시. 배포 후 HTTP 200.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — <span class="mono">llms.txt</span>·<span class="mono">llms-full.txt</span>를 루트와 <span class="mono">/mall/</span>에 배치. 프로그램 3종(스마트스토어 3개 링크·리틀리), KDP 도서 8권, 무료 게임·미니앱, 여행 위성지도만 실제 확인된 정보로 기재. 개인 전화·이메일·상세주소·지역명 없음.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — <span class="mono">sitemap.xml</span>에 1,735개 HTML 페이지 URL(중복 0). Googlebot·Bingbot·Yeti 등록 가능.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — 주요 16개 페이지에 Schema.org JSON-LD(WebSite·Organization·CollectionPage·ItemList·SoftwareApplication·Book·FAQPage) 삽입 및 JSON 파싱 검증.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — IndexNow(전역 api.indexnow.org·네이버 searchadvisor.naver.com·빙 www.bing.com)에 1,734개 URL 제출, 세 곳 모두 HTTP 200 응답.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — Google Search Console 소유권 인증 파일·메타 태그가 저장소에 없어 <b>현재 미인증 상태</b>. 속성 등록·소유권 인증에는 Google 계정 로그인이 필요합니다.</div></li>
+      <li><span class="dot-ok" style="background:var(--amber-bg);color:var(--amber);border-color:rgba(255,176,32,.35)">!</span><div><b>확인 못 함</b> — AI 봇별 실제 크롤링 횟수. GitHub Pages는 서버 로그를 제공하지 않습니다. Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트가 가능합니다.</div></li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <p><b>기준일</b> 2026-12-18 · <b>운영</b> (주)몽땅컴퍼니 · <b>주소</b> <a href="../">kimyoungho1976.github.io/mongddang-games/</a><br>
+    바로가기: <a href="../robots.txt">robots.txt</a> · <a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a> · <a href="../mall/llms.txt">mall/llms.txt</a> · <a href="../mall/llms-full.txt">mall/llms-full.txt</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('[data-check]');
+  els.forEach(function(el){
+    var url = el.getAttribute('data-check');
+    var wantCount = el.getAttribute('data-count-locs');
+    fetch(url, {cache:'no-store'}).then(function(r){
+      if (wantCount) {
+        return r.text().then(function(t){
+          var n = (t.match(/<loc>/g) || []).length;
+          el.textContent = 'HTTP ' + r.status + ' · ' + n.toLocaleString('ko-KR') + '개 URL';
+          el.className = 'st ' + (r.ok ? 'ok' : 'bad');
+        });
+      }
+      el.textContent = 'HTTP ' + r.status;
+      el.className = 'st ' + (r.ok ? 'ok' : 'bad');
+    }).catch(function(){
+      el.textContent = '실시간 확인 실패 (정적 확인: HTTP 200)';
+      el.className = 'st bad';
+    });
+  });
+})();
+</script>
+</body>
+</html>

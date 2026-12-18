@@ -53,6 +53,9 @@
 - [Mongddang — English Books & Picks](https://kimyoungho1976.github.io/mongddang-games/mall/en/)
 - https://kimyoungho1976.github.io/mongddang-games/mall/en/beauty/, https://kimyoungho1976.github.io/mongddang-games/mall/en/clothing/, https://kimyoungho1976.github.io/mongddang-games/mall/en/electronics/, https://kimyoungho1976.github.io/mongddang-games/mall/en/grocery/, https://kimyoungho1976.github.io/mongddang-games/mall/en/health-household/, https://kimyoungho1976.github.io/mongddang-games/mall/en/home-kitchen/, https://kimyoungho1976.github.io/mongddang-games/mall/en/patio-garden/, https://kimyoungho1976.github.io/mongddang-games/mall/en/pets/, https://kimyoungho1976.github.io/mongddang-games/mall/en/sports-outdoors/, https://kimyoungho1976.github.io/mongddang-games/mall/en/tools/
 
+## GEO 검수
+- [GEO 검수 페이지](https://kimyoungho1976.github.io/mongddang-games/geo/): AI 플랫폼별 수집·검색 열람 현황과 robots.txt·llms.txt·sitemap.xml·IndexNow 체크리스트
+
 ## 데이터·고지
 - 기계 판독용 데이터: https://kimyoungho1976.github.io/mongddang-games/mall/data.json (한국어) · https://kimyoungho1976.github.io/mongddang-games/mall/data-en.json (영어)
 - 쿠팡 파트너스·토스쇼핑 쉐어링크·트립닷컴·마이리얼트립 제휴 링크에는 대가성 고지가 붙어 있습니다. 가격·재고는 각 판매처에서 확인하세요.
