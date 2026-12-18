@@ -32,6 +32,7 @@
 
 ## 무료 게임·미니앱
 - [무료게임·미니앱](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/): 무료 웹 게임 6종 + 토스 미니앱 7종
+- [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/): 무료 토스 미니앱 49종(앱인토스) — 통합 허브 7 · 생활·도구 32 · 토스 게임 10, 앱별 intoss:// 딥링크
 - [몽땅 오락실](https://kimyoungho1976.github.io/mongddang-games/arcade/): 설치 없이 바로 하는 무료 웹 게임 800가지 변주
 - [몽땅 게임 (루트)](https://kimyoungho1976.github.io/mongddang-games/): PWA 웹 게임 5종
 - [궁금증을 해결합니다](https://kimyoungho1976.github.io/mongddang-games/qna/): 생활·세금·IT 질문 34개
@@ -61,6 +62,7 @@
 - [💻 프로그램·AI비서 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/llms.txt)
 - [🗺️ 여행·위성지도 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/llms.txt)
 - [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt)
+- [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt): 무료 토스 미니앱 49종 (통합 허브 7 · 생활·도구 32 · 토스 게임 10)
 
 ## GEO 검수
 - [GEO 검수 페이지](https://kimyoungho1976.github.io/mongddang-games/geo/): AI 플랫폼별 수집·검색 열람 현황과 robots.txt·llms.txt·sitemap.xml·IndexNow 체크리스트

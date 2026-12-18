@@ -73,6 +73,9 @@
 - 무료 게임 6종: 손끝의 왕국, 차도녀 마음 열기 챌린지, 황금 동전 쌓기, 동물 비행기 임무, 가위왕, 몽땅 오락실
 - 토스 미니앱 7종: 오늘 한 장 운세, 마음 케어, 건강 루틴, 한 달 살기 절약왕, 가족 수첩, 살림 루틴, 힐링 토이
 - 무료게임·미니앱 페이지: https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/
+- 📱 토스 미니앱 전문관(무료 49종): https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/ · llms.txt: https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt
+  - 통합 허브 7종: 오늘 한 장 운세, 마음 케어, 건강 루틴, 한 달 살기 절약왕, 가족 수첩, 살림 루틴, 힐링 토이
+  - 생활·도구 32종 + 토스 게임 10종 — 상세 목록·딥링크(intoss://{appName})·여는 법은 전문관 llms.txt에 있습니다.
 
 ## 6. English Mall
 - 허브: https://kimyoungho1976.github.io/mongddang-games/mall/en/

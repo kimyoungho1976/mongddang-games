@@ -39,6 +39,7 @@
 - [윷놀이 한판](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/yut-game/) — 윷가락 네 개를 던져 나온 만큼 말을 움직여, AI보다 먼저 결승에 보내는 윷놀이입니다. Space로 윷을 던지고, 걸·윷·모가 나오면 한 번 더 던집니다. 윷과 모가 한 번에 나오면 판이 순식간에 뒤집힙니다. 말을 고르고, 잡고, 업고 — 명절에 둘던 그 규칙 그대로…
 
 ## 토스 미니앱 7종 (무료)
+- 전체 49종 전문관: https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/ · llms.txt: https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt (출시 확인 49종 · 앱별 intoss:// 딥링크 · 카테고리별 목록)
 - [오늘 한 장 운세](https://minion.toss.im/ZV4UQiyo) — 세 장 중 한 장, 오늘의 운 카드 (토스 앱 공유 링크, 딥링크 intoss://today-fortune-tarot)
 - 마음 케어 — 지친 날 1분 마음 정리 (토스 앱 검색에서 열기, 딥링크 intoss://mind-coloring-book)
 - 건강 루틴 — 매일 체크하는 건강 케어 루틴 (토스 앱 검색에서 열기, 딥링크 intoss://kegel-core-routine)
