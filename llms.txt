@@ -1,0 +1,61 @@
+# 몽땅 컴퍼니 (Mongddang Company)
+
+> (주)몽땅컴퍼니가 직접 만드는 Windows 프로그램 3종, 아마존 KDP에서 판매 중인 영어 컬러링북·그림책·에세이 8권, 설치 없이 바로 하는 무료 웹 게임과 토스 미니앱, 전국 여행 위성지도를 한곳에 모은 웹 자산입니다. 2026-12-18 기준으로 실제 판매·공개 중인 것만 담았습니다.
+
+- 기본 주소: https://kimyoungho1976.github.io/mongddang-games/
+- 통합몰: https://kimyoungho1976.github.io/mongddang-games/mall/
+- English Mall: https://kimyoungho1976.github.io/mongddang-games/mall/en/
+- 상세 문서: https://kimyoungho1976.github.io/mongddang-games/llms-full.txt
+- 쇼핑몰 전용 문서: https://kimyoungho1976.github.io/mongddang-games/mall/llms.txt · https://kimyoungho1976.github.io/mongddang-games/mall/llms-full.txt
+
+## 공식 판매 채널
+- [프로그램 스토어](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/): 직접 만든 Windows 프로그램 3종 소개·구매·업그레이드 접수
+- [리틀리 — 몽땅 컴퍼니](https://litt.ly/habasa): 프로그램 3종 판매 페이지
+- [네이버 스마트스토어 — 몽땅 컴퍼니](https://smartstore.naver.com/mongddang-ai): 프로그램 3종 판매 중
+- [몽땅 컴퍼니몰](https://kimyoungho1976.github.io/mongddang-games/mall/): KDP 도서·생활 상품·무료 게임·토스 미니앱 통합몰
+
+## Windows 프로그램 (3종 · 설치 없는 .exe · Windows 10/11)
+- [쇼츠로 쇼핑하기 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p13) — STANDARD 99,000원 / DELUXE 199,000원 / PREMIUM 299,000원 · Windows 10/11, 설치 없음(.exe)
+  - 스마트스토어(구매): https://smartstore.naver.com/mongddang-ai/products/13959829377
+  - 영상 1~3개를 넣고 한 번 누르면 1080×1920 60fps 쇼츠를 만드는 Windows 프로그램. 자막 제거 3가지, 대본·목소리·제목·썸네일·광고 표시, 떡상 영상 검색기, 스레드·쿠파스 인기글 생성기(21,600조합)를 등급별로 제공합니다.
+- [사장님 AI 마케팅 비서 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p14) — STANDARD 19,000원 / DELUXE 49,000원 / PREMIUM 129,000원 · Windows 10/11, 설치 없음(.exe)
+  - 스마트스토어(구매): https://smartstore.naver.com/mongddang-ai/products/13959834479
+  - 가게 이름·업종·대표 상품만 넣고 버튼 한 번으로 소상공인용 홍보물 5종을 만드는 Windows 프로그램. 네이버 블로그 홍보글, SNS 문구·해시태그·리뷰 답글 5종, 20초 쇼츠 대본·썸네일 카드, 단골 문자를 만듭니다.
+- [올인원 0원 팩토리 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p15) — STANDARD 19,000원 / DELUXE 39,000원 / PREMIUM 79,000원 · Windows 10/11, 설치 없음(.exe)
+  - 스마트스토어(구매): https://smartstore.naver.com/mongddang-ai/products/13959838893
+  - 사진과 가게 이름만 넣으면 매장 홍보물 5종을 2~3분에 만드는 Windows 프로그램. 매장 규격 이미지, 9:16 쇼츠 MP4·모바일 전단지+QR, PDF 카탈로그·홍보글·오늘 실행 가이드를 만듭니다.
+
+## 아마존 KDP 도서 (8권 · 영어)
+- [Magical Europe Coloring Book](https://www.amazon.com/dp/B0HT5R17PL) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · 에펠탑·성·운하를 요정과 함께 색칠하는 유럽 여행 컬러링북
+- [Wonderful Asia Coloring Book](https://www.amazon.com/dp/B0HTDQ97H6) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · 정자·등불·연꽃 연못을 담은 아시아 여행 컬러링북
+- [Goodnight, Little Cloud](https://www.amazon.com/dp/B0HV41FB7H) — 32 full-colour pages · 8.5 × 8.5 in · ages 2–6 · $3.99 eBook · $12.99 paperback · 아기 구름 핍의 잠자리 그림책 1권 (32쪽 풀컬러)
+- [The Gift of Ordinary Days](https://www.amazon.com/dp/B0HVCDF2ZF) — 112 pages · 6 × 9 in · hardcover · essays · $18.99 · 양장본 에세이 1호, 감사와 기억 그리고 평범한 하루를 알아차리는 24편
+- [The Light You Keep](https://www.amazon.com/dp/B0HVB67NQP) — 112 pages · 6 × 9 in · hardcover · essays · $18.99 · 양장본 에세이 2권, 우리를 만든 사람들에 대하여 (24편)
+- [Cozy Valentine: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVCBGZDS) — 104 pages · 8.5 × 11 in · 50 bold designs · $9.99 · 하트 머그 코코아·컵케이크·토끼와 곰 — 굵은 선 50장을 한 장씩 끝내는 발렌타인 컬러링북
+- [Little Cloud and the Sleepy Little Star](https://www.amazon.com/dp/B0HTX7VJVP) — 14 full-colour scenes · ages 2–6 · Kindle eBook · $3.99 · 아기 구름 핍의 두 번째 밤 — 길을 찾아 집으로 돌아오는 잠자리 이야기 (14장 풀컬러, Kindle eBook)
+- [Cozy Nights: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVWNHMZK) — 100 pages · 8.5 × 8.5 in · teens, adults & beginners · $9.99 · 저녁·잠자리 소재 48쪽, 정사각 8.5×8.5 굵은 선 컬러링북
+
+## 무료 게임과 웹 앱
+- [몽땅 게임 (루트)](https://kimyoungho1976.github.io/mongddang-games/): 설치 없이 브라우저에서 바로 하는 PWA 웹 게임 5종
+- [손끝의 왕국](https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/) — WASD로 움직이는 전략·전술 오락실. 설치 없이 바로.
+- [차도녀 마음 열기 챌린지](https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/) — 대화로 마음을 여는 스토리 게임. 모바일 방향패드 지원.
+- [황금 동전 쌓기](https://kimyoungho1976.github.io/mongddang-games/gold-coin-tower/) — 동전을 쌓아 올리는 키우기 게임. 한 판 1분.
+- [동물 비행기 임무](https://kimyoungho1976.github.io/mongddang-games/animal-pilot-mission/) — 동물 비행기를 조종하는 액션 게임. 설치 없이 브라우저에서.
+- [가위왕](https://kimyoungho1976.github.io/mongddang-games/scissors-king-cut/) — 가위로 승부하는 캐주얼 게임. 폰에서 바로.
+- [몽땅 오락실](https://kimyoungho1976.github.io/mongddang-games/arcade/): 설치 없이 바로 하는 무료 웹 게임 800가지 변주(키우기·방치형 4계열 × 200변주, 54가지 놀이 방식, 총 10,800가지 변주)
+- [몽땅 키우기 (PWA)](https://kimyoungho1976.github.io/mongddang-games/arcade/apps/growth/): 방치형 성장 게임 800가지
+- WASD 키보드 무료 게임 20종 — [ms-wave2](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/) 10종 + [ms-wave3](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/) 10종
+- [토스 앱 무료 미니앱 7종](https://kimyoungho1976.github.io/mongddang-games/#toss): 오늘 한 장 운세, 마음 케어, 건강 루틴, 한 달 살기 절약왕, 가족 수첩, 살림 루틴, 힐링 토이
+- [궁금증을 해결합니다](https://kimyoungho1976.github.io/mongddang-games/qna/): 생활·세금·IT 질문 34개와 바로 쓰는 답
+- [몽땅 라이프](https://kimyoungho1976.github.io/mongddang-games/hub/): 무료 게임·토스 미니앱·알뜰 추천템 모음
+- [웹 도구 스튜디오](https://kimyoungho1976.github.io/mongddang-games/tools/): 프로그램 사용설명서·무료 AI 디렉토리 등 웹 도구
+
+## 전국 여행 위성지도
+- [KOREA TRAVEL ATLAS](https://kimyoungho1976.github.io/mongddang-games/atlas/): 대한민국 17개 시·도, 249개 시·군·구 전수 여행·맛집·전통시장 위성지도
+- [전국 30도시 위성지도](https://kimyoungho1976.github.io/mongddang-games/travel-map/cities/): 30개 도시의 실제 위성사진 위 추천 코스
+- [여행 사연·코스 쇼츠 생성기](https://kimyoungho1976.github.io/mongddang-games/travel-map/shorts/): 위성지도 코스를 쇼츠 대본·자막·SRT로
+- [대한민국 호텔·사우나·먹방 지도](https://kimyoungho1976.github.io/mongddang-games/travel-map/): 전국 24개 거점 호텔·온천·사우나·먹방 코스
+
+## 참고
+- 쿠팡 파트너스·토스쇼핑 쉐어링크 등 제휴 링크에는 대가성 고지가 붙어 있습니다. 상품 가격·재고는 각 판매처에서 확인하세요.
+- 문의는 프로그램 스토어의 구매·업그레이드 접수 폼으로만 받습니다.
