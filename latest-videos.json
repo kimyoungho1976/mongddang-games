@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "updated_at": "2026-12-18T17:50:00+09:00",
+  "note": "오늘 공개 확인된(oEmbed 200 · 실화면 확인) 최신 영상만 담습니다. 새 영상은 items 맨 앞에 추가하면 노트북 「몽땅 컴퍼니 스크린」과 모바일 「몽땅 컴퍼니 9층 오피스」에 자동으로 같이 뜹니다.",
+  "items": [
+    {
+      "id": "fortune-card-reaction-20261218",
+      "title": "오늘 한 장 운세 실사 리액션 쇼츠",
+      "subtitle": "토스 '오늘 한 장 운세' 뽑아봤다 · 오늘 카드 '해 — 드러남'",
+      "date": "2026-12-18",
+      "time": "17:17",
+      "badge": "방금",
+      "channel": "몽땅 쇼핑픽 @mongddang_shop",
+      "kind": "쇼츠",
+      "links": [
+        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/PwYG1N9G73Q" },
+        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720554304968330503" },
+        { "platform": "threads", "label": "스레드", "url": "https://www.threads.com/@contentdesk_01/post/Dg2DLEMgde8" },
+        { "platform": "drive", "label": "드라이브", "url": "https://drive.google.com/file/d/1Lm1b_jYnp-dDZA5xulkoYspBtpiazMQU/view" }
+      ]
+    },
+    {
+      "id": "aging-brain-longform-20261218",
+      "title": "Your Aging Brain: 10 Warning Signs — 영어 시니어 두뇌 롱폼 (10:28)",
+      "subtitle": "10 Warning Signs to Never Ignore — and 7 Daily Habits That Protect Memory",
+      "date": "2026-12-18",
+      "time": "",
+      "badge": "",
+      "channel": "Silver Brain Lab @silverbrainlab",
+      "kind": "롱폼",
+      "links": [
+        { "platform": "youtube", "label": "유튜브", "url": "https://youtu.be/LP4TNVYyVPw" }
+      ]
+    },
+    {
+      "id": "shop-shorts-marketing-pro-20261218",
+      "title": "사장님 AI 마케팅 비서 PRO (19,000원) 쇼핑 쇼츠 · 한국어",
+      "subtitle": "가게 홍보물 5종, 한 번에 뽑는 사장님 마케팅 비서 PRO",
+      "date": "2026-12-18",
+      "time": "",
+      "badge": "",
+      "channel": "몽땅 쇼핑픽 · 몽땅 쇼츠 · 틱톡",
+      "kind": "쇼츠",
+      "links": [
+        { "platform": "youtube", "label": "쇼핑픽", "url": "https://youtube.com/shorts/dG498mNjH38" },
+        { "platform": "youtube", "label": "몽땅쇼츠", "url": "https://youtube.com/shorts/NDYPLtAx6n0" },
+        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720483308034952466" }
+      ]
+    },
+    {
+      "id": "little-cloud-promo-20261218",
+      "title": "Little Cloud and the Sleepy Little Star 🌙 영어 애니메이션 홍보영상 (50초)",
+      "subtitle": "A Bedtime Picture Book (Ages 2–6) · AI 애니메이션",
+      "date": "2026-12-18",
+      "time": "",
+      "badge": "",
+      "channel": "몽땅 쇼핑픽 @mongddang_shop",
+      "kind": "홍보영상",
+      "links": [
+        { "platform": "youtube", "label": "유튜브", "url": "https://www.youtube.com/shorts/UcYVCcM6OCI" }
+      ]
+    },
+    {
+      "id": "senior-blue-ribbon-20261218",
+      "title": "The Blue Ribbon 🎗️ 파란 리본의 양보 (8초 두뇌게임)",
+      "subtitle": "8-Second Brain Game for Seniors",
+      "date": "2026-12-18",
+      "time": "",
+      "badge": "",
+      "channel": "Silver Brain Lab · 틱톡 @k5ok5o",
+      "kind": "쇼츠",
+      "links": [
+        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/RhzuMEkWuVE" },
+        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720459945115798792" }
+      ]
+    },
+    {
+      "id": "senior-grocery-bag-20261218",
+      "title": "Grocery Bag Showdown 🛍️ 장바구니 무게 대결 (8초 두뇌게임)",
+      "subtitle": "8-Second Brain Game for Seniors",
+      "date": "2026-12-18",
+      "time": "",
+      "badge": "",
+      "channel": "Silver Brain Lab · 틱톡 @k5ok5o",
+      "kind": "쇼츠",
+      "links": [
+        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/pkyYBsVSvq8" },
+        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720460657589538056" }
+      ]
+    },
+    {
+      "id": "senior-clothespin-20261218",
+      "title": "The Clothespin Champion 👕 빨래집게 챔피언 (8초 두뇌게임)",
+      "subtitle": "8-Second Brain Game for Seniors",
+      "date": "2026-12-18",
+      "time": "",
+      "badge": "",
+      "channel": "Silver Brain Lab · 틱톡 @k5ok5o",
+      "kind": "쇼츠",
+      "links": [
+        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/7JWZ_lgPRIA" },
+        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720461108221398279" }
+      ]
+    }
+  ]
+}
