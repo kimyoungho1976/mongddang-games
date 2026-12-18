@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOLO TRAVEL ATLAS — 위성비경 홀로그램 여행상품 지도</title>
+<meta name="description" content="KOREA TRAVEL ATLAS 위성지도 위에 희귀 지형 실사 항공사진과 홀로그램 가이드를 띄우는 지역 사장님 제휴 시연용 홀로그램 여행상품 지도 시제품.">
+<meta name="theme-color" content="#040a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23051020'/%3E%3Cpath d='M16 5l9 5v10l-9 5-9-5V10z' fill='none' stroke='%234fe6ff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%23f2c46b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 위성 지도 (Leaflet + Esri World Imagery) -->
+  <div id="map" aria-label="대한민국 위성 지도"></div>
+  <div class="map-tint"></div>
+  <div class="map-grid"></div>
+  <div class="map-scan"></div>
+
+  <!-- 상단바 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.2 20.6 7v10L12 21.8 3.4 17V7L12 2.2Z" stroke="#7fe6ff" stroke-width="1.4"/>
+          <path d="M12 6.4 16.9 9.1v5.8L12 17.6 7.1 14.9V9.1L12 6.4Z" stroke="#f2c46b" stroke-width="1.1"/>
+          <circle cx="12" cy="12" r="1.8" fill="#9ff3ff"/>
+        </svg>
+      </div>
+      <div>
+        <h1>HOLO TRAVEL ATLAS</h1>
+        <p>위성비경 홀로그램 여행상품 지도 · 지역 사장님 제휴 시연</p>
+      </div>
+    </div>
+
+    <nav class="tabs" id="courseTabs" role="tablist" aria-label="여행상품 코스">
+      <button class="tab on" type="button" role="tab" aria-selected="true" data-course="namdo">남도 위성비경 1박 2일</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-course="all5">전국 위성비경 5선</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="tbtn" id="btnTour" type="button" aria-pressed="false">▶ 홀로그램 투어</button>
+      <button class="tbtn gold" id="btnOwner" type="button">사장님 제안 <span class="lbl-long">모드</span></button>
+    </div>
+  </header>
+
+  <!-- 대표 여행상품 리본 -->
+  <section class="ribbon" aria-label="대표 여행상품">
+    <div class="ribbon-kicker">대표 여행상품 · HOLO COURSE</div>
+    <h2 id="courseTitle">남도 위성비경 1박 2일</h2>
+    <p class="ribbon-sub" id="courseSub"></p>
+    <ol class="ribbon-stops" id="ribbonStops"></ol>
+    <div class="ribbon-foot">
+      <div class="price">
+        <span id="coursePrice"></span>
+        <small id="courseNote"></small>
+      </div>
+      <button class="btn primary" id="btnBookCourse" type="button">제휴 예약 연결</button>
+    </div>
+  </section>
+
+  <!-- 홀로그램 스팟 패널 -->
+  <aside class="holo" id="holo" aria-label="홀로그램 스팟 정보">
+    <div class="holo-stage">
+      <div class="holo-ring" aria-hidden="true"></div>
+      <div class="holo-beam" aria-hidden="true"></div>
+      <figure class="holo-card">
+        <img id="spotImg" alt="희귀 지형 실사 항공사진" width="268" height="178">
+        <figcaption id="spotShot">RARE TERRAIN · AERIAL</figcaption>
+      </figure>
+      <p class="bubble" id="chefLine"></p>
+      <div class="chef-wrap">
+        <span class="chef-tag">HOLO CHEF</span>
+        <img id="chefImg" alt="홀로그램 셰프" width="148" height="179">
+      </div>
+    </div>
+    <div class="holo-scroll">
+      <div class="holo-body">
+        <div class="kicker" id="spotKicker"></div>
+        <h2 class="spot-name" id="spotName"></h2>
+        <div class="spot-meta">
+          <span id="spotRegion"></span>
+          <code class="spot-coord" id="spotCoord"></code>
+        </div>
+        <div class="tags" id="spotTags"></div>
+        <p class="story" id="spotStory"></p>
+
+        <div class="dish">
+          <img id="dishImg" alt="지역 대표 음식">
+          <div>
+            <small>지역 한상 · SAMPLE</small>
+            <strong id="dishName"></strong>
+            <span id="dishNote"></span>
+          </div>
+        </div>
+
+        <div class="slots-head">
+          <b>제휴 슬롯 · 사장님 자리</b>
+          <small>눌러서 미리보기 (데모)</small>
+        </div>
+        <div class="slots" id="slots"></div>
+
+        <div class="holo-actions">
+          <button class="btn cyan" id="btnQR" type="button">QR로 예약 연결</button>
+          <a class="btn ghost" id="linkAtlas" href="#" target="_blank" rel="noopener">원본 지도에서 보기</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 범례 -->
+  <div class="legend" aria-label="범례">
+    <span><i class="dot"></i>위성비경 핀</span>
+    <span><i class="dash"></i>대표 코스 동선</span>
+    <span>핀을 누르면 홀로그램 가이드가 뜹니다</span>
+    <span class="attr">Imagery © Esri, Maxar, Earthstar Geographics · KOREA TRAVEL ATLAS</span>
+  </div>
+
+  <!-- 사장님 제안 드로어 -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="owner" id="owner" aria-hidden="true" aria-label="사장님 제안 모드">
+    <div class="owner-top">
+      <div>
+        <div class="owner-kicker">지역 사장님 제안 모드 · OWNER PROPOSAL</div>
+        <h2>내 가게를 <em>홀로그램 여행지도</em> 위에 올리세요</h2>
+      </div>
+      <button class="xbtn" id="ownerClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="owner-lead">관광객이 여행 코스를 고르는 순간, 그 동선 위에 사장님 가게(숙박·식당·체험)가 홀로그램 핀과 함께 뜹니다.</p>
+
+    <div class="owner-steps">
+      <div class="ostep"><b>01</b><div><h3>관광객 동선에 내 가게 노출</h3><p>위성비경 코스의 「제휴 슬롯」에 사장님 가게가 들어갑니다. 숙소·식당·체험 자리가 각각 따로 있습니다.</p></div></div>
+      <div class="ostep"><b>02</b><div><h3>홀로그램 셰프가 가게를 소개</h3><p>지도 위에 뜨는 홀로그램 가이드가 대표 메뉴와 우리 가게 이야기를 말로 들려줍니다.</p></div></div>
+      <div class="ostep"><b>03</b><div><h3>QR 한 번으로 제휴 예약 연결</h3><p>여행객이 QR을 찍으면 지도와 제휴 예약 화면으로 이어집니다. 전화번호를 공개하지 않아도 됩니다.</p></div></div>
+      <div class="ostep"><b>04</b><div><h3>위성지도 위에 핀 고정</h3><p>고배율 위성지도에서 우리 가게 위치와 주변 비경을 한 화면에 함께 보여줍니다.</p></div></div>
+    </div>
+
+    <div class="owner-money">
+      <small>시범 입점 제안(안)</small>
+      <strong>시범 기간 입점료 0원</strong>
+      <p>시범 기간에는 입점료 없이 슬롯을 열어 드리고, 예약이 실제로 이뤄지면 제휴 수수료를 협의합니다. (이 화면은 시연용 시제품이며 실제 계약 내용이 아닙니다.)</p>
+    </div>
+
+    <button class="btn primary owner-cta" id="btnOwnerCta" type="button">제휴 상담 화면 열기 (데모)</button>
+    <p class="owner-note">이 시제품은 KOREA TRAVEL ATLAS 위성지도와 희귀 지형 실사 항공사진을 묶어 만든 시연용 화면입니다. 사진은 AI 생성 실사 항공뷰이며 실제 촬영 사진이 아닙니다.</p>
+  </aside>
+
+  <!-- 모달 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-x" id="modalX" type="button" aria-label="닫기">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
