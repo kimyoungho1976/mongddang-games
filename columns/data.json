@@ -1,0 +1,191 @@
+{
+ "updated": "2026-12-18",
+ "site": "https://kimyoungho1976.github.io/mongddang-games/columns/",
+ "spec": "https://kimyoungho1976.github.io/mongddang-games/columns/SPEC.md",
+ "llms": "https://kimyoungho1976.github.io/mongddang-games/columns/llms.txt",
+ "categories": [
+  {
+   "key": "programs",
+   "emoji": "💻",
+   "label": "프로그램",
+   "title": "프로그램 게시판",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/programs/",
+   "description": "직접 만든 Windows 프로그램 3종의 특징·등급·가격·활용법을 다룹니다.",
+   "hall": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/",
+   "count": 1
+  },
+  {
+   "key": "books",
+   "emoji": "📚",
+   "label": "책",
+   "title": "책 게시판",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/books/",
+   "description": "아마존 KDP에 출간한 영어 컬러링북·그림책·양장본 에세이 8권의 특징과 활용법.",
+   "hall": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/",
+   "count": 1
+  },
+  {
+   "key": "shopping",
+   "emoji": "🛍️",
+   "label": "쇼핑",
+   "title": "쇼핑 게시판",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/shopping/",
+   "description": "아마존에서 직접 확인한 추천 상품의 특징·가격·확인 시점을 정리합니다.",
+   "hall": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/",
+   "count": 1
+  },
+  {
+   "key": "travel",
+   "emoji": "🗺️",
+   "label": "여행",
+   "title": "여행 게시판",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/travel/",
+   "description": "전국 249개 시·군·구 위성지도와 30도시 여행 코스 도구의 활용법.",
+   "hall": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/",
+   "count": 1
+  },
+  {
+   "key": "apps",
+   "emoji": "📱",
+   "label": "앱·게임",
+   "title": "앱·게임 게시판",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/apps/",
+   "description": "토스 미니앱 49종과 무료 웹 게임의 기능·여는 법을 다룹니다.",
+   "hall": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/",
+   "count": 1
+  }
+ ],
+ "articles": [
+  {
+   "slug": "shorts-shopping-pro",
+   "category": "programs",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/programs/shorts-shopping-pro/",
+   "title": "쇼츠로 쇼핑하기 PRO 특징·가격·등급·사용법",
+   "h1": "쇼츠로 쇼핑하기 PRO — 영상 1~3개로 1080×1920 쇼츠를 끝내는 Windows 프로그램",
+   "summary": "영상 1~3개를 넣고 버튼 한 번으로 자막 제거·분할·대본·목소리·제목·썸네일·광고 표시까지 만드는 Windows 10/11 프로그램. STANDARD 99,000원부터이고, 떡상 영상 검색기와 스레드·쿠파스 인기글 생성기는 상위 등급에 포함됩니다.",
+   "updated": "2026-12-18",
+   "readMinutes": 7,
+   "product": {
+    "kind": "SoftwareApplication",
+    "name": "쇼츠로 쇼핑하기 PRO",
+    "priceNote": "STANDARD 99,000원 · DELUXE 199,000원 · PREMIUM 299,000원 (부가세 포함)",
+    "primaryUrl": "https://smartstore.naver.com/mongddang-ai/products/13959829377"
+   },
+   "keywords": [
+    "쇼츠로 쇼핑하기 PRO",
+    "쇼츠 제작 프로그램",
+    "1080x1920 쇼츠",
+    "자막 제거 프로그램",
+    "떡상 영상 검색기",
+    "스레드 인기글 생성기",
+    "Windows 쇼츠 프로그램",
+    "몽땅 컴퍼니 프로그램"
+   ]
+  },
+  {
+   "slug": "cozy-nights",
+   "category": "books",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/books/cozy-nights/",
+   "title": "Cozy Nights: Bold & Easy Coloring Book — 8.5×8.5 굵은 선 컬러링북 100쪽",
+   "h1": "Cozy Nights: Bold & Easy Coloring Book — 저녁과 잠자리를 굵은 선으로 채우는 컬러링북",
+   "summary": "저녁·잠자리 소재 48쪽을 굵은 선으로 담은 정사각 8.5×8.5인치 컬러링북. 전체 100쪽, 10대·성인·초보용, 아마존 확인 가격 $9.99. (주)몽땅컴퍼니가 직접 만들고 아마존 KDP에 출간한 영어 컬러링북입니다.",
+   "updated": "2026-12-18",
+   "readMinutes": 4,
+   "product": {
+    "kind": "Product",
+    "name": "Cozy Nights: Bold & Easy Coloring Book",
+    "priceNote": "$9.99 (2026-12-18 아마존 확인)",
+    "primaryUrl": "https://www.amazon.com/dp/B0HVWNHMZK?tag=mongddangshop-20"
+   },
+   "keywords": [
+    "Cozy Nights Coloring Book",
+    "Bold & Easy Coloring Book",
+    "굵은 선 컬러링북",
+    "성인 컬러링북",
+    "저녁 컬러링북",
+    "KDP 컬러링북",
+    "몽땅 컴퍼니 책",
+    "Moonlit Line"
+   ]
+  },
+  {
+   "slug": "laneige-lip-sleeping-mask",
+   "category": "shopping",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/shopping/laneige-lip-sleeping-mask/",
+   "title": "LANEIGE Lip Sleeping Mask (Vanilla, 20 g) — 가격·특징·확인 시점",
+   "h1": "LANEIGE Lip Sleeping Mask (Vanilla, 20 g) — 아마존에서 직접 확인한 가격과 특징",
+   "summary": "아마존에서 2026-12-18 12:04 KST에 확인한 LANEIGE 립 슬리핑 마스크 바닐라 20 g. 가격 $24.00, 아마존 표시 4.7★(7,511개 평가), Amazon's Choice, 최근 한 달 2만 개 이상 구매. 아마존 어소시에이트 링크가 포함되어 있습니다.",
+   "updated": "2026-12-18",
+   "readMinutes": 5,
+   "product": {
+    "kind": "Product",
+    "name": "LANEIGE Lip Sleeping Mask (Vanilla, 20 g)",
+    "priceNote": "$24.00 (2026-12-18 12:04 KST 아마존 확인)",
+    "primaryUrl": "https://www.amazon.com/dp/B072BHZ41J?tag=mongddangshop-20"
+   },
+   "keywords": [
+    "LANEIGE Lip Sleeping Mask",
+    "립 슬리핑 마스크",
+    "라네즈 립 마스크 바닐라",
+    "B072BHZ41J",
+    "립 마스크 20g",
+    "아마존 추천 K-뷰티",
+    "립 케어",
+    "몽땅 컴퍼니 쇼핑"
+   ]
+  },
+  {
+   "slug": "korea-travel-atlas",
+   "category": "travel",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/travel/korea-travel-atlas/",
+   "title": "KOREA TRAVEL ATLAS — 전국 249개 시·군·구 위성지도 활용법",
+   "h1": "KOREA TRAVEL ATLAS — 17개 시·도 249개 시·군·구를 담은 무료 여행 위성지도",
+   "summary": "대한민국 17개 시·도, 249개 시·군·구 전수에 718개 지점, 72개 전통시장, 51개 숙소, 30개 상세 도시와 126개 추천 코스를 실제 위성사진 위에 그린 무료 여행 위성지도. 로그인·결제 없이 브라우저에서 바로 열립니다.",
+   "updated": "2026-12-18",
+   "readMinutes": 5,
+   "product": {
+    "kind": "WebApplication",
+    "name": "KOREA TRAVEL ATLAS — 전국 여행 위성지도",
+    "priceNote": "무료 · 로그인 없음",
+    "primaryUrl": "https://kimyoungho1976.github.io/mongddang-games/atlas/"
+   },
+   "keywords": [
+    "KOREA TRAVEL ATLAS",
+    "전국 여행 위성지도",
+    "여행 위성지도",
+    "국내여행 코스",
+    "전통시장 지도",
+    "시군구 여행지도",
+    "무료 여행 지도",
+    "여행 쇼츠 생성기"
+   ]
+  },
+  {
+   "slug": "today-fortune-tarot",
+   "category": "apps",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/apps/today-fortune-tarot/",
+   "title": "오늘 한 장 운세 — 토스 미니앱 5개 탭 활용법·여는 법",
+   "h1": "오늘 한 장 운세 — 카드 한 장으로 하루를 여는 무료 토스 미니앱",
+   "summary": "세 장 중 한 장을 골라 보는 오늘의 운 카드부터 타로·행운번호·이름 풀이·택일까지 5개 탭을 담은 무료 토스 미니앱(앱인토스). 설치·회원가입·결제 없이 토스 앱에서 바로 열립니다. 딥링크 intoss://today-fortune-tarot.",
+   "updated": "2026-12-18",
+   "readMinutes": 4,
+   "product": {
+    "kind": "SoftwareApplication",
+    "name": "오늘 한 장 운세",
+    "priceNote": "무료 · 회원가입 없음",
+    "primaryUrl": "intoss://today-fortune-tarot"
+   },
+   "keywords": [
+    "오늘 한 장 운세",
+    "토스 미니앱",
+    "앱인토스",
+    "무료 운세 앱",
+    "타로 미니앱",
+    "행운번호",
+    "이름 풀이",
+    "택일",
+    "intoss"
+   ]
+  }
+ ]
+}

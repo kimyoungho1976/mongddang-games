@@ -36,6 +36,7 @@
 - [몽땅 오락실](https://kimyoungho1976.github.io/mongddang-games/arcade/): 설치 없이 바로 하는 무료 웹 게임 800가지 변주
 - [몽땅 게임 (루트)](https://kimyoungho1976.github.io/mongddang-games/): PWA 웹 게임 5종
 - [궁금증을 해결합니다](https://kimyoungho1976.github.io/mongddang-games/qna/): 생활·세금·IT 질문 34개
+- [📰 몽땅 칼럼 게시판](https://kimyoungho1976.github.io/mongddang-games/columns/): 상품 특징·활용법 GEO 칼럼 — 게시판 5종(프로그램·책·쇼핑·여행·앱·게임) · 칼럼 5편 · Article+Product+FAQPage JSON-LD
 
 ## 한국어 카테고리 11개 사이트
 - [패션·잡화](https://kimyoungho1976.github.io/mongddang-games/mall/ko/fashion/)

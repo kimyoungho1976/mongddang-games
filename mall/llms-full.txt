@@ -7,6 +7,7 @@
 - 한국어 카테고리 허브(11개): https://kimyoungho1976.github.io/mongddang-games/mall/ko/
 - English Mall(영어 허브 + 10개 카테고리): https://kimyoungho1976.github.io/mongddang-games/mall/en/
 - 프로그램 스토어: https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/
+- GEO 칼럼 게시판: https://kimyoungho1976.github.io/mongddang-games/columns/ (게시판 5종 · 칼럼 5편 · Article+Product+FAQPage JSON-LD)
 - Q&A: https://kimyoungho1976.github.io/mongddang-games/qna/ · 전국 여행 지도: https://kimyoungho1976.github.io/mongddang-games/travel-map/ · 위성지도: https://kimyoungho1976.github.io/mongddang-games/atlas/
 - 데이터: https://kimyoungho1976.github.io/mongddang-games/mall/data.json (updated 2026-12-13) · https://kimyoungho1976.github.io/mongddang-games/mall/data-en.json (updated 2026-12-14)
 
