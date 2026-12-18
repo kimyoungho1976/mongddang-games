@@ -231,3 +231,4 @@ A. 파일을 받기 전에는 주문을 취소할 수 있습니다. 파일을 �
 - robots.txt: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Googlebot, ExaSearchBot, Amazonbot, Applebot-Extended, meta-externalagent, Yeti, Bingbot 및 모든 방문자( * )에 Allow: /
 - sitemap.xml: https://kimyoungho1976.github.io/mongddang-games/sitemap.xml
 - IndexNow key 파일: https://kimyoungho1976.github.io/mongddang-games/9897d4fb4dab5fb65c4582f3e46482fe.txt
+- 실시간 AI 봇 카운터 미러(0원 Cloudflare Workers): https://mongddang-geo-botcounter.koko5555ko.workers.dev/ — 같은 사이트를 중계하는 프록시. 지나가는 AI 봇 요청을 User-Agent로 집계하며 결과는 https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json (최근 30일)에 공개됩니다. GitHub Pages 직접 방문은 집계되지 않습니다.

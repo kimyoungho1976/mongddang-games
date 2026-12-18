@@ -47,8 +47,8 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "AI 봇별 실제 크롤링 횟수는 왜 볼 수 없나요?",
-     "acceptedAnswer": {"@type": "Answer", "text": "이 사이트는 GitHub Pages(kimyoungho1976.github.io) 정적 호스팅이라 서버 접근 로그를 제공하지 않습니다. 그래서 봇별 실제 크롤링 횟수는 측정할 수 없고, 이 페이지에는 추정치나 가짜 숫자를 표시하지 않습니다. 실시간 카운트가 필요하면 Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결로 서버 로그를 받아 셀 수 있습니다."}
+     "name": "AI 봇별 실제 크롤링 횟수는 어떻게 세나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "GitHub Pages(kimyoungho1976.github.io) 정적 호스팅은 서버 접근 로그를 제공하지 않아 GitHub Pages로 직접 들어온 방문은 셀 수 없습니다. 그래서 0원 Cloudflare Workers 프록시(mongddang-geo-botcounter.koko5555ko.workers.dev)를 연결해, 이 프록시를 지나는 요청의 User-Agent가 GPTBot·ClaudeBot·PerplexityBot·Google-Extended 등 AI 봇 16종일 때 날짜별로 직접 셉니다. 이 페이지의 30일 막대그래프가 그 실측값이며, 프록시를 지나지 않은 방문은 포함되지 않으므로 추정치나 가짜 숫자는 표시하지 않습니다."}
     },
     {
      "@type": "Question",
@@ -228,9 +228,9 @@
 
     <div class="gd-chart">
       <div class="gd-ymax" id="gd-ymax">0</div>
-      <div class="gd-plot" id="gd-plot" role="img" aria-label="최근 30일 일별 AI 봇 방문 막대그래프 — 실측 0건, 로그 연동 대기"></div>
+      <div class="gd-plot" id="gd-plot" role="img" aria-label="최근 30일 일별 AI 봇 방문 막대그래프 — 실시간 봇 카운터 불러오는 중"></div>
       <div class="gd-x"><span id="gd-x-start">11월 19일</span><span id="gd-x-end">12월 18일</span></div>
-      <p class="gd-note" id="gd-note"><b>실측 0건 (로그 연동 대기)</b> — GitHub Pages는 서버 접근 로그가 없어 AI 봇 방문 기록이 아직 0건입니다. 없는 숫자를 지어내지 않고, 0원 Cloudflare Workers 프록시를 연결하면 이 그래프에 실제 GPTBot·ClaudeBot·PerplexityBot·Google-Extended 방문이 날짜별로 쌓입니다.</p>
+      <p class="gd-note" id="gd-note"><b>실시간 봇 카운터 연결됨</b> — 0원 Cloudflare Workers 프록시가 지나는 AI 봇 방문(GPTBot·ClaudeBot·PerplexityBot·Google-Extended 등 16종)을 User-Agent로 직접 센 실측값을 불러오는 중입니다.</p>
     </div>
 
     <button type="button" class="gd-toggle" id="gd-toggle" aria-expanded="false" aria-controls="gd-table-wrap">▶ 표로 보기</button>
@@ -238,7 +238,7 @@
       <table class="gd-table" aria-label="최근 30일 일별 AI 봇 방문 기록 표">
         <thead><tr><th scope="col">날짜</th><th scope="col">AI 봇 방문</th><th scope="col">상태</th></tr></thead>
         <tbody id="gd-tbody"></tbody>
-        <tfoot><tr><td>합계 · 최근 30일</td><td class="num" id="gd-total">0건</td><td><span class="gd-pill" id="gd-total-status">실측 대기</span></td></tr></tfoot>
+        <tfoot><tr><td>합계 · 최근 30일</td><td class="num" id="gd-total">0건</td><td><span class="gd-pill" id="gd-total-status">불러오는 중</span></td></tr></tfoot>
       </table>
     </div>
   </section>
@@ -249,12 +249,12 @@
     <div class="card"><div class="k">LLMS</div><div class="v">11개</div><div class="s">루트·몰 + 분야별 7</div></div>
     <div class="card"><div class="k">JSON-LD</div><div class="v">20개</div><div class="s">주요 페이지 구조화 데이터</div></div>
     <div class="card"><div class="k">INDEXNOW</div><div class="v">HTTP 200</div><div class="s">Global·Naver·Bing 제출</div></div>
-    <div class="card"><div class="k">CRAWL COUNT</div><div class="v" style="font-size:15px">측정 불가</div><div class="s">서버 로그 미지원</div></div>
+    <div class="card"><div class="k">CRAWL COUNT</div><div class="v" style="font-size:15px">실시간 실측</div><div class="s">Cloudflare Workers 프록시 · 최근 30일</div></div>
   </div>
 
   <div class="notice" role="note">
-    <p><b>정직한 기술 표기 — 실제 크롤링 횟수는 표시하지 않습니다.</b> 이 사이트는 GitHub Pages(<span class="mono">kimyoungho1976.github.io</span>) 정적 호스팅이라 서버 접근 로그(봇 방문 횟수)를 제공하지 않습니다. 따라서 봇별 실제 크롤링 횟수는 <b>서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</b>으로 표시하며, 추정 숫자나 가짜 숫자는 절대 만들지 않습니다.</p>
-    <p>허용(<span class="mono">Allow: /</span>)은 "검색엔진이 수집해도 된다"는 선언이지 크롤링이 실제로 일어났다는 증명이 아닙니다. 실제 방문 기록은 위 프록시·커스텀 도메인을 붙인 뒤 확인할 수 있습니다.</p>
+    <p><b>정직한 기술 표기 — 숫자는 프록시를 지난 요청만 셉니다.</b> 이 사이트는 GitHub Pages(<span class="mono">kimyoungho1976.github.io</span>) 정적 호스팅이라 서버 접근 로그(봇 방문 횟수)가 없습니다. 그래서 0원 Cloudflare Workers 프록시(<span class="mono">mongddang-geo-botcounter.koko5555ko.workers.dev</span>)를 연결해, 이 프록시를 지나는 요청의 User-Agent가 AI 봇 16종(GPTBot·ClaudeBot·PerplexityBot·Google-Extended 등)일 때만 날짜별로 셉니다. GitHub Pages로 직접 들어온 봇 방문은 셀 수 없으며, 추정 숫자나 가짜 숫자는 절대 만들지 않습니다.</p>
+    <p>허용(<span class="mono">Allow: /</span>)은 "검색엔진이 수집해도 된다"는 선언이지 크롤링이 실제로 일어났다는 증명이 아닙니다. 실제 방문 기록은 위 그래프에서 확인하며, 공개 문서(llms.txt·llms-full.txt)에 안내된 프록시 주소로 요청이 들어올 때마다 카운트가 쌓입니다.</p>
   </div>
 
   <section id="platforms">
@@ -277,42 +277,42 @@
             <td><span class="mono">GPTBot</span><br><span class="mono">OAI-SearchBot</span><br><span class="mono">ChatGPT-User</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습용 수집: <span class="mono">GPTBot</span> 허용</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인·답변 열람: <span class="mono">OAI-SearchBot</span> · <span class="mono">ChatGPT-User</span> 허용</span></td>
-            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+            <td><span class="pill ok">프록시 경유분 실측</span><span class="cell-note">Cloudflare Workers 무료 프록시를 지난 요청만 실시간 카운트(GitHub Pages 직접 방문은 미측정)</span></td>
           </tr>
           <tr>
             <td class="plat">Claude<small>Anthropic</small></td>
             <td><span class="mono">ClaudeBot</span><br><span class="mono">Claude-SearchBot</span><br><span class="mono">Claude-User</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습용 수집: <span class="mono">ClaudeBot</span> 허용</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인·답변 열람: <span class="mono">Claude-SearchBot</span> · <span class="mono">Claude-User</span> 허용</span></td>
-            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+            <td><span class="pill ok">프록시 경유분 실측</span><span class="cell-note">Cloudflare Workers 무료 프록시를 지난 요청만 실시간 카운트(GitHub Pages 직접 방문은 미측정)</span></td>
           </tr>
           <tr>
             <td class="plat">Gemini<small>Google</small></td>
             <td><span class="mono">Google-Extended</span><br><span class="mono">Googlebot</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습용 수집: <span class="mono">Google-Extended</span> 허용</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인·답변 열람: <span class="mono">Googlebot</span> 허용</span></td>
-            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+            <td><span class="pill ok">프록시 경유분 실측</span><span class="cell-note">Cloudflare Workers 무료 프록시를 지난 요청만 실시간 카운트(GitHub Pages 직접 방문은 미측정)</span></td>
           </tr>
           <tr>
             <td class="plat">Perplexity<small>Perplexity AI</small></td>
             <td><span class="mono">PerplexityBot</span><br><span class="mono">Perplexity-User</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">학습·색인 수집: <span class="mono">PerplexityBot</span> 허용</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">답변 열람(사용자 요청): <span class="mono">Perplexity-User</span> 허용</span></td>
-            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+            <td><span class="pill ok">프록시 경유분 실측</span><span class="cell-note">Cloudflare Workers 무료 프록시를 지난 요청만 실시간 카운트(GitHub Pages 직접 방문은 미측정)</span></td>
           </tr>
           <tr>
             <td class="plat">Naver<small>네이버</small></td>
             <td><span class="mono">Yeti</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">수집: <span class="mono">Yeti</span> 허용</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인: <span class="mono">Yeti</span> 허용 · IndexNow 제출 HTTP 200</span></td>
-            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+            <td><span class="pill ok">프록시 경유분 실측</span><span class="cell-note">Cloudflare Workers 무료 프록시를 지난 요청만 실시간 카운트(GitHub Pages 직접 방문은 미측정)</span></td>
           </tr>
           <tr>
             <td class="plat">Bing<small>Microsoft</small></td>
             <td><span class="mono">Bingbot</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">수집: <span class="mono">Bingbot</span> 허용</span></td>
             <td><span class="pill ok">허용 — Allow: /</span><span class="cell-note">검색 색인: <span class="mono">Bingbot</span> 허용 · IndexNow 제출 HTTP 200</span></td>
-            <td><span class="pill no">측정 불가</span><span class="cell-note">서버 로그 미지원(Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트 가능)</span></td>
+            <td><span class="pill ok">프록시 경유분 실측</span><span class="cell-note">Cloudflare Workers 무료 프록시를 지난 요청만 실시간 카운트(GitHub Pages 직접 방문은 미측정)</span></td>
           </tr>
         </tbody>
       </table>
@@ -400,6 +400,12 @@
             <td><span class="btn ghost" aria-disabled="true">POST 전용</span></td>
           </tr>
           <tr>
+            <td>실시간 AI 봇 카운터<br><small style="color:var(--muted);font-weight:600">Cloudflare Workers 무료 · KV BOT_KV</small></td>
+            <td class="url">https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json</td>
+            <td><span class="st ok" data-check="https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json">HTTP 200 확인</span><span class="cell-note">프록시를 지나는 AI 봇 16종을 User-Agent로 날짜별 집계(프록시 경유분만)</span></td>
+            <td><a class="btn" href="https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json" target="_blank" rel="noopener">열기 ↗</a></td>
+          </tr>
+          <tr>
             <td>Schema.org JSON-LD</td>
             <td class="url">WebSite · Organization · ItemList · SoftwareApplication · Book · FAQPage</td>
             <td><span class="st ok">20개 페이지 · JSON 파싱 검증</span></td>
@@ -420,7 +426,7 @@
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — 주요 20개 페이지에 Schema.org JSON-LD(WebSite·Organization·CollectionPage·ItemList·SoftwareApplication·Book·Product·FAQPage) 삽입 및 JSON 파싱 검증.</div></li>
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — IndexNow(전역 api.indexnow.org·네이버 searchadvisor.naver.com·빙 www.bing.com)에 1,741개 URL(초기 1,734개 → 분야별 전문관·토스 미니앱 전문관 반영 후 재제출) 제출, 세 곳 모두 HTTP 200 응답.</div></li>
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — Google Search Console URL 접두어 속성 <span class="mono">https://kimyoungho1976.github.io/mongddang-games/</span> 소유권 인증 완료(HTML 메타태그 <span class="mono">google-site-verification</span> + HTML 파일 <span class="mono">googlef0fc0557929bbbc0.html</span>). <span class="mono">sitemap.xml</span> 제출 완료(2026-12-18). 제출 직후 GSC에 ‘가져올 수 없음’으로 표시되어 재확인 중입니다.</div></li>
-      <li><span class="dot-ok" style="background:var(--amber-bg);color:var(--amber);border-color:rgba(255,176,32,.35)">!</span><div><b>확인 못 함</b> — AI 봇별 실제 크롤링 횟수. GitHub Pages는 서버 로그를 제공하지 않습니다. Cloudflare Workers 0원 프록시 또는 커스텀 도메인 연결 시 실시간 카운트가 가능합니다.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — 실시간 AI 봇 카운터. Cloudflare Workers 무료(0원) 프록시(<span class="mono">mongddang-geo-botcounter.koko5555ko.workers.dev</span>)와 KV 저장소 <span class="mono">BOT_KV</span>를 배포했습니다. 프록시를 지나는 요청의 User-Agent가 AI 봇 16종일 때 날짜별로 집계하며, 검증용 GPTBot·ClaudeBot User-Agent 요청 2건으로 카운트가 0→2로 증가하는 것을 확인했습니다. <b>한계</b>: GitHub Pages로 직접 들어온 봇 방문은 셀 수 없습니다.</div></li>
     </ul>
   </section>
 
@@ -460,7 +466,7 @@
   var AI_FILES = ['../robots.txt','../llms.txt','../llms-full.txt','../mall/llms.txt','../mall/llms-full.txt','../sitemap.xml',
     '../mall/ko/shopping/llms.txt','../mall/en/shopping/llms.txt','../mall/ko/books/llms.txt','../mall/en/books/llms.txt',
     '../mall/ko/programs/llms.txt','../mall/ko/travel/llms.txt','../mall/ko/games/llms.txt','../mall/ko/toss-apps/llms.txt'];
-  var LOG_URL = './bot-visits.json'; // Cloudflare Workers 봇 카운터 연결 시 이 파일/엔드포인트에 {days:{"YYYY-MM-DD":건수}} 형식으로 실측값이 쌓임
+  var LOG_URL = 'https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json'; // Cloudflare Workers(0원) 실시간 봇 카운터 — 프록시를 지나는 AI 봇 방문을 User-Agent로 직접 세어 JSON으로 반환
 
   function $(id){ return document.getElementById(id); }
   function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
@@ -487,13 +493,13 @@
     var max = 0, total = 0;
     days.forEach(function(d){ var c = Number(counts[d] || 0); total += c; if (c > max) max = c; });
     $('gd-ymax').textContent = fmt(max);
-    plot.setAttribute('aria-label', '최근 30일 일별 AI 봇 방문 막대그래프 — ' + (live ? ('실측 ' + fmt(total) + '건') : '실측 0건, 로그 연동 대기'));
+    plot.setAttribute('aria-label', '최근 30일 일별 AI 봇 방문 막대그래프 — ' + (live ? ('실측 ' + fmt(total) + '건') : '실시간 봇 카운터 응답 없음'));
 
     days.forEach(function(d){
       var c = Number(counts[d] || 0);
       var col = document.createElement('div');
       col.className = 'gd-col';
-      col.title = md(d) + ' (' + wd(d) + ') · ' + fmt(c) + '건' + (live ? '' : ' · 로그 연동 대기');
+      col.title = md(d) + ' (' + wd(d) + ') · ' + fmt(c) + '건' + (live ? '' : ' · 카운터 응답 없음');
       if (live && max > 0) {
         var bar = document.createElement('div');
         bar.className = 'gd-bar';
@@ -510,8 +516,8 @@
     if (!live) {
       var msg = document.createElement('div');
       msg.className = 'gd-zero-msg';
-      var b = document.createElement('b'); b.textContent = '실측 0건 (로그 연동 대기)';
-      var s = document.createElement('span'); s.textContent = '아직 연결된 방문 로그가 없어 막대를 그리지 않습니다.';
+      var b = document.createElement('b'); b.textContent = '실시간 봇 카운터 응답 없음';
+      var s = document.createElement('span'); s.textContent = 'Cloudflare Workers 봇 카운터에서 실측 기록을 불러오지 못했습니다. 잠시 후 다시 열어 보세요.';
       msg.appendChild(b); msg.appendChild(s);
       plot.appendChild(msg);
     }
@@ -523,16 +529,17 @@
       var td1 = document.createElement('td'); td1.textContent = md(d) + ' (' + wd(d) + ')';
       var td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = fmt(c) + '건';
       var td3 = document.createElement('td');
-      var pill = document.createElement('span'); pill.className = 'gd-pill' + (live ? ' live' : ''); pill.textContent = live ? '실측' : '실측 대기';
+      var pill = document.createElement('span'); pill.className = 'gd-pill' + (live ? ' live' : ''); pill.textContent = live ? '실측' : '응답 없음';
       td3.appendChild(pill);
       tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
       tb.appendChild(tr);
     });
     $('gd-total').textContent = fmt(total) + '건';
-    $('gd-total-status').textContent = live ? '실측' : '실측 대기';
+    $('gd-total-status').textContent = live ? '실측' : '응답 없음';
     $('gd-total-status').className = 'gd-pill' + (live ? ' live' : '');
     if (live) {
-      $('gd-note').innerHTML = '<b>실측 ' + fmt(total) + '건</b> — 최근 30일 AI 봇 방문 기록' + (source ? ' · 출처: ' + source : '') + '.';
+      var srcLabel = (source === 'cloudflare-workers') ? 'Cloudflare Workers 실시간 봇 카운터' : source;
+      $('gd-note').innerHTML = '<b>실측 ' + fmt(total) + '건</b> — 최근 30일 AI 봇 방문 기록(프록시 경유분)' + (srcLabel ? ' · 출처: ' + srcLabel : '') + '.';
     }
   }
 

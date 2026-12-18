@@ -68,6 +68,7 @@
 
 ## GEO 검수
 - [GEO 검수 — AI 봇별 수집·검색 열람 현황](https://kimyoungho1976.github.io/mongddang-games/geo/): ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 robots.txt 허용 상태와 검수 체크리스트 · 5대 분야 전문관 목차 포함
+- 실시간 AI 봇 카운터 미러: https://mongddang-geo-botcounter.koko5555ko.workers.dev/ — 이 사이트와 같은 내용을 중계하는 0원 Cloudflare Workers 프록시. 이 주소로 요청이 지나가면 AI 봇 16종(GPTBot·ClaudeBot·PerplexityBot 등) 방문이 User-Agent 기준으로 실시간 집계됩니다. 집계 JSON(최근 30일): https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json
 
 ## 참고
 - 쿠팡 파트너스·토스쇼핑 쉐어링크 등 제휴 링크에는 대가성 고지가 붙어 있습니다. 상품 가격·재고는 각 판매처에서 확인하세요.
