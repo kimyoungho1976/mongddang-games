@@ -135,6 +135,46 @@
   .foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
   .foot a{color:var(--ink2)}
   @media(max-width:700px){table{min-width:760px}}
+
+  /* ── GEO 30일 통계 대시보드 (라이트 카드 · 실측 로그 없으면 0건 정직 표기) ── */
+  .gdash{margin:20px 0 0;background:#FAF8F2;border:1px solid #EDE5D6;border-radius:22px;padding:26px 26px 22px;color:#1B1B1B;
+    box-shadow:0 14px 40px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .gd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.gd-kpis{grid-template-columns:repeat(2,1fr);gap:12px}}
+  @media(max-width:460px){.gd-kpis{grid-template-columns:1fr}}
+  .gd-kpi{background:#fff;border:1px solid #EFE8DB;border-radius:16px;padding:20px 22px 18px;box-shadow:0 1px 2px rgba(30,20,0,.04);min-width:0}
+  .gd-num{font-size:32px;font-weight:800;letter-spacing:-.9px;line-height:1.08;color:#161616;font-variant-numeric:tabular-nums}
+  @media(max-width:460px){.gd-num{font-size:26px}}
+  .gd-lbl{margin-top:12px;font-size:14px;font-weight:500;color:#5E5A52;letter-spacing:-.2px}
+  .gd-sub{margin-top:3px;font-size:11px;color:#8E887C;line-height:1.5}
+  .gd-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:30px 0 0}
+  .gdash h2.gd-title{margin:0;display:block;font-size:22px;font-weight:800;letter-spacing:-.6px;color:#161616;line-height:1.3}
+  .gd-range{font-size:12.5px;color:#7C766B}
+  .gd-chart{position:relative;margin-top:14px}
+  .gd-ymax{margin:0 0 2px;font-size:12px;color:#7C766B;font-variant-numeric:tabular-nums}
+  .gd-plot{position:relative;height:220px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #DCD3C2;padding:0 1px}
+  @media(max-width:640px){.gd-plot{height:160px;gap:3px}}
+  .gd-col{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .gd-bar{width:100%;max-width:26px;background:#E8730C;border-radius:5px 5px 0 0}
+  .gd-tick{width:100%;max-width:26px;height:2px;background:#DCD3C2;border-radius:2px}
+  .gd-zero-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;background:rgba(255,255,255,.92);
+    border:1px solid #E9E0CF;border-radius:14px;padding:12px 18px;width:max-content;max-width:92%;pointer-events:none;box-shadow:0 2px 8px rgba(40,30,0,.05)}
+  .gd-zero-msg b{display:block;font-size:15px;font-weight:800;color:#2B2A26;letter-spacing:-.3px}
+  .gd-zero-msg span{display:block;margin-top:3px;font-size:11.5px;color:#847E72;line-height:1.5}
+  .gd-x{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:#6E695F}
+  .gd-note{margin:10px 0 0;font-size:11.5px;color:#847E72;line-height:1.65}
+  .gd-note b{color:#4B473F}
+  .gd-toggle{margin:14px 0 0;background:none;border:0;padding:4px 0;font:inherit;font-size:13px;font-weight:600;color:#5E5A52;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .gd-toggle:hover{color:#161616}
+  .gd-table-wrap{margin-top:10px;border:1px solid #E7DFCF;border-radius:12px;background:#fff;max-height:360px;overflow:auto}
+  .gdash table.gd-table{width:100%;min-width:0;border-collapse:collapse;font-size:12.5px}
+  .gdash .gd-table th{padding:8px 12px;text-align:left;font-size:11px;font-weight:800;letter-spacing:.2px;color:#6E695F;background:#FAF6EC;border-bottom:1px solid #E7DFCF;position:sticky;top:0;white-space:nowrap}
+  .gdash .gd-table td{padding:7px 12px;border-bottom:1px solid #F2EDE0;color:#33312C;font-size:12px;vertical-align:middle}
+  .gdash .gd-table tr:last-child td{border-bottom:0}
+  .gdash .gd-table tfoot td{background:#FAF6EC;font-weight:800;border-top:1px solid #E7DFCF;border-bottom:0}
+  .gdash .gd-table td.num{font-variant-numeric:tabular-nums;font-weight:700}
+  .gd-pill{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:#F2EBDD;color:#7A6A4A;border:1px solid #E3D7BF;white-space:nowrap}
+  .gd-pill.live{background:#E8F5EC;color:#1F7A46;border-color:#BFE0CB}
 </style>
 </head>
 <body>
@@ -143,6 +183,7 @@
     <div class="mark">몽</div>
     <div class="brand"><b>몽땅 컴퍼니 · GEO 검수</b><span>AI 검색 수집·열람 현황 · 기준일 2026-12-18</span></div>
     <nav>
+      <a href="#geo-dashboard">30일 대시보드</a>
       <a href="../">대표 페이지</a>
       <a href="../mall/">몽땅 컴퍼니몰</a>
       <a href="../llms.txt">llms.txt</a>
@@ -155,6 +196,52 @@
     <h1>GEO 검수 — AI 봇별 수집·검색 열람 현황</h1>
     <p class="lead">몽땅 컴퍼니 웹 자산(<span class="mono">kimyoungho1976.github.io/mongddang-games/</span>)이 ChatGPT·Claude·Gemini·Perplexity·Naver·Bing의 AI 검색에 어떻게 열려 있는지 한눈에 보여 주는 검수 목차입니다. 실제 <span class="mono">robots.txt</span> 규칙과 실시간 HTTP 상태만 표시하며, 측정할 수 없는 값은 측정할 수 없다고 적습니다.</p>
   </div>
+
+  <section class="gdash" id="geo-dashboard" aria-labelledby="gdash-title">
+    <div class="gd-kpis">
+      <div class="gd-kpi">
+        <div class="gd-num" id="gd-pages">1,735</div>
+        <div class="gd-lbl">발행된 페이지</div>
+        <div class="gd-sub" id="gd-pages-sub">sitemap.xml 실제 URL 수</div>
+      </div>
+      <div class="gd-kpi">
+        <div class="gd-num" id="gd-halls">3</div>
+        <div class="gd-lbl">분야별 전문관</div>
+        <div class="gd-sub" id="gd-halls-sub" title="쇼핑·제휴 · 책·전자책 · 프로그램·AI비서 · 여행·위성지도 · 무료 게임·오락실">5개 분야 중 공개 3곳</div>
+      </div>
+      <div class="gd-kpi">
+        <div class="gd-num" id="gd-files">6</div>
+        <div class="gd-lbl">열린 AI 검색·학습 파일</div>
+        <div class="gd-sub" id="gd-files-sub" title="robots.txt · llms.txt · llms-full.txt · mall/llms.txt · mall/llms-full.txt · sitemap.xml">robots·llms.txt·sitemap 등 공개 6개</div>
+      </div>
+      <div class="gd-kpi">
+        <div class="gd-num" id="gd-bots">17</div>
+        <div class="gd-lbl">허용한 AI 크롤러</div>
+        <div class="gd-sub" id="gd-bots-sub">지정 16종 + *(전체) 모두 Allow: /</div>
+      </div>
+    </div>
+
+    <div class="gd-head">
+      <h2 class="gd-title" id="gdash-title">AI 가 읽어 간 전체 기록</h2>
+      <span class="gd-range">하루 단위, 최근 30일</span>
+    </div>
+
+    <div class="gd-chart">
+      <div class="gd-ymax" id="gd-ymax">0</div>
+      <div class="gd-plot" id="gd-plot" role="img" aria-label="최근 30일 일별 AI 봇 방문 막대그래프 — 실측 0건, 로그 연동 대기"></div>
+      <div class="gd-x"><span id="gd-x-start">11월 19일</span><span id="gd-x-end">12월 18일</span></div>
+      <p class="gd-note" id="gd-note"><b>실측 0건 (로그 연동 대기)</b> — GitHub Pages는 서버 접근 로그가 없어 AI 봇 방문 기록이 아직 0건입니다. 없는 숫자를 지어내지 않고, 0원 Cloudflare Workers 프록시를 연결하면 이 그래프에 실제 GPTBot·ClaudeBot·PerplexityBot·Google-Extended 방문이 날짜별로 쌓입니다.</p>
+    </div>
+
+    <button type="button" class="gd-toggle" id="gd-toggle" aria-expanded="false" aria-controls="gd-table-wrap">▶ 표로 보기</button>
+    <div class="gd-table-wrap" id="gd-table-wrap" hidden>
+      <table class="gd-table" aria-label="최근 30일 일별 AI 봇 방문 기록 표">
+        <thead><tr><th scope="col">날짜</th><th scope="col">AI 봇 방문</th><th scope="col">상태</th></tr></thead>
+        <tbody id="gd-tbody"></tbody>
+        <tfoot><tr><td>합계 · 최근 30일</td><td class="num" id="gd-total">0건</td><td><span class="gd-pill" id="gd-total-status">실측 대기</span></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
 
   <div class="cards">
     <div class="card"><div class="k">RULES</div><div class="v">16종 + *</div><div class="s">AI·검색 크롤러 Allow: /</div></div>
@@ -341,6 +428,166 @@
       el.className = 'st bad';
     });
   });
+})();
+</script>
+<script id="geo-dashboard-js">
+(function(){
+  var TZ = 'Asia/Seoul';
+  var HALLS = [['shopping','쇼핑·제휴'],['books','책·전자책'],['programs','프로그램·AI비서'],['travel','여행·위성지도'],['games','무료 게임·오락실']];
+  var AI_FILES = ['../robots.txt','../llms.txt','../llms-full.txt','../mall/llms.txt','../mall/llms-full.txt','../sitemap.xml'];
+  var LOG_URL = './bot-visits.json'; // Cloudflare Workers 봇 카운터 연결 시 이 파일/엔드포인트에 {days:{"YYYY-MM-DD":건수}} 형식으로 실측값이 쌓임
+
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function kstToday(){
+    return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  }
+  function shift(dateStr, delta){
+    var a = dateStr.split('-').map(Number);
+    var d = new Date(Date.UTC(a[0], a[1]-1, a[2]) + delta*86400000);
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth()+1).padStart(2,'0') + '-' + String(d.getUTCDate()).padStart(2,'0');
+  }
+  function md(dateStr){ var a = dateStr.split('-').map(Number); return a[1] + '월 ' + a[2] + '일'; }
+  function wd(dateStr){ var a = dateStr.split('-').map(Number); return '일월화수목금토'.charAt(new Date(Date.UTC(a[0], a[1]-1, a[2])).getUTCDay()); }
+
+  var today = kstToday();
+  var days = [];
+  for (var i = 29; i >= 0; i--) days.push(shift(today, -i));
+  $('gd-x-start').textContent = md(days[0]);
+  $('gd-x-end').textContent = md(days[days.length-1]);
+
+  function render(counts, live, source){
+    var plot = $('gd-plot');
+    plot.innerHTML = '';
+    var max = 0, total = 0;
+    days.forEach(function(d){ var c = Number(counts[d] || 0); total += c; if (c > max) max = c; });
+    $('gd-ymax').textContent = fmt(max);
+    plot.setAttribute('aria-label', '최근 30일 일별 AI 봇 방문 막대그래프 — ' + (live ? ('실측 ' + fmt(total) + '건') : '실측 0건, 로그 연동 대기'));
+
+    days.forEach(function(d){
+      var c = Number(counts[d] || 0);
+      var col = document.createElement('div');
+      col.className = 'gd-col';
+      col.title = md(d) + ' (' + wd(d) + ') · ' + fmt(c) + '건' + (live ? '' : ' · 로그 연동 대기');
+      if (live && max > 0) {
+        var bar = document.createElement('div');
+        bar.className = 'gd-bar';
+        bar.style.height = (c > 0 ? Math.max(2, (c / max) * 100) : 0) + '%';
+        col.appendChild(bar);
+      } else {
+        var tick = document.createElement('div');
+        tick.className = 'gd-tick';
+        col.appendChild(tick);
+      }
+      plot.appendChild(col);
+    });
+
+    if (!live) {
+      var msg = document.createElement('div');
+      msg.className = 'gd-zero-msg';
+      var b = document.createElement('b'); b.textContent = '실측 0건 (로그 연동 대기)';
+      var s = document.createElement('span'); s.textContent = '아직 연결된 방문 로그가 없어 막대를 그리지 않습니다.';
+      msg.appendChild(b); msg.appendChild(s);
+      plot.appendChild(msg);
+    }
+
+    var tb = $('gd-tbody'); tb.innerHTML = '';
+    days.slice().reverse().forEach(function(d){
+      var c = Number(counts[d] || 0);
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.textContent = md(d) + ' (' + wd(d) + ')';
+      var td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = fmt(c) + '건';
+      var td3 = document.createElement('td');
+      var pill = document.createElement('span'); pill.className = 'gd-pill' + (live ? ' live' : ''); pill.textContent = live ? '실측' : '실측 대기';
+      td3.appendChild(pill);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+      tb.appendChild(tr);
+    });
+    $('gd-total').textContent = fmt(total) + '건';
+    $('gd-total-status').textContent = live ? '실측' : '실측 대기';
+    $('gd-total-status').className = 'gd-pill' + (live ? ' live' : '');
+    if (live) {
+      $('gd-note').innerHTML = '<b>실측 ' + fmt(total) + '건</b> — 최근 30일 AI 봇 방문 기록' + (source ? ' · 출처: ' + source : '') + '.';
+    }
+  }
+
+  function loadLogs(){
+    fetch(LOG_URL, {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('no-log');
+      return r.json();
+    }).then(function(j){
+      var counts = {};
+      if (j && j.days && typeof j.days === 'object') {
+        Object.keys(j.days).forEach(function(k){
+          var v = Number(j.days[k]);
+          if (isFinite(v) && v >= 0) counts[k] = v;
+        });
+      }
+      if (Object.keys(counts).length > 0) render(counts, true, j.source || 'bot-visits.json');
+      else render({}, false, null);
+    }).catch(function(){ render({}, false, null); });
+  }
+
+  function loadPages(){
+    fetch('../sitemap.xml', {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : Promise.reject(new Error('sitemap')); }).then(function(t){
+      var n = (t.match(/<loc>/g) || []).length;
+      if (n > 0) {
+        $('gd-pages').textContent = fmt(n);
+        $('gd-pages-sub').textContent = 'sitemap.xml 실제 URL ' + fmt(n) + '개';
+      }
+    }).catch(function(){});
+  }
+
+  function loadHalls(){
+    var oks = 0, errs = 0;
+    Promise.all(HALLS.map(function(h){
+      return fetch('../mall/ko/' + h[0] + '/', {method:'HEAD', cache:'no-store'}).then(function(r){ if (r.ok) oks++; }).catch(function(){ errs++; });
+    })).then(function(){
+      if (errs === HALLS.length) return;
+      $('gd-halls').textContent = fmt(oks);
+      $('gd-halls-sub').textContent = '5개 분야 중 공개 ' + oks + '곳';
+    });
+  }
+
+  function loadFiles(){
+    var oks = 0, errs = 0;
+    Promise.all(AI_FILES.map(function(u){
+      return fetch(u, {method:'HEAD', cache:'no-store'}).then(function(r){ if (r.ok) oks++; }).catch(function(){ errs++; });
+    })).then(function(){
+      if (errs === AI_FILES.length) return;
+      $('gd-files').textContent = fmt(oks);
+      $('gd-files-sub').textContent = 'robots·llms.txt·sitemap 등 공개 ' + oks + '개';
+    });
+  }
+
+  function loadBots(){
+    fetch('../robots.txt', {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : Promise.reject(new Error('robots')); }).then(function(t){
+      var m = t.match(/^\s*User-agent\s*:\s*(.+?)\s*$/gmi) || [];
+      var names = {};
+      m.forEach(function(line){ var n = line.split(':')[1].trim().toLowerCase(); if (n) names[n] = 1; });
+      var n = Object.keys(names).length;
+      if (n > 0) {
+        var named = n - (names['*'] ? 1 : 0);
+        $('gd-bots').textContent = fmt(n);
+        $('gd-bots-sub').textContent = '지정 ' + named + '종' + (names['*'] ? ' + *(전체)' : '') + ' 모두 Allow: /';
+      }
+    }).catch(function(){});
+  }
+
+  var tg = $('gd-toggle'), tw = $('gd-table-wrap');
+  tg.addEventListener('click', function(){
+    var open = tg.getAttribute('aria-expanded') === 'true';
+    tg.setAttribute('aria-expanded', open ? 'false' : 'true');
+    tw.hidden = open;
+    tg.textContent = open ? '▶ 표로 보기' : '▼ 표 닫기';
+  });
+
+  render({}, false, null);
+  loadLogs();
+  loadPages();
+  loadHalls();
+  loadFiles();
+  loadBots();
 })();
 </script>
 </body>
