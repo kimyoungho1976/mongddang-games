@@ -1,24 +1,75 @@
 {
-  "version": 1,
+  "version": 2,
   "date": "2026-12-18",
-  "updated_at": "2026-12-18T17:50:00+09:00",
-  "note": "오늘 공개 확인된(oEmbed 200 · 실화면 확인) 최신 영상만 담습니다. 새 영상은 items 맨 앞에 추가하면 노트북 「몽땅 컴퍼니 스크린」과 모바일 「몽땅 컴퍼니 9층 오피스」에 자동으로 같이 뜹니다.",
+  "updated_at": "2026-12-18T17:55:26+09:00",
+  "note": "오늘 공개 확인된(oEmbed 200) 최신 영상(items)과 구글 드라이브 00_지금_받을_파일 최근 파일(files)입니다. 새 영상은 items 맨 앞에, 새 파일은 files 맨 앞에 넣고 github.com/kimyoungho1976/mongddang-games 를 push 하면 노트북 「몽땅 컴퍼니 스크린」과 모바일 「몽땅 컴퍼니 9층 오피스」에 같이 뜹니다. thumb 는 latest-thumbs/ 에 함께 올라간 썸네일(공개) — 노트북은 그대로, 미니앱은 백엔드 api/feed-thumb 가 대신 받아 옵니다.",
+  "folder_url": "https://drive.google.com/drive/folders/1L3Dr8UnXys6ttXjk9r4zu8Yj1rhF08aG",
   "items": [
+    {
+      "id": "chadonya-heart-rush-reaction-20261218",
+      "title": "차도녀 마음 열기 실사 리액션 쇼츠",
+      "subtitle": "미쳤다… 이 게임 이렇게 재밌을 수가? 토스 '차도녀 마음 열기' 실사 플레이 · 3,590점 마음 무장해제",
+      "date": "2026-12-18",
+      "time": "",
+      "badge": "새 영상",
+      "channel": "몽땅 쇼핑픽 @mongddang_shop · 틱톡 @k5ok5o · 스레드 @contentdesk_01",
+      "kind": "쇼츠",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-mYhiQsZyfTE.jpg",
+      "links": [
+        {
+          "platform": "youtube",
+          "label": "유튜브",
+          "url": "https://youtube.com/shorts/mYhiQsZyfTE"
+        },
+        {
+          "platform": "tiktok",
+          "label": "틱톡",
+          "url": "https://www.tiktok.com/@k5ok5o/video/7720562736496758034"
+        },
+        {
+          "platform": "threads",
+          "label": "스레드",
+          "url": "https://www.threads.com/@contentdesk_01/post/DhFXOTrlk0J"
+        },
+        {
+          "platform": "drive",
+          "label": "드라이브",
+          "url": "https://drive.google.com/file/d/1pnZ9ECrrIWlQtuRmFSA6z0WUMZ62tXeS/view"
+        }
+      ]
+    },
     {
       "id": "fortune-card-reaction-20261218",
       "title": "오늘 한 장 운세 실사 리액션 쇼츠",
       "subtitle": "토스 '오늘 한 장 운세' 뽑아봤다 · 오늘 카드 '해 — 드러남'",
       "date": "2026-12-18",
       "time": "17:17",
-      "badge": "방금",
+      "badge": "",
       "channel": "몽땅 쇼핑픽 @mongddang_shop",
       "kind": "쇼츠",
       "links": [
-        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/PwYG1N9G73Q" },
-        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720554304968330503" },
-        { "platform": "threads", "label": "스레드", "url": "https://www.threads.com/@contentdesk_01/post/Dg2DLEMgde8" },
-        { "platform": "drive", "label": "드라이브", "url": "https://drive.google.com/file/d/1Lm1b_jYnp-dDZA5xulkoYspBtpiazMQU/view" }
-      ]
+        {
+          "platform": "youtube",
+          "label": "유튜브",
+          "url": "https://youtube.com/shorts/PwYG1N9G73Q"
+        },
+        {
+          "platform": "tiktok",
+          "label": "틱톡",
+          "url": "https://www.tiktok.com/@k5ok5o/video/7720554304968330503"
+        },
+        {
+          "platform": "threads",
+          "label": "스레드",
+          "url": "https://www.threads.com/@contentdesk_01/post/Dg2DLEMgde8"
+        },
+        {
+          "platform": "drive",
+          "label": "드라이브",
+          "url": "https://drive.google.com/file/d/1Lm1b_jYnp-dDZA5xulkoYspBtpiazMQU/view"
+        }
+      ],
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-PwYG1N9G73Q.jpg"
     },
     {
       "id": "aging-brain-longform-20261218",
@@ -30,8 +81,13 @@
       "channel": "Silver Brain Lab @silverbrainlab",
       "kind": "롱폼",
       "links": [
-        { "platform": "youtube", "label": "유튜브", "url": "https://youtu.be/LP4TNVYyVPw" }
-      ]
+        {
+          "platform": "youtube",
+          "label": "유튜브",
+          "url": "https://youtu.be/LP4TNVYyVPw"
+        }
+      ],
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-LP4TNVYyVPw.jpg"
     },
     {
       "id": "shop-shorts-marketing-pro-20261218",
@@ -43,10 +99,23 @@
       "channel": "몽땅 쇼핑픽 · 몽땅 쇼츠 · 틱톡",
       "kind": "쇼츠",
       "links": [
-        { "platform": "youtube", "label": "쇼핑픽", "url": "https://youtube.com/shorts/dG498mNjH38" },
-        { "platform": "youtube", "label": "몽땅쇼츠", "url": "https://youtube.com/shorts/NDYPLtAx6n0" },
-        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720483308034952466" }
-      ]
+        {
+          "platform": "youtube",
+          "label": "쇼핑픽",
+          "url": "https://youtube.com/shorts/dG498mNjH38"
+        },
+        {
+          "platform": "youtube",
+          "label": "몽땅쇼츠",
+          "url": "https://youtube.com/shorts/NDYPLtAx6n0"
+        },
+        {
+          "platform": "tiktok",
+          "label": "틱톡",
+          "url": "https://www.tiktok.com/@k5ok5o/video/7720483308034952466"
+        }
+      ],
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-dG498mNjH38.jpg"
     },
     {
       "id": "little-cloud-promo-20261218",
@@ -58,8 +127,13 @@
       "channel": "몽땅 쇼핑픽 @mongddang_shop",
       "kind": "홍보영상",
       "links": [
-        { "platform": "youtube", "label": "유튜브", "url": "https://www.youtube.com/shorts/UcYVCcM6OCI" }
-      ]
+        {
+          "platform": "youtube",
+          "label": "유튜브",
+          "url": "https://www.youtube.com/shorts/UcYVCcM6OCI"
+        }
+      ],
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-UcYVCcM6OCI.jpg"
     },
     {
       "id": "senior-blue-ribbon-20261218",
@@ -71,9 +145,18 @@
       "channel": "Silver Brain Lab · 틱톡 @k5ok5o",
       "kind": "쇼츠",
       "links": [
-        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/RhzuMEkWuVE" },
-        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720459945115798792" }
-      ]
+        {
+          "platform": "youtube",
+          "label": "유튜브",
+          "url": "https://youtube.com/shorts/RhzuMEkWuVE"
+        },
+        {
+          "platform": "tiktok",
+          "label": "틱톡",
+          "url": "https://www.tiktok.com/@k5ok5o/video/7720459945115798792"
+        }
+      ],
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-RhzuMEkWuVE.jpg"
     },
     {
       "id": "senior-grocery-bag-20261218",
@@ -85,9 +168,18 @@
       "channel": "Silver Brain Lab · 틱톡 @k5ok5o",
       "kind": "쇼츠",
       "links": [
-        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/pkyYBsVSvq8" },
-        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720460657589538056" }
-      ]
+        {
+          "platform": "youtube",
+          "label": "유튜브",
+          "url": "https://youtube.com/shorts/pkyYBsVSvq8"
+        },
+        {
+          "platform": "tiktok",
+          "label": "틱톡",
+          "url": "https://www.tiktok.com/@k5ok5o/video/7720460657589538056"
+        }
+      ],
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-pkyYBsVSvq8.jpg"
     },
     {
       "id": "senior-clothespin-20261218",
@@ -99,9 +191,181 @@
       "channel": "Silver Brain Lab · 틱톡 @k5ok5o",
       "kind": "쇼츠",
       "links": [
-        { "platform": "youtube", "label": "유튜브", "url": "https://youtube.com/shorts/7JWZ_lgPRIA" },
-        { "platform": "tiktok", "label": "틱톡", "url": "https://www.tiktok.com/@k5ok5o/video/7720461108221398279" }
-      ]
+        {
+          "platform": "youtube",
+          "label": "유튜브",
+          "url": "https://youtube.com/shorts/7JWZ_lgPRIA"
+        },
+        {
+          "platform": "tiktok",
+          "label": "틱톡",
+          "url": "https://www.tiktok.com/@k5ok5o/video/7720461108221398279"
+        }
+      ],
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/v-7JWZ_lgPRIA.jpg"
+    }
+  ],
+  "files": [
+    {
+      "id": "1z9nPG0ln2OKR37uOw_6HT1mpcRpVQEmz",
+      "name": "차도녀마음열기_실사리액션_쇼츠_검수보고_20261218.md",
+      "kind": "doc",
+      "date": "2026-12-18",
+      "time": "17:50",
+      "size": "10 KB",
+      "url": "https://drive.google.com/file/d/1z9nPG0ln2OKR37uOw_6HT1mpcRpVQEmz/view",
+      "thumb": "",
+      "badge": "방금"
+    },
+    {
+      "id": "1pnZ9ECrrIWlQtuRmFSA6z0WUMZ62tXeS",
+      "name": "차도녀마음열기_실사리액션_쇼츠_20261218.mp4",
+      "kind": "video",
+      "date": "2026-12-18",
+      "time": "17:49",
+      "size": "22.1 MB",
+      "url": "https://drive.google.com/file/d/1pnZ9ECrrIWlQtuRmFSA6z0WUMZ62tXeS/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1pnZ9ECrrIWlQtuRmFSA6z0WUMZ62tXeS.jpg"
+    },
+    {
+      "id": "1aGdwB4rHAUvN-WikM-UUzIHDIvwqyq1q",
+      "name": "오늘한장운세_실사리액션_쇼츠_검수보고_20261218.md",
+      "kind": "doc",
+      "date": "2026-12-18",
+      "time": "17:17",
+      "size": "7 KB",
+      "url": "https://drive.google.com/file/d/1aGdwB4rHAUvN-WikM-UUzIHDIvwqyq1q/view",
+      "thumb": ""
+    },
+    {
+      "id": "1Lm1b_jYnp-dDZA5xulkoYspBtpiazMQU",
+      "name": "오늘한장운세_실사리액션_쇼츠_20261218.mp4",
+      "kind": "video",
+      "date": "2026-12-18",
+      "time": "17:10",
+      "size": "25.7 MB",
+      "url": "https://drive.google.com/file/d/1Lm1b_jYnp-dDZA5xulkoYspBtpiazMQU/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1Lm1b_jYnp-dDZA5xulkoYspBtpiazMQU.jpg"
+    },
+    {
+      "id": "1SxtB7HBx11ZodBP7S4wgm1qV_wgLSjey",
+      "name": "몽땅컴퍼니_COP_실전_사업계획서_2026-12-18.pdf",
+      "kind": "pdf",
+      "date": "2026-12-18",
+      "time": "15:55",
+      "size": "134 KB",
+      "url": "https://drive.google.com/file/d/1SxtB7HBx11ZodBP7S4wgm1qV_wgLSjey/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1SxtB7HBx11ZodBP7S4wgm1qV_wgLSjey.jpg"
+    },
+    {
+      "id": "1zi0fByohz6Gg__5JLgAZhYYVAADdGSef",
+      "name": "2026-12-18_쇼핑쇼츠_영어_LANEIGE립마스크.mp4",
+      "kind": "video",
+      "date": "2026-12-18",
+      "time": "12:47",
+      "size": "14.0 MB",
+      "url": "https://drive.google.com/file/d/1zi0fByohz6Gg__5JLgAZhYYVAADdGSef/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1zi0fByohz6Gg__5JLgAZhYYVAADdGSef.jpg"
+    },
+    {
+      "id": "1O-PyUviuDq-oi91TNoOBPaPkW87eb0aQ",
+      "name": "2026-12-18_쇼핑쇼츠_한국어_사장님마케팅비서.mp4",
+      "kind": "video",
+      "date": "2026-12-18",
+      "time": "12:46",
+      "size": "23.3 MB",
+      "url": "https://drive.google.com/file/d/1O-PyUviuDq-oi91TNoOBPaPkW87eb0aQ/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1O-PyUviuDq-oi91TNoOBPaPkW87eb0aQ.jpg"
+    },
+    {
+      "id": "1RemhlwWRGm_D_CN_tV8_PwGQnBeXRHeU",
+      "name": "2026-12-18_영화쇼츠_12컷_시트.jpg",
+      "kind": "image",
+      "date": "2026-12-18",
+      "time": "12:20",
+      "size": "812 KB",
+      "url": "https://drive.google.com/file/d/1RemhlwWRGm_D_CN_tV8_PwGQnBeXRHeU/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1RemhlwWRGm_D_CN_tV8_PwGQnBeXRHeU.jpg"
+    },
+    {
+      "id": "1DoRuj686B54dTBaUNtLs7LnC2jY2hzDS",
+      "name": "2026-12-18_어도비2차_10장_모아보기.jpg",
+      "kind": "image",
+      "date": "2026-12-18",
+      "time": "12:20",
+      "size": "546 KB",
+      "url": "https://drive.google.com/file/d/1DoRuj686B54dTBaUNtLs7LnC2jY2hzDS/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1DoRuj686B54dTBaUNtLs7LnC2jY2hzDS.jpg"
+    },
+    {
+      "id": "1oLaZMBHCwCn-VRL4hJbAfG-HiQfzpyaA",
+      "name": "2026-12-18_업무보고.md",
+      "kind": "doc",
+      "date": "2026-12-18",
+      "time": "10:20",
+      "size": "3 KB",
+      "url": "https://drive.google.com/file/d/1oLaZMBHCwCn-VRL4hJbAfG-HiQfzpyaA/view",
+      "thumb": ""
+    },
+    {
+      "id": "1ST4IVI95WPbi8OgrhQcIsreIYGQlV0O1",
+      "name": "몽땅_주식자동매매_PRO_v1.2.zip",
+      "kind": "zip",
+      "date": "2026-12-17",
+      "time": "21:12",
+      "size": "2.3 MB",
+      "url": "https://drive.google.com/file/d/1ST4IVI95WPbi8OgrhQcIsreIYGQlV0O1/view",
+      "thumb": ""
+    },
+    {
+      "id": "1E4WELYlDdAMI0NTOKIBTsdZSbP_uDc7B",
+      "name": "몽땅_주식자동매매_PRO_v1.1.zip",
+      "kind": "zip",
+      "date": "2026-12-17",
+      "time": "16:11",
+      "size": "6.2 MB",
+      "url": "https://drive.google.com/file/d/1E4WELYlDdAMI0NTOKIBTsdZSbP_uDc7B/view",
+      "thumb": ""
+    },
+    {
+      "id": "1exgmCXM0JYqIqGmGrnSafUDqYaYd7O84",
+      "name": "4대비서_v2021_설치",
+      "kind": "folder",
+      "date": "2026-12-17",
+      "time": "09:07",
+      "size": "",
+      "url": "https://drive.google.com/drive/folders/1exgmCXM0JYqIqGmGrnSafUDqYaYd7O84",
+      "thumb": ""
+    },
+    {
+      "id": "1-xKhxRQQUmflie2kaL_fWR7xOhDMti2c",
+      "name": "final_3frames.jpg",
+      "kind": "image",
+      "date": "2026-12-17",
+      "time": "08:58",
+      "size": "65 KB",
+      "url": "https://drive.google.com/file/d/1-xKhxRQQUmflie2kaL_fWR7xOhDMti2c/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1-xKhxRQQUmflie2kaL_fWR7xOhDMti2c.jpg"
+    },
+    {
+      "id": "1spry9xXx3ma0lOKkVM3f6CdAgOaPX9RO",
+      "name": "검수기록.md",
+      "kind": "doc",
+      "date": "2026-12-17",
+      "time": "08:57",
+      "size": "4 KB",
+      "url": "https://drive.google.com/file/d/1spry9xXx3ma0lOKkVM3f6CdAgOaPX9RO/view",
+      "thumb": ""
+    },
+    {
+      "id": "1sVoz2wlsaQmX9mP0KYKBVL03cvLrEKIG",
+      "name": "몽땅쇼핑픽_겨울책상필수템5_테스트쇼츠.mp4",
+      "kind": "video",
+      "date": "2026-12-17",
+      "time": "08:56",
+      "size": "12.9 MB",
+      "url": "https://drive.google.com/file/d/1sVoz2wlsaQmX9mP0KYKBVL03cvLrEKIG/view",
+      "thumb": "https://kimyoungho1976.github.io/mongddang-games/latest-thumbs/f-1sVoz2wlsaQmX9mP0KYKBVL03cvLrEKIG.jpg"
     }
   ]
 }
