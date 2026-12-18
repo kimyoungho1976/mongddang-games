@@ -106,7 +106,7 @@ a{color:inherit}
 .btn.ghost:hover{border-color:var(--line2)}
 
 /* ---------- 홀로그램 패널 ---------- */
-.holo{position:absolute;right:20px;top:86px;width:432px;max-height:calc(100vh - 102px);z-index:560;
+.holo{position:absolute;right:16px;top:82px;width:372px;max-height:calc(100vh - 98px);z-index:560;
   border-radius:18px;overflow:hidden;display:flex;flex-direction:column;
   background:linear-gradient(170deg,rgba(7,22,40,.92),rgba(4,13,26,.95));border:1px solid var(--line);
   box-shadow:0 22px 60px rgba(0,0,0,.6),0 0 40px rgba(79,230,255,.09),inset 0 1px 0 rgba(255,255,255,.05);
@@ -115,24 +115,24 @@ a{color:inherit}
 .holo-scroll::-webkit-scrollbar{width:6px}
 .holo-scroll::-webkit-scrollbar-thumb{background:rgba(79,230,255,.22);border-radius:99px}
 
-.holo-stage{position:relative;height:236px;flex:0 0 236px;overflow:hidden;perspective:900px;
+.holo-stage{position:relative;height:170px;flex:0 0 170px;overflow:hidden;perspective:900px;
   background:
     radial-gradient(70% 90% at 38% 112%, rgba(79,230,255,.3), transparent 62%),
     radial-gradient(50% 60% at 85% 0%, rgba(242,196,107,.12), transparent 70%),
     linear-gradient(180deg,rgba(4,18,34,.15),rgba(4,16,30,.75));}
 .holo-stage::before{content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(0deg,rgba(120,235,255,.05) 0 1px,transparent 1px 4px);pointer-events:none;z-index:6}
-.holo-ring{position:absolute;left:150px;bottom:22px;width:290px;height:74px;margin-left:-145px;border-radius:50%;
+.holo-ring{position:absolute;left:112px;bottom:16px;width:210px;height:54px;margin-left:-105px;border-radius:50%;
   border:1px solid rgba(79,230,255,.55);transform:rotateX(73deg);
   box-shadow:0 0 26px rgba(79,230,255,.4),inset 0 0 18px rgba(79,230,255,.2);
   animation:ringSpin 9s linear infinite;z-index:1}
 .holo-ring::after{content:"";position:absolute;inset:9px -22px;border-radius:50%;border:1px dashed rgba(79,230,255,.4)}
 @keyframes ringSpin{0%{transform:rotateX(73deg) rotateZ(0)}100%{transform:rotateX(73deg) rotateZ(360deg)}}
-.holo-beam{position:absolute;left:150px;bottom:30px;width:230px;height:96px;margin-left:-115px;z-index:1;
+.holo-beam{position:absolute;left:112px;bottom:22px;width:166px;height:70px;margin-left:-83px;z-index:1;
   background:linear-gradient(180deg,rgba(79,230,255,.34),rgba(79,230,255,0));
   clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);filter:blur(7px);opacity:.85}
 
-.holo-card{position:absolute;left:14px;top:12px;width:264px;height:172px;margin:0;z-index:3;
+.holo-card{position:absolute;left:10px;top:9px;width:196px;height:128px;margin:0;z-index:3;
   border:1px solid rgba(150,240,255,.7);border-radius:10px;overflow:hidden;
   box-shadow:0 0 30px rgba(79,230,255,.38),0 22px 44px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.14);
   transform:rotateX(9deg) rotateY(-9deg) rotateZ(-.6deg);transform-style:preserve-3d;
@@ -147,20 +147,20 @@ a{color:inherit}
 @keyframes cardFloat{0%,100%{transform:rotateX(9deg) rotateY(-9deg) rotateZ(-.6deg) translateY(0)}
   50%{transform:rotateX(7deg) rotateY(-7deg) rotateZ(-.3deg) translateY(-6px)}}
 
-.chef-wrap{position:absolute;right:6px;bottom:0;width:148px;z-index:4;pointer-events:none}
-.chef-wrap img{display:block;width:100%;height:auto;
+.guide-wrap{position:absolute;right:5px;bottom:0;width:86px;z-index:4;pointer-events:none}
+.guide-wrap img{display:block;width:100%;height:auto;
   filter:drop-shadow(0 0 16px rgba(79,230,255,.55)) saturate(.92) brightness(1.04) hue-rotate(-8deg);
   -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
-.chef-tag{position:absolute;right:8px;bottom:8px;z-index:6;font-size:9px;letter-spacing:.08em;color:#bff3ff;
+.guide-tag{position:absolute;right:8px;bottom:8px;z-index:6;font-size:9px;letter-spacing:.08em;color:#bff3ff;
   background:rgba(4,22,40,.82);border:1px solid var(--line);padding:3px 7px;border-radius:999px;white-space:nowrap}
-.bubble{position:absolute;left:12px;bottom:8px;width:196px;z-index:5;padding:8px 11px;font-size:10.6px;line-height:1.5;
+.bubble{position:absolute;left:8px;bottom:6px;width:146px;z-index:5;padding:6px 8px;font-size:9px;line-height:1.42;
   color:#eafcff;background:rgba(4,22,40,.92);border:1px solid rgba(79,230,255,.4);border-radius:12px;
   border-bottom-left-radius:3px;box-shadow:0 0 22px rgba(79,230,255,.22)}
 .bubble b{color:var(--gold2);font-weight:700}
 
-.holo-body{padding:14px 18px 18px}
+.holo-body{padding:11px 15px 14px}
 .kicker{font-size:10px;letter-spacing:.16em;color:var(--cyan2);font-weight:700}
-.spot-name{margin:4px 0 5px;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.spot-name{margin:3px 0 4px;font-size:20px;letter-spacing:-.02em;line-height:1.2}
 .spot-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11.5px;color:var(--dim)}
 .spot-coord{font-family:var(--mono);font-size:10.5px;color:#9fe9ff;background:rgba(79,230,255,.09);
   border:1px solid rgba(79,230,255,.18);padding:2px 7px;border-radius:7px}
@@ -288,15 +288,15 @@ a{color:inherit}
   .price span{font-size:13px}
   .btn{padding:9px 12px;font-size:11.5px}
 
-  .holo{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh;border-radius:18px}
-  .holo-stage{height:168px;flex-basis:168px}
-  .holo-card{width:176px;height:112px;left:10px;top:8px}
+  .holo{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:42vh;border-radius:16px}
+  .holo-stage{height:118px;flex-basis:118px}
+  .holo-card{width:126px;height:80px;left:8px;top:6px}
   .holo-card figcaption{font-size:8px}
-  .bubble{left:8px;bottom:6px;width:132px;font-size:9.4px;padding:6px 8px;line-height:1.45}
-  .chef-wrap{width:104px;right:4px}
-  .chef-tag{display:none}
-  .holo-ring{left:110px;bottom:12px;width:210px;height:54px;margin-left:-105px}
-  .holo-beam{left:110px;bottom:18px;width:170px;height:70px;margin-left:-85px}
+  .bubble{left:6px;bottom:5px;width:102px;font-size:7.4px;padding:4px 6px;line-height:1.35}
+  .guide-wrap{width:60px;right:4px}
+  .guide-tag{display:none}
+  .holo-ring{left:84px;bottom:9px;width:150px;height:38px;margin-left:-75px}
+  .holo-beam{left:84px;bottom:13px;width:116px;height:48px;margin-left:-58px}
   .holo-body{padding:10px 13px 14px}
   .spot-name{font-size:19px}
   .story{font-size:11.5px;line-height:1.62}
@@ -312,17 +312,17 @@ a{color:inherit}
   .ribbon{top:100px}
   .ribbon-sub{display:none}
   .price small{display:none}
-  .holo-stage{height:150px;flex-basis:150px}
-  .holo-card{width:156px;height:100px}
-  .bubble{width:118px;font-size:8.8px}
-  .chef-wrap{width:92px}
+  .holo-stage{height:106px;flex-basis:106px}
+  .holo-card{width:112px;height:72px}
+  .bubble{width:92px;font-size:7px}
+  .guide-wrap{width:54px}
   .dish img{width:64px;height:48px;flex-basis:64px}
 }
 @media (max-height:760px) and (min-width:961px){
-  .holo-stage{height:196px;flex-basis:196px}
-  .holo-card{width:232px;height:150px}
-  .chef-wrap{width:128px}
-  .bubble{width:170px;font-size:10px}
-  .holo-ring{left:130px;width:250px;margin-left:-125px}
-  .holo-beam{left:130px;width:200px;margin-left:-100px}
+  .holo-stage{height:150px;flex-basis:150px}
+  .holo-card{width:174px;height:112px}
+  .guide-wrap{width:76px}
+  .bubble{width:130px;font-size:8.2px}
+  .holo-ring{left:100px;width:190px;margin-left:-95px}
+  .holo-beam{left:100px;width:150px;margin-left:-75px}
 }

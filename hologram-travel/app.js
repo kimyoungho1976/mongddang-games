@@ -17,7 +17,7 @@
       img: 'assets/rare/rare_01.jpg', shot: 'RARE 01 · SALT PAN GRID',
       tags: ['염전 격자', '천일염', '항공뷰'],
       story: '바다를 수백 칸의 직사각형 소금밭으로 나눈 모눈 지형. 얕은 판에 바닷물을 가두어 햇볕과 바람으로 마르게 하는 천일염 염전이라, 하늘에서 보면 흰 소금 더미가 점점이 박힌 격자판이 펼쳐진다.',
-      chef: 'assets/holo/chef_male.png',
+      guide: 'assets/holo/guide_male.png',
       line: '어서 오이소! 신안 증도 태평염전이여. 하늘에서 보면 소금밭이 모눈종이처럼 반짝이지라.',
       dish: { img: 'assets/food/nakji.jpg', name: '신안 낙지볶음', note: '지역 대표 음식 · 샘플 이미지' },
       slots: [
@@ -34,7 +34,7 @@
       img: 'assets/rare/rare_02.jpg', shot: 'RARE 02 · TIDAL S-CURVE',
       tags: ['S자 물길', '갯벌', '갈대밭'],
       story: '썰물 때 드러난 넓은 갯벌을 은빛 물길이 S자로 굽이쳐 흐른다. 갈대밭과 갯벌이 맞닿은 자리마다 작은 물줄기가 뻗어 나와, 카메라를 하늘로 올려야만 온전히 보이는 곡선 지형이다.',
-      chef: 'assets/holo/chef_female.png',
+      guide: 'assets/holo/guide_female.png',
       line: '여기가 순천만이여. 썰물이 빠지면 은빛 물길이 S자로 굽이치니, 이 동네 제일 큰 자랑이지요.',
       dish: { img: 'assets/food/galchijorim.jpg', name: '순천 갈치조림', note: '지역 대표 음식 · 샘플 이미지' },
       slots: [
@@ -51,7 +51,7 @@
       img: 'assets/rare/rare_04.jpg', shot: 'RARE 03 · TERRACE STEPS',
       tags: ['다랑이논', '계단 지형', '바다 전망'],
       story: '바다를 향해 돌을 쌓아 만든 좁은 논들이 초록 계단처럼 이어진다. 산비탈을 감아 도는 논두렁이 물결무늬를 이루고, 그 끝에서 남해 바다가 한 번에 내려다보인다.',
-      chef: 'assets/holo/chef_male.png',
+      guide: 'assets/holo/guide_male.png',
       line: '바다까지 이어진 초록 계단, 가천 다랭이마을이여. 논두렁 따라 걸으면 바다가 절로 따라옵니다.',
       dish: { img: 'assets/food/jeonbok.jpg', name: '남해 해산물 구이', note: '지역 대표 음식 · 샘플 이미지' },
       slots: [
@@ -68,7 +68,7 @@
       img: 'assets/rare/rare_03.jpg', shot: 'RARE 04 · VOLCANIC CLIFF',
       tags: ['수직 절벽', '화산재 층', '해안 산책로'],
       story: '화산재가 수천 겹으로 쌓인 벼랑이 바다로 길게 뻗어 나간다. 층마다 색이 다른 절벽 밑으로 파도가 부서지며, 썰물 때만 발길이 닿는 해안 산책로가 열린다.',
-      chef: 'assets/holo/chef_female.png',
+      guide: 'assets/holo/guide_female.png',
       line: '제주 용머리해안이우다. 화산재가 층층이 쌓인 절벽 사이로 바다가 들어오니, 걸어 들어가 보십서.',
       dish: { img: 'assets/food/samgyeopsal.jpg', name: '제주 흑돼지 구이', note: '지역 대표 음식 · 샘플 이미지' },
       slots: [
@@ -85,7 +85,7 @@
       img: 'assets/rare/rare_05.jpg', shot: 'RARE 05 · PENINSULA BEND',
       tags: ['강굽이', '한반도 지형', '산책로'],
       story: '강물이 산등성이를 한 바퀴 감아 돌면서 한반도 지도와 닮은 모양을 만든다. 하늘에서 내려다보면 지도의 한 장이 그대로 물 위에 떠 있는 듯한 강굽이다.',
-      chef: 'assets/holo/chef_male.png',
+      guide: 'assets/holo/guide_male.png',
       line: '여기가 영월 한반도지형이요. 강이 산을 한 바퀴 감아서 한반도 모양이 됐다니, 신기하지 않소?',
       dish: { img: 'assets/food/kalguksu.jpg', name: '영월 감자칼국수', note: '지역 대표 음식 · 샘플 이미지' },
       slots: [
@@ -270,8 +270,8 @@
     var img = $('spotImg');
     img.src = s.img;
     img.alt = s.name + ' 희귀 지형 실사 항공사진 (AI 생성 실사)';
-    $('chefImg').src = s.chef;
-    $('chefLine').textContent = s.line;
+    $('guideImg').src = s.guide;
+    $('guideLine').textContent = s.line;
 
     var tags = $('spotTags');
     tags.innerHTML = '';
@@ -363,7 +363,7 @@
       '<h3 id="modalTitle">' + sl.title + '</h3>' +
       '<p><b style="color:#eafcff">' + spot.name + '</b> · ' + spot.region + '</p>' +
       '<p>' + sl.desc + '</p>' +
-      '<p>이 자리에 사장님 가게가 들어갑니다. 홀로그램 셰프가 가게 소개를 읽어 주고, 아래 QR이 여행객을 예약 화면으로 연결합니다.</p>' +
+      '<p>이 자리에 사장님 가게가 들어갑니다. AI 버추얼 가이드가 가게 소개를 읽어 주고, 아래 QR이 여행객을 예약 화면으로 연결합니다.</p>' +
       '<div class="m-actions"><button class="btn cyan" id="mSlotQR" type="button">QR 미리보기</button>' +
       '<button class="btn ghost" id="mSlotOwner" type="button">사장님 제안 모드</button></div>'
     );
@@ -376,7 +376,7 @@
       '<div class="m-kick">제휴 상담 · DEMO</div>' +
       '<h3 id="modalTitle">제휴 상담 화면은 준비 중입니다</h3>' +
       '<p>이 화면은 <b>홀로그램 여행상품 지도</b> 시연용 시제품입니다. 실제 상담이나 계약을 위한 화면이 아니라, 사장님께 제안 내용을 보여 드리기 위한 예시입니다.</p>' +
-      '<p>① 관광객 동선에 제휴 슬롯 노출<br>② 홀로그램 셰프의 가게·메뉴 소개<br>③ QR 한 번으로 제휴 예약 연결<br>④ 위성지도 위 핀 고정</p>' +
+      '<p>① 관광객 동선에 제휴 슬롯 노출<br>② AI 버추얼 가이드의 가게·메뉴 소개<br>③ QR 한 번으로 제휴 예약 연결<br>④ 위성지도 위 핀 고정</p>' +
       '<div class="m-actions"><button class="btn cyan" id="mBack" type="button">제안 내용으로 돌아가기</button></div>'
     );
     $('mBack').addEventListener('click', function () { closeModal(); });
