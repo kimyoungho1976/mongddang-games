@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-20",
  "brand": "Mongddang",
  "usdRate": 1317.6,
  "notices": {
@@ -376,6 +376,19 @@
      "why": "Bold lines fill beautifully with pencils alone"
     }
    ]
+  },
+  {
+   "slug": "why-does-grandma-forget",
+   "vol": 9,
+   "title": "Why Does Grandma Forget?",
+   "sub": "Real answers to kids' questions about 100 health conditions — from the common cold to cancer",
+   "spec": "192 pages · 6 × 9 in · hardcover · family health",
+   "price": "$24.99 hardcover · $6.99 Kindle",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HWZ7MV42",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/why-does-grandma-forget.jpg",
+   "brand": "Mongddang",
+   "pairs": []
   }
  ],
  "items": [

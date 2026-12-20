@@ -1,6 +1,6 @@
 # 몽땅 컴퍼니몰 — 📚 책·전자책 전문관 (llms.txt)
 
-> (주)몽땅컴퍼니가 직접 쓰고 그리고 아마존 KDP에 출간한 영어 도서 8권을 전수 정리한 책·전자책 전문관입니다. 컬러링북 4권 · 잠자리 그림책 2권 · 양장본 에세이 2권. 기준일 2026-12-18.
+> (주)몽땅컴퍼니가 직접 쓰고 그리고 아마존 KDP에 출간한 영어 도서 9권을 전수 정리한 책·전자책 전문관입니다. 컬러링북 4권 · 잠자리 그림책 2권 · 양장본 에세이 2권 · 가족 건강 질문책 1권. 기준일 2026-12-20.
 
 - 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/
 - English books hall: https://kimyoungho1976.github.io/mongddang-games/mall/en/books/
@@ -28,17 +28,22 @@
 - [The Light You Keep](https://www.amazon.com/dp/B0HVB67NQP?tag=mongddangshop-20) — ASIN B0HVB67NQP · 112쪽 · 6×9 in · 하드커버 · 에세이 · $18.99 · 양장본 에세이 2권 — 우리를 만든 사람들에 대하여 (24편)
   - Essays on the people who made us
 
+## 가족 건강 질문책 1권
+- [Why Does Grandma Forget?](https://www.amazon.com/dp/B0HWZ7MV42?tag=mongddangshop-20) — 하드커버 ASIN B0HWZ7MV42 (ISBN 9798154405659) · Kindle ASIN B0HV2V4XRS · 192쪽 · 6×9 in · 하드커버 · $24.99 (Kindle $6.99) · 감기부터 암까지 100가지 건강 질문을 아이 눈높이로 설명한 가족 건강 책. 지은이 Young-ho Kim
+  - Real answers to kids' questions about 100 health conditions
+  - Kindle edition: https://www.amazon.com/dp/B0HV2V4XRS?tag=mongddangshop-20
+
 ## 자주 묻는 질문
 - Q. 책은 무슨 언어로 되어 있나요?
-  A. 8권 모두 영어로 쓰여 있습니다. 아마존 KDP의 전자책(Kindle)과 종이책(주문형 인쇄)으로 출간되었습니다.
+  A. 9권 모두 영어로 쓰여 있습니다. 아마존 KDP의 전자책(Kindle)과 종이책(주문형 인쇄)으로 출간되었습니다.
 - Q. 어디에서 살 수 있나요?
   A. 각 책 카드의 ‘아마존에서 보기’를 누르면 아마존의 실제 판매 페이지로 이동합니다. 배송·배송비는 아마존이 주소지에 맞춰 안내합니다.
 - Q. 가격과 쪽수는 정확한가요?
-  A. 쪽수·판형·가격은 아마존 판매 페이지에서 확인한 값입니다. 가격은 2026-12-18 확인 시점 기준이라 바뀔 수 있으니 결제 전에 아마존에서 확인해 주세요.
+  A. 쪽수·판형·가격은 아마존 판매 페이지에서 확인한 값입니다. 가격은 2026-12-20 확인 시점 기준이라 바뀔 수 있으니 결제 전에 아마존에서 확인해 주세요.
 - Q. 어떤 책부터 보면 좋나요?
-  A. 취향 따라 고르시면 됩니다. 색칠하며 쉬고 싶으면 컬러링북 4권, 아이와 잠들기 전 5분을 원하면 잠자리 그림책 2권, 긴 글을 읽고 싶으면 양장본 에세이 2권을 추천합니다.
+  A. 취향 따라 고르시면 됩니다. 색칠하며 쉬고 싶으면 컬러링북 4권, 아이와 잠들기 전 5분을 원하면 잠자리 그림책 2권, 긴 글을 읽고 싶으면 양장본 에세이 2권, 아이가 병에 대해 물어볼 때는 가족 건강 질문책 1권(Why Does Grandma Forget?)을 추천합니다.
 - Q. 누가 쓴 책인가요?
-  A. (주)몽땅컴퍼니가 직접 쓰고 그리고 출간한 책 8권입니다. 아마존 KDP에 Mongddang 이름으로 출간되어 판매 중입니다.
+  A. (주)몽땅컴퍼니가 직접 쓰고 그리고 출간한 책 9권입니다. 아마존 KDP에 Mongddang 이름으로 출간되어 판매 중입니다.
 
 ## 고지
 - 모든 책은 영어 원서이며 아마존 KDP에서 판매 중입니다. 가격·재고는 아마존에서 확인.

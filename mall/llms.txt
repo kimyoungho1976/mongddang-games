@@ -1,6 +1,6 @@
 # 몽땅 컴퍼니몰 (Mongddang Company Mall)
 
-> (주)몽땅컴퍼니가 운영하는 통합 쇼핑·도서 허브. 직접 만든 아마존 KDP 도서 8권과 Windows 프로그램 3종, 무료 게임·토스 미니앱, 한국어 카테고리 11개 사이트와 영어 10개 사이트를 한곳에 모았습니다. 2026-12-18 기준.
+> (주)몽땅컴퍼니가 운영하는 통합 쇼핑·도서 허브. 직접 만든 아마존 KDP 도서 9권과 Windows 프로그램 3종, 무료 게임·토스 미니앱, 한국어 카테고리 11개 사이트와 영어 10개 사이트를 한곳에 모았습니다. 2026-12-18 기준.
 
 - 통합몰(한국어): https://kimyoungho1976.github.io/mongddang-games/mall/
 - 한국어 카테고리 허브: https://kimyoungho1976.github.io/mongddang-games/mall/ko/
@@ -20,7 +20,7 @@
   - 스마트스토어(구매): https://smartstore.naver.com/mongddang-ai/products/13959838893
   - 사진과 가게 이름만 넣으면 매장 홍보물 5종을 2~3분에 만드는 Windows 프로그램. 매장 규격 이미지, 9:16 쇼츠 MP4·모바일 전단지+QR, PDF 카탈로그·홍보글·오늘 실행 가이드를 만듭니다.
 
-## 직접 출간한 아마존 KDP 도서 8권 (영어)
+## 직접 출간한 아마존 KDP 도서 9권 (영어)
 - [Magical Europe Coloring Book](https://www.amazon.com/dp/B0HT5R17PL) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · 에펠탑·성·운하를 요정과 함께 색칠하는 유럽 여행 컬러링북
 - [Wonderful Asia Coloring Book](https://www.amazon.com/dp/B0HTDQ97H6) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · 정자·등불·연꽃 연못을 담은 아시아 여행 컬러링북
 - [Goodnight, Little Cloud](https://www.amazon.com/dp/B0HV41FB7H) — 32 full-colour pages · 8.5 × 8.5 in · ages 2–6 · $3.99 eBook · $12.99 paperback · 아기 구름 핍의 잠자리 그림책 1권 (32쪽 풀컬러)
@@ -29,6 +29,7 @@
 - [Cozy Valentine: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVCBGZDS) — 104 pages · 8.5 × 11 in · 50 bold designs · $9.99 · 하트 머그 코코아·컵케이크·토끼와 곰 — 굵은 선 50장을 한 장씩 끝내는 발렌타인 컬러링북
 - [Little Cloud and the Sleepy Little Star](https://www.amazon.com/dp/B0HTX7VJVP) — 14 full-colour scenes · ages 2–6 · Kindle eBook · $3.99 · 아기 구름 핍의 두 번째 밤 — 길을 찾아 집으로 돌아오는 잠자리 이야기 (14장 풀컬러, Kindle eBook)
 - [Cozy Nights: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVWNHMZK) — 100 pages · 8.5 × 8.5 in · teens, adults & beginners · $9.99 · 저녁·잠자리 소재 48쪽, 정사각 8.5×8.5 굵은 선 컬러링북
+- [Why Does Grandma Forget?](https://www.amazon.com/dp/B0HWZ7MV42) — 192 pages · 6 × 9 in · hardcover · family health · $24.99 (Kindle $6.99) · 아이가 묻는 100가지 건강 질문에 어른이 답해 주는 책 (Kindle ASIN B0HV2V4XRS)
 
 ## 무료 게임·미니앱
 - [무료게임·미니앱](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/): 무료 웹 게임 6종 + 토스 미니앱 7종

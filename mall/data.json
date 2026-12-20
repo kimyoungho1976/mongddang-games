@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-20",
  "site": {
   "brand": "몽땅 컴퍼니몰",
   "operator": "(주)몽땅컴퍼니",
@@ -564,6 +564,20 @@
       }
      ],
      "theme": "정사각 Bold & Easy · 저녁과 잠자리"
+    },
+    {
+     "slug": "why-does-grandma-forget",
+     "name": "Why Does Grandma Forget?",
+     "ko": "아이가 “할머니는 왜 같은 걸 물어봐?” “암은 옮아?”라고 물을 때 어른이 바로 말로 답해 주는 100가지 건강 이야기 — 감기부터 암까지, 12개 몸 계통",
+     "spec": "192쪽 · 6×9 in · 하드커버 · 영어",
+     "price": "$24.99 hardcover · $6.99 Kindle",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HWZ7MV42",
+     "img": "assets/books/why-does-grandma-forget.jpg",
+     "imgAlt": "Why Does Grandma Forget? 표지",
+     "brand": "Mongddang",
+     "pairs": [],
+     "theme": "가족 건강 질문책 · 아이가 묻는 병 이야기"
     }
    ],
    "empty": "책 목록을 준비 중입니다."

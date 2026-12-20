@@ -44,7 +44,7 @@
   - 주요 기능: 매장 규격 이미지 (1:1 썸네일 2종 · 세로 상세페이지 통이미지 1000px); 9:16 쇼츠 MP4 (1080×1920 H.264, 한국어 더빙·움직이는 자막); 모바일 전단지 HTML + 인쇄용 QR 스티커 PNG (A4 4장); PDF 카탈로그 (표지·소개·메뉴·쿠폰 4쪽); 블로그 제목·본문·인스타 문구·해시태그 30개 + 실행 가이드
   - 스마트스토어 상품명: 올인원 0원 팩토리 PRO 전단지 QR PDF 쇼츠 홍보세트 자동생성 PC 프로그램
 
-## 4. 직접 출간한 아마존 KDP 도서 8권 (영어)
+## 4. 직접 출간한 아마존 KDP 도서 9권 (영어)
 - [Magical Europe Coloring Book](https://www.amazon.com/dp/B0HT5R17PL) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · ASIN B0HT5R17PL
   - 에펠탑·성·운하를 요정과 함께 색칠하는 유럽 여행 컬러링북
   - A fairy coloring book through Paris, castles and canals
@@ -69,6 +69,10 @@
 - [Cozy Nights: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVWNHMZK) — 100 pages · 8.5 × 8.5 in · teens, adults & beginners · $9.99 · ASIN B0HVWNHMZK
   - 저녁·잠자리 소재 48쪽, 정사각 8.5×8.5 굵은 선 컬러링북
   - 48 big, bold and simple designs for calm evenings
+- [Why Does Grandma Forget?](https://www.amazon.com/dp/B0HWZ7MV42) — 192 pages · 6 × 9 in · hardcover · family health · $24.99 · ASIN B0HWZ7MV42 (Kindle ASIN B0HV2V4XRS, $6.99)
+  - 아이가 묻는 100가지 건강 질문에 어른이 바로 말로 답해 주는 가족 건강 책. 지은이 Young-ho Kim (하드커버 ISBN 9798154405659)
+  - Real answers to kids' questions about 100 health conditions
+  - Kindle: https://www.amazon.com/dp/B0HV2V4XRS
 
 ## 5. 무료 게임·미니앱 (몰 내)
 - 무료 게임 6종: 손끝의 왕국, 차도녀 마음 열기 챌린지, 황금 동전 쌓기, 동물 비행기 임무, 가위왕, 몽땅 오락실
@@ -81,7 +85,7 @@
 ## 6. English Mall
 - 허브: https://kimyoungho1976.github.io/mongddang-games/mall/en/
 - 영어 카테고리 10개: Beauty & Personal Care, Clothing Shoes & Jewelry, Electronics, Grocery & Gourmet Food, Health & Household, Home & Kitchen, Patio Lawn & Garden, Pet Supplies, Sports & Outdoors, Tools & Home Improvement
-- 영어 KDP 도서 8권(3~4장) 및 K-뷰티 추천 7종 수록
+- 영어 KDP 도서 9권(3~4장) 및 K-뷰티 추천 7종 수록
 
 ## 7. 고지
 - 이 몰은 쿠팡 파트너스, 토스쇼핑 쉐어링크, 트립닷컴·마이리얼트립 제휴 활동의 일환으로 일정액의 수수료를 받습니다.
