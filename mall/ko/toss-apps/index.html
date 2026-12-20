@@ -93,6 +93,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .steps3 .card .num{width:24px;height:24px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:14px 0 0}
 .jump a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.jump a.jump-pick{background:#3182F6;border-color:#3182F6;color:#fff}
+#picks .pickcard{border-color:#C9DDF6;background:linear-gradient(135deg,#F7FBFF,#EDF4FF)}
+#picks .pickcard .k{color:#1B64DA}
+#picks .pickcard .meta code{background:#fff;border:1px solid #D5E4F7;border-radius:6px;padding:1px 5px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);max-width:92vw;background:#161C2B;color:#fff;font-size:12.5px;font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -384,7 +388,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
       "@type": "SoftwareApplication",
       "name": "꿀꿀이 다이어트",
       "alternateName": "piggy-diet-challenge",
-      "description": "운동과 식단을 꿀꿀이와 함께 기록하는 다이어트 챌린지입니다.",
+      "description": "7일·14일·30일 식단 날짜 챌린지. 아침·점심·저녁 식단과 물, 걷기를 매일 체크하면 꿀꿀이 돼지가 한 단계씩 변신합니다.",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Toss app",
       "isAccessibleForFree": true,
@@ -684,7 +688,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
       "@type": "SoftwareApplication",
       "name": "오늘의 돈 정보",
       "alternateName": "daily-money-tips",
-      "description": "매일 하나씩 챙겨 보는 돈이 되는 생활 정보입니다.",
+      "description": "고정비·세금·장보기·통장 쪼개기·숨은 돈 찾기 5개 분야 30가지 생활 금융 팁과 예산·새는 돈 계산기, 절약 다짐 카드를 담은 돈 관리 미니앱입니다.",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Toss app",
       "isAccessibleForFree": true,
@@ -1272,7 +1276,35 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
     <li><b>10종</b>토스 게임</li>
     <li><b>0원</b>무료 이용</li>
   </ul>
-  <ul class="jump" aria-label="카테고리 바로가기"><li><a href="#hubs">⭐ 통합 허브 7</a></li><li><a href="#app-today-fortune-tarot">🃏 운세·타로 1</a></li><li><a href="#cat-mind">🧘 마음·힐링 9</a></li><li><a href="#cat-health">💪 건강·뷰티 5</a></li><li><a href="#cat-home">🏠 살림·가정 10</a></li><li><a href="#cat-money">💰 절약·재테크 9</a></li><li><a href="#cat-faith">📖 신앙·명언 3</a></li><li><a href="#cat-life">🧰 생활 도구 2</a></li><li><a href="#cat-game">🎮 토스 게임 10</a></li></ul>
+  <ul class="jump" aria-label="카테고리 바로가기"><li><a class="jump-pick" href="#picks">🔥 주력 3종</a></li><li><a href="#hubs">⭐ 통합 허브 7</a></li><li><a href="#app-today-fortune-tarot">🃏 운세·타로 1</a></li><li><a href="#cat-mind">🧘 마음·힐링 9</a></li><li><a href="#cat-health">💪 건강·뷰티 5</a></li><li><a href="#cat-home">🏠 살림·가정 10</a></li><li><a href="#cat-money">💰 절약·재테크 9</a></li><li><a href="#cat-faith">📖 신앙·명언 3</a></li><li><a href="#cat-life">🧰 생활 도구 2</a></li><li><a href="#cat-game">🎮 토스 게임 10</a></li></ul>
+</section>
+
+<section class="blk" id="picks">
+  <h2>🔥 지금 주목하는 주력 3종</h2>
+  <p class="sub">최근 자연 유입과 수익에서 앞선 대표 미니앱입니다. 버튼으로 바로 열거나, 토스 앱 검색창에 이름을 입력해 보세요.</p>
+  <div class="grid">
+<article class="card appcard pickcard" id="pick-daily-money-tips">
+  <span class="k">💰 절약·재테크 · 주력 1</span>
+  <b class="t">🪙 오늘의 돈 정보</b>
+  <p>고정비·세금·장보기·통장 쪼개기·숨은 돈 찾기 — 5개 분야 30가지 생활 금융 팁을 매일 챙겨 보세요. 예산·새는 돈 계산기로 내 고정비를 비교하고, 1080×1350 절약 다짐 카드도 만들 수 있습니다.</p>
+  <p class="meta"><code>intoss://daily-money-tips</code> · 검색어 ‘오늘의 돈 정보’</p>
+  <div class="foot"><a class="btn ta-open" href="intoss://daily-money-tips" data-app="daily-money-tips">토스에서 열기</a><a class="btn ghost" href="#app-daily-money-tips">전체 설명 보기</a></div>
+</article>
+<article class="card appcard pickcard" id="pick-piggy-diet-challenge">
+  <span class="k">💪 건강·뷰티 · 주력 2</span>
+  <b class="t">🐷 꿀꿀이 다이어트</b>
+  <p>7일·14일·30일 식단 날짜 챌린지. 아침·점심·저녁 식단과 물, 걷기를 매일 체크하면 꿀꿀이 돼지가 한 단계씩 변신합니다. 하루 5가지 중 4가지를 채우면 성공!</p>
+  <p class="meta"><code>intoss://piggy-diet-challenge</code> · 검색어 ‘꿀꿀이 다이어트’</p>
+  <div class="foot"><a class="btn ta-open" href="intoss://piggy-diet-challenge" data-app="piggy-diet-challenge">토스에서 열기</a><a class="btn ghost" href="#app-piggy-diet-challenge">전체 설명 보기</a></div>
+</article>
+<article class="card appcard pickcard" id="pick-chadonya-heart-rush">
+  <span class="k">🎮 토스 게임 · 주력 3</span>
+  <b class="t">💘 차도녀 마음 열기</b>
+  <p>30초 동안 톡톡 튀어 오르는 말풍선 중 진심 하트·선물만 눌러 마음을 여는 순발력 리액션 게임입니다. 콤보·피버 타임과 6단계 등급, 최고 기록 도전이 있고 웹에서 먼저 해 볼 수도 있습니다.</p>
+  <p class="meta"><code>intoss://chadonya-heart-rush</code> · 검색어 ‘차도녀 마음 열기’</p>
+  <div class="foot"><a class="btn ta-open" href="intoss://chadonya-heart-rush" data-app="chadonya-heart-rush">토스에서 열기</a><a class="btn ghost" href="https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/" target="_blank" rel="noopener">웹에서 먼저 해보기</a></div>
+</article>
+  </div>
 </section>
 
 <section class="blk" id="howto">
@@ -1404,7 +1436,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 <article class="card appcard" id="app-piggy-diet-challenge">
   <span class="k">💪 건강·뷰티</span>
   <b class="t">🐷 꿀꿀이 다이어트</b>
-  <p>운동과 식단을 꿀꿀이와 함께 기록하는 다이어트 챌린지입니다.</p>
+  <p>7일·14일·30일 식단 날짜 챌린지. 아침·점심·저녁 식단과 물, 걷기를 매일 체크하면 꿀꿀이 돼지가 한 단계씩 변신합니다.</p>
   <p class="meta"><code>intoss://piggy-diet-challenge</code></p>
   <div class="foot"><a class="btn ta-open" href="intoss://piggy-diet-challenge" data-app="piggy-diet-challenge">토스에서 열기</a></div>
 </article>
@@ -1502,7 +1534,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 <article class="card appcard" id="app-daily-money-tips">
   <span class="k">💰 절약·재테크</span>
   <b class="t">🪙 오늘의 돈 정보</b>
-  <p>매일 하나씩 챙겨 보는 돈이 되는 생활 정보입니다.</p>
+  <p>고정비·세금·장보기·통장 쪼개기·숨은 돈 찾기 5개 분야 30가지 생활 금융 팁과 예산·새는 돈 계산기, 절약 다짐 카드를 담은 돈 관리 미니앱입니다.</p>
   <p class="meta"><code>intoss://daily-money-tips</code></p>
   <div class="foot"><a class="btn ta-open" href="intoss://daily-money-tips" data-app="daily-money-tips">토스에서 열기</a></div>
 </article>

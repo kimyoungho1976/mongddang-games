@@ -268,6 +268,25 @@
     .travel-banner .tb-go{display:none}
     .travel-banner .tb-links a{flex:1 1 100%}
   }
+
+  /* ───────── 토스 주력 미니앱 하이라이트 ───────── */
+  .toss-pick{margin:12px 0 0;border-radius:14px;border:1px solid #C9DDF6;
+    background:linear-gradient(135deg,#F2F8FF,#E8F2FF);padding:11px 12px;box-shadow:var(--shadow)}
+  .toss-pick .tp-head{display:flex;align-items:center;gap:10px;margin:0 0 9px}
+  .toss-pick .tp-ico{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#3182F6,#1B64DA);color:#fff;font-size:17px}
+  .toss-pick .tp-txt{min-width:0;flex:1}
+  .toss-pick .tp-txt b{display:block;font-size:14px;letter-spacing:-.4px;line-height:1.25}
+  .toss-pick .tp-txt span{display:block;font-size:11px;color:#5B6C85;margin-top:2px;letter-spacing:-.2px}
+  .toss-pick .tp-all{flex:0 0 auto;font-size:11px;font-weight:800;color:#fff;background:#3182F6;border-radius:9px;padding:7px 10px;white-space:nowrap;text-decoration:none}
+  .toss-pick .tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .toss-pick .tp-item{display:block;background:#fff;border:1px solid #D5E4F7;border-radius:11px;padding:9px 10px;text-decoration:none}
+  .toss-pick .tp-item .tp-k{display:block;font-size:10px;font-weight:800;color:#3182F6;letter-spacing:.02em}
+  .toss-pick .tp-item b{display:block;font-size:12.5px;letter-spacing:-.3px;line-height:1.3;margin:1px 0 2px;color:var(--ink)}
+  .toss-pick .tp-item .tp-d{display:block;font-size:10.5px;color:#6C7484;line-height:1.4;letter-spacing:-.15px}
+  .toss-pick .tp-item em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:#3182F6;margin-top:4px}
+  @media(max-width:520px){.toss-pick .tp-grid{grid-template-columns:1fr}}
+  @media(max-width:380px){.toss-pick .tp-all{display:none}}
 </style>
 <script type="application/ld+json" id="geo-jsonld">
 {
@@ -764,6 +783,37 @@
     <a href="en/shopping/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">🇬🇧 Shopping</a>
     <a href="en/books/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">🇬🇧 Books</a>
   </nav>
+
+  <section class="toss-pick" aria-label="토스 주력 미니앱 3종">
+    <div class="tp-head">
+      <span class="tp-ico" aria-hidden="true">📱</span>
+      <div class="tp-txt">
+        <b>토스 앱에서 바로 여는 주력 미니앱 3종</b>
+        <span>토스 앱 검색창에 이름을 입력하거나 카드를 눌러 열어 보세요. 설치·회원가입·결제 없이 무료입니다.</span>
+      </div>
+      <a class="tp-all" href="ko/toss-apps/">전문관 49종 →</a>
+    </div>
+    <div class="tp-grid">
+      <a class="tp-item" href="ko/toss-apps/#app-daily-money-tips">
+        <span class="tp-k">💰 절약·재테크</span>
+        <b>🪙 오늘의 돈 정보</b>
+        <span class="tp-d">고정비·세금·장보기·통장 쪼개기·숨은 돈 찾기 30가지 팁 + 예산 계산기</span>
+        <em>토스 앱에서 '오늘의 돈 정보' 검색 →</em>
+      </a>
+      <a class="tp-item" href="ko/toss-apps/#app-piggy-diet-challenge">
+        <span class="tp-k">💪 건강·뷰티</span>
+        <b>🐷 꿀꿀이 다이어트</b>
+        <span class="tp-d">7일·14일·30일 식단 챌린지 — 식단·물·걷기 체크하고 꿀꿀이 키우기</span>
+        <em>토스 앱에서 '꿀꿀이 다이어트' 검색 →</em>
+      </a>
+      <a class="tp-item" href="ko/toss-apps/#app-chadonya-heart-rush">
+        <span class="tp-k">🎮 토스 게임</span>
+        <b>💘 차도녀 마음 열기</b>
+        <span class="tp-d">30초 안에 진심 하트·선물만 잡는 순발력 리액션 게임</span>
+        <em>토스 앱에서 '차도녀 마음 열기' 검색 →</em>
+      </a>
+    </div>
+  </section>
 
   <a class="qna-banner" href="../qna/">
     <span class="qb-ic" aria-hidden="true">?</span>
