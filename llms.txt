@@ -64,7 +64,7 @@
 - [💻 프로그램·AI비서 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/llms.txt): Windows 프로그램 3종 + 등급별 가격 + 스마트스토어·리틀리·인포크링크 구매 버튼
 - [🗺️ 여행·위성지도 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/llms.txt): KOREA TRAVEL ATLAS 249개 시·군·구 · 30도시 120코스 · 여행 쇼츠 생성기 · 호텔·사우나·먹방 지도
 - [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt): PWA 5종 · 몽땅 오락실 800변주 · WASD 20종 · 토스 미니앱 7종
-- [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt): 앱인토스에 출시한 무료 토스 미니앱 49종(통합 허브 7 · 생활·도구 32 · 토스 게임 10) · 앱별 intoss:// 딥링크 · 여는 법 · FAQ
+- [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt): 앱인토스에 출시한 무료 토스 미니앱 49종(통합 허브 7 · 생활·도구 32 · 토스 게임 10) · 출시 준비 중 1종(캐릭터 감정 이야기 · 딥링크 없음) · 앱별 intoss:// 딥링크 · 여는 법 · FAQ
 
 ## GEO 칼럼 게시판 (종류별 게시판 5개 · 칼럼 5편 · 개별 llms.txt)
 - [📰 몽땅 칼럼 게시판](https://kimyoungho1976.github.io/mongddang-games/columns/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/columns/llms.txt) · [SPEC.md](https://kimyoungho1976.github.io/mongddang-games/columns/SPEC.md) · [data.json](https://kimyoungho1976.github.io/mongddang-games/columns/data.json): 상품 특징·활용법 GEO 칼럼 — 💻 프로그램 / 📚 책 / 🛍️ 쇼핑 / 🗺️ 여행 / 📱 앱·게임 게시판 5종, 모든 글에 Article + Product/SoftwareApplication + FAQPage JSON-LD와 실제 판매·실행 링크
