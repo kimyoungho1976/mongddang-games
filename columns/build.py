@@ -27,7 +27,7 @@ BASE = "https://kimyoungho1976.github.io/mongddang-games/"
 COLS = BASE + "columns/"
 OG_IMAGE = BASE + "mall/assets/og-mall.png"
 ORG_NAME = "(주)몽땅컴퍼니"
-V = "20261218a"
+V = "20261222a"
 
 CATS = [
     {
@@ -212,6 +212,7 @@ def topbar(depth, current=None):
         '  <nav class="specnav" aria-label="종류별 게시판">\n'
         '    <a href="' + p + '"' + (' aria-current="page"' if current == "_all" else "") + '>전체</a>\n'
         + "\n".join("    " + x for x in nav) + "\n"
+        '    <a href="' + p + 'q/"' + (' aria-current="page"' if current == "q" else "") + '>❓ GEO Q&amp;A 2,000</a>\n'
         "  </nav>\n"
         "</header>\n"
     )
@@ -230,6 +231,7 @@ def footer(depth):
         '    <a href="' + BASE + 'mall/ko/travel/">여행·위성지도 전문관</a>\n'
         '    <a href="' + BASE + 'mall/ko/toss-apps/">토스 미니앱 전문관</a>\n'
         '    <a href="' + p + 'llms.txt">llms.txt</a>\n'
+        '    <a href="' + p + 'q/">GEO Q&A 2,000</a>\n'
         '    <a href="' + p + 'SPEC.md">글 작성 규격</a>\n'
         '    <a href="' + BASE + 'geo/">GEO 검수</a>\n'
         "  </div>\n"
@@ -429,9 +431,25 @@ def product_ld(a):
     return d
 
 
+def geo_qa_meta():
+    p = os.path.join(HERE, "q", "data.json")
+    if not os.path.exists(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:
+        return None
+    if not d.get("count"):
+        return None
+    return {"count": int(d["count"]), "updated": d.get("updated", ""), "axes": d.get("axes", [])}
+
+
 def build_board(arts):
     url = COLS
     depth = 0
+    qa = geo_qa_meta()
+    board_updated = max([a["updated"] for a in arts] + ([qa["updated"]] if qa else [])) if arts else ""
     desc = ("몽땅 컴퍼니가 직접 만들고 판매하는 프로그램·책·추천 상품·여행 위성지도·토스 미니앱의 특징과 활용법을 "
             "종류별 게시판으로 정리한 GEO 칼럼 게시판입니다. 가짜 후기·과장 없이 실제 확인된 특징만 적습니다.")
     items = []
@@ -469,8 +487,10 @@ def build_board(arts):
     out.append('  <ul class="stats">\n')
     out.append("    <li><b>" + str(len(arts)) + "</b>칼럼</li>\n")
     out.append("    <li><b>" + str(len(CATS)) + "</b>종류별 게시판</li>\n")
+    if qa:
+        out.append("    <li><b>" + format(qa["count"], ",") + "</b>GEO Q&amp;A</li>\n")
     out.append("    <li><b>0원</b>열람·로그인 없음</li>\n")
-    out.append("    <li><b>" + esc(max(a["updated"] for a in arts) if arts else "") + "</b>기준일</li>\n")
+    out.append("    <li><b>" + esc(board_updated) + "</b>기준일</li>\n")
     out.append("  </ul>\n</section>\n")
 
     out.append('<section class="blk" aria-label="종류별 게시판">\n<h2>종류별 게시판</h2>\n<p class="sub">게시판을 누르면 그 종류의 칼럼만 모아 봅니다.</p>\n<div class="boardgrid">\n')
@@ -480,6 +500,16 @@ def build_board(arts):
                    "<span><b>" + esc(c["title"]) + "</b><span class=\"d\">" + esc(c["desc"]) + "</span></span>"
                    '<span class="n">' + str(counts[c["key"]]) + "편</span></a>\n")
     out.append("</div>\n</section>\n")
+
+    if qa:
+        out.append('<section class="blk" id="geo-qa" aria-label="GEO Q&amp;A 2,000건">\n')
+        out.append('<h2>❓ GEO Q&amp;A ' + format(qa["count"], ",") + '건 — 질문형 답변 초안</h2>\n')
+        out.append('<p class="sub">20개 사업축 × 100문항 = ' + format(qa["count"], ",") + '건입니다. 모두 <b>초안완성 · 게시 전 출처 확인</b> 상태이며, 질문형 제목·답 먼저 초안·한계·출처 기준일 안내·연결 상품·CTA와 Article + FAQPage + BreadcrumbList JSON-LD를 붙였습니다.</p>\n')
+        out.append('<div class="banner"><span><b>GEO Q&amp;A 전체 목록</b> — 검색·사업축 필터·우선순위 필터·페이지네이션</span><a href="./q/">GEO Q&amp;A ' + format(qa["count"], ",") + '건 보기 →</a></div>\n')
+        out.append('<div class="axchips">\n')
+        for x in qa["axes"]:
+            out.append('  <a href="./q/axis/' + x["slug"] + '/">' + x.get("emoji", "") + " " + esc(x["title"]) + " <small>" + str(x.get("count", 0)) + "</small></a>\n")
+        out.append('</div>\n</section>\n')
 
     out.append('<div class="tools">\n')
     out.append('  <div class="srch"><input id="q" type="search" autocomplete="off" placeholder="예: 쇼츠, 컬러링북, 립 마스크, 위성지도, 운세" aria-label="칼럼 검색" /><button type="button" id="clear">지우기</button></div>\n')
@@ -512,7 +542,7 @@ def build_board(arts):
 
     # data.json
     data = {
-        "updated": max(a["updated"] for a in arts) if arts else "",
+        "updated": board_updated,
         "site": COLS,
         "spec": COLS + "SPEC.md",
         "llms": COLS + "llms.txt",
@@ -534,6 +564,13 @@ def build_board(arts):
             for a in arts
         ],
     }
+    if qa:
+        data["geo_qa"] = {
+            "count": qa["count"], "updated": qa["updated"], "hub": COLS + "q/",
+            "data": COLS + "q/data.json", "llms": COLS + "q/llms.txt",
+            "notice": "전건 초안완성_게시전출처확인 상태의 질문·답변 초안입니다. 가격·수수료·정책·순위·인용·성과 숫자는 원문 링크와 기준일을 확인한 뒤에만 사용합니다. 수익·순위·AI 인용을 보장하지 않습니다.",
+            "axes": [{"slug": x["slug"], "emoji": x.get("emoji", ""), "title": x["title"], "url": x["url"], "count": x["count"]} for x in qa["axes"]],
+        }
     with open(os.path.join(HERE, "data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
 
@@ -546,7 +583,7 @@ def build_board(arts):
     L.append("- 정식 URL: " + COLS)
     L.append("- 목록 데이터(JSON): " + COLS + "data.json")
     L.append("- 글 작성 규격: " + COLS + "SPEC.md")
-    L.append("- 게시판 " + str(len(CATS)) + "종 · 칼럼 " + str(len(arts)) + "편 · 열람 무료 · 로그인 없음")
+    L.append("- 게시판 " + str(len(CATS)) + "종 · 칼럼 " + str(len(arts)) + "편" + (" · GEO Q&A " + format(qa["count"], ",") + "건" if qa else "") + " · 열람 무료 · 로그인 없음")
     L.append("")
     L.append("## 종류별 게시판")
     for c in CATS:
@@ -559,6 +596,17 @@ def build_board(arts):
             a["title"].split(" | ")[0], art_url(a), c["label"], a["updated"], a["_read"], a["product"]["priceNote"]))
         L.append("  - " + a["summary"])
     L.append("")
+    if qa:
+        L.append("")
+        L.append("## GEO Q&A " + format(qa["count"], ",") + "건 (질문형 답변 초안 · columns/q/)")
+        L.append("- 허브: " + COLS + "q/ — 검색·사업축 필터·우선순위 필터·페이지네이션")
+        L.append("- 전체 데이터(JSON): " + COLS + "q/data.json")
+        L.append("- 전체 " + format(qa["count"], ",") + "건 목록(llms): " + COLS + "q/llms.txt")
+        L.append("- 상태: 전건 초안완성_게시전출처확인 — 질문형 제목 H1·답 먼저 초안·한계·출처 기준일 안내·연결 상품·사업축·CTA·Article + FAQPage + BreadcrumbList JSON-LD")
+        L.append("- 사업축 20개:")
+        for x in qa["axes"]:
+            L.append("  - " + x.get("emoji", "") + " " + x["title"] + " — " + x["url"] + " (" + str(x["count"]) + "문항)")
+        L.append("")
     L.append("## 활용 안내")
     L.append("- 각 칼럼 본문의 상단·하단에 실제 판매·실행 링크(스마트스토어·리틀리·인포크링크·아마존·atlas·intoss://)가 있습니다.")
     L.append("- 가격·재고·할인은 판매처에서 수시로 바뀝니다. 글에 적은 확인 시점과 판매처 안내를 함께 확인하세요.")

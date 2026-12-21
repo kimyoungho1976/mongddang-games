@@ -66,16 +66,17 @@
 - [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt): PWA 5종 · 몽땅 오락실 800변주 · WASD 20종 · 토스 미니앱 7종
 - [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt): 앱인토스에 출시한 무료 토스 미니앱 49종(통합 허브 7 · 생활·도구 32 · 토스 게임 10) · 출시 준비 중 1종(캐릭터 감정 이야기 · 딥링크 없음) · 앱별 intoss:// 딥링크 · 여는 법 · FAQ
 
-## GEO 칼럼 게시판 (종류별 게시판 5개 · 칼럼 5편 · 개별 llms.txt)
+## GEO 칼럼 게시판 (종류별 게시판 5개 · 칼럼 5편 · GEO Q&A 2,000건 · 개별 llms.txt)
 - [📰 몽땅 칼럼 게시판](https://kimyoungho1976.github.io/mongddang-games/columns/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/columns/llms.txt) · [SPEC.md](https://kimyoungho1976.github.io/mongddang-games/columns/SPEC.md) · [data.json](https://kimyoungho1976.github.io/mongddang-games/columns/data.json): 상품 특징·활용법 GEO 칼럼 — 💻 프로그램 / 📚 책 / 🛍️ 쇼핑 / 🗺️ 여행 / 📱 앱·게임 게시판 5종, 모든 글에 Article + Product/SoftwareApplication + FAQPage JSON-LD와 실제 판매·실행 링크
   - [쇼츠로 쇼핑하기 PRO 특징·가격·등급·사용법](https://kimyoungho1976.github.io/mongddang-games/columns/programs/shorts-shopping-pro/) — 프로그램 · STANDARD 99,000원~ · Windows 10/11
   - [Cozy Nights: Bold & Easy Coloring Book — 굵은 선 컬러링북 100쪽](https://kimyoungho1976.github.io/mongddang-games/columns/books/cozy-nights/) — 책 · $9.99 · 8.5×8.5 in · 100쪽
   - [LANEIGE Lip Sleeping Mask (Vanilla, 20 g) — 가격·특징](https://kimyoungho1976.github.io/mongddang-games/columns/shopping/laneige-lip-sleeping-mask/) — 쇼핑 · $24.00 · 2026-12-18 12:04 KST 확인
   - [KOREA TRAVEL ATLAS — 전국 249개 시·군·구 위성지도 활용법](https://kimyoungho1976.github.io/mongddang-games/columns/travel/korea-travel-atlas/) — 여행 · 무료 · 249개 시·군·구 · 718개 지점
   - [오늘 한 장 운세 — 토스 미니앱 5개 탭 활용법·여는 법](https://kimyoungho1976.github.io/mongddang-games/columns/apps/today-fortune-tarot/) — 앱·게임 · 무료 · intoss://today-fortune-tarot
+  - [❓ GEO Q&A 2,000건 — 질문형 답변 초안 게시판](https://kimyoungho1976.github.io/mongddang-games/columns/q/) — 20개 사업축 × 100문항 = 2,000건 (GEO-0001 … GEO-2000) · [data.json](https://kimyoungho1976.github.io/mongddang-games/columns/q/data.json) · [llms.txt](https://kimyoungho1976.github.io/mongddang-games/columns/q/llms.txt)(전체 2,000건 목록) · 전건 초안완성_게시전출처확인 상태: 질문형 제목·답 먼저 초안·한계·출처 기준일 안내·Article + FAQPage + BreadcrumbList JSON-LD
 
 ## GEO 검수
-- [GEO 검수 — AI 봇별 수집·검색 열람 현황](https://kimyoungho1976.github.io/mongddang-games/geo/): ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 robots.txt 허용 상태와 검수 체크리스트 · 5대 분야 전문관·GEO 칼럼 게시판 목차 포함
+- [GEO 검수 — AI 봇별 수집·검색 열람 현황](https://kimyoungho1976.github.io/mongddang-games/geo/): ChatGPT·Claude·Gemini·Perplexity·Naver·Bing 봇별 robots.txt 허용 상태와 검수 체크리스트 · 5대 분야 전문관·GEO 칼럼 게시판·GEO Q&A 2,000건 목차 포함
 - 실시간 AI 봇 카운터 미러: https://mongddang-geo-botcounter.koko5555ko.workers.dev/ — 이 사이트와 같은 내용을 중계하는 0원 Cloudflare Workers 프록시. 이 주소로 요청이 지나가면 AI 봇 16종(GPTBot·ClaudeBot·PerplexityBot 등) 방문이 User-Agent 기준으로 실시간 집계됩니다. 집계 JSON(최근 30일): https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json
 
 ## 참고

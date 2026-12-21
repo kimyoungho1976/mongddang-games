@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "site": "https://kimyoungho1976.github.io/mongddang-games/columns/",
  "spec": "https://kimyoungho1976.github.io/mongddang-games/columns/SPEC.md",
  "llms": "https://kimyoungho1976.github.io/mongddang-games/columns/llms.txt",
@@ -187,5 +187,155 @@
     "intoss"
    ]
   }
- ]
+ ],
+ "geo_qa": {
+  "count": 2000,
+  "updated": "2026-12-22",
+  "hub": "https://kimyoungho1976.github.io/mongddang-games/columns/q/",
+  "data": "https://kimyoungho1976.github.io/mongddang-games/columns/q/data.json",
+  "llms": "https://kimyoungho1976.github.io/mongddang-games/columns/q/llms.txt",
+  "notice": "전건 초안완성_게시전출처확인 상태의 질문·답변 초안입니다. 가격·수수료·정책·순위·인용·성과 숫자는 원문 링크와 기준일을 확인한 뒤에만 사용합니다. 수익·순위·AI 인용을 보장하지 않습니다.",
+  "axes": [
+   {
+    "slug": "geo-ebook",
+    "emoji": "📘",
+    "title": "GEO 전자책",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/geo-ebook/",
+    "count": 100
+   },
+   {
+    "slug": "ai-search-citation",
+    "emoji": "🔎",
+    "title": "AI 검색 인용",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-search-citation/",
+    "count": 100
+   },
+   {
+    "slug": "threads-commerce",
+    "emoji": "🧵",
+    "title": "스레드 커머스",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/threads-commerce/",
+    "count": 100
+   },
+   {
+    "slug": "coupang-shorts",
+    "emoji": "🛒",
+    "title": "쿠팡파트너스 쇼핑쇼츠",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/coupang-shorts/",
+    "count": 100
+   },
+   {
+    "slug": "youtube-longform",
+    "emoji": "▶️",
+    "title": "유튜브 롱폼 수익화",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/youtube-longform/",
+    "count": 100
+   },
+   {
+    "slug": "kdp-ebook",
+    "emoji": "📚",
+    "title": "KDP 전자책 출판",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/kdp-ebook/",
+    "count": 100
+   },
+   {
+    "slug": "software-for-sale",
+    "emoji": "💻",
+    "title": "판매용 프로그램",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/software-for-sale/",
+    "count": 100
+   },
+   {
+    "slug": "smartstore-digital",
+    "emoji": "🛍️",
+    "title": "스마트스토어 디지털상품",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/smartstore-digital/",
+    "count": 100
+   },
+   {
+    "slug": "ai-life-route-card",
+    "emoji": "🗂️",
+    "title": "AI 생활 동선 카드",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-life-route-card/",
+    "count": 100
+   },
+   {
+    "slug": "senior-smartphone",
+    "emoji": "📱",
+    "title": "시니어 스마트폰 생활",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/senior-smartphone/",
+    "count": 100
+   },
+   {
+    "slug": "mini-app",
+    "emoji": "🧩",
+    "title": "미니앱 수익화",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/mini-app/",
+    "count": 100
+   },
+   {
+    "slug": "creator-promo-video",
+    "emoji": "🎬",
+    "title": "크리에이터 홍보 영상",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/creator-promo-video/",
+    "count": 100
+   },
+   {
+    "slug": "ai-music-mv",
+    "emoji": "🎵",
+    "title": "AI 음악·뮤직비디오",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-music-mv/",
+    "count": 100
+   },
+   {
+    "slug": "contest-experience",
+    "emoji": "🏆",
+    "title": "공모전·체험단",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/contest-experience/",
+    "count": 100
+   },
+   {
+    "slug": "survey-focus-group",
+    "emoji": "📝",
+    "title": "설문·좌담회",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/survey-focus-group/",
+    "count": 100
+   },
+   {
+    "slug": "adobe-stock",
+    "emoji": "🖼️",
+    "title": "Adobe Stock 판매",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/adobe-stock/",
+    "count": 100
+   },
+   {
+    "slug": "cloud-credit",
+    "emoji": "☁️",
+    "title": "클라우드 크레딧 활용",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/cloud-credit/",
+    "count": 100
+   },
+   {
+    "slug": "stock-institutional-flow",
+    "emoji": "📈",
+    "title": "주식 기관수급 공개자료",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/stock-institutional-flow/",
+    "count": 100
+   },
+   {
+    "slug": "short-film-shorts",
+    "emoji": "🎞️",
+    "title": "단편영화 쇼츠",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/short-film-shorts/",
+    "count": 100
+   },
+   {
+    "slug": "mongddang-service",
+    "emoji": "🏢",
+    "title": "몽땅컴퍼니 서비스",
+    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/mongddang-service/",
+    "count": 100
+   }
+  ]
+ }
 }

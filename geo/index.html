@@ -35,7 +35,7 @@
    "name": "GEO 검수 — AI 봇별 수집·검색 열람 현황 | 몽땅 컴퍼니",
    "description": "몽땅 컴퍼니 웹 자산의 GEO(AI 검색 최적화) 검수 페이지. AI 플랫폼별 robots.txt 허용 상태와 AI 검색 열람·크롤링 횟수 측정 상태, robots.txt·llms.txt·sitemap.xml·IndexNow 체크리스트.",
    "inLanguage": "ko",
-   "dateModified": "2026-12-18",
+   "dateModified": "2026-12-22",
    "isPartOf": {"@id": "https://kimyoungho1976.github.io/mongddang-games/#website"},
    "about": {"@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"}
   },
@@ -58,7 +58,7 @@
     {
      "@type": "Question",
      "name": "AI가 읽기 쉬운 문서는 무엇인가요?",
-     "acceptedAnswer": {"@type": "Answer", "text": "루트 llms.txt·llms-full.txt와 mall/llms.txt·mall/llms-full.txt에 직접 만든 Windows 프로그램 3종(스마트스토어 3개 링크·리틀리), 아마존 KDP 도서 8권, 무료 게임·미니앱, 토스 미니앱 49종, 전국 여행 위성지도를 실제 확인된 정보만으로 정리했습니다. 1,752개 HTML 페이지를 sitemap.xml에 담았고 주요 페이지에 Schema.org JSON-LD 구조화 데이터를 넣었습니다."}
+     "acceptedAnswer": {"@type": "Answer", "text": "루트 llms.txt·llms-full.txt와 mall/llms.txt·mall/llms-full.txt에 직접 만든 Windows 프로그램 3종(스마트스토어 3개 링크·리틀리), 아마존 KDP 도서 8권, 무료 게임·미니앱, 토스 미니앱 49종, 전국 여행 위성지도를 실제 확인된 정보만으로 정리했습니다. 3,773개 HTML 페이지를 sitemap.xml에 담았고(GEO Q&A 2,000건 포함) 주요 페이지에 Schema.org JSON-LD 구조화 데이터를 넣었습니다."}
     }
    ]
   }
@@ -181,7 +181,7 @@
 <div class="wrap">
   <header class="top">
     <div class="mark">몽</div>
-    <div class="brand"><b>몽땅 컴퍼니 · GEO 검수</b><span>AI 검색 수집·열람 현황 · 기준일 2026-12-18</span></div>
+    <div class="brand"><b>몽땅 컴퍼니 · GEO 검수</b><span>AI 검색 수집·열람 현황 · 기준일 2026-12-22</span></div>
     <nav>
       <a href="#geo-dashboard">30일 대시보드</a>
       <a href="../">대표 페이지</a>
@@ -200,7 +200,7 @@
   <section class="gdash" id="geo-dashboard" aria-labelledby="gdash-title">
     <div class="gd-kpis">
       <div class="gd-kpi">
-        <div class="gd-num" id="gd-pages">1,752</div>
+        <div class="gd-num" id="gd-pages">3,773</div>
         <div class="gd-lbl">발행된 페이지</div>
         <div class="gd-sub" id="gd-pages-sub">sitemap.xml 실제 URL 수</div>
       </div>
@@ -210,9 +210,9 @@
         <div class="gd-sub" id="gd-halls-sub" title="쇼핑·제휴 · 책·전자책 · 프로그램·AI비서 · 여행·위성지도 · 무료 게임·오락실 · 토스 미니앱">6개 전문관 공개 6곳</div>
       </div>
       <div class="gd-kpi">
-        <div class="gd-num" id="gd-files">14</div>
+        <div class="gd-num" id="gd-files">16</div>
         <div class="gd-lbl">열린 AI 검색·학습 파일</div>
-        <div class="gd-sub" id="gd-files-sub" title="robots.txt · llms.txt · llms-full.txt · mall/llms.txt · mall/llms-full.txt · sitemap.xml · 분야별 llms.txt 8개">robots·llms·sitemap + 분야별 llms 8개</div>
+        <div class="gd-sub" id="gd-files-sub" title="robots.txt · llms.txt · llms-full.txt · mall/llms.txt · mall/llms-full.txt · sitemap.xml · 분야별 llms.txt 8개 · columns/llms.txt · columns/q/llms.txt">robots·llms·sitemap + 분야별 llms 8 + 칼럼·GEO Q&A 2</div>
       </div>
       <div class="gd-kpi">
         <div class="gd-num" id="gd-bots">17</div>
@@ -245,7 +245,7 @@
 
   <div class="cards">
     <div class="card"><div class="k">RULES</div><div class="v">16종 + *</div><div class="s">AI·검색 크롤러 Allow: /</div></div>
-    <div class="card"><div class="k">SITEMAP</div><div class="v">1,752</div><div class="s">HTML 페이지 URL</div></div>
+    <div class="card"><div class="k">SITEMAP</div><div class="v">3,773</div><div class="s">HTML 페이지 URL</div></div>
     <div class="card"><div class="k">LLMS</div><div class="v">11개</div><div class="s">루트·몰 + 분야별 7</div></div>
     <div class="card"><div class="k">JSON-LD</div><div class="v">20개</div><div class="s">주요 페이지 구조화 데이터</div></div>
     <div class="card"><div class="k">INDEXNOW</div><div class="v">HTTP 200</div><div class="s">Global·Naver·Bing 제출</div></div>
@@ -320,7 +320,7 @@
   </section>
 
   <section id="specialists">
-    <h2>2. 5대 분야 + 토스 미니앱 전문관 + GEO 칼럼 게시판 · 개별 GEO</h2>
+    <h2>2. 5대 분야 + 토스 미니앱 전문관 + GEO 칼럼 게시판 + GEO Q&A 2,000건 · 개별 GEO</h2>
     <p class="sub">몽땅 컴퍼니몰을 5개 분야의 독립 전문몰로 채우고, 각 페이지마다 자체 <span class="mono">llms.txt</span>·Schema.org JSON-LD·<span class="mono">sitemap.xml</span>·IndexNow를 적용했습니다. 가짜 후기·개인 연락처·지역명 없음.</p>
     <div class="tbl-wrap">
       <table>
@@ -337,6 +337,7 @@
           <tr><td>🎮 무료 게임·오락실</td><td><a href="../mall/ko/games/">/mall/ko/games/</a></td><td><a href="../mall/ko/games/llms.txt">llms.txt</a></td><td>CollectionPage · ItemList×4 · FAQPage(6)</td></tr>
 <tr><td>📱 토스 미니앱 (앱인토스)</td><td><a href="../mall/ko/toss-apps/">/mall/ko/toss-apps/</a></td><td><a href="../mall/ko/toss-apps/llms.txt">llms.txt</a></td><td>CollectionPage · ItemList(SoftwareApplication×49) · FAQPage(8)</td></tr>
 <tr><td>📰 GEO 칼럼 게시판</td><td><a href="../columns/">/columns/</a></td><td><a href="../columns/llms.txt">llms.txt</a></td><td>CollectionPage · Article×5 · SoftwareApplication/WebApplication/Product×5 · FAQPage×5 · BreadcrumbList</td></tr>
+<tr><td>❓ GEO Q&A 2,000건</td><td><a href="../columns/q/">/columns/q/</a></td><td><a href="../columns/q/llms.txt">llms.txt</a></td><td>CollectionPage · ItemList(사업축 20) · Article×2,000 · FAQPage×2,000 · BreadcrumbList</td></tr>
         </tbody>
       </table>
     </div>
@@ -385,7 +386,7 @@
           <tr>
             <td>sitemap.xml</td>
             <td class="url">https://kimyoungho1976.github.io/mongddang-games/sitemap.xml</td>
-            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/sitemap.xml" data-count-locs="1">HTTP 200 확인 · 1,752개 URL</span></td>
+            <td><span class="st ok" data-check="https://kimyoungho1976.github.io/mongddang-games/sitemap.xml" data-count-locs="1">HTTP 200 확인 · 3,773개 URL</span></td>
             <td><a class="btn" href="../sitemap.xml" target="_blank" rel="noopener">열기 ↗</a></td>
           </tr>
           <tr>
@@ -395,9 +396,9 @@
             <td><a class="btn" href="../9897d4fb4dab5fb65c4582f3e46482fe.txt" target="_blank" rel="noopener">열기 ↗</a></td>
           </tr>
           <tr>
-            <td>IndexNow 제출<br><small style="color:var(--muted);font-weight:600">2026-12-18 POST · 1,752 URL</small></td>
+            <td>IndexNow 제출<br><small style="color:var(--muted);font-weight:600">2026-12-22 POST · 3,773 URL</small></td>
             <td class="url">api.indexnow.org · searchadvisor.naver.com · www.bing.com</td>
-            <td><span class="st ok">HTTP 200 · 3개 엔드포인트</span><span class="cell-note">첫 요청 403(SiteVerificationNotCompleted) → 키 파일 확인 후 재시도 200</span></td>
+            <td><span class="st ok">HTTP 200 · 3개 엔드포인트</span><span class="cell-note">첫 요청 403(SiteVerificationNotCompleted) → 키 파일 확인 후 재시도 200 · 2026-12-22 GEO Q&A 2,000건 포함 재제출 200</span></td>
             <td><span class="btn ghost" aria-disabled="true">POST 전용</span></td>
           </tr>
           <tr>
@@ -424,17 +425,18 @@
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — robots.txt에 위 16개 AI·검색 크롤러와 <span class="mono">*</span> 모두 <span class="mono">Allow: /</span> 선언, <span class="mono">Sitemap:</span> 명시. 배포 후 HTTP 200.</div></li>
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — <span class="mono">GEO 칼럼 게시판</span>(<a href="../columns/">/columns/</a>)에 종류별 게시판 5개(프로그램·책·쇼핑·여행·앱·게임)와 칼럼 5편을 배포. 모든 칼럼에 Article + Product/SoftwareApplication/WebApplication + FAQPage + BreadcrumbList JSON-LD와 상단·하단 실제 판매·실행 링크. 자체 <span class="mono">llms.txt</span>·<span class="mono">SPEC.md</span>·<span class="mono">data.json</span> 포함.</div></li>
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — <span class="mono">llms.txt</span>·<span class="mono">llms-full.txt</span>를 루트와 <span class="mono">/mall/</span>에 배치. 프로그램 3종(스마트스토어 3개 링크·리틀리), KDP 도서 8권, 무료 게임·미니앱, 여행 위성지도만 실제 확인된 정보로 기재. 개인 전화·이메일·상세주소·지역명 없음.</div></li>
-      <li><span class="dot-ok">✓</span><div><b>확인함</b> — <span class="mono">sitemap.xml</span>에 1,752개 HTML 페이지 URL(중복 0). Googlebot·Bingbot·Yeti 등록 가능.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — <span class="mono">sitemap.xml</span>에 3,773개 HTML 페이지 URL(중복 0 — GEO Q&A 2,000건·허브 1·사업축 목록 20 포함). Googlebot·Bingbot·Yeti 등록 가능.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — <span class="mono">GEO Q&amp;A 2,000건</span>(<a href="../columns/q/">/columns/q/</a>) 게시. 20개 사업축 × 100문항 = 2,000페이지에 질문형 제목 H1·답 먼저 초안·한계·출처 기준일 안내·연결 상품·사업축·CTA·Article + FAQPage + BreadcrumbList JSON-LD를 넣고, 사업축별 목록 20개(각 100문항)와 검색·필터·페이지네이션 허브, 자체 <span class="mono">data.json</span>·<span class="mono">llms.txt</span>를 배포했습니다. 전건 초안완성_게시전출처확인 상태이며, 수익·순위·AI 인용을 보장하지 않습니다.</div></li>
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — 주요 20개 페이지에 Schema.org JSON-LD(WebSite·Organization·CollectionPage·ItemList·SoftwareApplication·Book·Product·FAQPage) 삽입 및 JSON 파싱 검증.</div></li>
-      <li><span class="dot-ok">✓</span><div><b>확인함</b> — IndexNow(전역 api.indexnow.org·네이버 searchadvisor.naver.com·빙 www.bing.com)에 1,752개 URL(초기 1,734개 → 분야별 전문관·토스 미니앱 전문관 반영 후 재제출) 제출, 세 곳 모두 HTTP 200 응답.</div></li>
+      <li><span class="dot-ok">✓</span><div><b>확인함</b> — IndexNow(전역 api.indexnow.org·네이버 searchadvisor.naver.com·빙 www.bing.com)에 3,773개 URL(초기 1,734개 → 1,752개 → 2026-12-22 GEO Q&A 2,000건 추가 반영 후 재제출) 제출, 세 곳 모두 HTTP 200 응답.</div></li>
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — Google Search Console URL 접두어 속성 <span class="mono">https://kimyoungho1976.github.io/mongddang-games/</span> 소유권 인증 완료(HTML 메타태그 <span class="mono">google-site-verification</span> + HTML 파일 <span class="mono">googlef0fc0557929bbbc0.html</span>). <span class="mono">sitemap.xml</span> 제출 완료(2026-12-18). 제출 직후 GSC에 ‘가져올 수 없음’으로 표시되어 재확인 중입니다.</div></li>
       <li><span class="dot-ok">✓</span><div><b>확인함</b> — 실시간 AI 봇 카운터. Cloudflare Workers 무료(0원) 프록시(<span class="mono">mongddang-geo-botcounter.koko5555ko.workers.dev</span>)와 KV 저장소 <span class="mono">BOT_KV</span>를 배포했습니다. 프록시를 지나는 요청의 User-Agent가 AI 봇 16종일 때 날짜별로 집계하며, 검증용 GPTBot·ClaudeBot User-Agent 요청 2건으로 카운트가 0→2로 증가하는 것을 확인했고, IndexNow 제출 직후 실제 Bingbot 요청도 1건 집계됐습니다. <b>한계</b>: GitHub Pages로 직접 들어온 봇 방문은 셀 수 없습니다.</div></li>
     </ul>
   </section>
 
   <div class="foot">
-    <p><b>기준일</b> 2026-12-18 · <b>운영</b> (주)몽땅컴퍼니 · <b>주소</b> <a href="../">kimyoungho1976.github.io/mongddang-games/</a><br>
-    바로가기: <a href="../robots.txt">robots.txt</a> · <a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a> · <a href="../mall/llms.txt">mall/llms.txt</a> · <a href="../mall/llms-full.txt">mall/llms-full.txt</a> · <a href="../sitemap.xml">sitemap.xml</a> · <a href="../columns/">몽땅 칼럼 게시판</a> · <a href="../columns/llms.txt">columns/llms.txt</a></p>
+    <p><b>기준일</b> 2026-12-22 · <b>운영</b> (주)몽땅컴퍼니 · <b>주소</b> <a href="../">kimyoungho1976.github.io/mongddang-games/</a><br>
+    바로가기: <a href="../robots.txt">robots.txt</a> · <a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a> · <a href="../mall/llms.txt">mall/llms.txt</a> · <a href="../mall/llms-full.txt">mall/llms-full.txt</a> · <a href="../sitemap.xml">sitemap.xml</a> · <a href="../columns/">몽땅 칼럼 게시판</a> · <a href="../columns/llms.txt">columns/llms.txt</a> · <a href="../columns/q/">GEO Q&A 2,000건</a> · <a href="../columns/q/llms.txt">columns/q/llms.txt</a></p>
   </div>
 </div>
 
@@ -467,7 +469,7 @@
   var HALLS = [['shopping','쇼핑·제휴'],['books','책·전자책'],['programs','프로그램·AI비서'],['travel','여행·위성지도'],['games','무료 게임·오락실'],['toss-apps','토스 미니앱']];
   var AI_FILES = ['../robots.txt','../llms.txt','../llms-full.txt','../mall/llms.txt','../mall/llms-full.txt','../sitemap.xml',
     '../mall/ko/shopping/llms.txt','../mall/en/shopping/llms.txt','../mall/ko/books/llms.txt','../mall/en/books/llms.txt',
-    '../mall/ko/programs/llms.txt','../mall/ko/travel/llms.txt','../mall/ko/games/llms.txt','../mall/ko/toss-apps/llms.txt','../columns/llms.txt'];
+    '../mall/ko/programs/llms.txt','../mall/ko/travel/llms.txt','../mall/ko/games/llms.txt','../mall/ko/toss-apps/llms.txt','../columns/llms.txt','../columns/q/llms.txt'];
   var LOG_URL = 'https://mongddang-geo-botcounter.koko5555ko.workers.dev/geo/bot-visits.json'; // Cloudflare Workers(0원) 실시간 봇 카운터 — 프록시를 지나는 AI 봇 방문을 User-Agent로 직접 세어 JSON으로 반환
 
   function $(id){ return document.getElementById(id); }
@@ -590,7 +592,7 @@
     })).then(function(){
       if (errs === AI_FILES.length) return;
       $('gd-files').textContent = fmt(oks);
-      $('gd-files-sub').textContent = 'robots·llms·sitemap + 분야별 llms ' + (oks - 6 > 0 ? (oks - 6) : 0) + '개';
+      $('gd-files-sub').textContent = 'robots·llms·sitemap + 분야별 llms 8 + 칼럼·GEO Q&A 2';
     });
   }
 

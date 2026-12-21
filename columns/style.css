@@ -145,3 +145,24 @@ section.blk>.sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
 .banner a{margin-left:auto;font-weight:800;white-space:nowrap;color:var(--accent)}
 
 @media print{.top,.specnav,.tools,.backline,.foot{display:none}}
+
+/* ── GEO Q&A 2,000건 (columns/q) ── */
+.ganswer{margin:16px 0 0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.ganswer .gk{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--ok);text-transform:uppercase;margin-bottom:4px}
+.ganswer p{margin:0;font-size:17px;font-weight:600;line-height:1.7;color:var(--ink)}
+.gnotice{margin:12px 0 0;background:#FFF6E7;border:1px solid #F0DCBB;border-left:4px solid #B98423;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.65;color:#5A4416}
+.gnotice b{display:block;font-size:12px;letter-spacing:.02em;color:#8A5C0E;margin-bottom:3px}
+.gnotice.warn{background:#FFF1EC;border-color:#F2CFC2;border-left-color:#C0463A;color:#6B2A1E}
+.gnotice.warn b{color:#A23427}
+.axchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.axchips a{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);white-space:nowrap}
+.axchips a:hover{text-decoration:none;border-color:#CDBEA7;color:var(--ink)}
+.axchips a small{color:var(--muted);font-weight:700;margin-left:2px}
+.selrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.selrow label{font-size:12px;font-weight:800;color:var(--muted)}
+.selrow select{font-size:13px;font-weight:700;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-family:inherit}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:18px 0 6px}
+.pager button{font-size:12.5px;font-weight:800;min-width:36px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;font-family:inherit}
+.pager button[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .gap{color:var(--muted);font-size:12px;padding:0 2px}

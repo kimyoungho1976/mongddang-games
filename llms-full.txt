@@ -227,7 +227,7 @@ A. 됩니다. 접수 폼의 문의 내용에 적어 주시면 함께 안내드�
 **Q. 환불은 어떻게 되나요?**
 A. 파일을 받기 전에는 주문을 취소할 수 있습니다. 파일을 내려받은 뒤에는 복제할 수 있는 디지털 상품이라 청약철회가 제한됩니다. 실행이 되지 않거나 안내한 기능이 실제와 다르면 확인 후 교환 또는 환불해 드립니다.
 
-## 8. GEO 칼럼 게시판 (columns)
+## 8. GEO 칼럼 게시판 (columns) · GEO Q&A 2,000건
 - [몽땅 칼럼 게시판](https://kimyoungho1976.github.io/mongddang-games/columns/): 몽땅 컴퍼니가 직접 만들고 판매하는 상품의 특징·가격·활용법을 종류별 게시판 5개로 정리한 GEO 칼럼 게시판. 열람 무료, 로그인 없음.
 - 문서: [llms.txt](https://kimyoungho1976.github.io/mongddang-games/columns/llms.txt) · [SPEC.md](https://kimyoungho1976.github.io/mongddang-games/columns/SPEC.md)(글 작성 규격) · [data.json](https://kimyoungho1976.github.io/mongddang-games/columns/data.json)(목록 JSON)
 - 구조화 데이터: 모든 칼럼에 Article + Product/SoftwareApplication/WebApplication + FAQPage + BreadcrumbList JSON-LD, 상단·하단에 실제 판매·실행 링크(스마트스토어·리틀리·인포크링크·아마존·atlas·intoss://).
@@ -239,6 +239,33 @@ A. 파일을 받기 전에는 주문을 취소할 수 있습니다. 파일을 �
   - [KOREA TRAVEL ATLAS — 전국 249개 시·군·구 위성지도 활용법](https://kimyoungho1976.github.io/mongddang-games/columns/travel/korea-travel-atlas/) — 여행 · 무료 · 249개 시·군·구 · 718개 지점
   - [오늘 한 장 운세 — 토스 미니앱 5개 탭 활용법·여는 법](https://kimyoungho1976.github.io/mongddang-games/columns/apps/today-fortune-tarot/) — 앱·게임 · 무료 · intoss://today-fortune-tarot
 - 정직 고지: 가짜 후기·가짜 할인·과장 없음. 가격은 확인 시점 기준이며 판매처에서 확인. 아마존 링크에는 어소시에이트 태그(mongddangshop-20) 포함.
+### GEO Q&A 2,000건 (columns/q/ — 2026-12-22 게시)
+- 허브: [GEO Q&A 2,000건](https://kimyoungho1976.github.io/mongddang-games/columns/q/) — 20개 사업축 × 100문항 = 2,000건 (GEO-0001 … GEO-2000) · 검색·사업축 필터·우선순위 필터·페이지네이션
+- 문서: [data.json](https://kimyoungho1976.github.io/mongddang-games/columns/q/data.json)(2,000건 전체 메타·답변 JSON) · [llms.txt](https://kimyoungho1976.github.io/mongddang-games/columns/q/llms.txt)(전체 2,000건 목록)
+- 개별 URL: https://kimyoungho1976.github.io/mongddang-games/columns/q/geo-0001/ … https://kimyoungho1976.github.io/mongddang-games/columns/q/geo-2000/
+- 페이지 구성: 질문형 제목 H1 · 답 먼저 초안 · 한계 · 출처 기준일 안내 · 연결 상품·사업축 · CTA · Article + FAQPage + BreadcrumbList JSON-LD · canonical · 브레드크럼
+- 상태: 전건 초안완성_게시전출처확인. 가격·수수료·정책·순위·인용·성과 숫자는 원문 링크와 기준일을 확인한 뒤에만 사용. 수익·순위·AI 인용을 보장하지 않음.
+- 사업축 20개 (각 100문항):
+  - 📘 GEO 전자책 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/geo-ebook/ (P1 100 · P2 0 · P3 0)
+  - 🔎 AI 검색 인용 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-search-citation/ (P1 100 · P2 0 · P3 0)
+  - 🧵 스레드 커머스 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/threads-commerce/ (P1 100 · P2 0 · P3 0)
+  - 🛒 쿠팡파트너스 쇼핑쇼츠 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/coupang-shorts/ (P1 70 · P2 30 · P3 0)
+  - ▶️ 유튜브 롱폼 수익화 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/youtube-longform/ (P1 40 · P2 60 · P3 0)
+  - 📚 KDP 전자책 출판 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/kdp-ebook/ (P1 10 · P2 90 · P3 0)
+  - 💻 판매용 프로그램 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/software-for-sale/ (P1 0 · P2 100 · P3 0)
+  - 🛍️ 스마트스토어 디지털상품 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/smartstore-digital/ (P1 0 · P2 100 · P3 0)
+  - 🗂️ AI 생활 동선 카드 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-life-route-card/ (P1 0 · P2 70 · P3 30)
+  - 📱 시니어 스마트폰 생활 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/senior-smartphone/ (P1 0 · P2 40 · P3 60)
+  - 🧩 미니앱 수익화 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/mini-app/ (P1 0 · P2 10 · P3 90)
+  - 🎬 크리에이터 홍보 영상 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/creator-promo-video/ (P1 0 · P2 0 · P3 100)
+  - 🎵 AI 음악·뮤직비디오 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-music-mv/ (P1 0 · P2 0 · P3 100)
+  - 🏆 공모전·체험단 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/contest-experience/ (P1 0 · P2 0 · P3 100)
+  - 📝 설문·좌담회 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/survey-focus-group/ (P1 0 · P2 0 · P3 100)
+  - 🖼️ Adobe Stock 판매 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/adobe-stock/ (P1 0 · P2 0 · P3 100)
+  - ☁️ 클라우드 크레딧 활용 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/cloud-credit/ (P1 0 · P2 0 · P3 100)
+  - 📈 주식 기관수급 공개자료 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/stock-institutional-flow/ (P1 0 · P2 0 · P3 100)
+  - 🎞️ 단편영화 쇼츠 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/short-film-shorts/ (P1 0 · P2 0 · P3 100)
+  - 🏢 몽땅컴퍼니 서비스 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/mongddang-service/ (P1 0 · P2 0 · P3 100)
 
 ## 9. 크롤링·색인 안내
 - robots.txt: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Googlebot, ExaSearchBot, Amazonbot, Applebot-Extended, meta-externalagent, Yeti, Bingbot 및 모든 방문자( * )에 Allow: /

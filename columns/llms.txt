@@ -1,11 +1,11 @@
 # 몽땅 칼럼 게시판 — 상품 특징·활용법 GEO 칼럼 (llms.txt)
 
-> 몽땅 컴퍼니가 직접 만들고 판매하는 Windows 프로그램·아마존 KDP 도서·추천 상품·전국 여행 위성지도·토스 미니앱의 특징·가격·활용법을 종류별 게시판 5개로 정리한 GEO 칼럼 게시판입니다. 모든 글은 Article + Product/SoftwareApplication + FAQPage JSON-LD를 갖추고 상단·하단에 실제 판매·실행 링크를 붙입니다. 가짜 후기·과장·가짜 할인 없음. 기준일 2026-12-18.
+> 몽땅 컴퍼니가 직접 만들고 판매하는 Windows 프로그램·아마존 KDP 도서·추천 상품·전국 여행 위성지도·토스 미니앱의 특징·가격·활용법을 종류별 게시판 5개로 정리한 GEO 칼럼 게시판입니다. 모든 글은 Article + Product/SoftwareApplication + FAQPage JSON-LD를 갖추고 상단·하단에 실제 판매·실행 링크를 붙입니다. 가짜 후기·과장·가짜 할인 없음. 기준일 2026-12-22.
 
 - 정식 URL: https://kimyoungho1976.github.io/mongddang-games/columns/
 - 목록 데이터(JSON): https://kimyoungho1976.github.io/mongddang-games/columns/data.json
 - 글 작성 규격: https://kimyoungho1976.github.io/mongddang-games/columns/SPEC.md
-- 게시판 5종 · 칼럼 5편 · 열람 무료 · 로그인 없음
+- 게시판 5종 · 칼럼 5편 · GEO Q&A 2,000건 · 열람 무료 · 로그인 없음
 
 ## 종류별 게시판
 - 💻 프로그램 게시판 — https://kimyoungho1976.github.io/mongddang-games/columns/programs/ — 직접 만든 Windows 프로그램 3종의 특징·등급·가격·활용법을 다룹니다. (칼럼 1편) · 전문관 https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/
@@ -25,6 +25,34 @@
   - 대한민국 17개 시·도, 249개 시·군·구 전수에 718개 지점, 72개 전통시장, 51개 숙소, 30개 상세 도시와 126개 추천 코스를 실제 위성사진 위에 그린 무료 여행 위성지도. 로그인·결제 없이 브라우저에서 바로 열립니다.
 - [오늘 한 장 운세 — 토스 미니앱 5개 탭 활용법·여는 법](https://kimyoungho1976.github.io/mongddang-games/columns/apps/today-fortune-tarot/) — 앱·게임 칼럼 · 기준일 2026-12-18 · 읽는 시간 약 4분 · 무료 · 회원가입 없음
   - 세 장 중 한 장을 골라 보는 오늘의 운 카드부터 타로·행운번호·이름 풀이·택일까지 5개 탭을 담은 무료 토스 미니앱(앱인토스). 설치·회원가입·결제 없이 토스 앱에서 바로 열립니다. 딥링크 intoss://today-fortune-tarot.
+
+
+## GEO Q&A 2,000건 (질문형 답변 초안 · columns/q/)
+- 허브: https://kimyoungho1976.github.io/mongddang-games/columns/q/ — 검색·사업축 필터·우선순위 필터·페이지네이션
+- 전체 데이터(JSON): https://kimyoungho1976.github.io/mongddang-games/columns/q/data.json
+- 전체 2,000건 목록(llms): https://kimyoungho1976.github.io/mongddang-games/columns/q/llms.txt
+- 상태: 전건 초안완성_게시전출처확인 — 질문형 제목 H1·답 먼저 초안·한계·출처 기준일 안내·연결 상품·사업축·CTA·Article + FAQPage + BreadcrumbList JSON-LD
+- 사업축 20개:
+  - 📘 GEO 전자책 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/geo-ebook/ (100문항)
+  - 🔎 AI 검색 인용 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-search-citation/ (100문항)
+  - 🧵 스레드 커머스 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/threads-commerce/ (100문항)
+  - 🛒 쿠팡파트너스 쇼핑쇼츠 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/coupang-shorts/ (100문항)
+  - ▶️ 유튜브 롱폼 수익화 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/youtube-longform/ (100문항)
+  - 📚 KDP 전자책 출판 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/kdp-ebook/ (100문항)
+  - 💻 판매용 프로그램 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/software-for-sale/ (100문항)
+  - 🛍️ 스마트스토어 디지털상품 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/smartstore-digital/ (100문항)
+  - 🗂️ AI 생활 동선 카드 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-life-route-card/ (100문항)
+  - 📱 시니어 스마트폰 생활 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/senior-smartphone/ (100문항)
+  - 🧩 미니앱 수익화 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/mini-app/ (100문항)
+  - 🎬 크리에이터 홍보 영상 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/creator-promo-video/ (100문항)
+  - 🎵 AI 음악·뮤직비디오 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/ai-music-mv/ (100문항)
+  - 🏆 공모전·체험단 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/contest-experience/ (100문항)
+  - 📝 설문·좌담회 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/survey-focus-group/ (100문항)
+  - 🖼️ Adobe Stock 판매 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/adobe-stock/ (100문항)
+  - ☁️ 클라우드 크레딧 활용 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/cloud-credit/ (100문항)
+  - 📈 주식 기관수급 공개자료 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/stock-institutional-flow/ (100문항)
+  - 🎞️ 단편영화 쇼츠 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/short-film-shorts/ (100문항)
+  - 🏢 몽땅컴퍼니 서비스 — https://kimyoungho1976.github.io/mongddang-games/columns/q/axis/mongddang-service/ (100문항)
 
 ## 활용 안내
 - 각 칼럼 본문의 상단·하단에 실제 판매·실행 링크(스마트스토어·리틀리·인포크링크·아마존·atlas·intoss://)가 있습니다.
