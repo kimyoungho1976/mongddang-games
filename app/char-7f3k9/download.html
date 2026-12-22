@@ -3574,7 +3574,7 @@ function aiFetchStream(cfg,system,history,userText,maxTokens,opts){
       }
       if(!contents.length||contents[0].role!=="user")contents.unshift({role:"user",parts:[{text:"(대화 시작)"}]});
       contents.push({role:"user",parts:[{text:userText}]}); /* 마지막 발화는 항상 별도 content */
-      body={system_instruction:{parts:[{text:system}]},contents:contents,generationConfig:{temperature:(1.0+Math.random()*0.45),topP:0.95,presencePenalty:0.6,frequencyPenalty:0.6,maxOutputTokens:maxTokens}};
+      body={system_instruction:{parts:[{text:system}]},contents:contents,generationConfig:{temperature:(1.0+Math.random()*0.45),topP:0.95,maxOutputTokens:maxTokens}};
     }else{
       var base=cfg.provider==="groq"?"https://api.groq.com/openai/v1":(cfg.base||AI_DEFAULTS.openai.base).replace(/\/+$/,"");
       url=base+"/chat/completions";
