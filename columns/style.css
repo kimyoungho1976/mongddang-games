@@ -166,3 +166,11 @@ section.blk>.sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
 .pager button[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .pager button:disabled{opacity:.4;cursor:default}
 .pager .gap{color:var(--muted);font-size:12px;padding:0 2px}
+
+/* 비교 표 (GEO 칼럼) */
+.tblwrap{overflow-x:auto;margin:12px 0 4px;border:1px solid #E7DDC8;border-radius:12px;background:#fff}
+.cmptbl{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6;min-width:640px}
+.cmptbl th,.cmptbl td{padding:9px 10px;border-bottom:1px solid #EFE6D3;text-align:left;vertical-align:top}
+.cmptbl thead th{background:#FBF3E3;color:#7A3B1C;font-weight:800;white-space:nowrap}
+.cmptbl tbody tr:last-child td{border-bottom:0}
+.cmptbl tbody td:first-child{font-weight:700;color:#33261B;white-space:nowrap}

@@ -15,6 +15,7 @@
 - [몽땅 컴퍼니몰](https://kimyoungho1976.github.io/mongddang-games/mall/): KDP 도서·생활 상품·무료 게임·토스 미니앱 통합몰
 
 ## Windows 프로그램 (3종 · 설치 없는 .exe · Windows 10/11)
+> 한눈에 보기 요약 표(정의·기능·가격): https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#summary · 전문관 llms.txt: https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/llms.txt · 기준일 2026-12-22
 - [쇼츠로 쇼핑하기 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p13) — STANDARD 99,000원 / DELUXE 199,000원 / PREMIUM 299,000원 · Windows 10/11, 설치 없음(.exe)
   - 스마트스토어(구매): https://smartstore.naver.com/mongddang-ai/products/13959829377
   - 영상 1~3개를 넣고 한 번 누르면 1080×1920 60fps 쇼츠를 만드는 Windows 프로그램. 자막 제거 3가지, 대본·목소리·제목·썸네일·광고 표시, 떡상 영상 검색기, 스레드·쿠파스 인기글 생성기(21,600조합)를 등급별로 제공합니다.
@@ -66,8 +67,9 @@
 - [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt): PWA 5종 · 몽땅 오락실 800변주 · WASD 20종 · 토스 미니앱 7종
 - [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt): 앱인토스에 출시한 무료 토스 미니앱 49종(통합 허브 7 · 생활·도구 32 · 토스 게임 10) · 출시 준비 중 1종(캐릭터 감정 이야기 · 딥링크 없음) · 앱별 intoss:// 딥링크 · 여는 법 · FAQ
 
-## GEO 칼럼 게시판 (종류별 게시판 5개 · 칼럼 5편 · GEO Q&A 2,000건 · 개별 llms.txt)
+## GEO 칼럼 게시판 (종류별 게시판 5개 · 칼럼 6편 · GEO Q&A 2,000건 · 개별 llms.txt)
 - [📰 몽땅 칼럼 게시판](https://kimyoungho1976.github.io/mongddang-games/columns/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/columns/llms.txt) · [SPEC.md](https://kimyoungho1976.github.io/mongddang-games/columns/SPEC.md) · [data.json](https://kimyoungho1976.github.io/mongddang-games/columns/data.json): 상품 특징·활용법 GEO 칼럼 — 💻 프로그램 / 📚 책 / 🛍️ 쇼핑 / 🗺️ 여행 / 📱 앱·게임 게시판 5종, 모든 글에 Article + Product/SoftwareApplication + FAQPage JSON-LD와 실제 판매·실행 링크
+  - [Windows 프로그램 3종 비교 — 쇼츠로 쇼핑하기 PRO·사장님 AI 마케팅 비서 PRO·올인원 0원 팩토리 PRO는 무엇이 다른가?](https://kimyoungho1976.github.io/mongddang-games/columns/programs/three-windows-programs/) — 프로그램 · 19,000원~299,000원 · 정의·비교표·FAQ · 기준일 2026-12-22
   - [쇼츠로 쇼핑하기 PRO 특징·가격·등급·사용법](https://kimyoungho1976.github.io/mongddang-games/columns/programs/shorts-shopping-pro/) — 프로그램 · STANDARD 99,000원~ · Windows 10/11
   - [Cozy Nights: Bold & Easy Coloring Book — 굵은 선 컬러링북 100쪽](https://kimyoungho1976.github.io/mongddang-games/columns/books/cozy-nights/) — 책 · $9.99 · 8.5×8.5 in · 100쪽
   - [LANEIGE Lip Sleeping Mask (Vanilla, 20 g) — 가격·특징](https://kimyoungho1976.github.io/mongddang-games/columns/shopping/laneige-lip-sleeping-mask/) — 쇼핑 · $24.00 · 2026-12-18 12:04 KST 확인

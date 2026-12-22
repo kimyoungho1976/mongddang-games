@@ -12,7 +12,7 @@
    "url": "https://kimyoungho1976.github.io/mongddang-games/columns/programs/",
    "description": "직접 만든 Windows 프로그램 3종의 특징·등급·가격·활용법을 다룹니다.",
    "hall": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/",
-   "count": 1
+   "count": 2
   },
   {
    "key": "books",
@@ -79,6 +79,32 @@
     "떡상 영상 검색기",
     "스레드 인기글 생성기",
     "Windows 쇼츠 프로그램",
+    "몽땅 컴퍼니 프로그램"
+   ]
+  },
+  {
+   "slug": "three-windows-programs",
+   "category": "programs",
+   "url": "https://kimyoungho1976.github.io/mongddang-games/columns/programs/three-windows-programs/",
+   "title": "Windows 프로그램 3종 비교 — 쇼츠로 쇼핑하기 PRO·사장님 AI 마케팅 비서 PRO·올인원 0원 팩토리 PRO는 무엇이 다른가?",
+   "h1": "Windows 프로그램 3종 — 쇼츠로 쇼핑하기 PRO·사장님 AI 마케팅 비서 PRO·올인원 0원 팩토리 PRO는 무엇이 다른가?",
+   "summary": "몽땅 컴퍼니가 직접 만든 Windows 10/11용 .exe 프로그램 3종을 한 표에 정리했습니다. 쇼츠로 쇼핑하기 PRO(STANDARD 99,000원), 사장님 AI 마케팅 비서 PRO(19,000원), 올인원 0원 팩토리 PRO(19,000원)의 기능·가격·고르는 법을 확인된 사실만으로 비교합니다.",
+   "updated": "2026-12-22",
+   "readMinutes": 8,
+   "product": {
+    "kind": "SoftwareApplication",
+    "name": "쇼츠로 쇼핑하기 PRO · 사장님 AI 마케팅 비서 PRO · 올인원 0원 팩토리 PRO",
+    "priceNote": "쇼츠로 쇼핑하기 PRO 99,000원~299,000원 · 사장님 AI 마케팅 비서 PRO 19,000원~129,000원 · 올인원 0원 팩토리 PRO 19,000원~79,000원 (부가세 포함)",
+    "primaryUrl": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/"
+   },
+   "keywords": [
+    "Windows 프로그램 3종",
+    "쇼츠로 쇼핑하기 PRO",
+    "사장님 AI 마케팅 비서 PRO",
+    "올인원 0원 팩토리 PRO",
+    "쇼츠 제작 프로그램",
+    "매장 홍보물 프로그램",
+    "소상공인 마케팅 프로그램",
     "몽땅 컴퍼니 프로그램"
    ]
   },

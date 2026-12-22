@@ -1,8 +1,10 @@
 # 몽땅 컴퍼니몰 — 💻 프로그램·AI비서 전문관 (llms.txt)
 
-> (주)몽땅컴퍼니가 직접 만든 Windows 10/11용 프로그램 3종(쇼츠로 쇼핑하기 PRO, 사장님 AI 마케팅 비서 PRO, 올인원 0원 팩토리 PRO)의 등급별 가격·기능·공식 구매 채널을 정리했습니다. 설치 없이 .exe 실행. 기준일 2026-12-18.
+> (주)몽땅컴퍼니가 직접 만든 Windows 10/11용 프로그램 3종(쇼츠로 쇼핑하기 PRO, 사장님 AI 마케팅 비서 PRO, 올인원 0원 팩토리 PRO)의 등급별 가격·기능·공식 구매 채널을 정리했습니다. 설치 없이 .exe 실행. 기준일 2026-12-22.
 
 - 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/
+- 한눈에 보기 요약 표(정의·기능·가격): https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#summary
+- 구조화 데이터: CollectionPage · ItemList(SoftwareApplication 3종·Offer) · Product 3종(Offer 3등급) · FAQPage 6문항
 - 공식 구매 채널: 네이버 스마트스토어 https://smartstore.naver.com/mongddang-ai · 리틀리 https://litt.ly/habasa · 인포크링크 https://link.inpock.co.kr/mongddangcompany
 - 구매·업그레이드 접수 폼: https://docs.google.com/forms/d/e/1FAIpQLSfD8vt49gKutV32zM76-nMQYde28LRI5H4N6F3_14DGqkJyWA/viewform
 

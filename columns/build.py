@@ -93,6 +93,10 @@ def text_of(a):
         parts.append(s.get("h", ""))
         parts += s.get("p", [])
         parts += s.get("list", [])
+        if s.get("table"):
+            parts += s["table"].get("head", [])
+            for row in s["table"].get("rows", []):
+                parts += row
     for q in a.get("faq", []):
         parts += [q.get("q", ""), q.get("a", "")]
     return " ".join(parts)
@@ -347,6 +351,12 @@ def build_article(a, arts):
         out.append('<section class="sec"><h2>' + esc(s["h"]) + "</h2>")
         for para in s.get("p", []):
             out.append("<p>" + esc(para) + "</p>")
+        if s.get("table"):
+            tb = s["table"]
+            out.append('<div class="tblwrap"><table class="cmptbl"><thead><tr>' + "".join("<th scope=\"col\">" + esc(c) + "</th>" for c in tb.get("head", [])) + "</tr></thead><tbody>")
+            for row in tb.get("rows", []):
+                out.append("<tr>" + "".join("<td>" + esc(c) + "</td>" for c in row) + "</tr>")
+            out.append("</tbody></table></div>\n")
         if s.get("list"):
             out.append("<ul>" + "".join("<li>" + esc(x) + "</li>" for x in s["list"]) + "</ul>")
         out.append("</section>\n")
