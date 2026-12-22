@@ -4822,6 +4822,31 @@ function z2InitBookTab(){
 }
 
 /* ---------- 마이크 입력(브라우저 SpeechRecognition · 지원 안 하면 자동 숨김) ---------- */
+function z2KeyToggleInit(){
+  try{
+    var row=document.querySelector("#screen-chat .composer-row"); if(!row)return;
+    var b=$("z2-key-btn");
+    if(!b){
+      b=document.createElement("button"); b.id="z2-key-btn"; b.type="button"; b.className="tool-btn";
+      b.title="API 키 켜기·끄기"; b.setAttribute("aria-label","API 키 켜기·끄기");
+      b.style.display="inline-flex"; b.style.fontSize="15px";
+      row.insertBefore(b,$("btn-send"));
+    }
+    if(b._z2bound)return; b._z2bound=true;
+    function isOn(){ try{ loadAiCfg(); return aiCfg.provider!=="off"; }catch(e){ return true; } }
+    function paint(){ var on=isOn(); b.textContent=on?"🔑":"🔒"; b.style.opacity=on?"1":"0.45"; }
+    b.addEventListener("click",function(){
+      try{
+        loadAiCfg();
+        if(aiCfg.provider==="off"){ aiCfg.provider="gemini"; aiCfg.key=window.Z2_DEFAULT_AI_KEY||""; aiCfg.model=aiCfg.model||AI_DEFAULTS.gemini.model; toast("API 키 켜짐 · AI와 목소리가 나와요"); }
+        else { aiCfg.provider="off"; aiCfg.key=""; toast("API 키 꺼짐 · 키는 저장돼 있어요"); }
+        saveAiCfg(); paint();
+      }catch(e){}
+    });
+    paint();
+  }catch(e){}
+}
+
 function z2InitMic(){
   var row=document.querySelector("#screen-chat .composer-row"); if(!row)return;
   var btn=$("z2-mic");
@@ -4878,6 +4903,7 @@ function z2Init(){
   try{ if(!window.__z2AudioRetry){ window.__z2AudioRetry=true; document.addEventListener("pointerdown",function(){ if(z2Tts.blockedBuf){ var bb=z2Tts.blockedBuf,pp=z2Tts.blockedProf; z2Tts.blockedBuf=null; z2Tts.blockedProf=null; try{z2PlayArrayBuffer(bb,pp,function(){});}catch(e){} } },true); } }catch(e){}
   try{ z2InitVoiceToggle(); }catch(e){ if(window.console)console.error(e); }
   try{ z2InitMic(); }catch(e){ if(window.console)console.error(e); }
+  try{ z2KeyToggleInit(); }catch(e){ if(window.console)console.error(e); }
   try{ z2InitBookTab(); }catch(e){ if(window.console)console.error(e); }
   try{
     if(!$("z2-pager")){
