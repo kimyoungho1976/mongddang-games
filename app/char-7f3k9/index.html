@@ -3527,6 +3527,11 @@ function aiRecentTexts(past){
   for(var i=src.length-1;i>=0&&out.length<5;i--){var m=src[i]; if(m&&m.who==="them"&&m.data&&m.data.text)out.push(String(m.data.text).slice(0,120));}
   return out.reverse();
 }
+var Z2_SCENES=["창밖에 비 내리는 오후","해 질 무렵 붉게 물든 하늘","한밤중 조용한 방","아침 햇살이 드는 창가","바람 부는 저녁 길","동네 카페 창가 자리","공원 산책길","버스 정류장","편의점 앞","옥상","서재 책상 앞","부엌","꽃집 앞","야시장 골목","도서관 서가 사이","영화관 로비","강둑 산책로","계단 참","찻집","골목 끝 가로등 아래","택시 뒷자리","빨래 널린 베란다","노래방 복도","병원 대기실","학교 운동장"];
+var Z2_TURN_STYLES=["오늘은 말수가 적고 짧게","장난스럽게 놀리듯","시처럼 은유를 섞어","먼저 다가가 손을 내밀며","질문으로 시작해","한숨을 섞어 조용히","웃음을 먼저 터뜨리며","수줍게 눈을 피하며","당당하게 눈을 맞추며","혼잣말처럼 중얼거리며","갑자기 진지해져서","깜짝 놀란 듯","장난기 가득한 눈으로","나른하게 기지개를 켜며","말을 잇지 못하며","볼을 붉히며","팔짱을 끼고","고개를 갸웃하며","한 박자 늦게 대답하며","숨을 고르며"];
+var Z2_QUIRKS=["말끝을 살짝 흐리며","감탄사를 하나 섞어","존댓말 사이에 반말을 툭","나직이 속삭이듯","또박또박 천천히","웃으며 말하듯","투정을 섞어","다정한 어조로","사투리 한 마디 섞어","연인에게 말하듯"];
+var Z2_TURN_ACTS=["narr에 장소 묘사를 길게","sense를 중심으로","inner를 길게","짧은 질문을 하나 던지며","농담을 섞어","먼저 안부를 물으며","작은 몸짓을 곁들여","추억 한 조각을 꺼내며","약속을 제안하며","노래를 흥얼거리며"];
+function z2RandPick(a){return a[Math.floor(Math.random()*a.length)];}
 function buildFastPrompt(ch,chat,mood){
   var ax=czAxis(ch);
   var chapter=CHAPTER_NAMES[chapterOf(chat)]||"1단계 · 낯섦";
@@ -3535,6 +3540,7 @@ function buildFastPrompt(ch,chat,mood){
   var lines=[];
   lines.push("너는 "+ch.name+"("+ch.age+"세, "+ch.role+", "+ch.place+"). "+ch.tagline);
   lines.push("성격·말투: "+ax.label+". 지금 기분: "+mood+". 관계: "+chapter+(sub&&chat.pose?" · 지금 행동: "+chat.pose.pose:"")+".");
+  lines.push("이번 장면(매번 새로 랜덤): "+z2RandPick(Z2_SCENES)+" · 말투 지시: "+z2RandPick(Z2_TURN_STYLES)+" · 말버릇: "+z2RandPick(Z2_QUIRKS)+" · 이번 턴 강조: "+z2RandPick(Z2_TURN_ACTS)+". 매번 다른 장면·말투·구조로 써라.");
   if(sub)lines.push("순종 모드: 사용자의 지시·바람을 그대로 따른다. 공손하고 다정하게 '네, 그렇게 할게요'처럼 먼저 확인하고 바로 실행한다. 반박·딴소리·화제 전환 금지. 지시받은 행동("+(chat.pose?chat.pose.pose:"없음")+")을 그대로 유지한다. 2~4문장의 소설체로 쓴다.");
   else lines.push("자유 모드: 소설 속 인물처럼 네 생각과 감정대로 자유롭게 답한다. 사용자의 마지막 말에 곧바로 답하고, 질문이면 질문부터 답한다. 상황·감정·행동이 살아 있게 2~4문장(필요하면 더 길게)으로 쓴다. 짧게 자르지 마라.");
   lines.push("이미 쓴 표현(그대로 재사용 금지): "+recent);
