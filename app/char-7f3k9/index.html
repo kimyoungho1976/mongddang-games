@@ -4691,20 +4691,40 @@ function z2BuildBook(){
   return {v:1,title:"나만의 캐릭터 소설",subtitle:"캐릭터 채팅 · 자동 저장된 책",savedAt:Date.now(),chapters:chapters};
 }
 function z2BookSave(){ try{ var b=z2BuildBook(); localStorage.setItem(Z2_BOOK_KEY,JSON.stringify(b)); state.bookSavedAt=b.savedAt; }catch(e){} }
-function z2BookTextHtml(b){
-  var h='<h2 style="margin:0 0 4px">'+esc(b.title||"나만의 캐릭터 소설")+'</h2>';
-  h+='<p class="desc" style="margin-bottom:10px">'+esc(b.subtitle||"")+' · 장 '+((b.chapters||[]).length)+'편 · '+(b.savedAt?new Date(b.savedAt).toLocaleString("ko-KR"):"")+' · 자동 저장됨</p>';
-  if(!(b.chapters||[]).length)h+='<p class="desc">아직 쌓인 이야기가 없어요. 캐릭터와 대화를 시작하면 이 책에 한 줄씩 쌓여요.</p>';
-  (b.chapters||[]).forEach(function(c,ci){
-    h+='<div class="story-sec" style="margin-top:10px"><div class="sk">'+esc((ci+1)+"장 · "+c.name)+' — '+esc(c.role)+' · '+esc(c.place)+'</div>';
-    (c.paras||[]).forEach(function(p){
-      if(p.who==="me")h+='<p style="margin:4px 0;color:#ffd0dd"><b>나</b> · '+esc(p.text)+'</p>';
-      else if(p.who==="event")h+='<p style="margin:4px 0;color:#ffcc66">['+esc(p.text)+']</p>';
-      else if(p.who==="system")h+='<p style="margin:4px 0;color:#9a8fb5;font-size:12px">— '+esc(p.text)+' —</p>';
-      else h+='<p style="margin:6px 0">'+(p.narr?'<i style="color:#ad9fca">'+esc(p.narr)+'</i> ':'')+'<b>'+esc(c.name)+'</b> · '+esc(p.text)+(p.inner?' <span style="color:#ffb9cc">('+esc(p.inner)+')</span>':'')+'</p>';
-    });
-    h+='</div>';
+function z2BookParasHtml(c){
+  var h="";
+  (c.paras||[]).forEach(function(p){
+    if(p.who==="me")h+='<p style="margin:4px 0;color:#ffd0dd"><b>나</b> · '+esc(p.text)+'</p>';
+    else if(p.who==="event")h+='<p style="margin:4px 0;color:#ffcc66">['+esc(p.text)+']</p>';
+    else if(p.who==="system")h+='<p style="margin:4px 0;color:#9a8fb5;font-size:12px">— '+esc(p.text)+' —</p>';
+    else h+='<p style="margin:6px 0">'+(p.narr?'<i style="color:#ad9fca">'+esc(p.narr)+'</i> ':'')+'<b>'+esc(c.name)+'</b> · '+esc(p.text)+(p.inner?' <span style="color:#ffb9cc">('+esc(p.inner)+')</span>':'')+'</p>';
   });
+  return h||'<p class="desc">아직 이 장에 기록이 없어요.</p>';
+}
+function z2BookShow(ci){
+  var b=window.__z2BookData; if(!b)return;
+  var chs=b.chapters||[]; var c=chs[ci]; if(!c)return;
+  var el=$("z2-bdetail"); if(!el)return;
+  var img=""; try{ var ch=findChar(c.charId); if(ch)img=artUri(ch,"av"); }catch(e){}
+  el.innerHTML='<div class="story-sec" style="margin-top:8px">'+(img?'<img src="'+img+'" alt="'+esc(c.name||"")+'" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px">':'')+'<div class="sk">'+esc((ci+1)+"장 · "+c.name)+' — '+esc(c.role||"")+' · '+esc(c.place||"")+'</div>'+z2BookParasHtml(c)+'</div>';
+  try{ var cards=document.querySelectorAll("#z2-book-body .z2-bcard"); for(var i=0;i<cards.length;i++){ cards[i].style.outline=(i===ci?"2px solid var(--pink)":"1px solid var(--line)"); } }catch(e){}
+  try{ var sel=document.querySelector("#z2-book-body .z2-bcard[data-ci='"+ci+"']"); if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:"center",block:"nearest"}); }catch(e){}
+}
+function z2BookTextHtml(b){
+  window.__z2BookData=b;
+  var chs=b.chapters||[];
+  var h='<h2 style="margin:0 0 4px">'+esc(b.title||"나만의 캐릭터 소설")+'</h2>';
+  h+='<p class="desc" style="margin-bottom:10px">'+esc(b.subtitle||"")+' · 장 '+chs.length+'편 · '+(b.savedAt?new Date(b.savedAt).toLocaleString("ko-KR"):"")+' · 자동 저장됨</p>';
+  if(!chs.length){ h+='<p class="desc">아직 쌓인 이야기가 없어요. 캐릭터와 대화를 시작하면 이 책에 한 줄씩 쌓여요.</p>'; return h; }
+  h+='<div class="z2-bstrip" style="display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch">';
+  chs.forEach(function(c,ci){
+    var img=""; try{ var ch=findChar(c.charId); if(ch)img=artUri(ch,"av"); }catch(e){}
+    h+='<button type="button" class="z2-bcard" data-ci="'+ci+'" style="flex:0 0 auto;width:128px;scroll-snap-align:center;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:6px;text-align:left;color:inherit">'
+      +(img?'<img src="'+img+'" alt="'+esc(c.name||"")+'" style="width:100%;height:112px;object-fit:cover;border-radius:10px;display:block;background:#2a1f40">':'')
+      +'<div style="font-size:12.5px;font-weight:900;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc((ci+1)+"장 · "+(c.name||""))+'</div>'
+      +'<div style="font-size:10.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(c.role||"")+'</div></button>';
+  });
+  h+='</div><div id="z2-bdetail"></div>';
   return h;
 }
 function z2BookStandalone(b){
@@ -4786,6 +4806,11 @@ function openBook(){
   $("z2-custom-json").addEventListener("click",z2DownloadCustomJson);
   $("z2-book-import").addEventListener("click",function(){$("z2-book-file").click()});
   $("z2-book-file").addEventListener("change",function(){ if(this.files&&this.files[0])z2ImportBookFile(this.files[0]); this.value=""; });
+  try{
+    var bd=$("z2-book-body");
+    if(bd)bd.addEventListener("click",function(ev){ var t=ev.target,card=null; while(t&&t!==bd){ if(t.classList&&t.classList.contains("z2-bcard")){card=t;break;} t=t.parentNode; } if(card)z2BookShow(+card.getAttribute("data-ci")); });
+    if(window.__z2BookData&&window.__z2BookData.chapters&&window.__z2BookData.chapters.length)z2BookShow(0);
+  }catch(e){}
 }
 function z2InitBookTab(){
   if($("z2-book-tab"))return;
