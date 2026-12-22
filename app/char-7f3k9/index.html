@@ -355,7 +355,7 @@ body.z2-chat-open .composer .tool-btn,body.z2-chat-open .composer .send-btn{min-
 body.z2-chat-open .save-note{display:none;}
 body.z2-chat-open #ai-status-bar{padding:0 2px;font-size:9.5px;line-height:1.3;}
 body.z2-chat-open #ai-status-bar button{font-size:9.5px!important;padding:0 5px!important;}
-#z2-mic{display:none;}
+#z2-mic{display:none!important;}
 #z2-mic.on{display:inline-flex;}
 #z2-mic.rec{background:rgba(255,92,138,.28)!important;border-color:var(--pink)!important;color:#fff!important;}
 #z2-page{display:flex;flex-direction:column;gap:5px;width:100%;transform-origin:top left;}
@@ -4769,7 +4769,7 @@ function z2InitBookTab(){
 }
 
 /* ---------- 마이크 입력(브라우저 SpeechRecognition · 지원 안 하면 자동 숨김) ---------- */
-function z2InitMic(){
+function z2InitMic(){ return;
   var row=document.querySelector("#screen-chat .composer-row"); if(!row)return;
   var btn=$("z2-mic");
   if(!btn){
