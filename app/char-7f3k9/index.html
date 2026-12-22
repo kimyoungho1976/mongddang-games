@@ -2860,8 +2860,7 @@ function syncChatFav(){
 function msgHtml(ch,m,idx,flags){
   if(m.who==="system")return '<div class="sys-note">'+esc(m.text)+'</div>';
   if(m.who==="event")return "";
-  if(m.who==="event")return "";
-  if(false){
+  if(m.who==="event"){
     var d=m.data;
     var head=d.story?('<div class="ev-story">스토리 분기 · '+esc(CHAPTER_NAMES[d.chapter]||"")+'</div>'):'<div class="scene-k">이야기 전환 · '+esc(d.title)+'</div>';
     var choices="";
