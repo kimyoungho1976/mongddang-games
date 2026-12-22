@@ -1775,7 +1775,9 @@ function sanitizeChat(rawChat){
   }
   return {affinity:clamp(Math.round(num(rawChat.affinity,8)),0,100),turn:Math.max(0,Math.round(num(rawChat.turn,0))),meters:meters,
     history:hist,lastCore:Math.round(num(rawChat.lastCore,-1)),lastSense:str(rawChat.lastSense),eventShown:{},
-    story:Math.max(0,Math.round(num(rawChat.story,0))),secret:!!rawChat.secret,recent:rec,snap:snap,scene:str(rawChat.scene).slice(0,40)};
+    story:Math.max(0,Math.round(num(rawChat.story,0))),secret:!!rawChat.secret,recent:rec,snap:snap,scene:str(rawChat.scene).slice(0,40),
+    mode:(rawChat.mode==="submissive"?"submissive":"free"),
+    pose:(rawChat.pose&&typeof rawChat.pose==="object"&&rawChat.pose.k)?{k:str(rawChat.pose.k),pose:str(rawChat.pose.pose),gesture:str(rawChat.pose.gesture),line:str(rawChat.pose.line),at:num(rawChat.pose.at,0)}:null};
 }
 function sanitizeBookmarks(list){
   if(!Array.isArray(list))return [];
@@ -2421,6 +2423,7 @@ function czComposeText(ch,chat,text,parsed,it,opts){
   var echoPool=ex.acts.length?CZ_ECHO_ACT:(sub?CZ_SUB_ECHO:(ex.isReq?CZ_ECHO_R:(ex.isQ?CZ_ECHO_Q:CZ_ECHO_ST)));
   var emoSay=ex.emo?ex.emo.say:[];
   var used=chat.recent.czUsed;
+  var usedTexts=chat.recent.czTexts||(chat.recent.czTexts=[]);
   var out="",sig="";
   for(var att=0;att<90;att++){
     var s=seq+att*11;
@@ -2433,20 +2436,23 @@ function czComposeText(ch,chat,text,parsed,it,opts){
     var mt=CZ_MOOD_LINE[mood]?CZ_MOOD_LINE[mood].tail:[];
     if(mt.length&&((s+att)%3===0))tl=mt[(s+att)%mt.length];
     var parts=[];
-    parts.push(czFill(e,ch,ex));
-    if(sub&&pose){
-      parts=[czFill(CZ_SUB_ECHO[(s+att)%CZ_SUB_ECHO.length],ch,ex),pose.line];
+    if(sub){
+      parts=[czFill(CZ_SUB_ECHO[(s+att)%CZ_SUB_ECHO.length],ch,ex)];
+      if(pose)parts.push(pose.line);
+      if((s+att)%2===0)parts.push(czFill(tl,ch,ex));
     }else{
+      parts.push(czFill(e,ch,ex));
       parts.push(czFill(r,ch,ex));
       if(q)parts.push(czFill(q,ch,ex));
       if((s+att)%2===0)parts.push(czFill(tl,ch,ex));
     }
     var cand=parts.join(" ").replace(/\s+/g," ").trim();
     sig=e.slice(0,14)+"|"+r.slice(0,14)+"|"+q.slice(0,14)+"|"+tl.slice(0,14);
-    if(used.indexOf(sig)<0){out=cand;break;}
+    if(used.indexOf(sig)<0&&usedTexts.indexOf(cand)<0){out=cand;break;}
     out=cand;
   }
-  used.push(sig); while(used.length>30)used.shift();
+  used.push(sig); while(used.length>40)used.shift();
+  usedTexts.push(out); while(usedTexts.length>40)usedTexts.shift();
   return {text:out,ex:ex,mood:mood};
 }
 function usedHas(chat,k){return !!(chat&&chat.recent&&chat.recent[k]);}
@@ -3268,10 +3274,13 @@ function aiApiCandidates(){
   loadAiCfg();
   var out=[],seen={};
   function add(p,key,model,base){
-    if(!isApiProvider(p)||!key||seen[p])return;
+    if(!isApiProvider(p)||!key)return;
     var d=aiProvDefaults(p);
-    seen[p]=1;
-    out.push({provider:p,key:key,model:model||d.model,base:(p==="openai"?(base||d.base):"").replace(/\/+$/,"")});
+    var b=(p==="openai"?(base||d.base):"").replace(/\/+$/,"");
+    var sig=p+"|"+b;
+    if(seen[sig])return;
+    seen[sig]=1;
+    out.push({provider:p,key:key,model:model||d.model,base:b});
   }
   if(aiCfg.provider==="md-relay"||aiCfg.provider==="off")return [];
   add(aiCfg.provider,aiCfg.key,aiCfg.model,aiCfg.base);
