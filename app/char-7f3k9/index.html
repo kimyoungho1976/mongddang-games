@@ -2760,6 +2760,7 @@ function storyEventFor(ch,chap){
   return null;
 }
 function afterReplyEvents(ch,chat){
+  return;
   var chap=chapterOf(chat);
   var delivered=false;
   if(chat.story<chap){
@@ -2968,6 +2969,7 @@ function renderMessages(keepScroll){
 }
 
 function renderSuggest(){
+  var _sb=$("suggest"); if(_sb){_sb.innerHTML=""; _sb.style.display="none";} return;
   var ch=findChar(state.currentId),chat=state.chats[state.currentId];
   var box=$("suggest");if(!box)return;
   if(!ch||!chat||chat._pending||chatIsPending(chat)){box.innerHTML="";return;}
