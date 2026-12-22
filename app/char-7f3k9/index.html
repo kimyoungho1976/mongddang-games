@@ -680,6 +680,7 @@ function artUri(ch,variant){
   var key=(ch.id||"x")+"|"+(variant||"card");
   if(ART_CACHE[key])return ART_CACHE[key];
   if(ch&&ch.id&&typeof ANIME_ART!=="undefined"&&ANIME_ART[ch.id]){ART_CACHE[key]=ANIME_ART[ch.id];return ART_CACHE[key];}
+  if(ch&&ch.id&&typeof ANIME_URL!=="undefined"&&ANIME_URL[ch.id]){ART_CACHE[key]="art/"+ch.id+".webp";return ART_CACHE[key];}
   var svg=artSvg(ch,key);
   var uri="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   ART_CACHE[key]=uri;return uri;
@@ -2879,10 +2880,6 @@ function msgHtml(ch,m,idx,flags){
   var d2=m.data||{};
   var bm=state.bookmarks.some(function(x){return x.charId===ch.id&&x.idx===idx});
   var learn="";
-  if(d2.learn&&d2.learn[0]){
-    learn='<div class="learn"><b>표현 배우기</b> · <span class="phrase">“'+esc(d2.learn[0])+'”</span><br>'+esc(d2.learn[1]||"")+
-      '<br><button type="button" data-try="'+esc(d2.learn[0])+'">이 표현으로 말해보기</button></div>';
-  }
   var acts2="";
   if(flags&&flags.themActive){
     acts2='<div class="msg-actions">'+(flags.canReroll?'<button type="button" data-act="reroll">🔄 다시 생성</button>':"")+'<button type="button" data-act="continue">▶ 이어 말하기</button></div>';
@@ -4636,7 +4633,7 @@ function z2PlayArrayBuffer(buf,prof,next){
     a.onended=fin;
     a.onerror=function(){ z2SpeakFallback(prof); fin(); };
     var p=a.play();
-    if(p&&p.catch)p.catch(function(){ try{z2Tts.blockedBuf=buf; z2Tts.blockedProf=prof;}catch(e){} z2SpeakFallback(prof); fin(); });
+    if(p&&p.catch)p.catch(function(){ try{z2Tts.blockedBuf=buf; z2Tts.blockedProf=prof;}catch(e){} try{if(done)return; done=true;}catch(e){} try{if(z2Tts.audio){z2Tts.audio.pause();z2Tts.audio=null;}}catch(e){} try{URL.revokeObjectURL(url);}catch(e){} z2Tts.busy=false; z2Tts.queue.unshift({prof:prof,at:Date.now()}); });
   }catch(e){ z2SpeakFallback(prof); next(); }
 }
 function z2TtsPump(){
@@ -4909,7 +4906,7 @@ function z2InitVoiceToggle(){ return;
 /* ---------- 초기화 ---------- */
 function z2Init(){
   try{ if(localStorage.getItem("z2-voice-user-set")!=="1")state.tts=true; }catch(e){}
-  try{ if(!window.__z2AudioRetry){ window.__z2AudioRetry=true; document.addEventListener("pointerdown",function(){ if(z2Tts.blockedBuf){ var bb=z2Tts.blockedBuf,pp=z2Tts.blockedProf; z2Tts.blockedBuf=null; z2Tts.blockedProf=null; try{z2PlayArrayBuffer(bb,pp,function(){});}catch(e){} } },true); } }catch(e){}
+  try{ if(!window.__z2AudioRetry){ window.__z2AudioRetry=true; document.addEventListener("pointerdown",function(){ if(z2Tts.blockedProf){ z2Tts.blockedBuf=null; z2Tts.blockedProf=null; try{z2TtsPump();}catch(e){} } },true); } }catch(e){}
   try{ z2InitVoiceToggle(); }catch(e){ if(window.console)console.error(e); }
   try{ z2InitMic(); }catch(e){ if(window.console)console.error(e); }
   try{ z2KeyToggleInit(); }catch(e){ if(window.console)console.error(e); }
@@ -5006,5 +5003,15 @@ bindEvents();
 boot();
 
 </script>
-</body>
-</html>
+<script>var ANIME_URL={"c70":1,"c71":1,"c72":1,"c73":1,"c74":1,"c75":1,"c76":1,"c77":1,"c78":1,"c79":1,"c80":1,"c81":1,"c82":1,"c83":1,"c84":1,"c85":1,"c86":1,"c87":1,"c88":1,"c89":1,"c90":1,"c91":1,"c92":1,"c93":1,"c94":1,"c95":1,"c96":1,"c97":1,"c98":1,"c99":1,"c100":1,"c101":1,"c102":1,"c103":1,"c104":1,"c105":1,"c106":1,"c107":1,"c108":1,"c109":1,"c110":1,"c111":1,"c112":1,"c113":1,"c114":1,"c115":1,"c116":1,"c117":1,"c118":1,"c119":1,"c120":1,"c121":1,"c122":1,"c123":1,"c124":1,"c125":1,"c126":1,"c127":1,"c128":1,"c129":1,"c130":1,"c131":1,"c132":1,"c133":1,"c134":1,"c135":1,"c136":1,"c137":1,"c138":1,"c139":1,"c140":1,"c141":1,"c142":1,"c143":1,"c144":1,"c145":1,"c146":1,"c147":1,"c148":1,"c149":1,"c150":1,"c151":1,"c152":1,"c153":1,"c154":1,"c155":1,"c156":1,"c157":1,"c158":1,"c159":1,"c160":1,"c161":1,"c162":1,"c163":1,"c164":1,"c165":1,"c166":1,"c167":1,"c168":1,"c169":1,"c170":1,"c171":1,"c172":1,"c173":1,"c174":1,"c175":1,"c176":1,"c177":1,"c178":1,"c179":1,"c180":1,"c181":1,"c182":1,"c183":1,"c184":1,"c185":1,"c186":1,"c187":1,"c188":1,"c189":1,"c190":1,"c191":1,"c192":1,"c193":1,"c194":1,"c195":1,"c196":1,"c197":1,"c198":1,"c199":1,"c200":1,"c201":1,"c202":1,"c203":1,"c204":1,"c205":1,"c206":1,"c207":1,"c208":1,"c209":1,"c210":1,"c211":1,"c212":1,"c213":1,"c214":1,"c215":1,"c216":1,"c217":1,"c218":1,"c219":1,"c220":1,"c221":1,"c222":1,"c223":1,"c224":1,"c225":1,"c226":1,"c227":1,"c228":1,"c229":1,"c230":1,"c231":1,"c232":1,"c233":1,"c234":1,"c235":1,"c236":1,"c237":1,"c238":1,"c239":1,"c240":1,"c241":1,"c242":1,"c243":1,"c244":1,"c245":1,"c246":1,"c247":1,"c248":1,"c249":1,"c250":1,"c251":1,"c252":1,"c253":1,"c254":1,"c255":1,"c256":1,"c257":1,"c258":1,"c259":1,"c260":1,"c261":1,"c262":1,"c263":1,"c264":1,"c265":1,"c266":1,"c267":1,"c268":1,"c269":1,"c270":1,"c271":1,"c272":1,"c273":1,"c274":1,"c275":1,"c276":1,"c277":1,"c278":1,"c279":1,"c280":1,"c281":1,"c282":1,"c283":1,"c284":1,"c285":1,"c286":1,"c287":1,"c288":1,"c289":1,"c290":1,"c291":1,"c292":1,"c293":1,"c294":1,"c295":1,"c296":1,"c297":1,"c298":1,"c299":1,"c300":1,"c301":1,"c302":1,"c303":1,"c304":1,"c305":1,"c306":1,"c307":1,"c308":1,"c309":1,"c310":1,"c311":1,"c312":1,"c313":1,"c314":1,"c315":1,"c316":1,"c317":1,"c318":1,"c319":1,"c320":1,"c321":1,"c322":1,"c323":1,"c324":1,"c325":1,"c326":1,"c327":1,"c328":1,"c329":1,"c330":1,"c331":1,"c332":1,"c333":1,"c334":1,"c335":1,"c336":1,"c337":1,"c338":1,"c339":1,"c340":1,"c341":1,"c342":1,"c343":1,"c344":1,"c345":1,"c346":1,"c347":1};</script>
+<style id="z2-clean-dialogue">
+body.z2-chat-open #messages .bubble{font-size:15px;}
+body.z2-chat-open #messages .bubble .narr{font-size:14px;line-height:1.55;margin-bottom:6px;padding-bottom:5px;}
+body.z2-chat-open #messages .bubble .line{font-size:19px;line-height:1.72;}
+body.z2-chat-open #messages .bubble .sense,
+body.z2-chat-open #messages .bubble .inner,
+body.z2-chat-open #messages .learn,
+body.z2-chat-open #messages .msg-meta,
+body.z2-chat-open #messages .msg-actions{display:none !important;}
+</style>
+</body></html>
