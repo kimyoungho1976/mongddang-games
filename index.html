@@ -130,6 +130,19 @@
     a.toss-btn .go { display: none; }
     .qr-tile img { width: 172px; height: 172px; }
   }
+
+/* AEO 층 (2026-12-24) — 직답 문단 · FAQ */
+.aeo-direct{margin:12px 0 4px;padding:12px 14px;border-radius:12px;font-size:16px;font-weight:700;line-height:1.6;letter-spacing:-.3px;background:#F2FBF6;border:1px solid #BFE3D0;border-left:4px solid #1E7A55;color:#123126}
+.aeo-direct .aeo-k{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;color:#fff;background:#1E7A55;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.aeo-faq{margin:26px 0 0;padding:0}
+.aeo-faq h2{font-size:20px;letter-spacing:-.5px;margin:0 0 10px;color:#18202F}
+.aeo-faq details{border-top:1px solid #E8DFCF;padding:12px 0}
+.aeo-faq details:last-child{border-bottom:1px solid #E8DFCF}
+.aeo-faq summary{cursor:pointer;font-weight:800;font-size:15px;line-height:1.45;color:#18202F;list-style:none}
+.aeo-faq summary::-webkit-details-marker{display:none}
+.aeo-faq summary::before{content:"Q. ";color:#D64A28;font-weight:900}
+.aeo-faq details p{margin:8px 0 0;font-size:14px;line-height:1.7;color:#3E4756}
+.aeo-faq details p::before{content:"A. ";font-weight:900;color:#6B7482}
 </style>
 <script type="application/ld+json" id="geo-jsonld">
 {
@@ -178,7 +191,8 @@
    "about": {
     "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
    },
-   "inLanguage": "ko"
+   "inLanguage": "ko",
+   "dateModified": "2026-12-24"
   },
   {
    "@type": "ItemList",
@@ -402,6 +416,9 @@
 }
 </script>
 <link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/" />
+<script type="application/ld+json" id="aeo-faq-jsonld">
+{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://kimyoungho1976.github.io/mongddang-games/#faq", "url": "https://kimyoungho1976.github.io/mongddang-games/", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "몽땅 게임에서는 무엇을 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "토스 앱 안에서 바로 열리는 토스 미니앱 7종과, 설치 없이 브라우저에서 즐기는 웹 게임 5종을 한곳에서 열 수 있습니다."}}, {"@type": "Question", "name": "토스 미니앱은 어떻게 여나요?", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰에서는 버튼을 누르면 토스 앱이 바로 열리고, PC에서는 QR이 뜨니 휴대폰 카메라로 스캔하면 됩니다. 토스 앱이 없으면 설치 안내가 나옵니다."}}, {"@type": "Question", "name": "웹 게임은 설치해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 설치 파일 없이 브라우저에서 바로 열리고, 한 번 열면 인터넷이 없어도 플레이할 수 있습니다. Windows·모바일에서는 앱처럼 설치해서 즐길 수 있습니다."}}, {"@type": "Question", "name": "웹 게임은 몇 종인가요?", "acceptedAnswer": {"@type": "Answer", "text": "손끝의 왕국, 차도녀 마음 열기 챌린지, 황금 동전 쌓기, 동물 비행기 임무, 가위왕까지 5종입니다."}}, {"@type": "Question", "name": "토스 미니앱 7종은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘 한 장 운세, 마음 케어, 건강 루틴, 한 달 살기 절약왕, 가족 수첩, 살림 루틴, 힐링 토이 7종입니다. 설치도 회원가입도 없이 바로 쓰고, 기록은 토스 계정에 남습니다."}}]}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -472,6 +489,9 @@
   </a>
   <header>
     <h1>몽땅 게임</h1>
+<p class="aeo-direct" id="direct-answer"><span class="aeo-k">직답</span> 토스 앱에서 열리는 미니앱 7종과 설치 없이 브라우저로 즐기는 웹 게임 5종을 모은 곳입니다.</p>
+
+
     <p>브라우저에서 바로 플레이하고, Windows·모바일에서는 앱처럼 설치해서 즐기는 게임 5종입니다.
       설치 파일 없이 열리고, 한 번 열면 인터넷이 없어도 플레이할 수 있어요.</p>
   </header>
@@ -499,7 +519,15 @@
     </a>
   </div>
 
-  <footer>
+  <section class="aeo-faq faq" id="aeo-faq" aria-label="자주 묻는 질문">
+<h2>자주 묻는 질문</h2>
+<details open><summary>몽땅 게임에서는 무엇을 할 수 있나요?</summary><p>토스 앱 안에서 바로 열리는 토스 미니앱 7종과, 설치 없이 브라우저에서 즐기는 웹 게임 5종을 한곳에서 열 수 있습니다.</p></details>
+<details><summary>토스 미니앱은 어떻게 여나요?</summary><p>휴대폰에서는 버튼을 누르면 토스 앱이 바로 열리고, PC에서는 QR이 뜨니 휴대폰 카메라로 스캔하면 됩니다. 토스 앱이 없으면 설치 안내가 나옵니다.</p></details>
+<details><summary>웹 게임은 설치해야 하나요?</summary><p>아니요. 설치 파일 없이 브라우저에서 바로 열리고, 한 번 열면 인터넷이 없어도 플레이할 수 있습니다. Windows·모바일에서는 앱처럼 설치해서 즐길 수 있습니다.</p></details>
+<details><summary>웹 게임은 몇 종인가요?</summary><p>손끝의 왕국, 차도녀 마음 열기 챌린지, 황금 동전 쌓기, 동물 비행기 임무, 가위왕까지 5종입니다.</p></details>
+<details><summary>토스 미니앱 7종은 무엇인가요?</summary><p>오늘 한 장 운세, 마음 케어, 건강 루틴, 한 달 살기 절약왕, 가족 수첩, 살림 루틴, 힐링 토이 7종입니다. 설치도 회원가입도 없이 바로 쓰고, 기록은 토스 계정에 남습니다.</p></details>
+</section>
+<footer>
     <p><a href="hub/">몽땅 라이프 통합 허브</a> — 토스 미니앱 · 쿠팡 추천템 · 토스 특가 모아 보기<br />
       <a href="qna/">궁금증을 해결합니다</a> — 생활·세금·IT 질문 34개와 바로 쓰는 답<br />
       <a href="columns/">몽땅 칼럼 게시판</a> — 상품 특징·활용법 GEO 칼럼 (게시판 5종)<br />

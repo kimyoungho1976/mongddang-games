@@ -1,6 +1,6 @@
 # 몽땅 GEO Q&A 3,226건 — 질문형 답변 초안 (llms.txt)
 
-> 몽땅 컴퍼니의 GEO Q&A 3,226건입니다. 20개 사업축 · 3,226문항, 독자 10 · 질문 의도 10. 각 페이지는 질문형 제목 H1 · 답 먼저 초안 · 한계 · 출처 기준일 안내 · 연결 상품·사업축 · CTA · Article + FAQPage + BreadcrumbList JSON-LD를 갖췄습니다. 전건 상태 초안완성 · 게시 전 출처 확인. 기준일 2026-12-22.
+> 몽땅 컴퍼니의 GEO Q&A 3,226건입니다. 20개 사업축 · 3,226문항, 독자 10 · 질문 의도 10. 각 페이지는 질문형 제목 H1 · 답 먼저 초안 · 한계 · 출처 기준일 안내 · 연결 상품·사업축 · CTA · Article + FAQPage + BreadcrumbList JSON-LD를 갖췄습니다. 전건 상태 초안완성 · 게시 전 출처 확인. 기준일 2026-12-24.
 
 - 허브(검색·사업축 필터·우선순위 필터·페이지네이션): https://kimyoungho1976.github.io/mongddang-games/columns/q/
 - 전체 데이터(JSON): https://kimyoungho1976.github.io/mongddang-games/columns/q/data.json

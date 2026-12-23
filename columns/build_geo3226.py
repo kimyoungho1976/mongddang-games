@@ -24,7 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 QDIR = os.path.join(HERE, "q")
 SRC = os.path.join(QDIR, "source_geo3226.csv")
-UPDATED = "2026-12-22"
+PUBLISHED = "2026-12-22"
+UPDATED = "2026-12-24"   # 2026-12-24 AEO 층(직답 40~60자·FAQ 5문항·요약표·번호 목록) 반영
 
 _spec = importlib.util.spec_from_file_location("columns_build", os.path.join(HERE, "build.py"))
 CB = importlib.util.module_from_spec(_spec)
@@ -74,6 +75,65 @@ REQUIRED_COLS = [
 def cut(s, n):
     s = (s or "").strip()
     return s if len(s) <= n else s[:n].rstrip() + "…"
+
+
+def short_answer(answer, lo=40, hi=60):
+    """AEO 직답 — 답_먼저_초안의 기존 문장만 모아 40~60자 직답 문장을 만든다."""
+    a = (answer or "").strip()
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", a) if s.strip()]
+    out = sents[0]
+    i = 1
+    while len(out) < lo and i < len(sents):
+        cand = out + " " + sents[i]
+        if len(cand) <= hi:
+            out = cand
+            i += 1
+        else:
+            break
+    if len(out) < lo and i < len(sents):
+        room = hi - len(out) - 1
+        tail = sents[i]
+        if room >= 8:
+            t = tail[:room]
+            if len(t) < len(tail):
+                t = t.rstrip(" ,·") + "…"
+            out = out + " " + t
+    if len(out) > hi:
+        t = out[:hi]
+        idx = max(t.rfind(" "), t.rfind(","), t.rfind("·"))
+        if idx >= lo - 8:
+            t = t[:idx]
+        out = t.rstrip(" ,·") + "…"
+    return out
+
+
+def aeo_desc(short, answer, n=155):
+    """meta description — 직답 문장을 맨 앞에 두고 나머지 답변을 이어 붙인다."""
+    a = (answer or "").strip()
+    if a.startswith(short):
+        rest = a[len(short):].strip()
+    else:
+        parts = re.split(r"(?<=[.!?])\s+", a)
+        rest = " ".join(parts[1:]).strip()
+    return cut((short + " " + rest).strip(), n)
+
+
+def faq_ld(url, faq):
+    return {
+        "@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": "ko",
+        "mainEntity": [
+            {"@type": "Question", "name": qq, "acceptedAnswer": {"@type": "Answer", "text": aa}}
+            for qq, aa in faq
+        ],
+    }
+
+
+def faq_html(faq, heading="자주 묻는 질문"):
+    out = ['<section class="faq" id="faq"><h2>' + esc(heading) + '</h2>\n']
+    for qq, aa in faq:
+        out.append('<div class="qa"><h3>' + esc(qq) + '</h3><p>' + esc(aa) + '</p></div>\n')
+    out.append('</section>\n')
+    return "".join(out)
 
 
 def org_ld():
@@ -172,11 +232,16 @@ def build_item_page(r, axis_rows):
     rid = r["id"]
 
     title_tag = q + " | 몽땅 GEO Q&A"
-    desc = answer
+    short = short_answer(answer)
+    desc = aeo_desc(short, answer)
 
+    # AEO FAQ 5문항 — 본문 표시와 FAQPage JSON-LD 에 같은 쌍을 쓴다
     faq = [
         (q, answer),
-        ("게시 전에 무엇을 확인해야 하나요?", source_note + " " + limit),
+        ("이 답변은 어떤 기준과 근거로 정리했나요?",
+         "답변 각도 — %s. 필수 근거 — %s." % (angle, evidence)),
+        ("게시 전에 출처와 기준일은 어떻게 확인하나요?", source_note),
+        ("이 답변에서 단정하지 않는 것은 무엇인가요?", limit),
         ("어떤 사업축·상품과 연결되나요?",
          "사업축은 %s, 연결 상품은 %s, 게시 채널은 %s, 우선순위는 %s, 독자는 %s, 질문 의도는 %s입니다. 상태는 초안완성 · 게시 전 출처 확인입니다."
          % (ax, product, channel, pri, reader, intent)),
@@ -188,7 +253,7 @@ def build_item_page(r, axis_rows):
             org_ld(),
             {
                 "@type": "WebPage", "@id": url, "url": url, "name": title_tag, "description": desc,
-                "inLanguage": "ko", "dateModified": UPDATED, "datePublished": UPDATED,
+                "inLanguage": "ko", "dateModified": UPDATED, "datePublished": PUBLISHED,
                 "breadcrumb": {"@id": url + "#breadcrumb"},
                 "mainEntity": {"@id": url + "#article"},
                 "isPartOf": {"@id": Q_URL + "#board"},
@@ -196,7 +261,7 @@ def build_item_page(r, axis_rows):
             {
                 "@type": "Article", "@id": url + "#article", "headline": q, "name": q,
                 "description": desc, "abstract": answer, "inLanguage": "ko",
-                "datePublished": UPDATED, "dateModified": UPDATED,
+                "datePublished": PUBLISHED, "dateModified": UPDATED,
                 "author": {"@id": BASE + "#organization"}, "publisher": {"@id": BASE + "#organization"},
                 "mainEntityOfPage": {"@id": url}, "url": url, "image": OG_IMAGE,
                 "articleSection": "GEO Q&A — " + ax,
@@ -207,14 +272,7 @@ def build_item_page(r, axis_rows):
                 ("홈", BASE), ("몽땅 칼럼", COLS), ("GEO Q&A", Q_URL),
                 (ax, Q_URL + "axis/" + ax_slug + "/"), (q, url),
             ], url + "#breadcrumb"),
-            {
-                "@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": "ko",
-                "mainEntity": [
-                    {"@type": "Question", "name": qq,
-                     "acceptedAnswer": {"@type": "Answer", "text": aa}}
-                    for qq, aa in faq
-                ],
-            },
+            faq_ld(url, faq),
         ],
     }
 
@@ -233,35 +291,55 @@ def build_item_page(r, axis_rows):
     out.append('<article class="article">\n')
     out.append('<p class="eyebrow" style="color:#B4431F">❓ GEO Q&amp;A · ' + esc(ax) + '</p>\n')
     out.append('<h1>' + esc(q) + '</h1>\n')
+    # AEO ① 질문 바로 아래 40~60자 직답
+    out.append('<p class="aeo-direct" id="direct-answer"><span class="aeo-k">직답</span> ' + esc(short) + '</p>\n')
     out.append('<p class="amt"><span>문항 ' + esc(rid) + '</span><span>기준일 ' + UPDATED +
                '</span><span>상태 초안완성 · 게시 전 출처 확인</span><span>우선순위 ' + esc(pri) + '</span></p>\n')
 
     # 답 먼저
     out.append('<div class="ganswer"><span class="gk">답 먼저</span><p>' + esc(answer) + '</p></div>\n')
 
-    out.append('<div class="facts">'
-               '<div class="fact"><span class="k">사업축</span><span class="v">' + esc(ax) + '</span></div>'
-               '<div class="fact"><span class="k">독자</span><span class="v">' + esc(reader) + '</span></div>'
-               '<div class="fact"><span class="k">질문 의도</span><span class="v">' + esc(intent) + '</span></div>'
-               '<div class="fact"><span class="k">우선순위</span><span class="v">' + esc(pri) + '</span></div>'
-               '</div>\n')
+    # AEO ④ 요약 표 — 기존 필드(사업축·독자·의도·우선순위·상품·채널·기준일·검수)만 재배치
+    out.append('<section class="sec" id="summary"><h2>이 질문의 답을 한눈에 보면?</h2>'
+               '<div class="tblwrap"><table class="cmptbl aeo-tbl">'
+               '<caption class="aeo-cap">GEO Q&amp;A ' + esc(rid) + ' 요약</caption>'
+               '<thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody>'
+               '<tr><th scope="row">사업축</th><td><a href="../axis/' + ax_slug + '/">' + esc(ax) + '</a></td></tr>'
+               '<tr><th scope="row">독자</th><td>' + esc(reader) + '</td></tr>'
+               '<tr><th scope="row">질문 의도</th><td>' + esc(intent) + '</td></tr>'
+               '<tr><th scope="row">우선순위</th><td>' + esc(pri) + '</td></tr>'
+               '<tr><th scope="row">연결 상품</th><td>' + esc(product) + '</td></tr>'
+               '<tr><th scope="row">게시 채널</th><td>' + esc(channel) + '</td></tr>'
+               '<tr><th scope="row">기준일</th><td>' + UPDATED + '</td></tr>'
+               '<tr><th scope="row">검수 상태</th><td>' + esc(review) + '</td></tr>'
+               '</tbody></table></div></section>\n')
 
-    out.append('<section class="sec"><h2>이 답변의 기준</h2>'
+    out.append('<section class="sec"><h2>이 답변은 어떤 기준과 근거로 정리했나요?</h2>'
                '<p><b>답변 각도</b> — ' + esc(angle) + '</p>'
                '<p><b>필수 근거</b> — ' + esc(evidence) + '</p></section>\n')
 
-    out.append('<section class="sec"><h2>출처 기준일 안내</h2>'
+    out.append('<section class="sec"><h2>출처와 기준일은 어떻게 확인하나요?</h2>'
                '<div class="gnotice"><b>게시 전 출처 확인</b><span>' + esc(source_note) + '</span></div>'
-               '<p>검수 상태 — ' + esc(review) + '</p></section>\n')
+               '<p>검수 상태 — ' + esc(review) + ' · 기준일 ' + UPDATED + '</p></section>\n')
 
-    out.append('<section class="sec"><h2>한계 — 단정하지 않는 것</h2>'
+    out.append('<section class="sec"><h2>이 답변에서 단정하지 않는 것은 무엇인가요?</h2>'
                '<div class="gnotice warn"><b>한계</b><span>' + esc(limit) + '</span></div></section>\n')
 
-    out.append('<section class="sec"><h2>연결 상품·사업축</h2>'
+    out.append('<section class="sec"><h2>어떤 상품과 사업축에 연결되나요?</h2>'
                '<p><b>연결 상품</b> — ' + esc(product) + '</p>'
                '<p><b>사업축</b> — <a href="../axis/' + ax_slug + '/">' + esc(ax) + ' 100문항</a></p>'
                '<p><b>게시 채널</b> — ' + esc(channel) + '</p>'
                '<p><b>게시 상태</b> — ' + esc(state) + ' · ' + esc(review) + '</p></section>\n')
+
+    # AEO ④ 번호 목록 — 이 페이지 안에서 확인할 순서
+    out.append('<section class="sec" id="howto"><h2>이 질문은 어떤 순서로 확인하면 되나요?</h2>'
+               '<ol class="aeo-steps">'
+               '<li><b>직답과 답 먼저 초안</b>으로 방향을 잡습니다.</li>'
+               '<li><b>답변 각도와 필수 근거</b>를 확인합니다.</li>'
+               '<li><b>출처 기준일과 검수 상태</b>를 확인합니다. (기준일 ' + UPDATED + ')</li>'
+               '<li><b>한계</b>에서 이 답변이 단정하지 않는 범위를 확인합니다.</li>'
+               '<li><b>연결 상품·사업축</b>에서 다음 질문으로 이어갑니다.</li>'
+               '</ol></section>\n')
 
     # CTA
     out.append('<div class="cta"><p class="cta-k">다음 행동 · CTA</p>'
@@ -276,16 +354,13 @@ def build_item_page(r, axis_rows):
                '가격·수수료·정책·순위·인용·성과 숫자는 원문 링크와 기준일을 확인한 뒤에만 사용하세요. '
                '수익·순위·AI 인용을 보장하지 않습니다.</p></div>\n')
 
-    # FAQ (본문 표시 = JSON-LD 와 동일)
-    out.append('<section class="faq" id="faq"><h2>자주 묻는 질문</h2>\n')
-    for qq, aa in faq:
-        out.append('<div class="qa"><h3>' + esc(qq) + '</h3><p>' + esc(aa) + '</p></div>\n')
-    out.append('</section>\n')
+    # FAQ (본문 표시 = JSON-LD 와 동일 · 5문항)
+    out.append(faq_html(faq))
 
     # 같은 사업축의 다른 질문 (순환 4개)
     pos = next(i for i, x in enumerate(axis_rows) if x["id"] == rid)
     related = [axis_rows[(pos + k) % len(axis_rows)] for k in (1, 2, 3, 4)]
-    out.append('<section class="related"><h2>같은 사업축의 다른 질문</h2><ul class="rel-list">')
+    out.append('<section class="related"><h2>같은 사업축에서 이어서 볼 질문은 무엇인가요?</h2><ul class="rel-list">')
     for x in related:
         out.append('<li><a href="../' + x["_slug"] + '/">' + esc(x["질문형_제목"]) +
                    '<small>' + esc(x["우선순위"] + " · " + x["독자"] + " · " + x["질문의도"]) + '</small></a></li>')
@@ -316,6 +391,16 @@ def build_axis_page(ax, axes):
     title_tag = ax["title"] + " GEO Q&A 100문항 | 몽땅 컴퍼니"
     desc = (ax["title"] + " 사업축의 질문형 답변 초안 100건. 모두 초안완성 · 게시 전 출처 확인 상태이며, "
             "답 먼저·한계·출처 기준일 안내·Article + FAQPage JSON-LD를 갖췄습니다.")
+    ax_short = ("「%s」 사업축 질문·답변 초안 목록입니다. 전건 게시 전 출처 확인 상태입니다." % ax["title"])
+    ax_faq = [
+        ("이 목록의 질문은 어떤 상태인가요?",
+         "이 목록의 질문은 모두 「초안완성 · 게시 전 출처 확인」 상태의 질문·답변 초안입니다. "
+         "가셜·수수료·정책·순위·인용·성과 숫자는 원문 링크와 기준일을 확인하기 전에는 쓰지 않으며, 수익·순위·AI 인용을 보장하지 않습니다."),
+        ("질문을 누르면 무엇을 볼 수 있나요?",
+         "질문형 제목, 직답과 답 먼저 초안, 답변 기준, 출처 기준일 안내, 한계, 연결 상품·사업축, 자주 묻는 질문과 Article + FAQPage + BreadcrumbList JSON-LD를 볼 수 있습니다."),
+        ("다른 사업축의 질문도 볼 수 있나요?",
+         "네. GEO Q&A 게시판에서 20개 사업축 전체 3,226문항을 검색·필터로 볼 수 있습니다."),
+    ]
 
     ld = {
         "@context": "https://schema.org",
@@ -324,6 +409,7 @@ def build_axis_page(ax, axes):
             {
                 "@type": "CollectionPage", "@id": url + "#board", "url": url,
                 "name": "몽땅 GEO Q&A — " + ax["title"], "description": desc, "inLanguage": "ko",
+                "datePublished": PUBLISHED, "dateModified": UPDATED,
                 "isPartOf": {"@id": Q_URL + "#board"}, "mainEntity": {"@id": url + "#list"},
             },
             {
@@ -335,6 +421,7 @@ def build_axis_page(ax, axes):
             },
             CB.breadcrumb_ld([("홈", BASE), ("몽땅 칼럼", COLS), ("GEO Q&A", Q_URL), (ax["title"], url)],
                              url + "#breadcrumb"),
+            faq_ld(url, ax_faq),
         ],
     }
     extra = (
@@ -351,6 +438,7 @@ def build_axis_page(ax, axes):
     out.append('<section class="hero">\n')
     out.append('  <p class="eyebrow">❓ GEO Q&amp;A · 사업축 ' + str(ax["index"] + 1) + ' / 20</p>\n')
     out.append('  <h1>' + ax["emoji"] + ' ' + esc(ax["title"]) + ' — 질문·답 먼저 초안 100문항</h1>\n')
+    out.append('  <p class="aeo-direct" id="direct-answer"><span class="aeo-k">직답</span> ' + esc(ax_short) + '</p>\n')
     out.append('  <p class="lead">' + esc(desc) + '</p>\n')
     out.append('  <ul class="stats">'
                '<li><b>100</b>문항</li>'
@@ -376,6 +464,9 @@ def build_axis_page(ax, axes):
             '</article>\n'
         )
     out.append("</div>\n")
+
+    # AEO FAQ (본문 표시 = FAQPage JSON-LD)
+    out.append(faq_html(ax_faq))
 
     prev_ax = axes[(ax["index"] - 1) % len(axes)]
     next_ax = axes[(ax["index"] + 1) % len(axes)]
@@ -500,6 +591,19 @@ def build_hub(rows, axes):
     title_tag = "GEO Q&A 3,226건 — 질문형 답변 초안 게시판 | 몽땅 컴퍼니"
     desc = ("몽땅 컴퍼니 GEO Q&A 3,226건. 20개 사업축 · 3,226문항, 독자 10 · 질문 의도 10. "
             "질문형 제목·답 먼저 초안·한계·출처 기준일 안내를 담았고 전건 초안완성 · 게시 전 출처 확인 상태입니다.")
+    hub_short = "몽땅 컴퍼니 GEO Q&A는 20개 사업축 질문 3,226건을 직답·FAQ와 함께 정리한 게시판입니다."
+    hub_faq = [
+        ("GEO Q&A 게시판에는 질문이 몇 개 있나요?",
+         "20개 사업축에 걸쳐 3,226문항이 있으며, 모든 문항이 초안완성 · 게시 전 출처 확인 상태입니다."),
+        ("각 질문 페이지에는 무엇이 담겨 있나요?",
+         "질문형 제목, 40~60자 직답과 답 먼저 초안, 답변 기준과 근거, 출처 기준일 안내, 한계, 연결 상품·사업축, "
+         "확인 순서 번호 목록, 요약 표, 자주 묻는 질문 5문항과 Article + FAQPage + BreadcrumbList JSON-LD가 담겨 있습니다."),
+        ("어떤 사업축이 있나요?",
+         ", ".join(x[0] for x in AXIS_DEFS) + " — 20개 사업축입니다."),
+        ("답변을 그대로 인용해도 되나요?",
+         "모든 답변은 초안완성 · 게시 전 출처 확인 상태의 초안입니다. 가셜·수수료·정책·순위·인용·성과 숫자는 "
+         "원문 링크와 기준일을 확인한 뒤에만 사용해야 하며, 수익·순위·AI 인용을 보장하지 않습니다."),
+    ]
 
     ld = {
         "@context": "https://schema.org",
@@ -508,7 +612,8 @@ def build_hub(rows, axes):
             {
                 "@type": "CollectionPage", "@id": url + "#board", "url": url,
                 "name": "GEO Q&A 3,226건 — 질문형 답변 초안 게시판", "description": desc,
-                "inLanguage": "ko", "isPartOf": {"@id": COLS + "#board"},
+                "inLanguage": "ko", "datePublished": PUBLISHED, "dateModified": UPDATED,
+                "isPartOf": {"@id": COLS + "#board"},
                 "mainEntity": {"@id": url + "#list"},
             },
             {
@@ -521,6 +626,7 @@ def build_hub(rows, axes):
                 ],
             },
             CB.breadcrumb_ld([("홈", BASE), ("몽땅 칼럼", COLS), ("GEO Q&A", Q_URL)], url + "#breadcrumb"),
+            faq_ld(url, hub_faq),
         ],
     }
     extra = (
@@ -538,6 +644,7 @@ def build_hub(rows, axes):
     out.append('<section class="hero">\n')
     out.append('  <p class="eyebrow">MONGDDANG GEO Q&amp;A · 3,226</p>\n')
     out.append('  <h1>❓ GEO Q&amp;A 3,226건 — 20개 사업축 질문·답 먼저 초안</h1>\n')
+    out.append('  <p class="aeo-direct" id="direct-answer"><span class="aeo-k">직답</span> ' + esc(hub_short) + '</p>\n')
     out.append('  <p class="lead">몽땅 컴퍼니의 GEO Q&amp;A 3,226건입니다. 20개 사업축 · 3,226문항, 독자 10 · 질문 의도 10으로 나눴고 '
                '모든 문항에 <b>질문형 제목·답 먼저 초안·한계·출처 기준일 안내·연결 상품·CTA</b>와 Article + FAQPage + BreadcrumbList JSON-LD를 붙였습니다. '
                '전건 <b>초안완성 · 게시 전 출처 확인</b> 상태입니다.</p>\n')
@@ -553,7 +660,7 @@ def build_hub(rows, axes):
                '원문 링크와 기준일을 확인한 뒤에만 본문에 넣습니다. 수익·순위·AI 인용을 보장하지 않습니다.</span></div>\n')
 
     # 사업축 20개
-    out.append('<section class="blk" aria-label="사업축 20개">\n<h2>사업축 20개 — 각 100문항</h2>\n'
+    out.append('<section class="blk" aria-label="사업축 20개">\n<h2>어떤 사업축이 있나요? — 사업축 20개</h2>\n'
                '<p class="sub">사업축을 누르면 그 축의 100문항 목록으로 갑니다.</p>\n<div class="boardgrid">\n')
     for ax in axes:
         out.append('<a class="bcard" href="./axis/' + ax["slug"] + '/">'
@@ -564,7 +671,7 @@ def build_hub(rows, axes):
     out.append('</div>\n</section>\n')
 
     # 검색·필터·페이지네이션
-    out.append('<section class="blk" id="qtools" aria-label="전체 목록 검색">\n<h2>전체 3,226문항 — 검색·필터</h2>\n')
+    out.append('<section class="blk" id="qtools" aria-label="전체 목록 검색">\n<h2>전체 3,226문항은 어떻게 찾나요? — 검색·필터</h2>\n')
     out.append('<div class="tools" style="margin-top:10px">\n')
     out.append('  <div class="srch"><input id="q" type="search" autocomplete="off" placeholder="예: 스마트스토어, 쇼츠, 첫 3단계, 0원" aria-label="GEO Q&A 검색" /><button type="button" id="qclear">지우기</button></div>\n')
     out.append('  <div class="selrow"><label for="axisSel">사업축</label><select id="axisSel"><option value="-1">전체 사업축 (3,226)</option>\n')
@@ -605,6 +712,9 @@ def build_hub(rows, axes):
                '<div class="banner"><span><b>전체 데이터</b> — 3,226건 메타·답변 초안 JSON</span><a href="./data.json">data.json 보기 →</a></div>'
                '<div class="banner"><span><b>전체 목록</b> — 3,226건 전체 목록 llms.txt</span><a href="./llms.txt">llms.txt 보기 →</a></div>'
                '</section>\n')
+
+    # AEO FAQ (본문 표시 = FAQPage JSON-LD)
+    out.append(faq_html(hub_faq))
 
     out.append("</main>\n")
     out.append(CB.footer(depth))
