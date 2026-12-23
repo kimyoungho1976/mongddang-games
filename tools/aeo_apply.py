@@ -61,6 +61,20 @@ AEO_CSS_DARK = """
 .aeo-faq details p{margin:6px 0 0;font-size:12px;line-height:1.7;color:#a9c2da}
 """
 
+AEO_CSS_HOME = """
+/* AEO 층 (2026-12-24) — 직답 문단 · FAQ (홈 다크 UI) */
+.aeo-direct{margin:10px 0 6px;padding:11px 14px;border-radius:12px;font-size:15px;font-weight:700;line-height:1.6;background:#12241F;border:1px solid #2A5A48;border-left:4px solid #3BD08F;color:#E6FFF3;letter-spacing:-.2px}
+.aeo-direct .aeo-k{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;color:#04140d;background:#3BD08F;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.aeo-faq{margin:30px 0 0}
+.aeo-faq h2{font-size:20px;letter-spacing:-.5px;margin:0 0 10px;color:#EAF0FF}
+.aeo-faq details{border-top:1px solid #22304F;padding:12px 0}
+.aeo-faq details:last-child{border-bottom:1px solid #22304F}
+.aeo-faq summary{cursor:pointer;font-weight:800;font-size:15px;line-height:1.45;color:#EAF0FF;list-style:none}
+.aeo-faq summary::-webkit-details-marker{display:none}
+.aeo-faq summary::before{content:"Q. ";color:#7fd8ff;font-weight:900}
+.aeo-faq details p{margin:8px 0 0;font-size:14px;line-height:1.7;color:#9AA7C7}
+.aeo-faq details p::before{content:"A. ";font-weight:900;color:#7fd8ff}
+"""
 
 def faq_page_ld(url, faqs):
     return {
@@ -139,6 +153,9 @@ def strip_injected(html):
     html = re.sub(r'<script type="application/ld\+json" id="aeo-page-jsonld">\n.*?\n</script>\n', '', html, flags=re.S)
     html = re.sub(r'<p class="aeo-direct" id="%s">.*?</p>\n' % DIRECT_ID, '', html, flags=re.S)
     html = re.sub(r'<section class="aeo-faq faq" id="%s".*?</section>\n' % FAQ_HTML_ID, '', html, flags=re.S)
+    m = html.find("/* AEO 층 (2026-12-24)")
+    if m != -1 and "</style>" in html[m:]:
+        html = html[:m] + html[html.index("</style>", m):]
     return html
 
 
@@ -155,7 +172,8 @@ def apply_page(cfg):
     anchor = cfg.get("direct_after") or "</h1>"
     if anchor not in html:
         raise SystemExit("direct anchor not found in %s: %r" % (cfg["path"], anchor))
-    html = html.replace(anchor, anchor + "\n" + direct_answer_html(short), 1)
+    html = re.sub(re.escape(anchor) + r"\n{2,}", anchor + "\n", html, count=1)   # 이전 실행의 빈 줄 정리
+    html = html.replace(anchor, anchor + "\n" + direct_answer_html(short).rstrip("\n"), 1)
 
     # ② 본문 FAQ — 지정 앵커 앞
     fanchor = cfg["faq_before"]
@@ -181,9 +199,11 @@ def apply_page(cfg):
         cpath = os.path.join(REPO, cfg["css_file"])
         with open(cpath, encoding="utf-8") as f:
             css = f.read()
-        if "AEO 층 (2026-12-24)" not in css:
-            with open(cpath, "a", encoding="utf-8") as f:
-                f.write(cfg.get("css_block", AEO_CSS))
+        mi = css.find("/* AEO 층 (2026-12-24)")
+        if mi != -1:
+            css = css[:mi].rstrip() + "\n"
+        with open(cpath, "w", encoding="utf-8") as f:
+            f.write(css.rstrip() + "\n" + cfg.get("css_block", AEO_CSS))
 
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
@@ -235,7 +255,7 @@ PAGES = [
         ],
         "faq_before": "<footer>",
         "css": "inline",
-        "css_block": AEO_CSS,
+        "css_block": AEO_CSS_HOME,
     },
     {
         "path": "mall/ko/index.html",
