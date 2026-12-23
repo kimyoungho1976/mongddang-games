@@ -723,8 +723,8 @@ function defaultArt(seed){
   var n=0;for(var i=0;i<seed.length;i++)n=(n*31+seed.charCodeAt(i))>>>0;
   var hc=["#2b2230","#4a3327","#6b4226","#8c5a2b","#3a2a3f","#5b3a2e"][n%6];
   var hs=[0,1,2,4,5][n%5];
-  var oc=["#6d4bd8","#3b6ea5","#b85c8a","#4b8b6b","#c98a4b"][(n>>3)%5];
-  return [hs,hc,EYES_POOL[(n>>5)%EYES_POOL.length],(n>>7)%4,oc,(n>>9)%3,(n>>11)%15,["chatbubble","star","flower","note","book","leaf"][(n>>13)%6]];
+  var oc=["#6d4bd8","#3b6ea5","#b85c8a","#4b8b6b","#c98a4b"][(n>>>3)%5];
+  return [hs,hc,EYES_POOL[(n>>>5)%EYES_POOL.length],(n>>>7)%4,oc,(n>>>9)%3,(n>>>11)%15,["chatbubble","star","flower","note","book","leaf"][(n>>>13)%6]];
 }
 var EYES_POOL=["#4a3a2a","#3b82c4","#3f8f6f","#7a5bb5","#b56a8a","#5a6470"];
 
@@ -2517,7 +2517,7 @@ function czDetectModeSwitch(plain){
 function czToneOf(plain){
   var t=String(plain||"").trim();
   if(!t)return "casual";
-  if(/(습니다|합니다|습니까|입니다|겠습니다|드립니다|십시오|하십시오|해주십시오)[\s.!?~…]*$/.test(t))return "formal";
+  if(/(습니다|합니다|습니까|입니다|겠습니다|드립니다|십시오|하십시오|해주십시오|십니까)[\s.!?~…]*$/.test(t))return "formal";
   if(/(요|죠|까|네요|어요|아요|해요|예요|이에요|데요|군요|세요|래요|게요)[\s.!?~…]*$/.test(t))return "polite";
   if(/(습니다|합니다|겠습니다)/.test(t))return "formal";
   if(/(요|죠)[\s.!?~…]/.test(t))return "polite";
@@ -3002,6 +3002,7 @@ function updateStorageStatus(){
 function openChat(id,opts){
   opts=opts||{};
   var ch=findChar(id);if(!ch){toast("캐릭터를 찾을 수 없어요");return;}
+  try{stopTTS();}catch(e){}   /* 방 전환: 이전 방의 목소리가 새 방에서 겹쳐 나오지 않게 즉시 중지 */
   state.currentId=id;state.lastId=id;
   var chat=state.chats[id];
   if(!chat){
@@ -3307,7 +3308,7 @@ function rerollLast(){
   produceReply(ch,chat,um,{noState:true,react:um.react||""}).then(function(res){
     chat._pending=false;
     if(ti<chat.history.length&&chat.history[ti]&&chat.history[ti].who==="them")chat.history[ti]={who:"them",data:res.reply};
-    saveState();renderChatHead();renderMessages();renderSuggest();toast("답장을 다시 생성했어요");speakReply(ch,res.reply);
+    saveState();renderChatHead();renderMessages();renderSuggest();toast("답장을 다시 생성했어요");try{stopTTS();}catch(e){}speakReply(ch,res.reply);
   }).catch(function(){chat._pending=false;renderMessages();});
 }
 function continueLast(){
@@ -3316,7 +3317,7 @@ function continueLast(){
   if(!chat.history.some(function(m){return m.who==="them"})){toast("아직 이어 말할 장면이 없어요");return;}
   var data=makeContinue(ch,chat);
   chat.history.push({who:"them",data:data});
-  saveState();renderChatHead();renderMessages();renderSuggest();speakReply(ch,data);
+  saveState();renderChatHead();renderMessages();renderSuggest();try{stopTTS();}catch(e){}speakReply(ch,data);
   toast("이어 말했어요 · 남은 여운을 이어 갑니다");
 }
 function lastMeIndex(chat){for(var i=chat.history.length-1;i>=0;i--)if(chat.history[i].who==="me")return i;return -1}
@@ -3512,7 +3513,7 @@ function z2AutoVoice(id){
   var names=["Kore","Aoede","Leda","Callirrhoe","Despina","Kore","Aoede","Leda","Callirrhoe"];
   var h=0; for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;
   var pitch=Math.round((0.90+0.02*(h%23))*100)/100;
-  var rate=Math.round((0.86+0.02*((h>>5)%15))*100)/100;
+  var rate=Math.round((0.86+0.02*((h>>>5)%15))*100)/100;
   return {name:names[h%names.length],pitch:pitch,rate:rate};
 }
 function openCreate(){
@@ -3734,10 +3735,10 @@ var Z2_SCENES=["창밖에 비 내리는 오후","해 질 무렵 붉게 물든 �
 var Z2_TURN_STYLES=["오늘은 말수가 적고 짧게","장난스럽게 놀리듯","시처럼 은유를 섞어","먼저 다가가 손을 내밀며","질문으로 시작해","한숨을 섞어 조용히","웃음을 먼저 터뜨리며","수줍게 눈을 피하며","당당하게 눈을 맞추며","혼잣말처럼 중얼거리며","갑자기 진지해져서","깜짝 놀란 듯","장난기 가득한 눈으로","나른하게 기지개를 켜며","말을 잇지 못하며","볼을 붉히며","팔짱을 끼고","고개를 갸웃하며","한 박자 늦게 대답하며","숨을 고르며"];
 var Z2_QUIRKS=["말끝을 살짝 흐리며","감탄사를 하나 섞어","존댓말 사이에 반말을 툭","나직이 속삭이듯","또박또박 천천히","웃으며 말하듯","투정을 섞어","다정한 어조로","사투리 한 마디 섞어","연인에게 말하듯"];
 var Z2_TURN_ACTS=["narr에 장소 묘사를 길게","sense를 중심으로","inner를 길게","짧은 질문을 하나 던지며","농담을 섞어","먼저 안부를 물으며","작은 몸짓을 곁들여","추억 한 조각을 꺼내며","약속을 제안하며","노래를 흥얼거리며"];
-var Z2_ACCENTS=["서울 표준어","전라도 사투리","경상도 사투리","충청도 사투리","강원도 사투리","제주 사투리","또박또박한 말투","나긋나긋한 말투","어눌한 외국 사람 말투"];var Z2_TONES=["담백하게","애교 섞어","나른하게","발랄하게","놀리듯","속삭이듯","단호하게","수줍게","새침하게"];var Z2_EMOS=["기쁨을 크게 웃음으로","눈물로 왈칵","볼을 붉히며","담담하게","장난스레","말끝을 흐리며","화를 꾹 삭이며","신나서 손뼉 치며"];var Z2_SPEECH_TAILS=["~거든","~잖아","~네요","~지롱","~다니까","~어요?","~던데","~쟤","~당","~랑께","~예요","~하거든"];
+var Z2_ACCENTS=["서울 표준어","전라도 사투리","경상도 사투리","충청도 사투리","강원도 사투리","제주 사투리","또박또박한 말투","나긋나긋한 말투","어눌한 외국 사람 말투"];var Z2_PROMPT_TONES=["담백하게","애교 섞어","나른하게","발랄하게","놀리듯","속삭이듯","단호하게","수줍게","새침하게"];var Z2_EMOS=["기쁨을 크게 웃음으로","눈물로 왈칵","볼을 붉히며","담담하게","장난스레","말끝을 흐리며","화를 꾹 삭이며","신나서 손뼉 치며"];var Z2_SPEECH_TAILS=["~거든","~잖아","~네요","~지롱","~다니까","~어요?","~던데","~쟤","~당","~랑께","~예요","~하거든"];
 var Z2_LEN=["한 문장만","두 문장","세 문장","네 문장","다섯 문장"];var Z2_REG=["반말","해요체 존댓말","합쇼체 존댓말","사투리 섞인 말투","시적인 문체","속삭이듯","과장되게 밝게","투덜대듯"];var Z2_OPEN=["질문으로 시작","웃음으로 시작","감탄사로 시작","대답부터 바로","이름을 부르며 시작","날씨 이야기로 시작"];
 function z2RandPick(a){return a[Math.floor(Math.random()*a.length)];}
-function z2SpeechOf(ch){var h=z2HashStr(String((ch&&ch.id)||(ch&&ch.name)||"x"));return {accent:Z2_ACCENTS[h%Z2_ACCENTS.length],tone:Z2_TONES[(h>>3)%Z2_TONES.length],emo:Z2_EMOS[(h>>6)%Z2_EMOS.length],tail:Z2_SPEECH_TAILS[(h>>9)%Z2_SPEECH_TAILS.length]};}
+function z2SpeechOf(ch){var h=z2Hash32(String((ch&&ch.id)||(ch&&ch.name)||"x"));return {accent:Z2_ACCENTS[h%Z2_ACCENTS.length],tone:Z2_PROMPT_TONES[(h>>>3)%Z2_PROMPT_TONES.length],emo:Z2_EMOS[(h>>>6)%Z2_EMOS.length],tail:Z2_SPEECH_TAILS[(h>>>9)%Z2_SPEECH_TAILS.length]};}
 function buildFastPrompt(ch,chat,mood){
   var ax=czAxis(ch);
   var chapter=CHAPTER_NAMES[chapterOf(chat)]||"1단계 · 낯섦";
@@ -4169,14 +4170,13 @@ function ttsSpeakText(text,ch,force){
   if(!force&&state.tts===false)return false;
   text=String(text||"").replace(/[*_`#>]/g,"").replace(/\s+/g," ").trim();
   if(!text)return false;
+  /* 직접 speechSynthesis를 부르지 않고 반드시 큐 엔진을 통한다 — 어떤 경로로 불러도 목소리는 한 번에 하나 */
   try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang="ko-KR";
-    var v=ttsVoiceFor(ch);if(v)u.voice=v;
-    var vo=voiceOf(ch);u.pitch=clamp(vo.pitch,0.5,2);u.rate=clamp(vo.rate,0.5,2);u.volume=1;
-    window.speechSynthesis.speak(u);
-    return true;
+    if(force&&state.tts===false){
+      var prof=z2ProfileFor(ch,text,"");
+      z2TtsStopAll(); z2Tts.queue.push({prof:prof,at:Date.now()}); z2TtsPump(); return true;
+    }
+    z2TtsAdd(ch,text,""); return true;
   }catch(e){return false;}
 }
 /* 호환용: 문장을 감정 톤 TTS 큐에 넣는다 */
@@ -4199,6 +4199,7 @@ function toggleTts(){
   if(state.tts===false){stopTTS();toast("목소리 읽어주기를 껐어요");}
   else{
     toast("목소리 읽어주기를 켰어요 · 감정에 맞춰 목소리로 읽어요");
+    try{stopTTS();}catch(e){}
     if(ch&&chat){for(var i=chat.history.length-1;i>=0;i--){if(chat.history[i].who==="them"&&chat.history[i].data){speakReply(ch,chat.history[i].data,true);break;}}}
   }
 }
@@ -4670,7 +4671,7 @@ function z2HashStr(s){
 var Z2_TTS_MODEL="gemini-3.8-flash-lite-tts";
 var Z2_TTS_MODELS=["gemini-3.8-flash-lite-tts","gemini-3.8-flash-tts","gemini-2.5-flash-preview-tts"];
 var z2TtsModelCool={};
-var z2Tts={queue:[],busy:false,audio:null,curUrl:null,log:[],cacheMem:{}};
+var z2Tts={queue:[],busy:false,audio:null,curUrl:null,log:[],cacheMem:{},gen:0,cur:null,utter:null,blockedBuf:null,blockedProf:null};
 function z2TtsLog(ev){ try{ ev.t=Date.now(); z2Tts.log.push(ev); if(z2Tts.log.length>600)z2Tts.log.shift(); }catch(e){} }
 function z2ApiKey(){
   try{ loadAiCfg(); }catch(e){}
@@ -4679,19 +4680,48 @@ function z2ApiKey(){
   return "";
 }
 /* 캐릭터 ID별 목소리 영구 고정 잠금: voice(name)·pitch·rate는 한 번 정해지면 대화 턴·문장이 바뀌어도 절대 변하지 않는다 */
-var Z2_VOICE_LOCK={};
+/* ✅ 2026-12-23: Gemini TTS에서 실제 동작 확인된 여성 프리빌트 목소리 14종만 API에 넘긴다.
+   Z2_VOICE_BY_ID의 Voice Library 내부 id(fr-fr-assistant-12 등)는 3.8 모델에서만 되고,
+   폴백 모델 gemini-2.5-flash-preview-tts에서는 HTTP 400 "Voice name ... is not supported"로 거절되며
+   대부분 비한국어 음색이다. 데이터(Z2_VOICE_BY_ID)는 지우지 않고 그대로 보존한다. */
+var Z2_FEMALE_PREBUILT=["Achernar","Aoede","Autonoe","Callirrhoe","Despina","Erinome","Gacrux","Kore","Laomedeia","Leda","Pulcherrima","Sulafat","Vindemiatrix","Zephyr"];
+var Z2_ALL_PREBUILT=["Zephyr","Puck","Charon","Kore","Fenrir","Leda","Orus","Aoede","Callirrhoe","Autonoe","Enceladus","Iapetus","Umbriel","Algieba","Despina","Erinome","Algenib","Rasalgethi","Laomedeia","Achernar","Alnilam","Schedar","Gacrux","Pulcherrima","Achird","Zubenelgenubi","Vindemiatrix","Sadachbia","Sadaltager","Sulafat"];
+var Z2_VALID_VOICE_MAP={};
+(function(){ for(var i=0;i<Z2_ALL_PREBUILT.length;i++)Z2_VALID_VOICE_MAP[Z2_ALL_PREBUILT[i].toLowerCase()]=Z2_ALL_PREBUILT[i]; })();
+function z2ValidVoiceName(n){ var k=String(n||"").trim().toLowerCase(); return Z2_VALID_VOICE_MAP[k]||""; }
+function z2Hash32(s){ var h=2166136261; s=String(s||""); for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+/* 캐릭터 ID 해시 → 유효한 여성 프리빌트 목소리 + 고유 고정 pitch(0.90~1.20)·rate(0.90~1.14) */
+function z2VoiceFromHash(key,salt){
+  var h=z2Hash32(String(key||"x")+"|"+(salt||0));
+  return {name:Z2_FEMALE_PREBUILT[h%Z2_FEMALE_PREBUILT.length],
+    pitch:Math.round((0.90+((h>>>5)%31)*0.01)*100)/100,
+    rate:Math.round((0.90+((h>>>11)%25)*0.01)*100)/100};
+}
+var Z2_VOICE_LOCK={}, Z2_VOICE_USED={};
 function z2VoiceLock(ch){
   var id=(ch&&ch.id)?String(ch.id):"";
   if(id&&Z2_VOICE_LOCK[id])return Z2_VOICE_LOCK[id];
-  var v=null;
-  if(id&&typeof Z2_VOICE_BY_ID!=="undefined"&&Z2_VOICE_BY_ID[id])v=Z2_VOICE_BY_ID[id];
-  else if(ch&&ch.voice&&typeof ch.voice==="object")v={name:ch.voice.name||"Kore",pitch:num(ch.voice.pitch,1.05),rate:num(ch.voice.rate,1)};
-  else {var p=PERSONAS[(ch&&ch.persona|0)||0]||PERSONAS[0];v={name:"Kore",pitch:num(p.pitch,1.05),rate:num(p.rate,1.0)};}
-  var lock={name:v.name||"Kore",pitch:clamp(num(v.pitch,1.05),0.6,1.6),rate:clamp(num(v.rate,1.0),0.6,1.5)};
+  var key=id||("name:"+String((ch&&ch.name)||"x")+"|"+String((ch&&ch.role)||""));
+  var lock=null,vn="";
+  /* 내 캐릭터(사용자가 목소리를 고른 캐릭터)는 고른 목소리를 존중 — 유효한 여성 프리빌트일 때만 */
+  if(ch&&ch.custom===true&&ch.voice&&typeof ch.voice==="object")vn=z2ValidVoiceName(ch.voice.name);
+  if(vn&&Z2_FEMALE_PREBUILT.indexOf(vn)>-1){
+    lock={name:vn,pitch:clamp(num(ch.voice.pitch,1.0),0.6,1.6),rate:clamp(num(ch.voice.rate,1.0),0.6,1.5)};
+  }else{
+    lock=z2VoiceFromHash(key,0);
+  }
+  function sigOf(v){ return v.name+"|"+v.pitch.toFixed(2)+"|"+v.rate.toFixed(2); }
+  var probe=0,sig=sigOf(lock);
+  while(Z2_VOICE_USED[sig]&&Z2_VOICE_USED[sig]!==key){ probe++; lock=z2VoiceFromHash(key,probe); sig=sigOf(lock); }
+  Z2_VOICE_USED[sig]=key;
+  lock.pitch=clamp(Math.round(lock.pitch*100)/100,0.6,1.6);
+  lock.rate=clamp(Math.round(lock.rate*100)/100,0.6,1.5);
   if(id)Z2_VOICE_LOCK[id]=lock;
   return lock;
 }
 function z2VoiceOf(ch){ return z2VoiceLock(ch); }
+/* 기본 캐릭터 500명 잠금을 코드 순서대로 미리 확정 — 방문 순서와 무관하게 항상 같은 목소리 */
+try{ if(typeof CHARACTERS!=="undefined"){ for(var _zvl=0;_zvl<CHARACTERS.length;_zvl++)z2VoiceLock(CHARACTERS[_zvl]); } }catch(e){}
 function z2ProfileFor(ch, sent, replyEmo){
   /* 🔒 voice·pitch·rate는 캐릭터 ID별 잠금값 그대로 쓴다 — 문장·감정·턴마다 변하지 않는다 */
   var base=z2VoiceLock(ch);
@@ -4785,7 +4815,14 @@ function z2PcmToWav(b64,rate){
 function z2TtsApi(prof,key){
   var models=(typeof Z2_TTS_MODELS!=="undefined"&&Z2_TTS_MODELS.length)?Z2_TTS_MODELS:[Z2_TTS_MODEL];
   var full=(prof.interj||"")+prof.text;
-  var body={contents:[{role:"user",parts:[{text:full}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:prof.voiceName}}}}};
+  /* API 경계 안전장치: 실제 동작 확인된 프리빌트 목소리만 넘긴다(아니면 캐릭터 해시로 유효 여성 목소리 치환) */
+  var voiceName=z2ValidVoiceName(prof.voiceName);
+  if(!voiceName)voiceName=z2VoiceFromHash(String(prof.charId||prof.key||"x"),0).name;
+  function z2TtsBody(m){
+    /* 2.5 프리뷰 TTS는 지시문 없는 맨 텍스트를 HTTP 400으로 거절하므로 지시문을 붙인다(3.8은 맨 텍스트로 동작) */
+    var txt=(/^gemini-2\.5/.test(String(m)))?("TTS the following Korean text naturally and warmly: "+full):full;
+    return {contents:[{role:"user",parts:[{text:txt}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voiceName}}}}};
+  }
   var rounds=0;
   function attempt(i){
     if(i>=models.length){
@@ -4802,14 +4839,20 @@ function z2TtsApi(prof,key){
     var url="https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(key);
     var ctrl=null; try{ctrl=new AbortController();}catch(e){}
     var timer=setTimeout(function(){ try{ctrl&&ctrl.abort();}catch(e){} },30000);
-    return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctrl?ctrl.signal:undefined}).then(function(r){
+    return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(z2TtsBody(m)),signal:ctrl?ctrl.signal:undefined}).then(function(r){
       clearTimeout(timer);
       if(r.ok)return r.json().then(function(j){
         var parts=(((j.candidates||[])[0]||{}).content||{}).parts||[];
         var ind=parts[0]&&parts[0].inlineData;
         if(!ind||!ind.data)throw new Error("TTS 빈 응답");
-        var mm=/rate\s*=\s*(\d+)/.exec(ind.mimeType||""); var rate=mm?+mm[1]:24000;
-        z2TtsLog({ev:"api-model",model:m});
+        var mt=String(ind.mimeType||"");
+        z2TtsLog({ev:"api-model",model:m,mime:mt});
+        var raw=z2B64ToBuf(ind.data);
+        var u8=new Uint8Array(raw,0,Math.min(4,raw.byteLength));
+        var riff=(u8.length>=4&&u8[0]===0x52&&u8[1]===0x49&&u8[2]===0x46&&u8[3]===0x46);
+        /* Gemini 3.8 TTS는 이미 완성된 WAV(RIFF)를 준다 — PCM으로 보고 한 번 더 감싸면 헤더가 깨져 소리가 이상해진다 */
+        if(riff||/wav/i.test(mt))return raw;
+        var mm=/rate\s*=\s*(\d+)/.exec(mt); var rate=mm?+mm[1]:24000;
         return z2PcmToWav(ind.data,rate);
       });
       return r.text().then(function(t){
@@ -4819,29 +4862,56 @@ function z2TtsApi(prof,key){
           z2TtsLog({ev:"cool",model:m,wait:wait,status:r.status});
           return attempt(i+1);
         }
+        if(r.status>=500){ z2TtsLog({ev:"http5xx",model:m,status:r.status}); return attempt(i+1); }
         throw new Error("TTS HTTP "+r.status);
       });
     }).catch(function(e){
       clearTimeout(timer);
-      if(String((e&&e.message)||"").indexOf("TTS HTTP")===0||/TTS 빈 응답/.test(String((e&&e.message)||"")))throw e;
+      var msg=String((e&&e.message)||"");
+      if(msg.indexOf("TTS HTTP")===0||/TTS 빈 응답/.test(msg))throw e;
       return attempt(i+1);
     });
   }
   return attempt(0);
 }
-function z2SpeakFallback(prof){
-  if(!ttsSupported())return false;
+function z2SpeakFallback(prof, gen, done){
+  /* 기계음(speechSynthesis) 폴백: 반드시 "끝난 뒤에만" done(next)을 부른다 — 다음 항목과 겹쳐 읽지 않는다 */
+  if(gen==null)gen=z2Tts.gen;
+  function finish(){ if(gen===z2Tts.gen){ if(typeof done==="function")done(); } }
+  if(!ttsSupported()){ finish(); return false; }
   try{
     var u=new SpeechSynthesisUtterance((prof.interj||"")+prof.text);
     u.lang="ko-KR"; var v=ttsVoiceFor({id:prof.charId}); if(v)u.voice=v;
     u.pitch=clamp(prof.pitch,0.5,2); u.rate=clamp(prof.rate,0.5,2); u.volume=1;
+    var ended=false,guard=null;
+    function end(){
+      if(ended)return; ended=true;
+      try{clearTimeout(guard);}catch(e){}
+      if(z2Tts.utter===u)z2Tts.utter=null;
+      if(z2Tts._stub)z2Tts._stub("speak-end",u);
+      finish();
+    }
+    u.onend=end; u.onerror=end;
+    /* 일부 모바일 브라우저는 onend를 주지 않는다 — 글자 수 기준 안전 타이머 */
+    guard=setTimeout(function(){ try{ if(window.speechSynthesis&&window.speechSynthesis.speaking&&z2Tts.utter===u)window.speechSynthesis.cancel(); }catch(e){} end(); }, Math.max(4000,Math.min(60000,800+String(u.text||"").length*220)));
+    z2Tts.utter=u;
+    z2TtsLog({ev:"fallback-speak",key:prof.key,len:String(u.text||"").length});
     if(z2Tts._stub)z2Tts._stub("speak",u);
-    window.speechSynthesis.speak(u);
+    /* Chrome은 cancel() 직후 같은 틱에 speak()하면 새 문장을 무시할 때가 있어, 말하던 중이었으면 60ms 뒤에 시작 */
+    var wasBusy=false; try{ wasBusy=!!(window.speechSynthesis.speaking||window.speechSynthesis.pending); }catch(e){}
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    function startSpeak(){ if(ended||gen!==z2Tts.gen)return; try{ window.speechSynthesis.speak(u); }catch(e){ end(); } }
+    if(wasBusy)setTimeout(startSpeak,60); else startSpeak();
     return true;
-  }catch(e){ return false; }
+  }catch(e){ finish(); return false; }
 }
-function z2PlayArrayBuffer(buf,prof,next){
+function z2PlayArrayBuffer(buf, prof, next, gen){
+  if(gen==null)gen=z2Tts.gen;
+  function advance(){ if(gen===z2Tts.gen&&typeof next==="function")next(); }
+  if(gen!==z2Tts.gen)return;   /* 이미 중지된 세대 — 아무것도 재생하지 않는다 */
   try{
+    try{ if(z2Tts.audio){ var old=z2Tts.audio; z2Tts.audio=null; try{old.onended=null;old.onerror=null;}catch(e){} old.pause(); } }catch(e){}
+    try{ if(z2Tts.curUrl){ URL.revokeObjectURL(z2Tts.curUrl); z2Tts.curUrl=null; } }catch(e){}
     var blob=new Blob([buf],{type:"audio/wav"});
     var url=URL.createObjectURL(blob);
     var a=new Audio(url);
@@ -4850,52 +4920,79 @@ function z2PlayArrayBuffer(buf,prof,next){
     z2TtsLog({ev:"play",key:prof.key,tone:prof.tone,pitch:prof.pitch,rate:prof.rate,via:"cache-audio",hash:z2BufHash(buf)});
     if(z2Tts._stub)z2Tts._stub("play",prof);
     var done=false;
-    function fin(){ if(done)return; done=true; try{URL.revokeObjectURL(url);}catch(e){} z2Tts.audio=null; next(); }
-    a.onended=fin;
-    a.onerror=function(){ z2SpeakFallback(prof); fin(); };
+    function cleanup(){ try{URL.revokeObjectURL(url);}catch(e){} if(z2Tts.curUrl===url)z2Tts.curUrl=null; if(z2Tts.audio===a)z2Tts.audio=null; try{a.onended=null;a.onerror=null;}catch(e){} }
+    function fin(ok){
+      if(done)return; done=true; cleanup();
+      if(!ok){ /* 재생 실패 → 이 항목만 기계음으로 이어 읽고, 끝날 때까지 다음 항목을 막는다 */ z2SpeakFallback(prof,gen,advance); return; }
+      advance();
+    }
+    a.onended=function(){ fin(true); };
+    a.onerror=function(){ if(gen!==z2Tts.gen){ cleanup(); return; } fin(false); };
     var p=a.play();
-    if(p&&p.catch)p.catch(function(){ try{z2Tts.blockedBuf=buf; z2Tts.blockedProf=prof;}catch(e){} try{if(done)return; done=true;}catch(e){} try{if(z2Tts.audio){z2Tts.audio.pause();z2Tts.audio=null;}}catch(e){} try{URL.revokeObjectURL(url);}catch(e){} z2Tts.busy=false; z2Tts.queue.unshift({prof:prof,at:Date.now()}); });
-  }catch(e){ z2SpeakFallback(prof); next(); }
+    if(p&&p.catch)p.catch(function(){
+      if(done)return; done=true; cleanup();
+      if(gen!==z2Tts.gen)return;
+      /* 모바일 자동재생 차단 → 폴백(기계음) 없이 이 항목을 큐 맨 앞에 돌려 두고 다음 탭을 기다린다 */
+      try{z2Tts.blockedBuf=buf; z2Tts.blockedProf=prof;}catch(e){}
+      z2Tts.busy=false; z2Tts.queue.unshift({prof:prof,at:Date.now()});
+      z2TtsLog({ev:"blocked",key:prof.key});
+    });
+  }catch(e){
+    if(gen!==z2Tts.gen)return;
+    z2SpeakFallback(prof,gen,advance);
+  }
 }
 function z2TtsPump(){
   if(z2Tts.busy)return;
   if(!z2Tts.queue.length)return;
   var item=z2Tts.queue.shift(); var prof=item.prof;
-  z2Tts.busy=true;
-  function next(){ z2Tts.busy=false; z2TtsPump(); }
+  var gen=z2Tts.gen;
+  z2Tts.busy=true; z2Tts.cur=prof;
+  function alive(){ return gen===z2Tts.gen; }
+  function next(){ if(!alive())return; z2Tts.busy=false; z2Tts.cur=null; z2TtsPump(); }
   z2TtsLog({ev:"start",key:prof.key,tone:prof.tone,toneLabel:prof.toneLabel,voice:prof.voiceName,pitch:prof.pitch,rate:prof.rate,text:prof.text.slice(0,40)});
   z2TtsCacheGet(prof.key).then(function(buf){
-    if(buf){ z2PlayArrayBuffer(buf,prof,next); return; }
+    if(!alive())return;                 /* 중지·방 전환 뒤 도착한 이전 요청은 버린다 */
+    if(buf){ z2PlayArrayBuffer(buf,prof,next,gen); return; }
     var key=z2ApiKey(); var off=(typeof navigator!=="undefined"&&navigator.onLine===false);
     if(key&&!off){
       z2TtsLog({ev:"api",key:prof.key});
       z2TtsApi(prof,key).then(function(ab){
+        if(!alive())return;             /* 늦게 도착한 API 응답은 재생하지 않는다 */
         z2TtsLog({ev:"api-ok",key:prof.key,hash:z2BufHash(ab)});
         z2TtsCachePut(prof.key,ab);
-        z2PlayArrayBuffer(ab,prof,next);
+        z2PlayArrayBuffer(ab,prof,next,gen);
       }).catch(function(err){
+        if(!alive())return;
         z2TtsLog({ev:"api-fail",key:prof.key,msg:String((err&&err.message)||err).slice(0,60)});
-        z2SpeakFallback(prof); next();
+        z2SpeakFallback(prof,gen,next);
       });
     }else{
+      if(!alive())return;
       z2TtsLog({ev:"fallback",key:prof.key,reason:key?"offline":"nokey"});
-      z2SpeakFallback(prof); next();
+      z2SpeakFallback(prof,gen,next);
     }
-  });
+  }).catch(function(){ if(alive())z2SpeakFallback(prof,gen,next); });
 }
 function z2TtsAdd(ch, sentence, replyEmo){
   var t=String(sentence||"").replace(/[*_`#>]/g,"").replace(/\s+/g," ").trim();
   if(!t)return;
   if(state.tts===false)return;
   var prof=z2ProfileFor(ch,t,replyEmo);
+  /* 같은 목소리로 같은 대사가 이미 재생 중이거나 큐에 있으면 중복으로 넣지 않는다 */
+  if(z2Tts.cur&&z2Tts.cur.key===prof.key)return;
+  for(var i=0;i<z2Tts.queue.length;i++){ if(z2Tts.queue[i]&&z2Tts.queue[i].prof&&z2Tts.queue[i].prof.key===prof.key)return; }
   z2Tts.queue.push({prof:prof,at:Date.now()});
   z2TtsPump();
 }
 function z2TtsStopAll(){
-  z2Tts.queue=[]; z2Tts.busy=false;
-  try{ if(z2Tts.audio){ z2Tts.audio.pause(); z2Tts.audio=null; } }catch(e){}
+  z2Tts.gen=(z2Tts.gen||0)+1;      /* 세대 토큰 증가: 늦게 도착하는 이전 비동기 응답을 전부 무효화 */
+  z2Tts.queue=[]; z2Tts.busy=false; z2Tts.cur=null; z2Tts.utter=null;
+  z2Tts.blockedBuf=null; z2Tts.blockedProf=null;
+  try{ if(z2Tts.audio){ var a=z2Tts.audio; z2Tts.audio=null; try{a.onended=null;a.onerror=null;}catch(e){} a.pause(); try{a.currentTime=0;}catch(e){} } }catch(e){}
   try{ if(z2Tts.curUrl){ URL.revokeObjectURL(z2Tts.curUrl); z2Tts.curUrl=null; } }catch(e){}
   try{ if(window.speechSynthesis)window.speechSynthesis.cancel(); }catch(e){}
+  z2TtsLog({ev:"stop-all",gen:z2Tts.gen});
 }
 
 /* ---------- 책(소설) 자동 저장 · 내보내기 ---------- */
