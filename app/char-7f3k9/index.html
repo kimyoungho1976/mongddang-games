@@ -4699,7 +4699,7 @@ function z2ProfileFor(ch, sent, replyEmo){
   var T=Z2_TONES[tone]||Z2_TONES.neutral;
   var pitch=base.pitch, rate=base.rate;
   var text=String(sent||"").trim();
-  var key="t_"+z2HashStr([ch&&ch.id,base.name,tone,pitch,rate,text].join("|"));
+  var key="t2_"+z2HashStr([ch&&ch.id,base.name,tone,pitch,rate,text].join("|"));
   return {voiceName:base.name,pitch:pitch,rate:rate,tone:tone,toneLabel:T.label,style:T.style,interj:T.interj||"",text:text,key:key,charName:ch&&ch.name||"",charId:(ch&&ch.id)||""};
 }
 /* ---------- TTS 오디오 캐시(IndexedDB, API 키 없이 재생) ---------- */
@@ -4784,9 +4784,8 @@ function z2PcmToWav(b64,rate){
 }
 function z2TtsApi(prof,key){
   var models=(typeof Z2_TTS_MODELS!=="undefined"&&Z2_TTS_MODELS.length)?Z2_TTS_MODELS:[Z2_TTS_MODEL];
-  var dirTxt="("+prof.style+"; 높낮이 "+prof.pitch+", 속도 "+prof.rate+". 감정 표현에 맞게 자연스럽게 읽어 주세요. 성적인 소리 금지.)";
   var full=(prof.interj||"")+prof.text;
-  var body={contents:[{role:"user",parts:[{text:full+"\n"+dirTxt}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:prof.voiceName}}}}};
+  var body={contents:[{role:"user",parts:[{text:full}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:prof.voiceName}}}}};
   var rounds=0;
   function attempt(i){
     if(i>=models.length){
