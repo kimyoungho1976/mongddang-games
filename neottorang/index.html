@@ -62,7 +62,8 @@
   --radius:18px;--shadow:0 10px 30px rgba(22,35,59,.07);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+html{overflow-x:clip}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -122,20 +123,89 @@ section{padding:26px 0}
 .cut span{font-size:11.5px;color:var(--sub);line-height:1.35;display:block}
 .cut.field .n{color:var(--mint)}
 
-/* 50 CREATOR DIRECTORY */
+/* 50 CREATOR DIRECTORY — 10-CUT FIXED PAGER + SPLIT-DOOR POPUP */
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.chip{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:hover{border-color:var(--gold);color:var(--navy)}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.grid-50{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.p-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px;transition:.15s;display:flex;flex-direction:column;gap:7px}
-.p-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:var(--shadow)}
+.chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+.grid-50{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow:visible;padding:6px 0 10px}
+.p-card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transform-origin:center center;will-change:transform;
+  transition:transform .42s cubic-bezier(.2,.85,.3,1.12),box-shadow .42s ease,border-color .3s ease,background-color .3s ease}
 .p-card.real{border-color:var(--gold);background:#fffdf7}
-.thumb{aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-weight:900;font-size:13px;color:#8a7f6c;position:relative}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.no-pill{position:absolute;top:6px;left:6px;background:rgba(22,35,59,.84);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px}
+
+/* thumbnail + navy·gold edge frame */
+.thumb{aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-weight:900;font-size:13px;color:#8a7f6c;position:relative;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(22,35,59,.08)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.8,.25,1)}
+.thumb-frame{position:absolute;inset:0;border-radius:11px;pointer-events:none;z-index:3;border-left:3px solid rgba(22,35,59,.86);border-right:3px solid rgba(22,35,59,.86);box-shadow:inset 0 0 0 1px rgba(200,157,78,.6)}
+.no-pill{position:absolute;top:6px;left:6px;z-index:5;background:rgba(22,35,59,.86);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;box-shadow:0 0 0 1px rgba(243,210,142,.45)}
+
+/* slot placeholder face */
+.thumb-slot{background:radial-gradient(circle at 50% 36%,rgba(200,157,78,.20),transparent 58%),linear-gradient(150deg,#f7f1e5 0%,#ebe1cd 100%)}
+.slot-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px;position:relative;z-index:1}
+.slot-face b{font-size:24px;font-weight:900;line-height:1.05;color:var(--navy);opacity:.82;letter-spacing:-.03em}
+.slot-face em{font-style:normal;font-size:11px;font-weight:800;color:#8a7f6c}
+.slot-face i{font-style:normal;font-size:9.5px;font-weight:700;color:#aa9d86}
+
+/* split doors: ::before = left leaf, ::after = right leaf (deep navy + gold handle) */
+.thumb::before,.thumb::after{content:"";position:absolute;top:0;bottom:0;width:52%;z-index:2;box-sizing:border-box;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at calc(100% - 8px) 50%,#f3d28e 0 2.2px,rgba(243,210,142,.5) 2.8px 4.4px,transparent 5px),linear-gradient(90deg,#0d1729 0%,#1f335c 55%,#16233b 100%);
+  box-shadow:inset 0 0 0 1px rgba(200,157,78,.55);
+  transition:transform .32s ease,opacity .24s ease;will-change:transform}
+.thumb::before{left:0;border-right:1.5px solid var(--gold);border-radius:11px 0 0 11px;transform:translateX(-106%)}
+.thumb::after{right:0;border-left:1.5px solid var(--gold);border-radius:0 11px 11px 0;transform:translateX(106%);
+  background:radial-gradient(circle at 8px 50%,#f3d28e 0 2.2px,rgba(243,210,142,.5) 2.8px 4.4px,transparent 5px),linear-gradient(270deg,#0d1729 0%,#1f335c 55%,#16233b 100%)}
+
+/* hover ribbon on real cards */
+.pop-ribbon{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;text-align:center;font-size:11px;font-weight:900;letter-spacing:.02em;color:#f3d28e;padding:6px 4px 7px;
+  background:linear-gradient(90deg,rgba(22,35,59,.95),rgba(34,52,90,.95),rgba(22,35,59,.95));border-top:1px solid rgba(200,157,78,.7);
+  transform:translateY(110%);opacity:0;transition:transform .34s cubic-bezier(.2,.8,.25,1),opacity .26s ease}
+
+/* real-video layer inside thumb (revealed as the doors swing open) + ▶ badge */
+.thumb-video-el{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1;opacity:0;pointer-events:none;transition:opacity .28s ease;background:transparent}
+.vid-badge{position:absolute;top:6px;right:6px;z-index:5;display:inline-flex;align-items:center;gap:3px;background:linear-gradient(90deg,#c89d4e,#f3d28e);color:#141b26;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(22,35,59,.3);letter-spacing:.01em;pointer-events:none}
+
+/* popup lift + door swing on hover / keyboard focus */
+@keyframes doorSwingL{0%{transform:translateX(0);opacity:1}14%{transform:translateX(0);opacity:1}100%{transform:translateX(-108%);opacity:0}}
+@keyframes doorSwingR{0%{transform:translateX(0);opacity:1}14%{transform:translateX(0);opacity:1}100%{transform:translateX(108%);opacity:0}}
+@media (hover:hover){
+  .p-card:hover,.p-card:is(:has(.open-link:focus-visible)){z-index:40;transform:translateY(-5px) scale(1.14);border-color:var(--gold);box-shadow:0 30px 64px rgba(22,35,59,.30),0 10px 20px rgba(22,35,59,.16);background:#fffef9}
+  .p-card:hover .thumb,.p-card:is(:has(.open-link:focus-visible)) .thumb{box-shadow:0 8px 22px rgba(22,35,59,.22)}
+  .p-card:hover .thumb img,.p-card:is(:has(.open-link:focus-visible)) .thumb img{transform:scale(1.1)}
+  .p-card:hover .thumb::before,.p-card:is(:has(.open-link:focus-visible)) .thumb::before{animation:doorSwingL .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card:hover .thumb::after,.p-card:is(:has(.open-link:focus-visible)) .thumb::after{animation:doorSwingR .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card.real:hover .pop-ribbon,.p-card.real:is(:has(.open-link:focus-visible)) .pop-ribbon{transform:translateY(0);opacity:1;transition-delay:.2s}
+  .p-card:hover .thumb-video-el,.p-card:is(:has(.open-link:focus-visible)) .thumb-video-el{opacity:1;transition-delay:.12s}
+}
+
 .p-card h4{margin:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-card small{font-size:11px;color:var(--sub)}
 .open-link{margin-top:auto;font-size:11px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;align-items:center;padding-top:4px;border-top:1px dashed var(--line)}
+.open-link:hover{color:#b07d1f}
+
+/* fixed 10-cut pager (arrows + indicator + 1~5 dots) */
+.pager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 14px;box-shadow:var(--shadow)}
+.pg-arrow{width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);background:var(--navy);color:#f3d28e;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .18s,box-shadow .18s,background .18s,color .18s,opacity .18s,border-color .18s}
+.pg-arrow:hover:not(:disabled){transform:scale(1.08);background:#20335c;box-shadow:0 10px 24px rgba(22,35,59,.26)}
+.pg-arrow:active:not(:disabled){transform:scale(.95)}
+.pg-arrow:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.pg-arrow:disabled{background:var(--soft);color:#bdb29d;border-color:var(--line);cursor:not-allowed;opacity:.8}
+.pg-center{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.pg-info{font-size:15px;font-weight:900;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pg-dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .15s}
+.pg-dot:hover{border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.pg-dot.on{background:var(--navy);border-color:var(--navy);color:#f3d28e;box-shadow:0 0 0 3px rgba(200,157,78,.28)}
+.pg-dot:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* page transition (slide / fade, respects prefers-reduced-motion) */
+@keyframes pgInNext{from{opacity:0;transform:translateX(36px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pgInPrev{from{opacity:0;transform:translateX(-36px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pgFadeIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.grid-50.slide-next .p-card{animation:pgInNext .44s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(var(--i,0) * 24ms)}
+.grid-50.slide-prev .p-card{animation:pgInPrev .44s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(var(--i,0) * 24ms)}
+.grid-50.fade-in .p-card{animation:pgFadeIn .36s ease backwards;animation-delay:calc(var(--i,0) * 16ms)}
 
 /* FOOTER */
 footer{margin-top:26px;border-top:1px solid var(--line);background:var(--soft);padding:20px 0 34px;font-size:12px;color:var(--sub)}
@@ -151,6 +221,17 @@ footer{margin-top:26px;border-top:1px solid var(--line);background:var(--soft);p
   .hero-left h1{font-size:26px}
   .cut-grid{grid-template-columns:repeat(2,1fr)}
   .grid-50{grid-template-columns:repeat(2,1fr)}
+  .pager{gap:8px;padding:8px 10px}
+  .pg-arrow{width:48px;height:48px}
+  .pg-arrow svg{width:22px;height:22px}
+  .pg-info{font-size:13px}
+  .pg-dot{width:30px;height:30px;font-size:11.5px}
+  .pg-dots{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .grid-50.slide-next .p-card,.grid-50.slide-prev .p-card,.grid-50.fade-in .p-card{animation:none !important}
+  .p-card:hover .thumb::before,.p-card:hover .thumb::after{animation:none !important}
+  .p-card,.thumb img,.thumb-video-el,.thumb::before,.thumb::after,.pop-ribbon,.pg-arrow,.pg-dot,.chip{transition:none !important}
 }
 </style>
 </head>
@@ -257,10 +338,10 @@ footer{margin-top:26px;border-top:1px solid var(--line);background:var(--soft);p
     <div class="sec-head">
       <div>
         <h2>👥 크리에이터 1~50번 개인 갤러리 디렉토리</h2>
-        <p>현재 실사 확보: <b>#01 1호(완성) + 너또랑 크루 5인</b> · 나머지 번호는 실사 순차 공개 예정입니다.</p>
+        <p>현재 실사 확보: <b>#01 1호(완성) + 너또랑 크루 5인</b> · 나머지 번호는 실사 순차 공개 예정입니다. <b>한 화면 10컷 고정</b> — 좌우 화살표(← →)로 10명씩 넘겨 보세요. 사진에 마우스를 올리면 문이 열리며 실사 영상·사진이 팝업으로 커집니다.</p>
       </div>
     </div>
-    <div class="filters">
+    <div class="filters" role="group" aria-label="크리에이터 필터">
       <button class="chip on" onclick="filterRole('all',this)">전체 50</button>
       <button class="chip" onclick="filterRole('real',this)">✅ 실사 확보</button>
       <button class="chip" onclick="filterRole('sns',this)">📱 SNS 비하인드</button>
@@ -268,6 +349,18 @@ footer{margin-top:26px;border-top:1px solid var(--line);background:var(--soft);p
       <button class="chip" onclick="filterRole('kids',this)">📚 동화·키즈</button>
     </div>
     <div id="grid50" class="grid-50"></div>
+    <div class="pager" role="group" aria-label="크리에이터 10명씩 페이지 넘기기">
+      <button type="button" class="pg-arrow" id="pgPrev" aria-label="이전 10명" disabled>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="pg-center">
+        <div class="pg-info" id="pgInfo" aria-live="polite">1 / 5 페이지 (01~10번)</div>
+        <div class="pg-dots" id="pgDots" role="group" aria-label="페이지 번호 선택"></div>
+      </div>
+      <button type="button" class="pg-arrow" id="pgNext" aria-label="다음 10명">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </section>
 
   <section id="cafe">
@@ -301,39 +394,140 @@ const roleLabel = {
   kids:'동화·키즈·카페'
 };
 const realCards = {
-  1: { name:'너또랑 1호 (여)', sub:'실사 5각·3룩 완료', img:'img/neottorang_creator_01_reading_sample.jpg', href:'img/neottorang_creator_01_female_turnaround.jpg', role:'kids' },
-  2: { name:'너또랑 크루 · 5인', sub:'실사 콘서트 완료', img:'img/neottorang_crew_5girls_REAL_LIVE.jpg', href:'img/neottorang_crew_5girls_REAL_LIVE.jpg', role:'sns' },
+  1: { name:'너또랑 1호 (여)', sub:'실사 5각·3룩 완료', img:'img/neottorang_creator_01_reading_sample.jpg', href:'img/neottorang_creator_01_female_turnaround.jpg', role:'kids', video:'vid/amb_01_reading.mp4' },
+  2: { name:'너또랑 크루 · 5인', sub:'실사 콘서트 완료', img:'img/neottorang_crew_5girls_REAL_LIVE.jpg', href:'img/neottorang_crew_5girls_REAL_LIVE.jpg', role:'sns', video:'vid/amb_02_crew.mp4' },
   3: { name:'카페 홀로그램 씬', sub:'실사 명장면 완료', img:'img/neottorang_cafe_hologram_storybook_REAL.jpg', href:'img/neottorang_cafe_hologram_storybook_REAL.jpg', role:'field' },
 };
-function render(filter='all'){
-  const g = document.getElementById('grid50');
-  g.innerHTML = '';
-  for(let i=1;i<=50;i++){
+const PAGE_SIZE = 10;
+const TOTAL = 50;
+let curFilter = 'all';
+let curPage = 1;
+let animTimer = null;
+
+function roleOf(i){
+  const rc = realCards[i];
+  return rc ? rc.role : roles[i % roles.length];
+}
+function filteredNums(filter){
+  const out = [];
+  for(let i=1;i<=TOTAL;i++){
     const rc = realCards[i];
-    const role = rc ? rc.role : roles[i % roles.length];
-    if(filter === 'real' && !rc) continue;
-    if(filter !== 'all' && filter !== 'real' && role !== filter) continue;
-    const no = String(i).padStart(2,'0');
-    const card = document.createElement('div');
-    card.className = 'p-card' + (rc ? ' real' : '');
-    const href = `ambassador.html?id=${i}`;
-    const inner = rc
-      ? `<div class="thumb"><span class="no-pill">#${no}</span><img src="${rc.img}" alt="${rc.name}"></div>
-         <h4>${rc.name}</h4><small>${rc.sub}</small>
-         <a class="open-link" href="${href}" target="_blank" rel="noopener"><span>새 창 갤러리</span><span>↗</span></a>`
-      : `<div class="thumb"><span class="no-pill">#${no}</span>실사 준비중</div>
-         <h4>홍보대사 #${no}</h4><small>${roleLabel[role]} · 규격 슬롯</small>
-         <a class="open-link" href="${href}" target="_blank" rel="noopener"><span>새 창 갤러리</span><span>↗</span></a>`;
-    card.innerHTML = inner;
-    g.appendChild(card);
+    if(filter === 'real'){ if(rc) out.push(i); continue; }
+    if(filter !== 'all' && roleOf(i) !== filter) continue;
+    out.push(i);
+  }
+  return out;
+}
+function cardHTML(i, idx){
+  const rc = realCards[i];
+  const role = roleOf(i);
+  const no = String(i).padStart(2,'0');
+  const href = `ambassador.html?id=${i}`;
+  const thumb = rc
+    ? `<div class="thumb${rc.video ? ' thumb-video' : ''}"><span class="no-pill">#${no}</span><img src="${rc.img}" alt="${rc.name}">`
+      + (rc.video ? `<video class="thumb-video-el" src="${rc.video}" poster="${rc.img}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="vid-badge">▶ 실사영상</span>` : '')
+      + `<span class="thumb-frame" aria-hidden="true"></span><span class="pop-ribbon">새 창으로 열기 ↗</span></div>
+       <h4>${rc.name}</h4><small>${rc.sub}</small>`
+    : `<div class="thumb thumb-slot"><span class="no-pill">#${no}</span><span class="slot-face"><b>#${no}</b><em>실사 준비중</em><i>${roleLabel[role]}</i></span><span class="thumb-frame" aria-hidden="true"></span></div>
+       <h4>홍보대사 #${no}</h4><small>${roleLabel[role]} · 규격 슬롯</small>`;
+  return `<div class="p-card${rc ? ' real' : ''}" data-no="${i}" style="--i:${idx}">${thumb}
+    <a class="open-link" href="${href}" target="_blank" rel="noopener"><span>새 창 갤러리</span><span>↗</span></a></div>`;
+}
+function rangeLabel(slice){
+  if(!slice.length) return '00~00번';
+  return String(slice[0]).padStart(2,'0') + '~' + String(slice[slice.length-1]).padStart(2,'0') + '번';
+}
+function pageTotal(){
+  return Math.max(1, Math.ceil(filteredNums(curFilter).length / PAGE_SIZE));
+}
+function renderPage(dir, mode){
+  const nums = filteredNums(curFilter);
+  const pages = Math.max(1, Math.ceil(nums.length / PAGE_SIZE));
+  curPage = Math.min(Math.max(1, curPage), pages);
+  const start = (curPage - 1) * PAGE_SIZE;
+  const slice = nums.slice(start, start + PAGE_SIZE);
+  const g = document.getElementById('grid50');
+  g.classList.remove('slide-next','slide-prev','fade-in');
+  g.innerHTML = slice.map((n, idx) => cardHTML(n, idx)).join('');
+  if(mode === 'next' || mode === 'prev' || mode === 'fade'){
+    void g.offsetWidth; // restart the page transition
+    g.classList.add(mode === 'next' ? 'slide-next' : mode === 'prev' ? 'slide-prev' : 'fade-in');
+    clearTimeout(animTimer);
+    animTimer = setTimeout(() => { g.classList.remove('slide-next','slide-prev','fade-in'); }, 900);
+  }
+  wireCards(g);
+  updatePager(nums, pages, slice);
+}
+function wireCards(g){
+  g.querySelectorAll('.p-card').forEach(card => {
+    // whole-card click opens the personal gallery in a real new tab (same as the bottom link)
+    card.addEventListener('click', e => {
+      if(e.target.closest('a')) return;
+      const no = card.getAttribute('data-no');
+      window.open(`ambassador.html?id=${no}`, '_blank', 'noopener');
+    });
+    // hover -> doors open -> real video plays; mouse leave -> pause + rewind + poster returns
+    const v = card.querySelector('video');
+    if(!v) return;
+    const play = () => {
+      try { const pr = v.play(); if(pr && typeof pr.catch === 'function') pr.catch(() => {}); } catch(err){}
+    };
+    const stop = () => {
+      try { v.pause(); v.currentTime = 0; } catch(err){}
+    };
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', e => { if(e.target && e.target.closest && e.target.closest('a')) play(); });
+    card.addEventListener('focusout', stop);
+  });
+}
+function updatePager(nums, pages, slice){
+  document.getElementById('pgInfo').textContent = `${curPage} / ${pages} 페이지 (${rangeLabel(slice)})`;
+  const prev = document.getElementById('pgPrev');
+  const next = document.getElementById('pgNext');
+  prev.disabled = curPage <= 1;
+  next.disabled = curPage >= pages;
+  prev.setAttribute('aria-disabled', String(prev.disabled));
+  next.setAttribute('aria-disabled', String(next.disabled));
+  const dots = document.getElementById('pgDots');
+  dots.innerHTML = '';
+  for(let p = 1; p <= pages; p++){
+    const s = (p - 1) * PAGE_SIZE;
+    const sl = nums.slice(s, s + PAGE_SIZE);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pg-dot' + (p === curPage ? ' on' : '');
+    b.textContent = String(p);
+    b.setAttribute('aria-label', `${p}페이지 (${rangeLabel(sl)})`);
+    if(p === curPage) b.setAttribute('aria-current', 'page');
+    b.addEventListener('click', () => goPage(p));
+    dots.appendChild(b);
   }
 }
-function filterRole(role, btn){
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
-  btn.classList.add('on');
-  render(role);
+function goPage(p){
+  const pages = pageTotal();
+  if(p < 1 || p > pages || p === curPage) return;
+  const dir = p > curPage ? 1 : -1;
+  curPage = p;
+  renderPage(dir, dir > 0 ? 'next' : 'prev');
 }
-render('all');
+function filterRole(role, btn){
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  curFilter = role;
+  curPage = 1;
+  renderPage(0, 'fade');
+}
+document.getElementById('pgPrev').addEventListener('click', () => goPage(curPage - 1));
+document.getElementById('pgNext').addEventListener('click', () => goPage(curPage + 1));
+document.addEventListener('keydown', e => {
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = (e.target && e.target.tagName || '').toLowerCase();
+  if(t === 'input' || t === 'textarea' || t === 'select' || (e.target && e.target.isContentEditable)) return;
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); goPage(curPage - 1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); goPage(curPage + 1); }
+});
+renderPage(0, 'none');
 </script>
 </body>
 </html>
