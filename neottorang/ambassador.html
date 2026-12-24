@@ -56,9 +56,11 @@
 }
 </script>
 <style>
-:root{--bg:#fbf8f3;--card:#fff;--ink:#1b2432;--sub:#5e6879;--line:#e7dfd1;--navy:#16233b;--gold:#c89d4e;--mint:#3f9c8f;--coral:#d66e58;--soft:#f3ede2}
+:root{--bg:#fbf8f3;--card:#fff;--ink:#1b2432;--sub:#5e6879;--line:#e7dfd1;--navy:#16233b;--gold:#c89d4e;--mint:#3f9c8f;--coral:#d66e58;--soft:#f3ede2;--radius:18px;--shadow:0 10px 30px rgba(22,35,59,.07)}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+html{overflow-x:clip}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip}
+a{color:inherit;text-decoration:none}
 .wrap{max-width:1040px;margin:0 auto;padding:20px 18px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
@@ -72,23 +74,156 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sa
 h1{margin:0 0 8px;font-size:26px}
 .hero p{margin:0;color:#d6deea;font-size:14px}
 h2{margin:24px 0 10px;font-size:19px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.cut{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px}
-.cut .ph{aspect-ratio:4/3;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800;color:#7f7360;margin-bottom:8px;overflow:hidden}
-.cut .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.cut .tag{font-size:11px;font-weight:900;color:var(--coral);display:block}
-.cut.field .tag{color:var(--mint)}
-.cut b{display:block;font-size:13.5px;margin:2px 0}
-.cut span{font-size:12px;color:var(--sub)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
+.sec-head h2{margin:0}
+.sec-head p{margin:3px 0 0;font-size:12.5px;color:var(--sub)}
 #video-section{margin-top:20px}
+#video-section h2{margin-top:0}
 .vcard{background:var(--navy);border:1px solid rgba(200,157,78,.5);border-radius:20px;padding:14px;display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;box-shadow:0 12px 30px rgba(22,35,59,.14)}
 .vcard video{width:100%;aspect-ratio:9/16;max-height:370px;object-fit:cover;border-radius:14px;background:#000;border:2px solid rgba(243,210,142,.55);display:block}
 .vcap{color:#fff}
-.vcap b{display:block;font-size:20px;margin:6px 0 6px}
+.vcap b{display:block;font-size:20px;margin:6px 0}
 .vcap p{margin:0 0 8px;font-size:13.5px;color:#d6deea}
 .vcap small{display:block;font-size:11.5px;color:#aebbd0}
-@media (max-width:720px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.vcard{grid-template-columns:1fr}.vcard video{max-height:420px}}
-@media (max-width:460px){.grid{grid-template-columns:1fr}}
+
+/* DEBUT MV + LYRICS */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.mv-left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mv-player{background:var(--navy);border:1px solid rgba(200,157,78,.5);border-radius:20px;padding:12px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow)}
+.mv-player video{width:190px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid rgba(243,210,142,.55);background:#000;display:block;flex:0 0 auto}
+.mv-cap{color:#fff;min-width:0}
+.mv-cap b{display:block;font-size:15px;line-height:1.35;margin-bottom:6px;color:#f3d28e}
+.mv-cap span{font-size:12px;color:#c3cfe0}
+.mv-poster{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.mv-poster img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 30%;display:block}
+.mv-poster figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(16,24,39,.80);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;color:#fff}
+.mv-poster figcaption b{display:block;font-size:13px}
+.mv-poster figcaption span{font-size:11.5px;color:#cfd9e6}
+.lyrics-box{background:var(--navy);color:#fff;border:1px solid rgba(200,157,78,.5);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:560px;min-width:0}
+.lyrics-head{display:flex;flex-direction:column;gap:4px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14)}
+.lyrics-tag{align-self:flex-start;background:rgba(200,157,78,.2);color:#f3d28e;border:1px solid rgba(243,210,142,.35);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800}
+.lyrics-head b{font-size:15.5px}
+.lyrics-scroll{overflow-y:auto;padding-right:6px;flex:1 1 auto}
+.lyrics-scroll p{margin:0 0 6px;font-size:13px;line-height:1.62;color:#dfe6f0}
+.lyrics-scroll .l-sec{margin:10px 0 2px;font-size:10.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#8fb0d8}
+.lyrics-scroll .l-hook{color:#f3d28e;font-weight:800}
+.lyrics-src{margin:10px 0 0;font-size:10.5px;color:#8fa1ba;border-top:1px dashed rgba(255,255,255,.14);padding-top:8px}
+
+/* 10-CUT FIXED GALLERY — same design system as index.html (5×2, arrows, 4 door patterns) */
+.grid-50{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow:visible;padding:6px 0 10px}
+.p-card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transform-origin:center center;will-change:transform;
+  transition:transform .42s cubic-bezier(.2,.85,.3,1.12),box-shadow .42s ease,border-color .3s ease,background-color .3s ease}
+.p-card.real{border-color:var(--gold);background:#fffdf7}
+.thumb{aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-weight:900;font-size:13px;color:#8a7f6c;position:relative;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(22,35,59,.08)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.8,.25,1)}
+.thumb-frame{position:absolute;inset:0;border-radius:11px;pointer-events:none;z-index:3;border-left:3px solid rgba(22,35,59,.86);border-right:3px solid rgba(22,35,59,.86);box-shadow:inset 0 0 0 1px rgba(200,157,78,.6)}
+.no-pill{position:absolute;top:6px;left:6px;z-index:5;background:rgba(22,35,59,.86);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;box-shadow:0 0 0 1px rgba(243,210,142,.45)}
+.thumb-slot{background:radial-gradient(circle at 50% 36%,rgba(200,157,78,.20),transparent 58%),linear-gradient(150deg,#f7f1e5 0%,#ebe1cd 100%)}
+.slot-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px;position:relative;z-index:1}
+.slot-face b{font-size:24px;font-weight:900;line-height:1.05;color:var(--navy);opacity:.82;letter-spacing:-.03em}
+.slot-face em{font-style:normal;font-size:11px;font-weight:800;color:#8a7f6c}
+.slot-face i{font-style:normal;font-size:9.5px;font-weight:700;color:#aa9d86}
+
+/* 4 DOOR PATTERNS (rotating data-door="split|vertical|book|iris") — deep navy + gold trim */
+.thumb::before,.thumb::after{content:"";position:absolute;top:0;bottom:0;width:52%;z-index:2;box-sizing:border-box;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at calc(100% - 8px) 50%,#f3d28e 0 2.2px,rgba(243,210,142,.5) 2.8px 4.4px,transparent 5px),linear-gradient(90deg,#0d1729 0%,#1f335c 55%,#16233b 100%);
+  box-shadow:inset 0 0 0 1px rgba(200,157,78,.55);
+  transition:transform .32s ease,opacity .24s ease;will-change:transform}
+.thumb::before{left:0;border-right:1.5px solid var(--gold);border-radius:11px 0 0 11px;transform:translateX(-106%)}
+.thumb::after{right:0;border-left:1.5px solid var(--gold);border-radius:0 11px 11px 0;transform:translateX(106%);
+  background:radial-gradient(circle at 8px 50%,#f3d28e 0 2.2px,rgba(243,210,142,.5) 2.8px 4.4px,transparent 5px),linear-gradient(270deg,#0d1729 0%,#1f335c 55%,#16233b 100%)}
+/* vertical: top/bottom shutter */
+.p-card[data-door="vertical"] .thumb::before{left:0;top:0;bottom:auto;width:100%;height:52%;border-right:0;border-bottom:1.5px solid var(--gold);border-radius:11px 11px 0 0;transform:translateY(-106%);
+  background:radial-gradient(circle at 50% calc(100% - 8px),#f3d28e 0 2.2px,rgba(243,210,142,.5) 2.8px 4.4px,transparent 5px),linear-gradient(180deg,#0d1729 0%,#1f335c 55%,#16233b 100%)}
+.p-card[data-door="vertical"] .thumb::after{right:auto;top:auto;bottom:0;width:100%;height:52%;border-left:0;border-top:1.5px solid var(--gold);border-radius:0 0 11px 11px;transform:translateY(106%);
+  background:radial-gradient(circle at 50% 8px,#f3d28e 0 2.2px,rgba(243,210,142,.5) 2.8px 4.4px,transparent 5px),linear-gradient(0deg,#0d1729 0%,#1f335c 55%,#16233b 100%)}
+/* book: two covers swinging open in 3D */
+.p-card[data-door="book"] .thumb{perspective:620px}
+.p-card[data-door="book"] .thumb::before{left:0;transform:rotateY(-106deg);transform-origin:left center;backface-visibility:hidden}
+.p-card[data-door="book"] .thumb::after{right:0;transform:rotateY(106deg);transform-origin:right center;backface-visibility:hidden}
+/* iris: circular aperture opening from the center */
+@property --iris{syntax:'<percentage>';inherits:false;initial-value:0%}
+.p-card[data-door="iris"] .thumb::before{left:0;top:0;bottom:auto;width:100%;height:100%;border:0;border-radius:11px;opacity:0;transform:none;
+  background:radial-gradient(circle at 50% 50%,transparent 0 42%,rgba(243,210,142,.95) 42.5% 44.5%,transparent 45%),linear-gradient(135deg,#0d1729 0%,#1f335c 55%,#16233b 100%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 0 var(--iris,0%),#000 calc(var(--iris,0%) + 1%));
+  mask-image:radial-gradient(circle at 50% 50%,transparent 0 var(--iris,0%),#000 calc(var(--iris,0%) + 1%))}
+.p-card[data-door="iris"] .thumb::after{display:none}
+
+.pop-ribbon{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;text-align:center;font-size:11px;font-weight:900;letter-spacing:.02em;color:#f3d28e;padding:6px 4px 7px;
+  background:linear-gradient(90deg,rgba(22,35,59,.95),rgba(34,52,90,.95),rgba(22,35,59,.95));border-top:1px solid rgba(200,157,78,.7);
+  transform:translateY(110%);opacity:0;transition:transform .34s cubic-bezier(.2,.8,.25,1),opacity .26s ease}
+.thumb-video-el{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1;opacity:0;pointer-events:none;transition:opacity .28s ease;background:transparent}
+.vid-badge{position:absolute;top:6px;right:6px;z-index:5;display:inline-flex;align-items:center;gap:3px;background:linear-gradient(90deg,#c89d4e,#f3d28e);color:#141b26;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;box-shadow:0 2px 8px rgba(22,35,59,.3);letter-spacing:.01em;pointer-events:none}
+
+@keyframes doorSwingL{0%{transform:translateX(0);opacity:1}14%{transform:translateX(0);opacity:1}100%{transform:translateX(-108%);opacity:0}}
+@keyframes doorSwingR{0%{transform:translateX(0);opacity:1}14%{transform:translateX(0);opacity:1}100%{transform:translateX(108%);opacity:0}}
+@keyframes doorSwingUp{0%{transform:translateY(0);opacity:1}14%{transform:translateY(0);opacity:1}100%{transform:translateY(-108%);opacity:0}}
+@keyframes doorSwingDown{0%{transform:translateY(0);opacity:1}14%{transform:translateY(0);opacity:1}100%{transform:translateY(108%);opacity:0}}
+@keyframes doorBookL{0%{transform:rotateY(0);opacity:1}14%{transform:rotateY(0);opacity:1}100%{transform:rotateY(-108deg);opacity:0}}
+@keyframes doorBookR{0%{transform:rotateY(0);opacity:1}14%{transform:rotateY(0);opacity:1}100%{transform:rotateY(108deg);opacity:0}}
+@keyframes doorIris{0%{--iris:0%;opacity:1}14%{--iris:0%;opacity:1}100%{--iris:80%;opacity:0}}
+@media (hover:hover){
+  .p-card:hover,.p-card:is(:has(.open-link:focus-visible)){z-index:40;transform:translateY(-5px) scale(1.14);border-color:var(--gold);box-shadow:0 30px 64px rgba(22,35,59,.30),0 10px 20px rgba(22,35,59,.16);background:#fffef9}
+  .p-card:hover .thumb,.p-card:is(:has(.open-link:focus-visible)) .thumb{box-shadow:0 8px 22px rgba(22,35,59,.22)}
+  .p-card:hover .thumb img,.p-card:is(:has(.open-link:focus-visible)) .thumb img{transform:scale(1.1)}
+  .p-card[data-door="split"]:hover .thumb::before,.p-card[data-door="split"]:is(:has(.open-link:focus-visible)) .thumb::before{animation:doorSwingL .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card[data-door="split"]:hover .thumb::after,.p-card[data-door="split"]:is(:has(.open-link:focus-visible)) .thumb::after{animation:doorSwingR .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card[data-door="vertical"]:hover .thumb::before,.p-card[data-door="vertical"]:is(:has(.open-link:focus-visible)) .thumb::before{animation:doorSwingUp .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card[data-door="vertical"]:hover .thumb::after,.p-card[data-door="vertical"]:is(:has(.open-link:focus-visible)) .thumb::after{animation:doorSwingDown .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card[data-door="book"]:hover .thumb::before,.p-card[data-door="book"]:is(:has(.open-link:focus-visible)) .thumb::before{animation:doorBookL .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card[data-door="book"]:hover .thumb::after,.p-card[data-door="book"]:is(:has(.open-link:focus-visible)) .thumb::after{animation:doorBookR .58s cubic-bezier(.55,.05,.25,1) both}
+  .p-card[data-door="iris"]:hover .thumb::before,.p-card[data-door="iris"]:is(:has(.open-link:focus-visible)) .thumb::before{animation:doorIris .62s cubic-bezier(.55,.05,.25,1) both}
+  .p-card.real:hover .pop-ribbon,.p-card.real:is(:has(.open-link:focus-visible)) .pop-ribbon{transform:translateY(0);opacity:1;transition-delay:.2s}
+  .p-card:hover .thumb-video-el,.p-card:is(:has(.open-link:focus-visible)) .thumb-video-el{opacity:1;transition-delay:.12s}
+}
+.p-card h4{margin:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-card small{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.open-link{margin-top:auto;font-size:11px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;align-items:center;padding-top:4px;border-top:1px dashed var(--line)}
+.open-link:hover{color:#b07d1f}
+.open-link.off{color:#a99c86;cursor:default}
+
+/* fixed 10-cut pager */
+.pager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 14px;box-shadow:var(--shadow)}
+.pg-arrow{width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);background:var(--navy);color:#f3d28e;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .18s,box-shadow .18s,background .18s,color .18s,opacity .18s,border-color .18s}
+.pg-arrow:hover:not(:disabled){transform:scale(1.08);background:#20335c;box-shadow:0 10px 24px rgba(22,35,59,.26)}
+.pg-arrow:active:not(:disabled){transform:scale(.95)}
+.pg-arrow:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.pg-arrow:disabled{background:var(--soft);color:#bdb29d;border-color:var(--line);cursor:not-allowed;opacity:.8}
+.pg-center{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.pg-info{font-size:15px;font-weight:900;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pg-dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .15s}
+.pg-dot:hover{border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.pg-dot.on{background:var(--navy);border-color:var(--navy);color:#f3d28e;box-shadow:0 0 0 3px rgba(200,157,78,.28)}
+.pg-dot:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@keyframes pgInNext{from{opacity:0;transform:translateX(36px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pgInPrev{from{opacity:0;transform:translateX(-36px) scale(.97)}to{opacity:1;transform:none}}
+.grid-50.slide-next .p-card{animation:pgInNext .44s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(var(--i,0) * 24ms)}
+.grid-50.slide-prev .p-card{animation:pgInPrev .44s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:calc(var(--i,0) * 24ms)}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .mv-grid{grid-template-columns:1fr}
+  .grid-50{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:720px){
+  .vcard{grid-template-columns:1fr}
+  .vcard video{max-height:420px}
+}
+@media (max-width:560px){
+  .grid-50{grid-template-columns:repeat(2,1fr)}
+  .pager{gap:8px;padding:8px 10px}
+  .pg-arrow{width:48px;height:48px}
+  .pg-arrow svg{width:22px;height:22px}
+  .pg-info{font-size:13px}
+  .pg-dot{width:30px;height:30px;font-size:11.5px}
+  .pg-dots{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .grid-50.slide-next .p-card,.grid-50.slide-prev .p-card{animation:none !important}
+  .p-card:hover .thumb::before,.p-card:hover .thumb::after{animation:none !important}
+  .p-card,.thumb img,.thumb-video-el,.thumb::before,.thumb::after,.pop-ribbon,.pg-arrow,.pg-dot{transition:none !important}
+}
 </style>
 </head>
 <body>
@@ -101,42 +236,109 @@ h2{margin:24px 0 10px;font-size:19px}
     </div>
   </div>
   <div class="hero">
-    <div class="avatar" id="avatar">실사 준비중</div>
+    <div class="avatar" id="avatar">준비 중</div>
     <div>
       <span class="pill" id="badge">NO. 01</span>
-      <h1 id="title">너또랑 홍보대사</h1>
-      <p id="desc">살아 숨 쉬는 SNS 비하인드 4컷 + 현장 홍보대사 5컷 전용 개인 갤러리 페이지입니다.</p>
+      <h1 id="title">한서아 (Seo-A)</h1>
+      <p id="desc">따뜻한 목소리로 동화와 일상을 전하는 너또랑 1호 홍보대사 한서아입니다.</p>
     </div>
   </div>
   <div id="video-section" style="display:none"></div>
-  <h2>📸 홍보대사 9컷 갤러리</h2>
-  <div class="grid" id="cuts"></div>
+
+  <!-- 뮤직비디오 + 노래 가사 + 대표 이미지 -->
+  <section id="mv">
+    <h2>🎬 뮤직비디오 &amp; 🎵 노래 가사</h2>
+    <div class="mv-grid">
+      <div class="mv-left">
+        <div class="mv-player">
+          <video controls playsinline preload="metadata" poster="img/neottorang_crew_5girls_REAL_LIVE.jpg" src="vid/neottorang_mv_preview.mp4"></video>
+          <div class="mv-cap"><b>NEOTTORANG CREW — 공식 데뷔 뮤직비디오 미리보기</b><span>19초 · 540×960 · 공식 데뷔곡 v1 하이라이트</span></div>
+        </div>
+        <figure class="mv-poster">
+          <img src="img/neottorang_crew_5girls_REAL_LIVE.jpg" alt="너또랑 크루 5인조 대표 이미지">
+          <figcaption><b>대표 이미지 · 너또랑 크루 5인조</b><span>별빛처럼 반짝이는 5인조 걸그룹</span></figcaption>
+        </figure>
+      </div>
+      <div class="lyrics-box" aria-label="노래 가사">
+        <div class="lyrics-head"><span class="lyrics-tag">🎵 노래 가사</span><b>Neottorang! — 너또랑 공식 데뷔곡 · v1</b></div>
+        <div class="lyrics-scroll">
+          <p class="l-sec">Intro</p>
+          <p>맑은 종소리 위로 이름 하나<br>기억해 줘 너또랑</p>
+          <p class="l-sec">Verse 1</p>
+          <p>작은 빨간 글자 하나 조용히 시작됐지<br>지친 하루 끝에 앉아 쉴 곳이 필요했어<br>눈을 감고 귀를 열어 이 공간을 느껴 봐<br>깨끗하게 물든 음색 편안해진 내 마음</p>
+          <p class="l-sec">Pre-Chorus</p>
+          <p>다섯 개의 별빛이 리본처럼 이어져<br>따뜻한 소리감성 네 곁으로 내려와</p>
+          <p class="l-sec">Chorus</p>
+          <p class="l-hook">너또랑 너또랑 기억해 줘 내 이름<br>너또랑 너또랑 반짝이는 우리 꿈<br>손을 위로 흔들어 훗 치 꿍<br>행복한 힐링필드 지금 펼쳐져<br>너또랑 너또랑 함께하면 웃게 돼</p>
+          <p class="l-sec">Verse 2</p>
+          <p>책장을 넘길 때마다 살아나는 이야기<br>작은 아이 미소 위에도 별빛이 내려앉아<br>차 한 잔의 온기처럼 조용히 머무르다가<br>다시 일어설 용기를 노래로 건네 줄게</p>
+          <p class="l-sec">Bridge</p>
+          <p>혼자 걷던 밤이 길어도 괜찮아<br>어둠 끝엔 항상 너의 편이 있으니까<br>맑은 음색 따뜻한 숨결<br>이젠 우리가 네 옆에 있을게</p>
+          <p class="l-sec">Chorus</p>
+          <p class="l-hook">너또랑 너또랑 기억해 줘 내 이름<br>너또랑 너또랑 가장 환한 이 무대<br>손을 위로 흔들어 훗 치 꿍<br>행복한 힐링필드 영원히 기억돼<br>너또랑 너또랑 우리의 빛이 너에게 닿아</p>
+          <p class="l-sec">Outro</p>
+          <p>맑은 별빛 속에서<br>안녕 사랑해 너또랑</p>
+        </div>
+        <p class="lyrics-src">출처: 너또랑 공식 확정 데뷔곡 v1 「Neottorang!」(2분 30초) 가사 원문 그대로 · 응원 구호 공식 표기는 ‘흥 칫 뿡’</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 홍보대사 갤러리: 한 화면 10컷(5×2) 고정 + 좌우 화살표 -->
+  <section id="gallery">
+    <div class="sec-head">
+      <div>
+        <h2>📸 홍보대사 갤러리 — 10컷 고정</h2>
+        <p>한 화면 10컷(5열 × 2줄) · 좌우 화살표로 넘겨 보고, 사진에 마우스를 올리면 문이 열리며 팝업으로 커집니다.</p>
+      </div>
+    </div>
+    <div id="grid50" class="grid-50"></div>
+    <div class="pager" role="group" aria-label="갤러리 10컷씩 페이지 넘기기">
+      <button type="button" class="pg-arrow" id="pgPrev" aria-label="이전 10컷" disabled>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="pg-center">
+        <div class="pg-info" id="pgInfo" aria-live="polite">1 / 1 페이지 (01~10컷)</div>
+        <div class="pg-dots" id="pgDots" role="group" aria-label="페이지 번호 선택"></div>
+      </div>
+      <button type="button" class="pg-arrow" id="pgNext" aria-label="다음 10컷" disabled>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
 </div>
 <script>
 const params = new URLSearchParams(location.search);
 const raw = parseInt(params.get('id') || '1', 10);
 const id = Number.isFinite(raw) && raw >= 1 && raw <= 50 ? raw : 1;
 const no = String(id).padStart(2, '0');
+
 const presets = {
-  1: { name:'너또랑 1호 홍보대사 (여)', badge:`NO. ${no} · 실사 완료`, desc:'코지 & 클린핏 · 현실+15% 워너비 · 3모드×5세트 의상 규격 1호 완성본입니다.', img:'img/neottorang_creator_01_reading_sample.jpg', video:'vid/amb_01_reading.mp4', vtitle:'1호 홍보대사 — 동화 읽어주기 실사 영상', vdesc:'카페에서 아이들에게 동화를 읽어 주는 1호 홍보대사의 실사 장면입니다.', imgs:{5:'img/neottorang_creator_01_lookB_denim.jpg',6:'img/neottorang_creator_01_lookC_coral.jpg',7:'img/neottorang_creator_01_reading_sample.jpg',8:'img/neottorang_cafe_hologram_storybook_REAL.jpg'} },
-  2: { name:'너또랑 크루 · 5인조', badge:`NO. ${no} · 실사 콘서트`, desc:'너또랑 공식 걸그룹 5인조 실사 무대 비주얼. MV v2(4무대×4의상·립싱크·칼군무) 연결 예정.', img:'img/neottorang_crew_5girls_REAL_LIVE.jpg', video:'vid/amb_02_crew.mp4', vtitle:'너또랑 크루 5인조 — MV 오비트 실사 영상', vdesc:'공식 걸그룹 5인조의 무대 비주얼 실사 영상입니다.', imgs:{3:'img/neottorang_crew_5girls_REAL_LIVE.jpg'} },
-  3: { name:'카페 홀로그램 동화 씬', badge:`NO. ${no} · 실사 명장면`, desc:'너또랑 카페 · 키즈카페 · 어린이집 홀로그램 동화 체험 현장 시안입니다.', img:'img/neottorang_cafe_hologram_storybook_REAL.jpg', imgs:{8:'img/neottorang_cafe_hologram_storybook_REAL.jpg'} }
+  1: { name:'한서아 (Seo-A)', badge:`NO. ${no} · 너또랑 1호 홍보대사`, desc:'따뜻한 목소리로 동화와 일상을 전하는 너또랑 1호 홍보대사 한서아입니다.', img:'img/neottorang_creator_01_reading_sample.jpg',
+       video:'vid/amb_01_reading.mp4', vtitle:'한서아 — 동화 읽어주기 영상', vdesc:'카페에서 아이들에게 동화를 읽어 주는 한서아의 따뜻한 낭독 장면입니다.', vslot:7,
+       imgs:{5:'img/neottorang_creator_01_lookB_denim.jpg',6:'img/neottorang_creator_01_lookC_coral.jpg',7:'img/neottorang_creator_01_reading_sample.jpg',8:'img/neottorang_cafe_hologram_storybook_REAL.jpg'} },
+  2: { name:'너또랑 크루', badge:`NO. ${no} · 공식 5인조 걸그룹`, desc:'별빛처럼 반짝이는 5인조 하모니와 무대를 선보이는 너또랑 공식 걸그룹입니다.', img:'img/neottorang_crew_5girls_REAL_LIVE.jpg',
+       video:'vid/amb_02_crew.mp4', vtitle:'너또랑 크루 — 무대 영상', vdesc:'공식 데뷔곡 하이라이트에 맞춘 너또랑 크루 5인조의 무대 영상입니다.', vslot:3,
+       imgs:{3:'img/neottorang_crew_5girls_REAL_LIVE.jpg'} },
+  3: { name:'카페 홀로그램 스토리', badge:`NO. ${no} · 카페 홀로그램`, desc:'너또랑 카페 · 키즈카페 · 어린이집에서 만나는 홀로그램 동화 체험 이야기입니다.', img:'img/neottorang_cafe_hologram_storybook_REAL.jpg',
+       imgs:{8:'img/neottorang_cafe_hologram_storybook_REAL.jpg'} }
 };
-const p = presets[id] || { name:`너또랑 홍보대사 #${no}`, badge:`NO. ${no} · 규격 슬롯`, desc:'50인 실사 순차 생성 + OpenCV 닮음 검사 후 실제 사진으로 채워지는 전용 갤러리입니다.', img:'', imgs:{} };
+const p = presets[id] || { name:`준비 중인 홍보대사 #${no}`, badge:`NO. ${no} · 준비 중`, desc:'곧 너또랑의 새로운 홍보대사가 이 자리에서 인사드립니다.', img:'', imgs:{} };
 document.title = `${p.name} — 너또랑 개인 갤러리`;
 document.getElementById('badge').textContent = p.badge;
 document.getElementById('title').textContent = p.name;
 document.getElementById('desc').textContent = p.desc;
 if (p.img) document.getElementById('avatar').innerHTML = `<img src="${p.img}" alt="${p.name}">`;
 
+/* 영상 카드 (영상이 있는 홍보대사만 표시) */
 if (p.video) {
   const vs = document.getElementById('video-section');
   vs.style.display = 'block';
-  vs.innerHTML = `<h2>🎬 실사 영상</h2>
+  vs.innerHTML = `<h2>🎬 ${p.name} — 영상</h2>
     <div class="vcard">
       <video id="heroVideo" controls playsinline muted loop autoplay preload="metadata" poster="${p.img}" src="${p.video}"></video>
       <div class="vcap">
-        <span class="pill">▶ 실사영상 · NEOTTORANG LIVE</span>
+        <span class="pill">▶ 영상 · NEOTTORANG LIVE</span>
         <b>${p.vtitle}</b>
         <p>${p.vdesc}</p>
         <small>가벼운 웹 최적화 클립 (무음 · 8초 루프 · 480px)</small>
@@ -144,25 +346,135 @@ if (p.video) {
     </div>`;
 }
 
-const cutDefs = [
-  ['비하인드 01','스레드 타자','진지하게 글 올리는 리얼 일상 컷',false],
-  ['비하인드 02','인스타 피드','사진 고르다 고개 갸웃하는 컷',false],
-  ['비하인드 03','틱톡 댄스','영상 보고 신나게 따라 춤추는 컷',false],
-  ['비하인드 04','유튜브 편집','커피 마시며 머리 감싸 쥐는 컷',false],
-  ['현장 05','상권분석 발품','태블릿 들고 거리 직접 뛰는 컷',true],
-  ['현장 06','어린이집 방문','선생님께 동화·제품 소개하는 컷',true],
-  ['현장 07','키즈카페 낭독','아이들한테 책 읽어 주는 컷',true],
-  ['현장 08','홀로그램 시연','동화 홀로그램 사용법 안내 컷',true],
-  ['현장 09','아트 QR 안내','홈피 QR 스캔법 알려 주는 컷',true],
+/* ── 갤러리 컷 데이터: 아래 배열에 한 줄만 추가하면 카드·페이지가 자동으로 늘어납니다 ── */
+const CUTS = [
+  { tag:'비하인드 01', title:'스레드 타자', desc:'진지하게 글 올리는 일상 컷', field:false },
+  { tag:'비하인드 02', title:'인스타 피드', desc:'사진 고르다 고개 갸웃하는 컷', field:false },
+  { tag:'비하인드 03', title:'틱톡 댄스', desc:'영상 보고 신나게 따라 춤추는 컷', field:false },
+  { tag:'비하인드 04', title:'유튜브 편집', desc:'커피 마시며 머리 감싸 쥐는 컷', field:false },
+  { tag:'현장 05', title:'상권분석 발품', desc:'태블릿 들고 거리 직접 뛰는 컷', field:true },
+  { tag:'현장 06', title:'어린이집 방문', desc:'선생님께 동화·제품 소개하는 컷', field:true },
+  { tag:'현장 07', title:'키즈카페 낭독', desc:'아이들한테 책 읽어 주는 컷', field:true },
+  { tag:'현장 08', title:'홀로그램 시연', desc:'동화 홀로그램 사용법 안내 컷', field:true },
+  { tag:'현장 09', title:'아트 QR 안내', desc:'홈피 QR 스캔법 알려 주는 컷', field:true }
 ];
-const box = document.getElementById('cuts');
-cutDefs.forEach(([tag,t,d,isField], idx) => {
-  const im = p.imgs[idx+1];
-  const el = document.createElement('div');
-  el.className = 'cut' + (isField ? ' field' : '');
-  el.innerHTML = `<div class="ph">${im ? `<img src="${im}" alt="${t}">` : '실사 준비중'}</div><span class="tag">${tag}</span><b>${t}</b><span>${d}</span>`;
-  box.appendChild(el);
+const DOORS = ['split','vertical','book','iris'];
+const PAGE_SIZE = 10;
+const maxSlot = Math.max(10, CUTS.length + 1, ...Object.keys(p.imgs).map(Number));
+const items = [];
+for (let s = 1; s <= maxSlot; s++) {
+  const c = CUTS[s - 1];
+  const vid = (p.video && p.vslot === s) ? p.video : '';
+  if (c) items.push({ ...c, slot: s, img: p.imgs[s] || '', video: vid });
+  else if (p.imgs[s]) items.push({ tag: `현장 ${String(s).padStart(2,'0')}`, title: '추가된 컷', desc: '새로 추가된 갤러리 컷', field: false, slot: s, img: p.imgs[s], video: vid });
+  else items.push({ tag: '확장 슬롯', title: '새 컷 추가 슬롯', desc: '다음 컷이 이 자리에 추가됩니다', field: false, slot: s, img: '', video: '', expand: true });
+}
+let curPage = 1;
+let animTimer = null;
+
+function cardHTML(it, idx){
+  const door = DOORS[(it.slot - 1) % DOORS.length];
+  const nop = String(it.slot).padStart(2, '0');
+  if (it.img) {
+    const thumb = `<div class="thumb${it.video ? ' thumb-video' : ''}"><span class="no-pill">${it.tag}</span><img src="${it.img}" alt="${it.title}">`
+      + (it.video ? `<video class="thumb-video-el" src="${it.video}" poster="${it.img}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="vid-badge">▶ 영상</span>` : '')
+      + `<span class="thumb-frame" aria-hidden="true"></span><span class="pop-ribbon">원본 사진 새 창 ↗</span></div>`;
+    return `<div class="p-card real" data-door="${door}" data-img="${it.img}" style="--i:${idx}">${thumb}
+      <h4>${it.title}</h4><small>${it.desc}</small>
+      <a class="open-link" href="${it.img}" target="_blank" rel="noopener"><span>원본 사진 보기</span><span>↗</span></a></div>`;
+  }
+  const face = it.expand
+    ? `<b>+</b><em>새 컷 추가</em><i>확장 슬롯</i>`
+    : `<b>${nop}</b><em>준비 중</em><i>${it.field ? '현장 홍보대사' : 'SNS 비하인드'}</i>`;
+  return `<div class="p-card" data-door="${door}" style="--i:${idx}">
+    <div class="thumb thumb-slot"><span class="no-pill">${it.tag}</span><span class="slot-face">${face}</span><span class="thumb-frame" aria-hidden="true"></span></div>
+    <h4>${it.title}</h4><small>${it.desc}</small>
+    <span class="open-link off"><span>${it.expand ? '다음 컷 자리' : '준비 중'}</span><span>·</span></span></div>`;
+}
+function rangeLabel(slice){
+  if(!slice.length) return '00~00컷';
+  return String(slice[0].slot).padStart(2,'0') + '~' + String(slice[slice.length-1].slot).padStart(2,'0') + '컷';
+}
+function pageTotal(){ return Math.max(1, Math.ceil(items.length / PAGE_SIZE)); }
+function renderPage(dir, mode){
+  const pages = pageTotal();
+  curPage = Math.min(Math.max(1, curPage), pages);
+  const start = (curPage - 1) * PAGE_SIZE;
+  const slice = items.slice(start, start + PAGE_SIZE);
+  const g = document.getElementById('grid50');
+  g.classList.remove('slide-next','slide-prev');
+  g.innerHTML = slice.map((it, idx) => cardHTML(it, idx)).join('');
+  if(mode === 'next' || mode === 'prev'){
+    void g.offsetWidth;
+    g.classList.add(mode === 'next' ? 'slide-next' : 'slide-prev');
+    clearTimeout(animTimer);
+    animTimer = setTimeout(() => { g.classList.remove('slide-next','slide-prev'); }, 900);
+  }
+  wireCards(g);
+  updatePager(slice, pages);
+}
+function wireCards(g){
+  g.querySelectorAll('.p-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if(e.target.closest('a')) return;
+      const img = card.getAttribute('data-img');
+      if(img) window.open(img, '_blank', 'noopener');
+    });
+    const v = card.querySelector('video');
+    if(!v) return;
+    const play = () => {
+      try { const pr = v.play(); if(pr && typeof pr.catch === 'function') pr.catch(() => {}); } catch(err){}
+    };
+    const stop = () => {
+      try { v.pause(); v.currentTime = 0; } catch(err){}
+    };
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', e => { if(e.target && e.target.closest && e.target.closest('a')) play(); });
+    card.addEventListener('focusout', stop);
+  });
+}
+function updatePager(slice, pages){
+  document.getElementById('pgInfo').textContent = `${curPage} / ${pages} 페이지 (${rangeLabel(slice)})`;
+  const prev = document.getElementById('pgPrev');
+  const next = document.getElementById('pgNext');
+  prev.disabled = curPage <= 1;
+  next.disabled = curPage >= pages;
+  prev.setAttribute('aria-disabled', String(prev.disabled));
+  next.setAttribute('aria-disabled', String(next.disabled));
+  const dots = document.getElementById('pgDots');
+  dots.innerHTML = '';
+  for(let pg = 1; pg <= pages; pg++){
+    const s = (pg - 1) * PAGE_SIZE;
+    const sl = items.slice(s, s + PAGE_SIZE);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pg-dot' + (pg === curPage ? ' on' : '');
+    b.textContent = String(pg);
+    b.setAttribute('aria-label', `${pg}페이지 (${rangeLabel(sl)})`);
+    if(pg === curPage) b.setAttribute('aria-current', 'page');
+    b.addEventListener('click', () => goPage(pg));
+    dots.appendChild(b);
+  }
+}
+function goPage(pg){
+  const pages = pageTotal();
+  if(pg < 1 || pg > pages || pg === curPage) return;
+  const dir = pg > curPage ? 1 : -1;
+  curPage = pg;
+  renderPage(dir, dir > 0 ? 'next' : 'prev');
+}
+document.getElementById('pgPrev').addEventListener('click', () => goPage(curPage - 1));
+document.getElementById('pgNext').addEventListener('click', () => goPage(curPage + 1));
+document.addEventListener('keydown', e => {
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = (e.target && e.target.tagName || '').toLowerCase();
+  if(t === 'input' || t === 'textarea' || t === 'select' || (e.target && e.target.isContentEditable)) return;
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); goPage(curPage - 1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); goPage(curPage + 1); }
 });
+
+renderPage(0, 'none');
 </script>
 </body>
 </html>
