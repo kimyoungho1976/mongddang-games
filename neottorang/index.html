@@ -47,7 +47,7 @@
       "description": "따뜻한 소리, 살아 숨 쉬는 너또랑(NEOTTORANG). 너또랑 크루와 크리에이터 50인이 동화 오디오북·카페·키즈카페·어린이집·3D 게임을 한 곳에서 연결하는 통합 브랜드 허브입니다.",
       "inLanguage": "ko",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "isPartOf": {"@type": "WebSite", "@id": "https://kimyoungho1976.github.io/mongddang-games/#website", "url": "https://kimyoungho1976.github.io/mongddang-games/", "name": "몽땅 게임 · 몽땅 컴퍼니"},
       "about": {"@id": "https://kimyoungho1976.github.io/mongddang-games/neottorang/#brand"},
       "publisher": {"@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"}
@@ -60,6 +60,7 @@
   --bg:#fbf8f3;--card:#fff;--ink:#1b2432;--sub:#5e6879;--line:#e7dfd1;
   --navy:#16233b;--gold:#c89d4e;--mint:#3f9c8f;--coral:#d66e58;--soft:#f3ede2;
   --radius:18px;--shadow:0 10px 30px rgba(22,35,59,.07);
+  --crew-shift:clamp(108px,12vw,150px); /* v2.1 크루 5인조 오른쪽으로 한 칸 이동폭(≈110~150px, 10~13%) */
 }
 *{box-sizing:border-box}
 html{overflow-x:clip}
@@ -81,20 +82,16 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.95);backdro
 .btn-link:hover{border-color:var(--gold);background:#fffdf7}
 .badge-preview{background:#e8f5ee;color:#1c6b4a;border:1px solid #a9d9bf;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;white-space:nowrap}
 
-/* ② HERO — v2.0 좌우 2단 : 왼쪽 슬로건 블록(상시 고정) + 오른쪽 너또랑 크루 5인조 */
+/* ② HERO BAND — v2.1 : v1.8/v1.9 의 전체 폭 무대 그대로(반반 분할 없음) + 크루 이미지만 오른쪽으로 한 칸 이동 + 왼쪽은 네이비로 자연 페이드 */
 main{display:flex;flex-direction:column}
-.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#17294c 0%,#0e1a30 54%,#0b1425 100%);display:flex;flex-direction:column}
-.hero-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:22px 16px 18px;color:#fff;min-width:0}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:11px;font-weight:800;letter-spacing:.16em;line-height:1;text-transform:uppercase;color:#f0cf8a;white-space:nowrap}
-.hero-eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,#c89d4e,#f3d28e)}
-.hero-title{margin:9px 0 0;font-size:clamp(28px,8vw,42px);line-height:1.06;letter-spacing:-.035em;font-weight:900;color:#fff;white-space:nowrap}
-.hero-title .en{font-size:.44em;font-weight:800;letter-spacing:.02em;color:#cfd9ea;vertical-align:.16em;margin-left:.2em}
-.hero-slogan{margin:9px 0 0;font-size:clamp(15px,4.4vw,20px);line-height:1.3;letter-spacing:-.02em;font-weight:800;color:#f8ecd4}
-.hero-slogan em{font-style:normal;color:#f3d28e}
-.hero-crew{position:relative;margin:0;overflow:hidden;min-width:0;height:200px;background:#0d1729}
-.hero-crew-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
-.hero-crew::after{content:"";position:absolute;left:0;right:0;top:0;height:36%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(13,23,41,.6) 0%,rgba(13,23,41,0) 100%)}
-/* ②-1 3D MASCOTS — v2.0 최상위 레이어 : body 직속 fixed · z-index 9999 !important — 크루 이미지·히어로·10칸 띠·헤더 그 무엇에도 가리지 않고 항상 맨 앞 */
+.hero{position:relative;overflow:hidden;background:#0d1729;min-height:270px;display:flex;align-items:center}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;pointer-events:none}
+.hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(13,23,41,.95) 0%,rgba(13,23,41,.86) 30%,rgba(13,23,41,.46) 56%,rgba(13,23,41,.08) 100%),linear-gradient(0deg,rgba(13,23,41,.45) 0%,rgba(13,23,41,0) 40%)}
+/* 글 + 아래 4축 배지 한 줄 — 항상 최상단 텍스트 레이어(z-index 3, 정적, 페이드·숨김 애니메이션 없음) */
+.hero-txt{position:relative;z-index:3;padding:20px 16px;color:#fff;max-width:840px;min-width:0}
+.hero-txt h1{margin:0 0 12px;font-size:clamp(22px,5vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:900;color:#fff}
+.hero-txt h1 em{color:#f3d28e;font-style:normal}
+/* ②-1 3D MASCOTS — v2.1 최상위 레이어 : body 직속 fixed · z-index 9999 !important — 크루 이미지·히어로·10칸 띠·헤더 그 무엇에도 가리지 않고 항상 맨 앞 */
 .mascots{position:fixed;inset:0;z-index:9999 !important;pointer-events:none;overflow:visible}
 .mascot{position:absolute;left:0;top:0;display:block;pointer-events:none;opacity:0;transform-origin:50% 100%;will-change:transform,left,top,opacity}
 .mascot img{display:block;width:100%;height:auto;pointer-events:none;will-change:transform;transform-origin:50% 92%;filter:drop-shadow(0 6px 10px rgba(6,12,24,.38));animation:mcSway 3.4s ease-in-out infinite}
@@ -113,7 +110,7 @@ main{display:flex;flex-direction:column}
 .m-bird.is-idle{animation-name:mcBobBird;animation-duration:2.6s}
 @keyframes mcPoofOut{0%{transform:scale(1) rotate(0);opacity:1}36%{transform:scale(1.18) rotate(-6deg);opacity:1}100%{transform:scale(0) rotate(16deg);opacity:0}}
 @keyframes mcPoofIn{0%{transform:scale(0) rotate(-8deg);opacity:0}42%{opacity:1;transform:scale(1.25) rotate(4deg)}68%{transform:scale(.95) rotate(-2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
-/* v2.0 홍길동식 「펑!」 연기 구름 + 별가루 버스트 — 순수 CSS/DOM, #mascotLayer 내부(최상위 9999) */
+/* 홍길동식 「펑!」 연기 구름 + 별가루 버스트 — 순수 CSS/DOM, #mascotLayer 내부(최상위 9999) */
 .poof{position:absolute;width:0;height:0;pointer-events:none;z-index:9999}
 .poof i{position:absolute;left:0;top:0;display:block;pointer-events:none;will-change:transform,opacity}
 .poof .pf-ring{width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid rgba(255,255,255,.92);box-shadow:0 0 20px rgba(243,210,142,.95),inset 0 0 14px rgba(255,255,255,.8);opacity:0;animation:pfRing .54s cubic-bezier(.2,.7,.3,1) forwards}
@@ -129,7 +126,7 @@ main{display:flex;flex-direction:column}
 @keyframes mcBobBell{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
 @keyframes mcBobBird{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-9px) rotate(4deg) scale(1.03)}}
 @keyframes mcSway{0%,100%{transform:rotate(-2.5deg) scale(1)}50%{transform:rotate(2.5deg) scale(1.025)}}
-.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.topics{display:flex;flex-wrap:wrap;gap:6px}
 .topic{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;word-break:keep-all;border-radius:12px;padding:5px 10px 5px 6px;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.25;border:1px solid}
 .topic b{display:inline-grid;place-items:center;min-width:26px;padding:2px 5px;border-radius:999px;font-size:11px;font-weight:900;color:#fff;letter-spacing:.01em}
 .topic.t1{background:#eef2f9;border-color:#c3d0e6;color:#16233b}.topic.t1 b{background:#16233b}
@@ -188,8 +185,7 @@ main{display:flex;flex-direction:column}
   .btn-link{padding:3px 6px;font-size:9.5px}
   .badge-preview{padding:3px 6px;font-size:9.5px}
   .strip-wrap{padding:8px 14px 14px}
-  .hero-copy{padding:20px 14px 16px}
-  .hero-crew{height:168px}
+  .hero-txt{padding:18px 14px}
   .topic{font-size:12.5px;padding:4px 8px 4px 5px;gap:5px}
   .topic b{min-width:22px;font-size:10px;padding:2px 4px}
   .m-bear{width:48px}
@@ -215,20 +211,16 @@ main{display:flex;flex-direction:column}
   header{position:static;flex:0 0 50px}
   .nav{height:50px;padding:0 20px}
   main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-  .hero{flex:0 0 36%;min-height:0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch}
-  .hero-copy{padding:0 26px 0 20px}
-  .hero-eyebrow{font-size:11.5px}
-  .hero-title{font-size:clamp(30px,3.3vw,50px);margin-top:10px}
-  .hero-slogan{font-size:clamp(17px,1.6vw,23px);margin-top:10px}
-  .hero-crew{height:auto;min-height:0}
-  .hero-crew-img{object-position:center top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%);mask-image:linear-gradient(90deg,transparent 0,#000 11%)}
-  .hero-crew::after{display:none}
-  .hero-crew::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(13,23,41,.9) 0%,rgba(13,23,41,.42) 6%,rgba(13,23,41,0) 17%)}
+  .hero{flex:0 0 34%;min-height:0}
+  /* v2.1 : 크루 이미지는 v1.8/v1.9 와 같은 풀 크기 그대로, 자리만 오른쪽으로 한 칸(--crew-shift) 이동 — 왼쪽 가장자리는 마스크로 네이비에 자연 페이드 */
+  .hero-bg{left:var(--crew-shift);width:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 9%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 9%)}
+  .hero-txt{padding:0 20px}
+  .hero-txt h1{font-size:clamp(28px,2.9vw,44px);margin-bottom:14px}
   .brand-mark{height:36px}
   .brand-main{font-size:18px}
-  .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
-  .topic{font-size:13.5px;gap:6px;padding:6px 11px 6px 6px}
-  .topic b{min-width:25px;font-size:11px}
+  .topics{gap:8px}
+  .topic{font-size:14px;gap:7px;padding:7px 13px 7px 7px}
+  .topic b{min-width:28px;font-size:12px}
   .strip-wrap{flex:1 1 auto;min-height:0;padding:8px 20px 6px;gap:6px}
   .strip{flex:1 1 auto;min-height:0}
   .strip-track{height:100%;gap:6px;overflow:visible;padding:0;scroll-snap-type:none}
@@ -275,12 +267,12 @@ main{display:flex;flex-direction:column}
 </header>
 
 <main>
-  <!-- ② 히어로 v2.0 : 왼쪽 슬로건 블록(상시 고정) + 오른쪽 너또랑 크루 5인조 -->
+  <!-- ② 히어로 v2.1 : v1.8 무대 베이스(전체 폭) — 크루 5인조 배경을 오른쪽으로 한 칸 이동 · 왼쪽 글 + 4축 배지 한 줄은 상시 고정(z-index 3) -->
   <section class="hero" aria-label="너또랑 소개">
-    <div class="hero-copy">
-      <p class="hero-eyebrow">Connect of Future K + AI</p>
-      <h1 class="hero-title">너또랑<span class="en">(NEOTTORANG)</span></h1>
-      <p class="hero-slogan">따뜻한 소리, 살아 숨 쉬는 <em>너또랑</em></p>
+    <img class="hero-bg" src="img/neottorang_crew_5girls_REAL_LIVE.jpg" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1493" height="640" decoding="async">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-txt">
+      <h1>따뜻한 소리, 살아 숨 쉬는 <em>너또랑</em></h1>
       <div class="topics" role="list" aria-label="너또랑 4축 주제">
         <span class="topic t1" role="listitem"><b>01</b>청결한 공간음색</span>
         <span class="topic t2" role="listitem"><b>02</b>편안한 공간미학</span>
@@ -288,9 +280,6 @@ main{display:flex;flex-direction:column}
         <span class="topic t4" role="listitem"><b>04</b>행복한 힐링필드</span>
       </div>
     </div>
-    <figure class="hero-crew">
-      <img class="hero-crew-img" src="img/neottorang_crew_5girls_REAL_LIVE.jpg" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1493" height="640" decoding="async">
-    </figure>
   </section>
 
   <!-- ③ 세로 10칸 인물 띠 (5페이지 × 10명 = 50인) -->
@@ -311,7 +300,7 @@ main{display:flex;flex-direction:column}
   </section>
 </main>
 
-<!-- ④ 3D 마스코트 3종 — v2.0 최상위 fixed 레이어(z-index 9999 !important, pointer-events:none) : 칸 호버·클릭·페이지 전환마다 펑!(연기 구름+별가루) 사라짐 → 새 좌표에 펑! 등장 -->
+<!-- ④ 3D 마스코트 3종 — v2.1 최상위 fixed 레이어(z-index 9999 !important, pointer-events:none) : 칸 호버·클릭·페이지 전환마다 펑!(연기 구름+별가루) 사라짐 → 새 좌표에 펑! 등장 -->
 <div class="mascots" id="mascotLayer" aria-hidden="true">
   <span class="mascot m-bear" data-m="bear"><img src="img/mascot_3d_bear.png" alt="" width="234" height="323" loading="eager" decoding="async"></span>
   <span class="mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png" alt="" width="222" height="296" loading="eager" decoding="async"></span>
@@ -433,7 +422,7 @@ document.addEventListener('keydown', e => {
 
 renderPage('none');
 
-/* ── v1.9 3D 마스코트 3종 — 화면 고정 오버레이 · 칸 선택/호버/페이지 전환 시 랜덤 위치 뿅! → 사라짐 → 뿅! · 4.5~6초 자동 ── */
+/* ── v2.1 3D 마스코트 3종 — 화면 고정 오버레이 · 칸 선택/호버/페이지 전환 시 랜덤 위치 펑! → 사라짐 → 펑! · 4.5~6초 자동 ── */
 const MC = (() => {
   const layer = document.getElementById('mascotLayer');
   if (!layer) return null;
@@ -447,6 +436,7 @@ const MC = (() => {
   const rnd = n => Math.floor(Math.random() * n);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   const rectOf = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+  const textRect = el => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
   const union = (a, b) => ({ l: Math.min(a.l, b.l), t: Math.min(a.t, b.t), r: Math.max(a.r, b.r), b: Math.max(a.b, b.b) });
   const pad = (r, p) => ({ l: r.l - p, t: r.t - p, r: r.r + p, b: r.b + p });
   const ov = (a, b, g) => { g = g || 0; return a.l < b.r + g && a.r > b.l - g && a.t < b.b + g && a.b > b.t - g; };
@@ -457,54 +447,54 @@ const MC = (() => {
     const header = document.querySelector('header');
     const hb = header ? header.getBoundingClientRect().bottom : 0;
     const hero = rectOf(document.querySelector('.hero'));
-    const copy = rectOf(document.querySelector('.hero-copy'));
-    const crew = rectOf(document.querySelector('.hero-crew'));
+    const h1 = document.querySelector('.hero-txt h1');
+    const topics = document.querySelector('.topics');
+    const txt = pad(union(textRect(h1), rectOf(topics)), 6); // 글(제목) + 아래 4축 배지 한 줄 전체 보호
     const strip = rectOf(document.querySelector('.strip'));
     const pager = rectOf(document.querySelector('.pager'));
     const desktop = matchMedia('(min-width:1024px)').matches;
     const bottomMax = desktop ? Math.min(H, pager.t - 4) : H - 6;
-    /* v2.0 보호 구역 : 왼쪽 슬로건 블록 전체 · 헤더 3D 로고 · 크루 얼굴 띠 · 하단 이름 캡션 */
-    const excl = [pad(copy, 6)];
+    /* v2.1 보호 구역 : 왼쪽 글 + 4축 배지 한 줄 · 헤더 3D 로고 · 크루 5인 얼굴 띠(오른쪽 한 칸 이동 반영) · 하단 이름 캡션 */
+    const excl = [txt];
     const brand = document.querySelector('header .brand');
     if (brand) excl.push(pad(rectOf(brand), 4));
-    if (desktop) excl.push({ l: crew.l - 4, r: crew.r + 4, t: crew.t - 4, b: crew.t + crew.h * 0.5 }); // 크루 5인 얼굴·상반신 보호
-    else excl.push(pad(crew, 4)); // 모바일: 크루 밴드 보호
+    if (desktop) excl.push({ l: W * 0.36, r: W * 0.92, t: hero.t, b: hero.t + hero.h * 0.48 }); // 크루 5인 얼굴·머리 보호
+    else excl.push({ l: 0, r: W, t: hb, b: hero.b + 2 }); // 모바일: 히어로 밴드 전체(크루·글) 보호
     document.querySelectorAll('#stripTrack .slice-cap').forEach(el => excl.push(pad(rectOf(el), 5))); // 하단 이름 캡션 보호
-    return { W, H, hb, hero, copy, crew, strip, pager, desktop, bottomMax, excl };
+    return { W, H, hb, hero, txt, strip, pager, desktop, bottomMax, excl };
   }
 
-  /* 안전 스폰 후보 풀 — 데스크톱 : 히어로 하단 띠(크루 얼굴 아래) 4곳 + 칸 띠 상단·가장자리 7곳 + 선택 칸 윗 모서리 2곳, 모바일 14곳 + 윗 모서리 2곳 */
+  /* 안전 스폰 후보 풀 — 데스크톱 : 히어로 하단 띠(크루 얼굴 아래) 4곳 + 히어로 오른쪽 끝 1곳 + 칸 띠 상단·가장자리 7곳 + 선택 칸 윗 모서리 2곳, 모바일 11곳 + 윗 모서리 2곳 */
   function candidates(m, c, sliceRect) {
     const { W, H, hb, hero, strip, bottomMax, desktop } = c;
     const mw = m.mw, mh = m.mh, out = [];
     if (desktop) {
       const bandY = hero.b - mh - 2; // 히어로 하단 띠 — 크루 얼굴 아래 몸통 라인
-      out.push({ id: 'crew-b1', g: 'B', x: Math.round(W * 0.52), y: bandY });
-      out.push({ id: 'crew-b2', g: 'B', x: Math.round(W * 0.64 - mw / 2), y: bandY });
-      out.push({ id: 'crew-b3', g: 'B', x: Math.round(W * 0.77 - mw / 2), y: bandY });
-      out.push({ id: 'crew-b4', g: 'R', x: W - mw - 18, y: bandY });
+      out.push({ id: 'hero-b1', g: 'B', x: Math.round(W * 0.56), y: bandY });
+      out.push({ id: 'hero-b2', g: 'B', x: Math.round(W * 0.665 - mw / 2), y: bandY });
+      out.push({ id: 'hero-b3', g: 'B', x: Math.round(W * 0.77 - mw / 2), y: bandY });
+      out.push({ id: 'hero-b4', g: 'R', x: W - mw - 16, y: bandY });
+      out.push({ id: 'hero-rt', g: 'R', x: W - mw - 16, y: hb + 6 });
       out.push({ id: 'strip-ct', g: 'T', x: Math.round(W * 0.5 - mw / 2), y: Math.round(strip.t - mh * 0.30) });
       out.push({ id: 'strip-q1t', g: 'T', x: Math.round(W * 0.25 - mw / 2), y: Math.round(strip.t - mh * 0.30) });
       out.push({ id: 'strip-q3t', g: 'T', x: Math.round(W * 0.75 - mw / 2), y: Math.round(strip.t - mh * 0.30) });
       out.push({ id: 'strip-lt', g: 'L', x: 10, y: strip.t + 10 });
       out.push({ id: 'strip-rt', g: 'R', x: W - mw - 10, y: strip.t + 10 });
-      out.push({ id: 'strip-lm', g: 'L', x: 8, y: Math.round(strip.t + strip.h * 0.2) });
-      out.push({ id: 'strip-rm', g: 'R', x: W - mw - 8, y: Math.round(strip.t + strip.h * 0.2) });
+      out.push({ id: 'strip-lm', g: 'L', x: 8, y: Math.round(strip.t + strip.h * 0.12) });
+      out.push({ id: 'strip-rm', g: 'R', x: W - mw - 8, y: Math.round(strip.t + strip.h * 0.12) });
     } else {
-      out.push({ id: 'm-rt', g: 'R', x: W - mw - 8, y: hb + 8 });
-      out.push({ id: 'm-lt', g: 'L', x: 8, y: hb + 8 });
-      out.push({ id: 'm-rm', g: 'R', x: W - mw - 8, y: Math.round(H * 0.28) });
-      out.push({ id: 'm-lm', g: 'L', x: 8, y: Math.round(H * 0.28) });
-      out.push({ id: 'm-rq', g: 'R', x: W - mw - 8, y: Math.round(H * 0.52) });
-      out.push({ id: 'm-lq', g: 'L', x: 8, y: Math.round(H * 0.52) });
-      out.push({ id: 'm-rb', g: 'B', x: W - mw - 8, y: H - mh - 56 });
-      out.push({ id: 'm-lb', g: 'B', x: 8, y: H - mh - 56 });
-      out.push({ id: 'm-bc', g: 'B', x: W / 2 - mw / 2, y: H - mh - 56 });
+      const y0 = Math.round(Math.max(hero.b + 10, hb + 8));
+      out.push({ id: 'm-rt', g: 'R', x: W - mw - 8, y: y0 });
+      out.push({ id: 'm-lt', g: 'L', x: 8, y: y0 });
+      out.push({ id: 'm-rm', g: 'R', x: W - mw - 8, y: Math.max(y0, Math.round(H * 0.40)) });
+      out.push({ id: 'm-lm', g: 'L', x: 8, y: Math.max(y0, Math.round(H * 0.40)) });
+      out.push({ id: 'm-rq', g: 'R', x: W - mw - 8, y: Math.max(y0, Math.round(H * 0.56)) });
+      out.push({ id: 'm-lq', g: 'L', x: 8, y: Math.max(y0, Math.round(H * 0.56)) });
       out.push({ id: 'm-br', g: 'B', x: W - mw - 8, y: H - mh - 8 });
       out.push({ id: 'm-bl', g: 'B', x: 8, y: H - mh - 8 });
       out.push({ id: 'm-bc2', g: 'B', x: W / 2 - mw / 2, y: H - mh - 8 });
-      out.push({ id: 'm-tr', g: 'T', x: W * 0.58, y: hb + 54 });
-      out.push({ id: 'm-tc', g: 'T', x: W / 2 - mw / 2, y: hb + 8 });
+      out.push({ id: 'm-tr', g: 'T', x: Math.round(W * 0.58), y: y0 });
+      out.push({ id: 'm-tc', g: 'T', x: W / 2 - mw / 2, y: y0 });
     }
     if (sliceRect) {
       const sr = sliceRect;
