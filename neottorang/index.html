@@ -444,59 +444,60 @@ const MC = (() => {
     const { W, H, hb, hero, strip, bottomMax, desktop } = c;
     const mw = m.mw, mh = m.mh, out = [];
     if (desktop) {
-      out.push({ id: 'hero-rt', x: W - mw - 24, y: hb + 8 });
-      out.push({ id: 'hero-rb', x: W - mw - 24, y: hero.b - mh - 6 });
-      out.push({ id: 'hero-rm', x: W - mw - 112, y: hb + Math.max(8, (hero.h - mh) / 2) });
-      out.push({ id: 'hero-lt', x: 16, y: hb + 6 });
-      out.push({ id: 'hero-lm', x: 16, y: hero.b - mh - 6 });
-      out.push({ id: 'hero-topc', x: W * 0.5 - mw / 2, y: hb + 6 });
-      out.push({ id: 'hero-topr', x: W * 0.64 - mw / 2, y: hb + 6 });
-      out.push({ id: 'strip-lt', x: 8, y: strip.t + 8 });
-      out.push({ id: 'strip-rt', x: W - mw - 8, y: strip.t + 8 });
-      out.push({ id: 'strip-lb', x: 8, y: bottomMax - mh });
-      out.push({ id: 'strip-rb', x: W - mw - 8, y: bottomMax - mh });
-      out.push({ id: 'strip-ct', x: W * 0.5 - mw / 2, y: strip.t - mh * 0.30 });
-      out.push({ id: 'strip-cb', x: W * 0.5 - mw / 2, y: bottomMax - mh });
-      out.push({ id: 'strip-q1b', x: W * 0.25 - mw / 2, y: bottomMax - mh });
-      out.push({ id: 'strip-q3b', x: W * 0.75 - mw / 2, y: bottomMax - mh });
-      out.push({ id: 'strip-q1t', x: W * 0.25 - mw / 2, y: strip.t - mh * 0.62 });
-      out.push({ id: 'strip-q3t', x: W * 0.75 - mw / 2, y: strip.t - mh * 0.62 });
+      out.push({ id: 'hero-rt', g: 'R', x: W - mw - 24, y: hb + 8 });
+      out.push({ id: 'hero-rb', g: 'R', x: W - mw - 24, y: hero.b - mh - 6 });
+      out.push({ id: 'hero-rm', g: 'R', x: W - mw - 112, y: hb + Math.max(8, (hero.h - mh) / 2) });
+      out.push({ id: 'hero-lt', g: 'L', x: 16, y: hb + 6 });
+      out.push({ id: 'hero-lm', g: 'L', x: 16, y: hero.b - mh - 6 });
+      out.push({ id: 'hero-topc', g: 'T', x: W * 0.5 - mw / 2, y: hb + 6 });
+      out.push({ id: 'hero-topr', g: 'T', x: W * 0.64 - mw / 2, y: hb + 6 });
+      out.push({ id: 'strip-lt', g: 'L', x: 8, y: strip.t + 8 });
+      out.push({ id: 'strip-rt', g: 'R', x: W - mw - 8, y: strip.t + 8 });
+      out.push({ id: 'strip-lb', g: 'B', x: 8, y: bottomMax - mh });
+      out.push({ id: 'strip-rb', g: 'B', x: W - mw - 8, y: bottomMax - mh });
+      out.push({ id: 'strip-ct', g: 'C', x: W * 0.5 - mw / 2, y: strip.t - mh * 0.30 });
+      out.push({ id: 'strip-cb', g: 'B', x: W * 0.5 - mw / 2, y: bottomMax - mh });
+      out.push({ id: 'strip-q1b', g: 'B', x: W * 0.25 - mw / 2, y: bottomMax - mh });
+      out.push({ id: 'strip-q3b', g: 'B', x: W * 0.75 - mw / 2, y: bottomMax - mh });
+      out.push({ id: 'strip-q1t', g: 'C', x: W * 0.25 - mw / 2, y: strip.t - mh * 0.62 });
+      out.push({ id: 'strip-q3t', g: 'C', x: W * 0.75 - mw / 2, y: strip.t - mh * 0.62 });
     } else {
-      out.push({ id: 'm-rt', x: W - mw - 8, y: hb + 8 });
-      out.push({ id: 'm-lt', x: 8, y: hb + 8 });
-      out.push({ id: 'm-rm', x: W - mw - 8, y: Math.round(H * 0.28) });
-      out.push({ id: 'm-lm', x: 8, y: Math.round(H * 0.28) });
-      out.push({ id: 'm-rq', x: W - mw - 8, y: Math.round(H * 0.52) });
-      out.push({ id: 'm-lq', x: 8, y: Math.round(H * 0.52) });
-      out.push({ id: 'm-rb', x: W - mw - 8, y: H - mh - 56 });
-      out.push({ id: 'm-lb', x: 8, y: H - mh - 56 });
-      out.push({ id: 'm-bc', x: W / 2 - mw / 2, y: H - mh - 56 });
-      out.push({ id: 'm-br', x: W - mw - 8, y: H - mh - 8 });
-      out.push({ id: 'm-bl', x: 8, y: H - mh - 8 });
-      out.push({ id: 'm-bc2', x: W / 2 - mw / 2, y: H - mh - 8 });
-      out.push({ id: 'm-tr', x: W * 0.58, y: hb + 54 });
-      out.push({ id: 'm-tc', x: W / 2 - mw / 2, y: hb + 8 });
+      out.push({ id: 'm-rt', g: 'R', x: W - mw - 8, y: hb + 8 });
+      out.push({ id: 'm-lt', g: 'L', x: 8, y: hb + 8 });
+      out.push({ id: 'm-rm', g: 'R', x: W - mw - 8, y: Math.round(H * 0.28) });
+      out.push({ id: 'm-lm', g: 'L', x: 8, y: Math.round(H * 0.28) });
+      out.push({ id: 'm-rq', g: 'R', x: W - mw - 8, y: Math.round(H * 0.52) });
+      out.push({ id: 'm-lq', g: 'L', x: 8, y: Math.round(H * 0.52) });
+      out.push({ id: 'm-rb', g: 'B', x: W - mw - 8, y: H - mh - 56 });
+      out.push({ id: 'm-lb', g: 'B', x: 8, y: H - mh - 56 });
+      out.push({ id: 'm-bc', g: 'B', x: W / 2 - mw / 2, y: H - mh - 56 });
+      out.push({ id: 'm-br', g: 'B', x: W - mw - 8, y: H - mh - 8 });
+      out.push({ id: 'm-bl', g: 'B', x: 8, y: H - mh - 8 });
+      out.push({ id: 'm-bc2', g: 'B', x: W / 2 - mw / 2, y: H - mh - 8 });
+      out.push({ id: 'm-tr', g: 'T', x: W * 0.58, y: hb + 54 });
+      out.push({ id: 'm-tc', g: 'T', x: W / 2 - mw / 2, y: hb + 8 });
     }
     if (sliceRect) {
       const sr = sliceRect;
-      out.push({ id: 'slice-tl', x: sr.left + 6, y: sr.top - mh * 0.74 });
-      out.push({ id: 'slice-tr', x: sr.right - mw - 6, y: sr.top - mh * 0.74 });
-      out.push({ id: 'slice-bl', x: sr.left + 6, y: sr.bottom - mh * 0.34 });
-      out.push({ id: 'slice-br', x: sr.right - mw - 6, y: sr.bottom - mh * 0.34 });
+      out.push({ id: 'slice-tl', g: 'C', x: sr.left + 6, y: sr.top - mh * 0.74 });
+      out.push({ id: 'slice-tr', g: 'C', x: sr.right - mw - 6, y: sr.top - mh * 0.74 });
+      out.push({ id: 'slice-bl', g: 'B', x: sr.left + 6, y: sr.bottom - mh * 0.34 });
+      out.push({ id: 'slice-br', g: 'B', x: sr.right - mw - 6, y: sr.bottom - mh * 0.34 });
     }
     return out;
   }
 
   function choose(moving, sliceRect, c, busy) {
-    const picks = new Map(), used = new Set();
+    const picks = new Map(), used = new Set(), grpCnt = {};
     busy = busy.slice();
     for (const m of shuffle(moving.slice())) {
       const pool = shuffle(candidates(m, c, sliceRect));
       const prev = { x: m.x, y: m.y };
       let pick = null;
-      const scan = (relaxPrev, relaxExcl) => {
+      const scan = (relaxPrev, relaxExcl, relaxGrp) => {
         for (const z of pool) {
           if (used.has(z.id)) continue;
+          if (!relaxGrp && (grpCnt[z.g] || 0) >= 2) continue; // 같은 구역(좌/우/하단) 3마리 몰림 방지
           if (z.x < 4 || z.y < c.hb + 4 || z.x + m.mw > c.W - 4 || z.y + m.mh > c.bottomMax) continue;
           const r = { l: z.x, t: z.y, r: z.x + m.mw, b: z.y + m.mh };
           if (!relaxExcl && c.excl.some(e => ov(r, e, 2))) continue;
@@ -505,11 +506,12 @@ const MC = (() => {
           pick = z; return;
         }
       };
-      scan(false, false);
-      if (!pick) scan(true, false);
-      if (!pick) scan(true, true);
+      scan(false, false, false);
+      if (!pick) scan(true, false, false);
+      if (!pick) scan(true, false, true);
+      if (!pick) scan(true, true, true);
       if (!pick) pick = { id: 'stay', x: prev.x < 0 ? 16 : Math.max(4, Math.min(c.W - m.mw - 4, prev.x)), y: prev.y < 0 ? c.hb + 8 : Math.max(c.hb + 4, Math.min(c.bottomMax - m.mh, prev.y)) };
-      picks.set(m, pick); used.add(pick.id);
+      picks.set(m, pick); used.add(pick.id); grpCnt[pick.g] = (grpCnt[pick.g] || 0) + 1;
       busy.push({ l: pick.x, t: pick.y, r: pick.x + m.mw, b: pick.y + m.mh });
     }
     return picks;
