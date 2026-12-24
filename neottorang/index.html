@@ -212,8 +212,17 @@ footer{border-top:1px solid var(--line);background:var(--soft)}
 @media (max-width:960px){
   .grid-50{grid-template-columns:repeat(3,1fr)}
 }
+@media (max-width:360px){
+  .badge-preview{display:none}
+}
 @media (max-width:560px){
   .brand span small{display:none}
+  .brand-en{display:none}
+  .brand{font-size:14px}
+  nav.links{display:none}
+  .head-right{gap:5px}
+  .btn-sangkwon{padding:2px 7px;font-size:10px}
+  .badge-preview{padding:2px 7px;font-size:10px}
   .fixed-head h1{font-size:19px}
   .grid-50{grid-template-columns:repeat(2,1fr)}
   .pager{gap:8px;padding:6px 8px}
@@ -249,13 +258,14 @@ footer{border-top:1px solid var(--line);background:var(--soft)}
   <div class="wrap nav">
     <a class="brand" href="#top">
       <div class="mark">ㄱ</div>
-      <span>너또랑 (NEOTTORANG)<small>KDP 홍보 크리에이터 통합 허브</small></span>
+      <span>너또랑<span class="brand-en"> (NEOTTORANG)</span><small>KDP 홍보 크리에이터 통합 허브</small></span>
     </a>
     <nav class="links">
       <a href="#creators">크리에이터</a>
     </nav>
     <div class="head-right">
       <a class="btn-sangkwon" href="../updates/sangkwon360/" target="_blank" rel="noopener">상권분석 ↗</a>
+      <a class="btn-sangkwon" href="https://kimyoungho1976.github.io/mongddang-games/mall/ko/" target="_blank" rel="noopener">몽땅몰 ↗</a>
       <span class="badge-preview">51-허브 · LIVE</span>
     </div>
   </div>
