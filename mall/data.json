@@ -428,6 +428,20 @@
      "theme": "잠자리 그림책 · 아기 구름 핍"
     },
     {
+     "slug": "sleepy-little-star",
+     "name": "Little Cloud and the Sleepy Little Star",
+     "ko": "아기 구름 핍의 두 번째 밤 — 길을 찾아 집으로 돌아오는 잠자리 이야기 (14장 풀컬러, Kindle eBook)",
+     "spec": "14장 풀컬러 · 만 2~6세 · Kindle eBook",
+     "price": "$3.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HTX7VJVP",
+     "img": "assets/books/sleepy-little-star.jpg",
+     "imgAlt": "Little Cloud and the Sleepy Little Star 표지",
+     "brand": "Mongddang",
+     "pairs": [],
+     "theme": "잠자리 그림책 · 아기 구름 핍의 두 번째 밤"
+    },
+    {
      "slug": "gift-of-ordinary-days",
      "name": "The Gift of Ordinary Days",
      "ko": "양장본 에세이 1호, 감사와 기억 그리고 평범한 하루를 알아차리는 24편",
