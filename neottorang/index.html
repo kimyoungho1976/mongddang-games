@@ -242,6 +242,16 @@ main{display:flex;flex-direction:column}
   .pg-dot{width:22px;height:22px}
   .strip-arrow{width:40px;height:40px}
 }
+/* v2.4 : 헤더에 Q&A·홍보 게시판 버튼 추가 — 좁은 화면에서도 한 줄 유지 */
+.btn-link.btn-board{background:#fffdf7;border-color:#e0c98f;color:#16233b}
+.btn-link.btn-board:hover{border-color:var(--gold);background:#fbf3e1}
+@media (max-width:900px) and (min-width:561px){
+  .btn-old{display:none}
+  .btn-link{padding:4px 9px;font-size:11px}
+}
+@media (max-width:560px){
+  .btn-old{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic{transition:none !important}
   .mascot,.mascot img{animation:none !important}
@@ -253,15 +263,17 @@ main{display:flex;flex-direction:column}
 <header>
   <div class="nav">
     <a class="brand" href="./" aria-label="Connect of Future K + AI — 너또랑 (NEOTTORANG) 홈">
-      <img class="brand-mark" src="img/logo_neottorang_3d_mark.png?v=23" alt="너또랑 3D 마스코트 로고" width="647" height="327">
+      <img class="brand-mark" src="img/logo_neottorang_3d_mark.png?v=24" alt="너또랑 3D 마스코트 로고" width="647" height="327">
       <span class="brand-txt">
         <span class="brand-umbrella">Connect of Future K + AI</span>
         <span class="brand-main">너또랑<span class="brand-en">(NEOTTORANG)</span></span>
       </span>
     </a>
     <div class="head-right">
-      <a class="btn-link" href="../updates/sangkwon360/" target="_blank" rel="noopener">상권분석 ↗</a>
-      <a class="btn-link" href="https://kimyoungho1976.github.io/mongddang-games/mall/ko/" target="_blank" rel="noopener">몽땅몰 ↗</a>
+      <a class="btn-link btn-board" href="board.html?type=qna" target="_blank" rel="noopener">Q&amp;A 게시판 ↗</a>
+      <a class="btn-link btn-board" href="board.html?type=promo" target="_blank" rel="noopener">홍보 게시판 ↗</a>
+      <a class="btn-link btn-old" href="../updates/sangkwon360/" target="_blank" rel="noopener">상권분석 ↗</a>
+      <a class="btn-link btn-old" href="https://kimyoungho1976.github.io/mongddang-games/mall/ko/" target="_blank" rel="noopener">몽땅몰 ↗</a>
       <span class="badge-preview">51-허브 · LIVE</span>
     </div>
   </div>
@@ -270,14 +282,14 @@ main{display:flex;flex-direction:column}
 <main>
   <!-- ② 히어로 v2.2 : 크루 5인조 히어로 사진 10장 중 오늘의 1장(7일 랜덤 회전 · KST 자정 교체) · 왼쪽 38%는 어두운 무대 공간이라 글·배지가 그 위에 선명 -->
   <section class="hero" aria-label="너또랑 소개">
-    <img class="hero-bg" id="heroBg" src="img/crew_hero_01.jpg?v=23" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1536" height="667" decoding="async" fetchpriority="high">
+    <img class="hero-bg" id="heroBg" src="img/crew_hero_01.jpg?v=24" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1536" height="667" decoding="async" fetchpriority="high">
     <script>
     /* ── v2.2 히어로 크루 사진 10장 · 7일 랜덤 회전 ──
        KST 자정마다 사진이 바뀝니다. 7일 = 한 주기(블록), 블록마다 10장 풀을 블록 시드로 셔플해 앞의 7장을 하루씩 배정
        → 7일 연속 같은 사진 0(안 겹침) · 주기가 바뀌면 새 랜덤 순서로 다시 뽑아 10장 풀 전체를 고루 사용.
        ?hero=1~10 을 붙이면 오늘 사진 대신 그 번호 사진을 미리 볼 수 있습니다(QA·미리보기용). */
     (function(){
-      var POOL = []; for (var i = 1; i <= 10; i++) POOL.push('img/crew_hero_' + String(i).padStart(2, '0') + '.jpg?v=23');
+      var POOL = []; for (var i = 1; i <= 10; i++) POOL.push('img/crew_hero_' + String(i).padStart(2, '0') + '.jpg?v=24');
       var DAY = 86400000, KST = 9 * 3600000;
       function dayNum(t){ return Math.floor(((t == null ? Date.now() : t) + KST) / DAY); }
       function pickHero(n){
@@ -338,56 +350,56 @@ main{display:flex;flex-direction:column}
 <script>
 /* ── 너또랑 크루 · 크리에이터 50인 : 새 사진·영상은 CREATORS 배열에 한 줄만 추가하면 칸·페이지가 자동으로 늘어납니다 ── */
 const CREATORS = [
-  { no:1, name:'한서아', sub:'홍보대사 · 동화 읽어주기', img:'img/neottorang_creator_01_reading_sample.jpg?v=23', pos:'45% 16%', video:'vid/amb_01_reading.mp4?v=23' },
-  { no:2, name:'너또랑 크루', sub:'공식 걸그룹 · 5인조', img:'img/neottorang_crew_5girls_REAL_LIVE.jpg?v=23', pos:'50% 16%', video:'vid/amb_02_crew.mp4?v=23' },
-  { no:3, name:'카페 홀로그램', sub:'카페 스토리', img:'img/neottorang_cafe_hologram_storybook_REAL.jpg?v=23', pos:'50% 28%' },
-  { no:4, name:'한서아 데님', sub:'스타일 · 데님', img:'img/neottorang_creator_01_lookB_denim.jpg?v=23', pos:'50% 16%' },
-  { no:5, name:'한서아 코랄', sub:'스타일 · 코랄', img:'img/neottorang_creator_01_lookC_coral.jpg?v=23', pos:'50% 16%' },
-  { no:6, name:'한시온', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_06.jpg?v=23', pos:'50% 0%', video:'vid/amb_06_mv.mp4?v=23' },
-  { no:7, name:'윤다온', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_07.jpg?v=23', pos:'50% 0%', video:'vid/amb_07_mv.mp4?v=23' },
-  { no:8, name:'서지후', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_08.jpg?v=23', pos:'50% 0%', video:'vid/amb_08_mv.mp4?v=23' },
-  { no:9, name:'김라온', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_09.jpg?v=23', pos:'50% 0%', video:'vid/amb_09_mv.mp4?v=23' },
-  { no:10, name:'이하린', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_10.jpg?v=23', pos:'50% 0%', video:'vid/amb_10_mv.mp4?v=23' },
-  { no:11, name:'박도윤', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_11.jpg?v=23', pos:'50% 0%', video:'vid/amb_11_mv.mp4?v=23' },
-  { no:12, name:'정미소', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_12.jpg?v=23', pos:'50% 0%', video:'vid/amb_12_mv.mp4?v=23' },
-  { no:13, name:'최해솔', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_13.jpg?v=23', pos:'50% 0%', video:'vid/amb_13_mv.mp4?v=23' },
-  { no:14, name:'강태오', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_14.jpg?v=23', pos:'50% 0%', video:'vid/amb_14_mv.mp4?v=23' },
-  { no:15, name:'윤서연', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_15.jpg?v=23', pos:'50% 0%', video:'vid/amb_15_mv.mp4?v=23' },
-  { no:16, name:'한지안', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_16.jpg?v=23', pos:'50% 0%', video:'vid/amb_16_mv.mp4?v=23' },
-  { no:17, name:'오채원', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_17.jpg?v=23', pos:'50% 0%', video:'vid/amb_17_mv.mp4?v=23' },
-  { no:18, name:'문준서', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_18.jpg?v=23', pos:'50% 0%', video:'vid/amb_18_mv.mp4?v=23' },
-  { no:19, name:'배소율', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_19.jpg?v=23', pos:'50% 0%', video:'vid/amb_19_mv.mp4?v=23' },
-  { no:20, name:'신예린', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_20.jpg?v=23', pos:'50% 0%', video:'vid/amb_20_mv.mp4?v=23' },
-  { no:21, name:'조현우', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_21.jpg?v=23', pos:'50% 0%', video:'vid/amb_21_mv.mp4?v=23' },
-  { no:22, name:'임가온', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_22.jpg?v=23', pos:'50% 0%', video:'vid/amb_22_mv.mp4?v=23' },
-  { no:23, name:'남지호', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_23.jpg?v=23', pos:'50% 0%', video:'vid/amb_23_mv.mp4?v=23' },
-  { no:24, name:'권민재', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_24.jpg?v=23', pos:'50% 0%', video:'vid/amb_24_mv.mp4?v=23' },
-  { no:25, name:'홍다인', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_25.jpg?v=23', pos:'50% 0%', video:'vid/amb_25_mv.mp4?v=23' },
-  { no:26, name:'서윤슬', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_26.jpg?v=23', pos:'50% 0%', video:'vid/amb_26_mv.mp4?v=23' },
-  { no:27, name:'김나래', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_27.jpg?v=23', pos:'50% 0%', video:'vid/amb_27_mv.mp4?v=23' },
-  { no:28, name:'이도현', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_28.jpg?v=23', pos:'50% 0%', video:'vid/amb_28_mv.mp4?v=23' },
-  { no:29, name:'박서윤', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_29.jpg?v=23', pos:'50% 0%', video:'vid/amb_29_mv.mp4?v=23' },
-  { no:30, name:'최지민', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_30.jpg?v=23', pos:'50% 0%', video:'vid/amb_30_mv.mp4?v=23' },
-  { no:31, name:'정우진', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_31.jpg?v=23', pos:'50% 0%', video:'vid/amb_31_mv.mp4?v=23' },
-  { no:32, name:'한봄이', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_32.jpg?v=23', pos:'50% 0%', video:'vid/amb_32_mv.mp4?v=23' },
-  { no:33, name:'오하준', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_33.jpg?v=23', pos:'50% 0%', video:'vid/amb_33_mv.mp4?v=23' },
-  { no:34, name:'윤채아', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_34.jpg?v=23', pos:'50% 0%', video:'vid/amb_34_mv.mp4?v=23' },
-  { no:35, name:'김태린', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_35.jpg?v=23', pos:'50% 0%', video:'vid/amb_35_mv.mp4?v=23' },
-  { no:36, name:'이시우', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_36.jpg?v=23', pos:'50% 0%', video:'vid/amb_36_mv.mp4?v=23' },
-  { no:37, name:'장유나', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_37.jpg?v=23', pos:'50% 0%', video:'vid/amb_37_mv.mp4?v=23' },
-  { no:38, name:'박건우', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_38.jpg?v=23', pos:'50% 0%', video:'vid/amb_38_mv.mp4?v=23' },
-  { no:39, name:'최아린', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_39.jpg?v=23', pos:'50% 0%', video:'vid/amb_39_mv.mp4?v=23' },
-  { no:40, name:'정다은', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_40.jpg?v=23', pos:'50% 0%', video:'vid/amb_40_mv.mp4?v=23' },
-  { no:41, name:'서민준', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_41.jpg?v=23', pos:'50% 0%', video:'vid/amb_41_mv.mp4?v=23' },
-  { no:42, name:'김효린', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_42.jpg?v=23', pos:'50% 0%', video:'vid/amb_42_mv.mp4?v=23' },
-  { no:43, name:'이로운', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_43.jpg?v=23', pos:'50% 0%', video:'vid/amb_43_mv.mp4?v=23' },
-  { no:44, name:'박지아', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_44.jpg?v=23', pos:'50% 0%', video:'vid/amb_44_mv.mp4?v=23' },
-  { no:45, name:'한서준', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_45.jpg?v=23', pos:'50% 0%', video:'vid/amb_45_mv.mp4?v=23' },
-  { no:46, name:'윤하윤', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_46.jpg?v=23', pos:'50% 0%', video:'vid/amb_46_mv.mp4?v=23' },
-  { no:47, name:'김도아', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_47.jpg?v=23', pos:'50% 0%', video:'vid/amb_47_mv.mp4?v=23' },
-  { no:48, name:'이준혁', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_48.jpg?v=23', pos:'50% 0%', video:'vid/amb_48_mv.mp4?v=23' },
-  { no:49, name:'정세린', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_49.jpg?v=23', pos:'50% 0%', video:'vid/amb_49_mv.mp4?v=23' },
-  { no:50, name:'오민서', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_50.jpg?v=23', pos:'50% 0%', video:'vid/amb_50_mv.mp4?v=23' }
+  { no:1, name:'한서아', sub:'홍보대사 · 동화 읽어주기', img:'img/neottorang_creator_01_reading_sample.jpg?v=24', pos:'45% 16%', video:'vid/amb_01_reading.mp4?v=24' },
+  { no:2, name:'너또랑 크루', sub:'공식 걸그룹 · 5인조', img:'img/neottorang_crew_5girls_REAL_LIVE.jpg?v=24', pos:'50% 16%', video:'vid/amb_02_crew.mp4?v=24' },
+  { no:3, name:'카페 홀로그램', sub:'카페 스토리', img:'img/neottorang_cafe_hologram_storybook_REAL.jpg?v=24', pos:'50% 28%' },
+  { no:4, name:'한서아 데님', sub:'스타일 · 데님', img:'img/neottorang_creator_01_lookB_denim.jpg?v=24', pos:'50% 16%' },
+  { no:5, name:'한서아 코랄', sub:'스타일 · 코랄', img:'img/neottorang_creator_01_lookC_coral.jpg?v=24', pos:'50% 16%' },
+  { no:6, name:'한시온', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_06.jpg?v=24', pos:'50% 0%', video:'vid/amb_06_mv.mp4?v=24' },
+  { no:7, name:'윤다온', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_07.jpg?v=24', pos:'50% 0%', video:'vid/amb_07_mv.mp4?v=24' },
+  { no:8, name:'서지후', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_08.jpg?v=24', pos:'50% 0%', video:'vid/amb_08_mv.mp4?v=24' },
+  { no:9, name:'김라온', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_09.jpg?v=24', pos:'50% 0%', video:'vid/amb_09_mv.mp4?v=24' },
+  { no:10, name:'이하린', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_10.jpg?v=24', pos:'50% 0%', video:'vid/amb_10_mv.mp4?v=24' },
+  { no:11, name:'박도윤', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_11.jpg?v=24', pos:'50% 0%', video:'vid/amb_11_mv.mp4?v=24' },
+  { no:12, name:'정미소', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_12.jpg?v=24', pos:'50% 0%', video:'vid/amb_12_mv.mp4?v=24' },
+  { no:13, name:'최해솔', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_13.jpg?v=24', pos:'50% 0%', video:'vid/amb_13_mv.mp4?v=24' },
+  { no:14, name:'강태오', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_14.jpg?v=24', pos:'50% 0%', video:'vid/amb_14_mv.mp4?v=24' },
+  { no:15, name:'윤서연', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_15.jpg?v=24', pos:'50% 0%', video:'vid/amb_15_mv.mp4?v=24' },
+  { no:16, name:'한지안', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_16.jpg?v=24', pos:'50% 0%', video:'vid/amb_16_mv.mp4?v=24' },
+  { no:17, name:'오채원', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_17.jpg?v=24', pos:'50% 0%', video:'vid/amb_17_mv.mp4?v=24' },
+  { no:18, name:'문준서', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_18.jpg?v=24', pos:'50% 0%', video:'vid/amb_18_mv.mp4?v=24' },
+  { no:19, name:'배소율', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_19.jpg?v=24', pos:'50% 0%', video:'vid/amb_19_mv.mp4?v=24' },
+  { no:20, name:'신예린', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_20.jpg?v=24', pos:'50% 0%', video:'vid/amb_20_mv.mp4?v=24' },
+  { no:21, name:'조현우', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_21.jpg?v=24', pos:'50% 0%', video:'vid/amb_21_mv.mp4?v=24' },
+  { no:22, name:'임가온', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_22.jpg?v=24', pos:'50% 0%', video:'vid/amb_22_mv.mp4?v=24' },
+  { no:23, name:'남지호', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_23.jpg?v=24', pos:'50% 0%', video:'vid/amb_23_mv.mp4?v=24' },
+  { no:24, name:'권민재', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_24.jpg?v=24', pos:'50% 0%', video:'vid/amb_24_mv.mp4?v=24' },
+  { no:25, name:'홍다인', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_25.jpg?v=24', pos:'50% 0%', video:'vid/amb_25_mv.mp4?v=24' },
+  { no:26, name:'서윤슬', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_26.jpg?v=24', pos:'50% 0%', video:'vid/amb_26_mv.mp4?v=24' },
+  { no:27, name:'김나래', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_27.jpg?v=24', pos:'50% 0%', video:'vid/amb_27_mv.mp4?v=24' },
+  { no:28, name:'이도현', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_28.jpg?v=24', pos:'50% 0%', video:'vid/amb_28_mv.mp4?v=24' },
+  { no:29, name:'박서윤', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_29.jpg?v=24', pos:'50% 0%', video:'vid/amb_29_mv.mp4?v=24' },
+  { no:30, name:'최지민', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_30.jpg?v=24', pos:'50% 0%', video:'vid/amb_30_mv.mp4?v=24' },
+  { no:31, name:'정우진', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_31.jpg?v=24', pos:'50% 0%', video:'vid/amb_31_mv.mp4?v=24' },
+  { no:32, name:'한봄이', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_32.jpg?v=24', pos:'50% 0%', video:'vid/amb_32_mv.mp4?v=24' },
+  { no:33, name:'오하준', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_33.jpg?v=24', pos:'50% 0%', video:'vid/amb_33_mv.mp4?v=24' },
+  { no:34, name:'윤채아', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_34.jpg?v=24', pos:'50% 0%', video:'vid/amb_34_mv.mp4?v=24' },
+  { no:35, name:'김태린', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_35.jpg?v=24', pos:'50% 0%', video:'vid/amb_35_mv.mp4?v=24' },
+  { no:36, name:'이시우', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_36.jpg?v=24', pos:'50% 0%', video:'vid/amb_36_mv.mp4?v=24' },
+  { no:37, name:'장유나', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_37.jpg?v=24', pos:'50% 0%', video:'vid/amb_37_mv.mp4?v=24' },
+  { no:38, name:'박건우', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_38.jpg?v=24', pos:'50% 0%', video:'vid/amb_38_mv.mp4?v=24' },
+  { no:39, name:'최아린', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_39.jpg?v=24', pos:'50% 0%', video:'vid/amb_39_mv.mp4?v=24' },
+  { no:40, name:'정다은', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_40.jpg?v=24', pos:'50% 0%', video:'vid/amb_40_mv.mp4?v=24' },
+  { no:41, name:'서민준', sub:'프로그램 소개 · 누르면 바로 됩니다', img:'img/creator_41.jpg?v=24', pos:'50% 0%', video:'vid/amb_41_mv.mp4?v=24' },
+  { no:42, name:'김효린', sub:'시니어 콘텐츠 · 천천히, 오래 쓰는 것', img:'img/creator_42.jpg?v=24', pos:'50% 0%', video:'vid/amb_42_mv.mp4?v=24' },
+  { no:43, name:'이로운', sub:'지역 홍보 · 우리 동네를 영상으로', img:'img/creator_43.jpg?v=24', pos:'50% 0%', video:'vid/amb_43_mv.mp4?v=24' },
+  { no:44, name:'박지아', sub:'라이브·발표 · 오늘 이 자리에서', img:'img/creator_44.jpg?v=24', pos:'50% 0%', video:'vid/amb_44_mv.mp4?v=24' },
+  { no:45, name:'한서준', sub:'브랜드 스토리 · 이야기가 브랜드가 됩니다', img:'img/creator_45.jpg?v=24', pos:'50% 0%', video:'vid/amb_45_mv.mp4?v=24' },
+  { no:46, name:'윤하윤', sub:'쇼츠 훅 · 첫 3초에 시선을 잡아', img:'img/creator_46.jpg?v=24', pos:'50% 0%', video:'vid/amb_46_mv.mp4?v=24' },
+  { no:47, name:'김도아', sub:'쇼핑쇼츠 · 쓰기 전과 후가 달라져요', img:'img/creator_47.jpg?v=24', pos:'50% 0%', video:'vid/amb_47_mv.mp4?v=24' },
+  { no:48, name:'이준혁', sub:'현장영상 · 사진이 아니라 살아있는 장면', img:'img/creator_48.jpg?v=24', pos:'50% 0%', video:'vid/amb_48_mv.mp4?v=24' },
+  { no:49, name:'정세린', sub:'스레드 홍보 · 한 줄이 퍼져 나가요', img:'img/creator_49.jpg?v=24', pos:'50% 0%', video:'vid/amb_49_mv.mp4?v=24' },
+  { no:50, name:'오민서', sub:'KDP 홍보 · 책 한 권을 소개합니다', img:'img/creator_50.jpg?v=24', pos:'50% 0%', video:'vid/amb_50_mv.mp4?v=24' }
 ];
 const byNo = {};
 CREATORS.forEach(c => { byNo[c.no] = c; });
@@ -751,9 +763,9 @@ const MC = (() => {
 <!-- ④ 3D 마스코트 3종 — v2.2 body의 맨 마지막 자식 · position:fixed · inset:0 · overflow:visible !important · z-index:2147483647 !important · pointer-events:none
      → 히어로·가로 10칸 인물 띠·하단·헤더 그 무엇에도 가리거나 잘리지 않고 항상 화면 맨 위. 칸 호버·클릭·페이지 전환마다 펑!(연기 구름+별가루) 사라짐 → 전체 화면 어딘가에 펑! 등장 -->
 <div class="mascots" id="mascotLayer" aria-hidden="true">
-  <span class="mascot m-bear" data-m="bear"><img src="img/mascot_3d_bear.png?v=23" alt="" width="234" height="323" loading="eager" decoding="async"></span>
-  <span class="mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png?v=23" alt="" width="222" height="296" loading="eager" decoding="async"></span>
-  <span class="mascot m-bird" data-m="bird"><img src="img/mascot_3d_bird.png?v=23" alt="" width="214" height="281" loading="eager" decoding="async"></span>
+  <span class="mascot m-bear" data-m="bear"><img src="img/mascot_3d_bear.png?v=24" alt="" width="234" height="323" loading="eager" decoding="async"></span>
+  <span class="mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png?v=24" alt="" width="222" height="296" loading="eager" decoding="async"></span>
+  <span class="mascot m-bird" data-m="bird"><img src="img/mascot_3d_bird.png?v=24" alt="" width="214" height="281" loading="eager" decoding="async"></span>
 </div>
 </body>
 </html>

@@ -48,6 +48,7 @@
 - WASD 키보드 무료 게임 20종 — [ms-wave2](https://kimyoungho1976.github.io/mongddang-games/ms-wave2/) 10종 + [ms-wave3](https://kimyoungho1976.github.io/mongddang-games/ms-wave3/) 10종
 - [토스 앱 무료 미니앱 49종](https://kimyoungho1976.github.io/mongddang-games/#toss): 대표 7종은 홈에서 바로 열고, 전체 49종은 [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/)에서 카테고리·딥링크(intoss://)와 함께 봅니다. 오늘 한 장 운세, 마음 케어, 건강 루틴, 한 달 살기 절약왕, 가족 수첩, 살림 루틴, 힐링 토이 등
 - [궁금증을 해결합니다](https://kimyoungho1976.github.io/mongddang-games/qna/): 생활·세금·IT 질문 34개와 바로 쓰는 답
+- [너또랑 게시판 — Q&A 게시판 · 홍보 게시판(홍보/체험/실습/교육)](https://kimyoungho1976.github.io/mongddang-games/neottorang/board.html): 메인 허브와 크리에이터 50인 개인 게시판(board.html?creator=1~50&type=qna|promo) · 글·댓글 작성(브라우저 저장·JSON 내보내기) · FAQPage/DiscussionForumPosting JSON-LD · 마스코트 3종 소개
 - [몽땅 라이프](https://kimyoungho1976.github.io/mongddang-games/hub/): 무료 게임·토스 미니앱·알뜰 추천템 모음
 - [웹 도구 스튜디오](https://kimyoungho1976.github.io/mongddang-games/tools/): 프로그램 사용설명서·무료 AI 디렉토리 등 웹 도구
 
