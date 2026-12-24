@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-24",
  "brand": "Mongddang",
  "usdRate": 1317.6,
  "notices": {
@@ -387,6 +387,45 @@
    "status": "published",
    "url": "https://www.amazon.com/dp/B0HWZ7MV42",
    "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/why-does-grandma-forget.jpg",
+   "brand": "Mongddang",
+   "pairs": []
+  },
+  {
+   "slug": "little-corner-cafe",
+   "vol": 10,
+   "title": "Little Corner Cafe: Bold & Easy Coloring Book",
+   "sub": "48 big, bold designs of coffee, cake, jam jars and a cozy café corner",
+   "spec": "100 pages · 8.5 × 8.5 in · single-sided · teens, adults & beginners",
+   "price": "$9.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HXKPRFF9",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/little-corner-cafe.jpg",
+   "brand": "Little Corner Press · Clara Mo",
+   "pairs": []
+  },
+  {
+   "slug": "quiet-mornings-gentle-hearts",
+   "vol": 11,
+   "title": "Quiet Mornings, Gentle Hearts",
+   "sub": "Essays on slow beginnings, small rituals, and the kind mornings we give ourselves",
+   "spec": "112 pages · 6 × 9 in · hardcover · essays",
+   "price": "$18.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HXKMP3JV",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/quiet-mornings-gentle-hearts.jpg",
+   "brand": "Ordinary Days Essays · Vol. 3",
+   "pairs": []
+  },
+  {
+   "slug": "great-korean-dialect-showdown",
+   "vol": 12,
+   "title": "The Great Korean Dialect Showdown",
+   "sub": "How Koreans Confess Love, Argue, and Bargain Across Eight Provinces",
+   "spec": "82 pages · Kindle eBook · Korean culture & humour",
+   "price": "$4.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HXKLFSS2",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/great-korean-dialect-showdown.jpg",
    "brand": "Mongddang",
    "pairs": []
   }

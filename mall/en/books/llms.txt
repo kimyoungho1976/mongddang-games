@@ -1,24 +1,29 @@
 # Mongddang — English Books Hall (llms.txt)
 
-> Nine English books we write, draw and publish ourselves on Amazon KDP: four bold & easy colouring books, two bedtime picture books, two hardcover essay collections and a family health Q&A. Baseline 2026-12-20.
+> Twelve English books we write, draw and publish ourselves on Amazon KDP: five bold & easy colouring books, two bedtime picture books, three hardcover essay collections, one Korean-culture humour essay and a family health Q&A. Baseline 2026-12-24.
 
 - Canonical URL: https://kimyoungho1976.github.io/mongddang-games/mall/en/books/
 - Korean books hall: https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/
 - Disclosure: As an Amazon Associate, I earn from qualifying purchases (tag mongddangshop-20).
 
-## Colouring books (4)
+## Colouring books (5)
 - [Magical Europe Coloring Book](https://www.amazon.com/dp/B0HT5R17PL?tag=mongddangshop-20) — ASIN B0HT5R17PL · 104 pages · 8.5 × 11 in · ages 4–8 · See price on Amazon · A fairy coloring book through Paris, castles and canals
 - [Wonderful Asia Coloring Book](https://www.amazon.com/dp/B0HTDQ97H6?tag=mongddangshop-20) — ASIN B0HTDQ97H6 · 104 pages · 8.5 × 11 in · ages 4–8 · See price on Amazon · Pagodas, lanterns and lotus ponds, page by page
 - [Cozy Valentine: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVCBGZDS?tag=mongddangshop-20) — ASIN B0HVCBGZDS · 104 pages · 8.5 × 11 in · 50 bold designs · $9.99 · Big, easy and adorable Valentine scenes to colour in one quiet sitting
 - [Cozy Nights: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVWNHMZK?tag=mongddangshop-20) — ASIN B0HVWNHMZK · 100 pages · 8.5 × 8.5 in · teens, adults & beginners · $9.99 · 48 big, bold and simple designs for calm evenings
+- [Little Corner Cafe: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HXKPRFF9?tag=mongddangshop-20) — ASIN B0HXKPRFF9 (ISBN 9798151663502) · 100 pages · 8.5 × 8.5 in · 48 bold designs · single-sided · $9.99 · 48 big, bold designs of coffee, cake and cozy corners, by Clara Mo (Little Corner Press)
 
 ## Bedtime picture books (2)
 - [Goodnight, Little Cloud](https://www.amazon.com/dp/B0HV41FB7H?tag=mongddangshop-20) — ASIN B0HV41FB7H · 32 full-colour pages · 8.5 × 8.5 in · ages 2–6 · $3.99 eBook · $12.99 paperback · A gentle bedtime story with Pip, book 1
 - [Little Cloud and the Sleepy Little Star](https://www.amazon.com/dp/B0HTX7VJVP?tag=mongddangshop-20) — ASIN B0HTX7VJVP · 14 full-colour scenes · ages 2–6 · Kindle eBook · $3.99 · Pip's second night — a bedtime story about finding your way home
 
-## Hardcover essays (2)
+## Hardcover essays (3)
 - [The Gift of Ordinary Days](https://www.amazon.com/dp/B0HVCDF2ZF?tag=mongddangshop-20) — ASIN B0HVCDF2ZF · 112 pages · 6 × 9 in · hardcover · essays · $18.99 · Essays on gratitude, memory, and the quiet art of noticing your life
 - [The Light You Keep](https://www.amazon.com/dp/B0HVB67NQP?tag=mongddangshop-20) — ASIN B0HVB67NQP · 112 pages · 6 × 9 in · hardcover · essays · $18.99 · Essays on the people who made us
+- [Quiet Mornings, Gentle Hearts](https://www.amazon.com/dp/B0HXKMP3JV?tag=mongddangshop-20) — ASIN B0HXKMP3JV (ISBN 9798151685504) · 112 pages · 6 × 9 in · hardcover · essays · $18.99 · Ordinary Days Essays Vol. 3 — Essays on slow beginnings, small rituals, and the kind mornings we give ourselves
+
+## Korean culture & humour (1)
+- [The Great Korean Dialect Showdown](https://www.amazon.com/dp/B0HXKLFSS2?tag=mongddangshop-20) — ASIN B0HXKLFSS2 · Kindle eBook · 82 pages · $4.99 · Twenty stories and eighty expressions from eight provinces, with romanised pronunciation and plain-English notes
 
 ## Family health Q&A (1)
 - [Why Does Grandma Forget?](https://www.amazon.com/dp/B0HWZ7MV42?tag=mongddangshop-20) — hardcover ASIN B0HWZ7MV42 (ISBN 9798154405659) · Kindle ASIN B0HV2V4XRS · 192 pages · 6 × 9 in · hardcover · $24.99 (Kindle $6.99) · Real answers to kids' questions about 100 health conditions, by Young-ho Kim
@@ -26,12 +31,12 @@
 
 ## FAQ
 - Q: What kinds of books are these?
-  A: Four bold & easy colouring books, two bedtime picture books about Pip the little cloud, two 112-page hardcover essay collections, and a family health Q&A — nine books in all, written and published by us.
+  A: Five bold & easy colouring books, two bedtime picture books about Pip the little cloud, three 112-page hardcover essay collections, one Korean-culture humour essay and a family health Q&A — twelve books in all, written and published by us.
 - Q: Where can I buy them?
   A: Every card links straight to the official Amazon listing (amazon.com/dp/…). Shipping options and delivery dates are shown by Amazon for your address.
 - Q: What ages are the colouring books for?
-  A: Magical Europe and Wonderful Asia are marked for ages 4–8 with 104 pages each. Cozy Valentine (50 bold designs) and Cozy Nights (48 designs) are bold & easy books for teens, adults and beginners.
+  A: Magical Europe and Wonderful Asia are marked for ages 4–8 with 104 pages each. Cozy Valentine (50 bold designs), Cozy Nights (48 designs) and Little Corner Cafe (48 designs) are bold & easy books for teens, adults and beginners.
 - Q: Are these prices current?
-  A: Prices shown were read from the Amazon listings on 18–20 December 2026. Amazon prices can change, so check the listing before you buy.
+  A: Prices shown were read from the Amazon listings on 18–24 December 2026. Amazon prices can change, so check the listing before you buy.
 - Q: Who publishes these books?
-  A: We write, draw and publish them ourselves as Mongddang on Amazon KDP.
+  A: We write, draw and publish them ourselves on Amazon KDP as Mongddang, Little Corner Press (Clara Mo) and Young-ho Kim.

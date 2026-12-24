@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-24",
  "site": {
   "brand": "몽땅 컴퍼니몰",
   "operator": "(주)몽땅컴퍼니",
@@ -578,6 +578,48 @@
      "brand": "Mongddang",
      "pairs": [],
      "theme": "가족 건강 질문책 · 아이가 묻는 병 이야기"
+    },
+    {
+     "slug": "little-corner-cafe",
+     "name": "Little Corner Cafe: Bold & Easy Coloring Book",
+     "ko": "커피와 케이크, 잼 병, 창가의 꽃, 머물기로 한 참새 — 작고 행복한 것들을 굵은 선 48장으로 담은 카페 컬러링북",
+     "spec": "100쪽 · 8.5×8.5 in · 10대·성인·초보",
+     "price": "$9.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HXKPRFF9",
+     "img": "assets/books/little-corner-cafe.jpg",
+     "imgAlt": "Little Corner Cafe 표지",
+     "brand": "Little Corner Press · Clara Mo",
+     "pairs": [],
+     "theme": "정사각 Bold & Easy · 카페의 작은 행복"
+    },
+    {
+     "slug": "quiet-mornings-gentle-hearts",
+     "name": "Quiet Mornings, Gentle Hearts",
+     "ko": "양장본 에세이 3호 — 아무도 부르지 않는 이른 아침의 십 분, 집이 깨어나는 소리, 충분함에 대한 이야기까지 하루의 시작을 알아차리는 24편",
+     "spec": "112쪽 · 6×9 in · 하드커버 · 영어",
+     "price": "$18.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HXKMP3JV",
+     "img": "assets/books/quiet-mornings-gentle-hearts.jpg",
+     "imgAlt": "Quiet Mornings, Gentle Hearts 표지",
+     "brand": "Ordinary Days Essays · Vol. 3",
+     "pairs": [],
+     "theme": "양장본 에세이 3호 · 고요한 아침의 작은 의식"
+    },
+    {
+     "slug": "great-korean-dialect-showdown",
+     "name": "The Great Korean Dialect Showdown",
+     "ko": "여덟 지역 사투리로 사랑 고백·말다툼·흥정을 벌이는 스무 가지 이야기 — 80개 표현을 로마자 발음과 영어 해설로 풀어낸 유머 에세이 (Kindle eBook)",
+     "spec": "82쪽 · Kindle eBook · 영어",
+     "price": "$4.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HXKLFSS2",
+     "img": "assets/books/great-korean-dialect-showdown.jpg",
+     "imgAlt": "The Great Korean Dialect Showdown 표지",
+     "brand": "Mongddang",
+     "pairs": [],
+     "theme": "한국 문화·유머 · 여덟 지역의 말투"
     }
    ],
    "empty": "책 목록을 준비 중입니다."
