@@ -76,6 +76,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdro
 nav.links{display:flex;gap:16px;font-size:13px;font-weight:800;color:var(--sub)}
 nav.links a:hover{color:var(--navy)}
 .badge-preview{background:#e8f5ee;color:#1c6b4a;border:1px solid #a9d9bf;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.head-right{display:flex;align-items:center;gap:8px}
+.btn-sangkwon{display:inline-flex;align-items:center;gap:3px;background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;white-space:nowrap;transition:border-color .2s,background .2s}
+.btn-sangkwon:hover{border-color:var(--gold);background:#fffdf7}
 
 /* ② MAIN BOARD — left fixed 4 cuts + right 10-cut creator slide */
 main.wrap{padding-top:12px;padding-bottom:12px}
@@ -251,7 +254,10 @@ footer{border-top:1px solid var(--line);background:var(--soft)}
     <nav class="links">
       <a href="#creators">크리에이터</a>
     </nav>
-    <span class="badge-preview">51-허브 · LIVE</span>
+    <div class="head-right">
+      <a class="btn-sangkwon" href="../updates/sangkwon360/" target="_blank" rel="noopener">상권분석 ↗</a>
+      <span class="badge-preview">51-허브 · LIVE</span>
+    </div>
   </div>
 </header>
 
