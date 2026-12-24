@@ -58,7 +58,7 @@
         {
           "@type": "Question",
           "name": "크리에이터 50인 개인 게시판은 어떻게 여나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "메인 허브의 크리에이터 50인 칸을 눌러 개인 페이지(ambassador.html?id=1~50)를 연 뒤 「💬 Q&A 게시판」 또는 「📣 홍보 게시판」 버튼을 누릅니다. 주소 규칙은 board.html?creator=6&type=qna · board.html?creator=6&type=promo 이며 1~50번 각각 Q&A 글 1건과 홍보/체험/실습/교육 글 1건이 기본으로 들어 있습니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "메인 허브의 크리에이터 50인 칸을 눌러 개인 페이지(ambassador.html?id=1~50)를 연 뒤 「💬 Q&A 게시판」 또는 「📣 홍보 게시판」 버튼을 누릅니다. 주소 규칙은 board.html?creator=1&type=qna · board.html?creator=1&type=promo 이며 1~50번 각각 Q&A 글 1건과 홍보/체험/실습/교육 글 1건이 기본으로 들어 있습니다."}
         },
         {
           "@type": "Question",
@@ -279,7 +279,7 @@ button,input,select,textarea{font-family:inherit}
 <header class="bd-top">
   <div class="bd-nav">
     <a class="bd-brand" href="index.html" aria-label="너또랑 메인 허브로">
-      <img class="bd-mark" src="img/logo_neottorang_3d_mark.png?v=24" alt="너또랑 3D 마스코트 로고" width="647" height="327">
+      <img class="bd-mark" src="img/logo_neottorang_3d_mark.png?v=25" alt="너또랑 3D 마스코트 로고" width="647" height="327">
       <span class="bd-brand-txt">
         <span class="bd-umbrella">Connect of Future K + AI</span>
         <span class="bd-name">너또랑 <span class="bd-en">(NEOTTORANG)</span></span>
@@ -367,7 +367,7 @@ button,input,select,textarea{font-family:inherit}
   </section>
 
   <footer class="bd-foot">
-    <span>너또랑 (NEOTTORANG) 게시판 v2.4 · 0원 정적 GitHub Pages 운영 · 글·댓글은 이 브라우저에 저장</span>
+    <span>너또랑 (NEOTTORANG) 게시판 v2.5 · 0원 정적 GitHub Pages 운영 · 글·댓글은 이 브라우저에 저장</span>
     <span><a href="index.html">메인 허브</a> · <a href="../llms.txt">llms.txt</a> · <a href="board.html?type=qna">Q&amp;A 게시판</a> · <a href="board.html?type=promo">홍보 게시판</a></span>
   </footer>
 </main>
@@ -378,56 +378,56 @@ button,input,select,textarea{font-family:inherit}
 
 /* ── 크리에이터 50인 (index.html · ambassador.html 과 같은 번호·이름·역할) ── */
 const CREATORS = [
-  {"no": 1, "name": "한서아", "role": "홍보대사 · 동화 읽어주기", "img": "img/neottorang_creator_01_reading_sample.jpg"},
-  {"no": 2, "name": "너또랑 크루", "role": "공식 걸그룹 · 5인조", "img": "img/neottorang_crew_5girls_REAL_LIVE.jpg"},
-  {"no": 3, "name": "카페 홀로그램 스토리", "role": "카페 스토리", "img": "img/neottorang_cafe_hologram_storybook_REAL.jpg"},
-  {"no": 4, "name": "한서아 데님", "role": "스타일 · 데님", "img": "img/neottorang_creator_01_lookB_denim.jpg"},
-  {"no": 5, "name": "한서아 코랄", "role": "스타일 · 코랄", "img": "img/neottorang_creator_01_lookC_coral.jpg"},
-  {"no": 6, "name": "한시온", "role": "쇼츠 훅 크리에이터", "img": "img/creator_06.jpg"},
-  {"no": 7, "name": "윤다온", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_07.jpg"},
-  {"no": 8, "name": "서지후", "role": "현장영상 크리에이터", "img": "img/creator_08.jpg"},
-  {"no": 9, "name": "김라온", "role": "스레드 홍보 크리에이터", "img": "img/creator_09.jpg"},
-  {"no": 10, "name": "이하린", "role": "KDP 홍보 크리에이터", "img": "img/creator_10.jpg"},
-  {"no": 11, "name": "박도윤", "role": "프로그램 소개 크리에이터", "img": "img/creator_11.jpg"},
-  {"no": 12, "name": "정미소", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_12.jpg"},
-  {"no": 13, "name": "최해솔", "role": "지역 홍보 크리에이터", "img": "img/creator_13.jpg"},
-  {"no": 14, "name": "강태오", "role": "라이브·발표 크리에이터", "img": "img/creator_14.jpg"},
-  {"no": 15, "name": "윤서연", "role": "브랜드 스토리 크리에이터", "img": "img/creator_15.jpg"},
-  {"no": 16, "name": "한지안", "role": "쇼츠 훅 크리에이터", "img": "img/creator_16.jpg"},
-  {"no": 17, "name": "오채원", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_17.jpg"},
-  {"no": 18, "name": "문준서", "role": "현장영상 크리에이터", "img": "img/creator_18.jpg"},
-  {"no": 19, "name": "배소율", "role": "스레드 홍보 크리에이터", "img": "img/creator_19.jpg"},
-  {"no": 20, "name": "신예린", "role": "KDP 홍보 크리에이터", "img": "img/creator_20.jpg"},
-  {"no": 21, "name": "조현우", "role": "프로그램 소개 크리에이터", "img": "img/creator_21.jpg"},
-  {"no": 22, "name": "임가온", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_22.jpg"},
-  {"no": 23, "name": "남지호", "role": "지역 홍보 크리에이터", "img": "img/creator_23.jpg"},
-  {"no": 24, "name": "권민재", "role": "라이브·발표 크리에이터", "img": "img/creator_24.jpg"},
-  {"no": 25, "name": "홍다인", "role": "브랜드 스토리 크리에이터", "img": "img/creator_25.jpg"},
-  {"no": 26, "name": "서윤슬", "role": "쇼츠 훅 크리에이터", "img": "img/creator_26.jpg"},
-  {"no": 27, "name": "김나래", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_27.jpg"},
-  {"no": 28, "name": "이도현", "role": "현장영상 크리에이터", "img": "img/creator_28.jpg"},
-  {"no": 29, "name": "박서윤", "role": "스레드 홍보 크리에이터", "img": "img/creator_29.jpg"},
-  {"no": 30, "name": "최지민", "role": "KDP 홍보 크리에이터", "img": "img/creator_30.jpg"},
-  {"no": 31, "name": "정우진", "role": "프로그램 소개 크리에이터", "img": "img/creator_31.jpg"},
-  {"no": 32, "name": "한봄이", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_32.jpg"},
-  {"no": 33, "name": "오하준", "role": "지역 홍보 크리에이터", "img": "img/creator_33.jpg"},
-  {"no": 34, "name": "윤채아", "role": "라이브·발표 크리에이터", "img": "img/creator_34.jpg"},
-  {"no": 35, "name": "김태린", "role": "브랜드 스토리 크리에이터", "img": "img/creator_35.jpg"},
-  {"no": 36, "name": "이시우", "role": "쇼츠 훅 크리에이터", "img": "img/creator_36.jpg"},
-  {"no": 37, "name": "장유나", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_37.jpg"},
-  {"no": 38, "name": "박건우", "role": "현장영상 크리에이터", "img": "img/creator_38.jpg"},
-  {"no": 39, "name": "최아린", "role": "스레드 홍보 크리에이터", "img": "img/creator_39.jpg"},
-  {"no": 40, "name": "정다은", "role": "KDP 홍보 크리에이터", "img": "img/creator_40.jpg"},
-  {"no": 41, "name": "서민준", "role": "프로그램 소개 크리에이터", "img": "img/creator_41.jpg"},
-  {"no": 42, "name": "김효린", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_42.jpg"},
-  {"no": 43, "name": "이로운", "role": "지역 홍보 크리에이터", "img": "img/creator_43.jpg"},
-  {"no": 44, "name": "박지아", "role": "라이브·발표 크리에이터", "img": "img/creator_44.jpg"},
-  {"no": 45, "name": "한서준", "role": "브랜드 스토리 크리에이터", "img": "img/creator_45.jpg"},
-  {"no": 46, "name": "윤하윤", "role": "쇼츠 훅 크리에이터", "img": "img/creator_46.jpg"},
-  {"no": 47, "name": "김도아", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_47.jpg"},
-  {"no": 48, "name": "이준혁", "role": "현장영상 크리에이터", "img": "img/creator_48.jpg"},
-  {"no": 49, "name": "정세린", "role": "스레드 홍보 크리에이터", "img": "img/creator_49.jpg"},
-  {"no": 50, "name": "오민서", "role": "KDP 홍보 크리에이터", "img": "img/creator_50.jpg"}
+  {"no": 1, "name": "한시온", "role": "쇼츠 훅 크리에이터", "img": "img/creator_01.jpg"},
+  {"no": 2, "name": "윤다온", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_02.jpg"},
+  {"no": 3, "name": "서지후", "role": "현장영상 크리에이터", "img": "img/creator_03.jpg"},
+  {"no": 4, "name": "김라온", "role": "스레드 홍보 크리에이터", "img": "img/creator_04.jpg"},
+  {"no": 5, "name": "이하린", "role": "KDP 홍보 크리에이터", "img": "img/creator_05.jpg"},
+  {"no": 6, "name": "박도윤", "role": "프로그램 소개 크리에이터", "img": "img/creator_06.jpg"},
+  {"no": 7, "name": "정미소", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_07.jpg"},
+  {"no": 8, "name": "최해솔", "role": "지역 홍보 크리에이터", "img": "img/creator_08.jpg"},
+  {"no": 9, "name": "강태오", "role": "라이브·발표 크리에이터", "img": "img/creator_09.jpg"},
+  {"no": 10, "name": "윤서연", "role": "브랜드 스토리 크리에이터", "img": "img/creator_10.jpg"},
+  {"no": 11, "name": "한지안", "role": "쇼츠 훅 크리에이터", "img": "img/creator_11.jpg"},
+  {"no": 12, "name": "오채원", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_12.jpg"},
+  {"no": 13, "name": "문준서", "role": "현장영상 크리에이터", "img": "img/creator_13.jpg"},
+  {"no": 14, "name": "배소율", "role": "스레드 홍보 크리에이터", "img": "img/creator_14.jpg"},
+  {"no": 15, "name": "신예린", "role": "KDP 홍보 크리에이터", "img": "img/creator_15.jpg"},
+  {"no": 16, "name": "조현우", "role": "프로그램 소개 크리에이터", "img": "img/creator_16.jpg"},
+  {"no": 17, "name": "임가온", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_17.jpg"},
+  {"no": 18, "name": "남지호", "role": "지역 홍보 크리에이터", "img": "img/creator_18.jpg"},
+  {"no": 19, "name": "권민재", "role": "라이브·발표 크리에이터", "img": "img/creator_19.jpg"},
+  {"no": 20, "name": "홍다인", "role": "브랜드 스토리 크리에이터", "img": "img/creator_20.jpg"},
+  {"no": 21, "name": "서윤슬", "role": "쇼츠 훅 크리에이터", "img": "img/creator_21.jpg"},
+  {"no": 22, "name": "김나래", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_22.jpg"},
+  {"no": 23, "name": "이도현", "role": "현장영상 크리에이터", "img": "img/creator_23.jpg"},
+  {"no": 24, "name": "박서윤", "role": "스레드 홍보 크리에이터", "img": "img/creator_24.jpg"},
+  {"no": 25, "name": "최지민", "role": "KDP 홍보 크리에이터", "img": "img/creator_25.jpg"},
+  {"no": 26, "name": "정우진", "role": "프로그램 소개 크리에이터", "img": "img/creator_26.jpg"},
+  {"no": 27, "name": "한봄이", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_27.jpg"},
+  {"no": 28, "name": "오하준", "role": "지역 홍보 크리에이터", "img": "img/creator_28.jpg"},
+  {"no": 29, "name": "윤채아", "role": "라이브·발표 크리에이터", "img": "img/creator_29.jpg"},
+  {"no": 30, "name": "김태린", "role": "브랜드 스토리 크리에이터", "img": "img/creator_30.jpg"},
+  {"no": 31, "name": "이시우", "role": "쇼츠 훅 크리에이터", "img": "img/creator_31.jpg"},
+  {"no": 32, "name": "장유나", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_32.jpg"},
+  {"no": 33, "name": "박건우", "role": "현장영상 크리에이터", "img": "img/creator_33.jpg"},
+  {"no": 34, "name": "최아린", "role": "스레드 홍보 크리에이터", "img": "img/creator_34.jpg"},
+  {"no": 35, "name": "정다은", "role": "KDP 홍보 크리에이터", "img": "img/creator_35.jpg"},
+  {"no": 36, "name": "서민준", "role": "프로그램 소개 크리에이터", "img": "img/creator_36.jpg"},
+  {"no": 37, "name": "김효린", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_37.jpg"},
+  {"no": 38, "name": "이로운", "role": "지역 홍보 크리에이터", "img": "img/creator_38.jpg"},
+  {"no": 39, "name": "박지아", "role": "라이브·발표 크리에이터", "img": "img/creator_39.jpg"},
+  {"no": 40, "name": "한서준", "role": "브랜드 스토리 크리에이터", "img": "img/creator_40.jpg"},
+  {"no": 41, "name": "윤하윤", "role": "쇼츠 훅 크리에이터", "img": "img/creator_41.jpg"},
+  {"no": 42, "name": "김도아", "role": "쇼핑쇼츠 크리에이터", "img": "img/creator_42.jpg"},
+  {"no": 43, "name": "이준혁", "role": "현장영상 크리에이터", "img": "img/creator_43.jpg"},
+  {"no": 44, "name": "정세린", "role": "스레드 홍보 크리에이터", "img": "img/creator_44.jpg"},
+  {"no": 45, "name": "오민서", "role": "KDP 홍보 크리에이터", "img": "img/creator_45.jpg"},
+  {"no": 46, "name": "강지훈", "role": "프로그램 소개 크리에이터", "img": "img/creator_46.jpg"},
+  {"no": 47, "name": "배은채", "role": "시니어 콘텐츠 크리에이터", "img": "img/creator_47.jpg"},
+  {"no": 48, "name": "문태양", "role": "지역 홍보 크리에이터", "img": "img/creator_48.jpg"},
+  {"no": 49, "name": "신채린", "role": "라이브·발표 크리에이터", "img": "img/creator_49.jpg"},
+  {"no": 50, "name": "홍서후", "role": "브랜드 스토리 크리에이터", "img": "img/creator_50.jpg"}
 ];
 
 const QNA_CATS = ['브랜드·철학','크리에이터 50인','GEO·AEO·SEO·VEO','상권분석·프로그램','몽땅몰·도서','이야기 책장·교육','게시판 이용'];
@@ -451,8 +451,8 @@ const MAIN_QNA = [
     c:[{a:'너또랑 운영팀', b:'개인 페이지에서 세 마리를 누르면 소개 창이 열리고, 호버하면 툴팁으로 이름을 보여 줍니다.', d:SEED_DATE}] },
   { id:'sd-q3', type:'qna', cat:'크리에이터 50인', author:'게시판 도우미', date:SEED_DATE,
     title:'크리에이터 50인 개인 게시판은 어떻게 여나요?',
-    body:'메인 허브의 크리에이터 50인 칸을 누르면 개인 페이지(ambassador.html?id=1~50)가 열리고, 그 안의 「💬 Q&A 게시판 ↗」 · 「📣 홍보 게시판 ↗」 버튼으로 크리에이터별 게시판을 엽니다.\n\n· 주소 규칙: board.html?creator=6&type=qna · board.html?creator=6&type=promo\n· 1~50번 각각 Q&A 글 1건과 홍보/체험/실습/교육 글 1건이 기본으로 들어 있습니다.\n· 위의 「크리에이터별 게시판」 선택 칸에서 번호를 바꾸면 바로 이동합니다.',
-    c:[{a:'게시판 도우미', b:'예: #06 한시온 게시판은 board.html?creator=6&type=qna 입니다.', d:SEED_DATE}] },
+    body:'메인 허브의 크리에이터 50인 칸을 누르면 개인 페이지(ambassador.html?id=1~50)가 열리고, 그 안의 「💬 Q&A 게시판 ↗」 · 「📣 홍보 게시판 ↗」 버튼으로 크리에이터별 게시판을 엽니다.\n\n· 주소 규칙: board.html?creator=1&type=qna · board.html?creator=1&type=promo\n· 1~50번 각각 Q&A 글 1건과 홍보/체험/실습/교육 글 1건이 기본으로 들어 있습니다.\n· 위의 「크리에이터별 게시판」 선택 칸에서 번호를 바꾸면 바로 이동합니다.',
+    c:[{a:'게시판 도우미', b:'예: #01 한시온 게시판은 board.html?creator=1&type=qna 입니다.', d:SEED_DATE}] },
   { id:'sd-q4', type:'qna', cat:'GEO·AEO·SEO·VEO', author:'게시판 도우미', date:SEED_DATE,
     title:'GEO·AEO·SEO·VEO는 무엇이 다른가요?',
     body:'· SEO(검색엔진 최적화): 검색 결과에서 페이지가 잘 찾아지도록 제목·설명·구조를 정리\n· AEO(답변엔진 최적화): 질문에 대한 답을 짧고 분명하게 먼저 써서 AI·음성 검색의 답으로 쓰이게 하는 것\n· GEO(생성엔진 최적화): ChatGPT·Perplexity 같은 생성형 AI가 근거로 인용하기 쉽게 사실·구조화 데이터·llms.txt를 갖추는 것\n· VEO(영상 최적화): 쇼츠·릴스·롱폼에서 첫 3초 훅·제목·자막·설명으로 추천되게 설계하는 것\n\n너또랑 페이지는 Organization·Brand·WebPage·FAQPage·DiscussionForumPosting JSON-LD와 llms.txt 안내로 이 네 가지를 함께 겨냥합니다.\n→ llms.txt: ../llms.txt',
@@ -486,8 +486,8 @@ const MAIN_PROMO = [
     body:'너또랑(NEOTTORANG) 통합 홈페이지(51-허브)가 열렸습니다.\n\n· 첫 화면: 크루 5인조 히어로 + 4축 철학 배지 (7일마다 새 사진)\n· 아래: 크리에이터 50인 10칸 띠 (5페이지)\n· 50명 각각 개인 페이지: 프로필 · 역할 설명 · 10갤러리 · 세로 뮤직비디오\n→ 메인 허브: index.html',
     c:[{a:'게시판 도우미', b:'개인 페이지에서 바로 Q&A·홍보 게시판으로 갈 수 있습니다.', d:SEED_DATE}] },
   { id:'sd-p2', type:'promo', cat:'홍보', author:'너또랑 운영팀', date:SEED_DATE,
-    title:'크리에이터 #06~#50 개인 페이지에 역할 설명·뮤직비디오 설명 추가',
-    body:'크리에이터 50인 개인 페이지가 한층 정리됐습니다. ① 역할 설명과 ② 뮤직비디오 설명을 넣어 어떤 무대와 곡인지 글로도 확인할 수 있습니다.\n→ 예시 개인 페이지: ambassador.html?id=6',
+    title:'크리에이터 #01~#50 1:1 정순 매핑 — 역할 설명·뮤직비디오 설명과 함께',
+    body:'크리에이터 50인 개인 페이지가 한층 정리됐습니다. 크리에이터 50칸이 #01 한시온 ~ #50 홍서후 1:1 정순으로 정리됐습니다. ① 역할 설명과 ② 뮤직비디오 설명으로 어떤 무대와 곡인지 글로도 확인할 수 있습니다.\n→ 예시 개인 페이지: ambassador.html?id=1',
     c:[] },
   { id:'sd-p3', type:'promo', cat:'체험', author:'이야기 책장 준비팀', date:SEED_DATE,
     title:'체험: 아트 QR 엽서로 3분 동화 맛보기',
@@ -499,7 +499,7 @@ const MAIN_PROMO = [
     c:[] },
   { id:'sd-p5', type:'promo', cat:'실습', author:'게시판 도우미', date:SEED_DATE,
     title:'실습: 내 크리에이터 게시판에 첫 글·댓글 남겨 보기 (5분)',
-    body:'1. 메인 허브에서 크리에이터 50인 중 한 명을 누릅니다.\n2. 개인 페이지의 「💬 Q&A 게시판 ↗」 또는 「📣 홍보 게시판 ↗」를 누릅니다.\n3. 글쓰기 칸에 제목·카테고리·작성자·본문을 넣고 「등록하기」를 누릅니다.\n4. 글 제목을 눌러 펼치고, 댓글 칸에 이름과 내용을 넣어 「댓글 등록」을 누릅니다.\n5. 「⬇ JSON 내보내기」로 내가 쓴 글과 댓글을 파일로 보관합니다.\n→ 크리에이터 06 게시판: board.html?creator=6&type=qna',
+    body:'1. 메인 허브에서 크리에이터 50인 중 한 명을 누릅니다.\n2. 개인 페이지의 「💬 Q&A 게시판 ↗」 또는 「📣 홍보 게시판 ↗」를 누릅니다.\n3. 글쓰기 칸에 제목·카테고리·작성자·본문을 넣고 「등록하기」를 누릅니다.\n4. 글 제목을 눌러 펼치고, 댓글 칸에 이름과 내용을 넣어 「댓글 등록」을 누릅니다.\n5. 「⬇ JSON 내보내기」로 내가 쓴 글과 댓글을 파일로 보관합니다.\n→ 크리에이터 01 게시판: board.html?creator=1&type=qna',
     c:[{a:'게시판 도우미', b:'새 글은 목록 맨 위에 올라가고, 댓글 수는 글 제목 옆에 표시됩니다.', d:SEED_DATE}] },
   { id:'sd-p6', type:'promo', cat:'실습', author:'게시판 도우미', date:SEED_DATE,
     title:'실습: GEO 구조화 데이터(JSON-LD)를 3단계로 확인하기',
@@ -733,7 +733,7 @@ function applyScopeText(){
     const av = document.getElementById('crAvatar');
     av.hidden = false; av.href = 'ambassador.html?id=' + CR;
     const im = document.getElementById('crAvatarImg');
-    im.src = c.img + '?v=24'; im.alt = '#' + nop + ' ' + c.name + ' 크리에이터';
+    im.src = c.img + '?v=25'; im.alt = '#' + nop + ' ' + c.name + ' 크리에이터';
     document.getElementById('crAvatarCap').textContent = '#' + nop + ' ' + c.name;
   }
 
@@ -899,7 +899,7 @@ function submitPost(e){
 /* ── JSON 내보내기 / 불러오기 / 비우기 ── */
 function exportJson(){
   const payload = {
-    app: 'neottorang-board', version: 2.4, exportedAt: new Date().toISOString(),
+    app: 'neottorang-board', version: 2.5, exportedAt: new Date().toISOString(),
     note: '너또랑 게시판 — 내가 쓴 글과 댓글. board.html 의 「JSON 불러오기」로 가져올 수 있습니다.',
     posts: store.posts, comments: store.comments, deleted: store.deleted
   };
