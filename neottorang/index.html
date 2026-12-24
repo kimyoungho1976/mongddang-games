@@ -70,8 +70,12 @@ button{font-family:inherit}
 /* ① HEADER */
 header{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;height:54px;padding:0 16px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:16px;letter-spacing:-.02em;white-space:nowrap;min-width:0}
-.brand .mark{width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;border:2px solid var(--gold);flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;white-space:nowrap;text-decoration:none}
+.brand-mark{display:block;height:40px;width:auto;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(22,35,59,.16))}
+.brand-txt{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.brand-umbrella{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;line-height:1;color:#96742f;text-transform:uppercase;white-space:nowrap}
+.brand-main{display:flex;align-items:baseline;gap:5px;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.02;color:var(--navy);white-space:nowrap}
+.brand-en{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--sub)}
 .head-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .btn-link{display:inline-flex;align-items:center;gap:3px;background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;white-space:nowrap;transition:border-color .2s,background .2s}
 .btn-link:hover{border-color:var(--gold);background:#fffdf7}
@@ -82,7 +86,23 @@ main{display:flex;flex-direction:column}
 .hero{position:relative;overflow:hidden;background:#0d1729;min-height:270px;display:flex;align-items:center}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,23,41,.95) 0%,rgba(13,23,41,.86) 30%,rgba(13,23,41,.46) 56%,rgba(13,23,41,.08) 100%),linear-gradient(0deg,rgba(13,23,41,.45) 0%,rgba(13,23,41,0) 40%)}
-.hero-txt{position:relative;z-index:2;padding:20px 16px;color:#fff;max-width:840px;min-width:0}
+.hero-txt{position:relative;z-index:3;padding:20px 16px;color:#fff;max-width:840px;min-width:0}
+/* ②-1 HERO 3D MASCOTS — float + sway + drift */
+.mascots{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.mascot{position:absolute;display:block;pointer-events:none;will-change:transform;animation-duration:9.2s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.mascot img{display:block;width:100%;height:auto;pointer-events:none;will-change:transform;transform-origin:50% 88%;filter:drop-shadow(0 5px 9px rgba(6,12,24,.42))}
+.m-bear{width:78px;top:10px;right:26px;animation-name:mcDriftBear;animation-duration:9.2s;animation-delay:-1.2s}
+.m-bear img{animation:mcFloatBear 3.8s ease-in-out -0.4s infinite}
+.m-bird{width:68px;bottom:6px;right:22px;animation-name:mcDriftBird;animation-duration:6.4s;animation-delay:-2.3s}
+.m-bird img{animation:mcFloatBird 2.6s ease-in-out -1.0s infinite}
+.m-bell{width:64px;bottom:5px;right:132px;animation-name:mcDriftBell;animation-duration:7.6s;animation-delay:-0.7s}
+.m-bell img{animation:mcFloatBell 3.1s ease-in-out -1.8s infinite;filter:drop-shadow(0 0 9px rgba(243,210,142,.42)) drop-shadow(0 4px 8px rgba(6,12,24,.42))}
+@keyframes mcFloatBear{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3.5deg)}}
+@keyframes mcDriftBear{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) translateY(1px)}55%{transform:translateX(5px) translateY(-2px)}80%{transform:translateX(-3px) translateY(1px)}}
+@keyframes mcFloatBird{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-9px) rotate(4deg) scale(1.03)}}
+@keyframes mcDriftBird{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) translateY(2px)}50%{transform:translateX(8px) translateY(-3px)}75%{transform:translateX(-5px) translateY(1px)}}
+@keyframes mcFloatBell{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes mcDriftBell{0%,100%{transform:translateX(0)}33%{transform:translateX(8px) translateY(-1px)}66%{transform:translateX(-7px) translateY(1px)}}
 .hero-txt h1{margin:0 0 12px;font-size:clamp(22px,5vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:900;color:#fff}
 .hero-txt h1 em{color:#f3d28e;font-style:normal}
 .topics{display:flex;flex-wrap:wrap;gap:6px}
@@ -134,15 +154,28 @@ main{display:flex;flex-direction:column}
 
 @media (max-width:560px){
   .brand-en{display:none}
-  .brand{font-size:14px}
+  .brand{gap:6px}
+  .brand-mark{height:26px}
+  .brand-txt{gap:2px}
+  .brand-umbrella{font-size:6.3px;letter-spacing:0}
+  .brand-main{font-size:15px}
   .nav{padding:0 14px;gap:5px}
   .head-right{gap:4px}
-  .btn-link{padding:3px 7px;font-size:10px}
-  .badge-preview{padding:3px 7px;font-size:10px}
+  .btn-link{padding:3px 6px;font-size:9.5px}
+  .badge-preview{padding:3px 6px;font-size:9.5px}
   .strip-wrap{padding:8px 14px 14px}
   .hero-txt{padding:18px 14px}
   .topic{font-size:12.5px;padding:4px 8px 4px 5px;gap:5px}
   .topic b{min-width:22px;font-size:10px;padding:2px 4px}
+  .m-bear{width:46px;top:auto;bottom:6px;right:8px}
+  .m-bird{width:48px;bottom:6px;right:62px}
+  .m-bell{width:44px;bottom:6px;right:116px}
+}
+
+@media (max-width:380px){
+  .brand-umbrella{font-size:5.8px}
+  .btn-link{padding:3px 5px;font-size:9px}
+  .badge-preview{padding:3px 5px;font-size:9px}
 }
 
 /* ③ DESKTOP 100vh FIXED */
@@ -155,6 +188,8 @@ main{display:flex;flex-direction:column}
   .hero{flex:0 0 34%;min-height:0}
   .hero-txt{padding:0 20px}
   .hero-txt h1{font-size:clamp(28px,2.9vw,44px);margin-bottom:14px}
+  .brand-mark{height:36px}
+  .brand-main{font-size:18px}
   .topics{gap:8px}
   .topic{font-size:14px;gap:7px;padding:7px 13px 7px 7px}
   .topic b{min-width:28px;font-size:12px}
@@ -180,15 +215,19 @@ main{display:flex;flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic{transition:none !important}
+  .mascot,.mascot img{animation:none !important}
 }
 </style>
 </head>
 <body>
 <header>
   <div class="nav">
-    <a class="brand" href="./">
-      <div class="mark">ㄱ</div>
-      <span>너또랑<span class="brand-en"> (NEOTTORANG)</span></span>
+    <a class="brand" href="./" aria-label="Connect of Future K + AI — 너또랑 (NEOTTORANG) 홈">
+      <img class="brand-mark" src="img/logo_neottorang_3d_mark.png" alt="너또랑 3D 마스코트 로고" width="647" height="327">
+      <span class="brand-txt">
+        <span class="brand-umbrella">Connect of Future K + AI</span>
+        <span class="brand-main">너또랑<span class="brand-en">(NEOTTORANG)</span></span>
+      </span>
     </a>
     <div class="head-right">
       <a class="btn-link" href="../updates/sangkwon360/" target="_blank" rel="noopener">상권분석 ↗</a>
@@ -203,6 +242,11 @@ main{display:flex;flex-direction:column}
   <section class="hero" aria-label="너또랑 소개">
     <img class="hero-bg" src="img/neottorang_crew_5girls_REAL_LIVE.jpg" alt="너또랑 크루 5인조">
     <div class="hero-shade" aria-hidden="true"></div>
+    <div class="mascots" aria-hidden="true">
+      <span class="mascot m-bear"><img src="img/mascot_3d_bear.png" alt="" width="234" height="323" loading="eager" decoding="async"></span>
+      <span class="mascot m-bell"><img src="img/mascot_3d_bell.png" alt="" width="222" height="296" loading="eager" decoding="async"></span>
+      <span class="mascot m-bird"><img src="img/mascot_3d_bird.png" alt="" width="214" height="281" loading="eager" decoding="async"></span>
+    </div>
     <div class="hero-txt">
       <h1>따뜻한 소리, 살아 숨 쉬는 <em>너또랑</em></h1>
       <div class="topics" role="list" aria-label="너또랑 4축 주제">
