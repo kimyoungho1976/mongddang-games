@@ -81,14 +81,21 @@ header{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.95);backdro
 .btn-link:hover{border-color:var(--gold);background:#fffdf7}
 .badge-preview{background:#e8f5ee;color:#1c6b4a;border:1px solid #a9d9bf;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;white-space:nowrap}
 
-/* ② HERO BAND — crew 5인조 background + dark navy overlay + title + 4 topics */
+/* ② HERO — v2.0 좌우 2단 : 왼쪽 슬로건 블록(상시 고정) + 오른쪽 너또랑 크루 5인조 */
 main{display:flex;flex-direction:column}
-.hero{position:relative;overflow:hidden;background:#0d1729;min-height:270px;display:flex;align-items:center}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,23,41,.95) 0%,rgba(13,23,41,.86) 30%,rgba(13,23,41,.46) 56%,rgba(13,23,41,.08) 100%),linear-gradient(0deg,rgba(13,23,41,.45) 0%,rgba(13,23,41,0) 40%)}
-.hero-txt{position:relative;z-index:3;padding:20px 16px;color:#fff;max-width:840px;min-width:0}
-/* ②-1 3D MASCOTS — v1.9 화면 고정(fixed) 오버레이 : 칸 선택/호버 시 랜덤 위치 뿅! → 사라짐 → 다시 뿅! */
-.mascots{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:visible}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#17294c 0%,#0e1a30 54%,#0b1425 100%);display:flex;flex-direction:column}
+.hero-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:22px 16px 18px;color:#fff;min-width:0}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:11px;font-weight:800;letter-spacing:.16em;line-height:1;text-transform:uppercase;color:#f0cf8a;white-space:nowrap}
+.hero-eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,#c89d4e,#f3d28e)}
+.hero-title{margin:9px 0 0;font-size:clamp(28px,8vw,42px);line-height:1.06;letter-spacing:-.035em;font-weight:900;color:#fff;white-space:nowrap}
+.hero-title .en{font-size:.44em;font-weight:800;letter-spacing:.02em;color:#cfd9ea;vertical-align:.16em;margin-left:.2em}
+.hero-slogan{margin:9px 0 0;font-size:clamp(15px,4.4vw,20px);line-height:1.3;letter-spacing:-.02em;font-weight:800;color:#f8ecd4}
+.hero-slogan em{font-style:normal;color:#f3d28e}
+.hero-crew{position:relative;margin:0;overflow:hidden;min-width:0;height:200px;background:#0d1729}
+.hero-crew-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.hero-crew::after{content:"";position:absolute;left:0;right:0;top:0;height:36%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(13,23,41,.6) 0%,rgba(13,23,41,0) 100%)}
+/* ②-1 3D MASCOTS — v2.0 최상위 레이어 : body 직속 fixed · z-index 9999 !important — 크루 이미지·히어로·10칸 띠·헤더 그 무엇에도 가리지 않고 항상 맨 앞 */
+.mascots{position:fixed;inset:0;z-index:9999 !important;pointer-events:none;overflow:visible}
 .mascot{position:absolute;left:0;top:0;display:block;pointer-events:none;opacity:0;transform-origin:50% 100%;will-change:transform,left,top,opacity}
 .mascot img{display:block;width:100%;height:auto;pointer-events:none;will-change:transform;transform-origin:50% 92%;filter:drop-shadow(0 6px 10px rgba(6,12,24,.38));animation:mcSway 3.4s ease-in-out infinite}
 .m-bear{width:78px}
@@ -98,21 +105,31 @@ main{display:flex;flex-direction:column}
 .m-bell img{animation-duration:2.4s}
 .m-bird img{animation-duration:1.9s}
 .m-bell img{filter:drop-shadow(0 0 9px rgba(243,210,142,.42)) drop-shadow(0 4px 8px rgba(6,12,24,.38))}
-.mascot.is-out{animation:mcPopOut .22s cubic-bezier(.4,0,.9,.6) both}
-.mascot.is-in{animation:mcPopIn .35s cubic-bezier(.34,1.56,.64,1) both;opacity:1}
+.mascot.is-out{animation:mcPoofOut .24s cubic-bezier(.5,0,.9,.6) both}
+.mascot.is-in{animation:mcPoofIn .46s cubic-bezier(.34,1.56,.64,1) both;opacity:1}
 .mascot.is-idle{animation:mcBob 3.2s ease-in-out infinite;opacity:1}
 .m-bear.is-idle{animation-name:mcBobBear;animation-duration:3.8s}
 .m-bell.is-idle{animation-name:mcBobBell;animation-duration:3.1s}
 .m-bird.is-idle{animation-name:mcBobBird;animation-duration:2.6s}
-@keyframes mcPopOut{0%{transform:scale(1);opacity:1}100%{transform:scale(.15) translateY(6px);opacity:0}}
-@keyframes mcPopIn{0%{transform:scale(0) translateY(12px);opacity:0}55%{opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes mcPoofOut{0%{transform:scale(1) rotate(0);opacity:1}36%{transform:scale(1.18) rotate(-6deg);opacity:1}100%{transform:scale(0) rotate(16deg);opacity:0}}
+@keyframes mcPoofIn{0%{transform:scale(0) rotate(-8deg);opacity:0}42%{opacity:1;transform:scale(1.25) rotate(4deg)}68%{transform:scale(.95) rotate(-2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+/* v2.0 홍길동식 「펑!」 연기 구름 + 별가루 버스트 — 순수 CSS/DOM, #mascotLayer 내부(최상위 9999) */
+.poof{position:absolute;width:0;height:0;pointer-events:none;z-index:9999}
+.poof i{position:absolute;left:0;top:0;display:block;pointer-events:none;will-change:transform,opacity}
+.poof .pf-ring{width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid rgba(255,255,255,.92);box-shadow:0 0 20px rgba(243,210,142,.95),inset 0 0 14px rgba(255,255,255,.8);opacity:0;animation:pfRing .54s cubic-bezier(.2,.7,.3,1) forwards}
+.poof .pf-flash{width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.98) 0%,rgba(255,236,180,.88) 36%,rgba(243,210,142,0) 72%);opacity:0;animation:pfFlash .42s ease-out forwards}
+.poof .pf-puff{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.98) 0%,rgba(255,246,224,.88) 38%,rgba(243,210,142,.4) 66%,rgba(243,210,142,0) 78%);opacity:0;animation:pfPuff .58s cubic-bezier(.15,.62,.4,1) var(--dl,0ms) forwards}
+.poof .pf-spark{width:14px;height:14px;margin:-7px 0 0 -7px;background:linear-gradient(135deg,#fff8e1 0%,#f3d28e 55%,#c89d4e 100%);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);opacity:0;animation:pfSpark .62s cubic-bezier(.2,.7,.3,1) var(--dl,0ms) forwards}
+.poof.poof-in .pf-ring{border-color:rgba(255,236,180,.96)}
+@keyframes pfRing{0%{transform:scale(.25);opacity:.95}70%{opacity:.7}100%{transform:scale(2.15);opacity:0}}
+@keyframes pfFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@keyframes pfPuff{0%{transform:translate(0,0) scale(.35);opacity:.98}45%{opacity:.9}100%{transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--s,1));opacity:0}}
+@keyframes pfSpark{0%{transform:translate(0,0) scale(.2) rotate(0deg);opacity:1}55%{opacity:1}100%{transform:translate(var(--dx,0px),var(--dy,0px)) scale(1.15) rotate(var(--rot,90deg));opacity:0}}
 @keyframes mcBobBear{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
 @keyframes mcBobBell{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
 @keyframes mcBobBird{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-9px) rotate(4deg) scale(1.03)}}
 @keyframes mcSway{0%,100%{transform:rotate(-2.5deg) scale(1)}50%{transform:rotate(2.5deg) scale(1.025)}}
-.hero-txt h1{margin:0 0 12px;font-size:clamp(22px,5vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:900;color:#fff}
-.hero-txt h1 em{color:#f3d28e;font-style:normal}
-.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .topic{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;word-break:keep-all;border-radius:12px;padding:5px 10px 5px 6px;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.25;border:1px solid}
 .topic b{display:inline-grid;place-items:center;min-width:26px;padding:2px 5px;border-radius:999px;font-size:11px;font-weight:900;color:#fff;letter-spacing:.01em}
 .topic.t1{background:#eef2f9;border-color:#c3d0e6;color:#16233b}.topic.t1 b{background:#16233b}
@@ -171,7 +188,8 @@ main{display:flex;flex-direction:column}
   .btn-link{padding:3px 6px;font-size:9.5px}
   .badge-preview{padding:3px 6px;font-size:9.5px}
   .strip-wrap{padding:8px 14px 14px}
-  .hero-txt{padding:18px 14px}
+  .hero-copy{padding:20px 14px 16px}
+  .hero-crew{height:168px}
   .topic{font-size:12.5px;padding:4px 8px 4px 5px;gap:5px}
   .topic b{min-width:22px;font-size:10px;padding:2px 4px}
   .m-bear{width:48px}
@@ -197,14 +215,20 @@ main{display:flex;flex-direction:column}
   header{position:static;flex:0 0 50px}
   .nav{height:50px;padding:0 20px}
   main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-  .hero{flex:0 0 34%;min-height:0}
-  .hero-txt{padding:0 20px}
-  .hero-txt h1{font-size:clamp(28px,2.9vw,44px);margin-bottom:14px}
+  .hero{flex:0 0 36%;min-height:0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch}
+  .hero-copy{padding:0 26px 0 20px}
+  .hero-eyebrow{font-size:11.5px}
+  .hero-title{font-size:clamp(30px,3.3vw,50px);margin-top:10px}
+  .hero-slogan{font-size:clamp(17px,1.6vw,23px);margin-top:10px}
+  .hero-crew{height:auto;min-height:0}
+  .hero-crew-img{object-position:center top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%);mask-image:linear-gradient(90deg,transparent 0,#000 11%)}
+  .hero-crew::after{display:none}
+  .hero-crew::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(13,23,41,.9) 0%,rgba(13,23,41,.42) 6%,rgba(13,23,41,0) 17%)}
   .brand-mark{height:36px}
   .brand-main{font-size:18px}
-  .topics{gap:8px}
-  .topic{font-size:14px;gap:7px;padding:7px 13px 7px 7px}
-  .topic b{min-width:28px;font-size:12px}
+  .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
+  .topic{font-size:13.5px;gap:6px;padding:6px 11px 6px 6px}
+  .topic b{min-width:25px;font-size:11px}
   .strip-wrap{flex:1 1 auto;min-height:0;padding:8px 20px 6px;gap:6px}
   .strip{flex:1 1 auto;min-height:0}
   .strip-track{height:100%;gap:6px;overflow:visible;padding:0;scroll-snap-type:none}
@@ -228,6 +252,7 @@ main{display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){
   .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic{transition:none !important}
   .mascot,.mascot img{animation:none !important}
+  .poof{display:none}
 }
 </style>
 </head>
@@ -250,12 +275,12 @@ main{display:flex;flex-direction:column}
 </header>
 
 <main>
-  <!-- ② 히어로 띠 : 너또랑 크루 5인조 + 다크 네이비 그라데이션 + 타이틀 + 4축 주제 -->
+  <!-- ② 히어로 v2.0 : 왼쪽 슬로건 블록(상시 고정) + 오른쪽 너또랑 크루 5인조 -->
   <section class="hero" aria-label="너또랑 소개">
-    <img class="hero-bg" src="img/neottorang_crew_5girls_REAL_LIVE.jpg" alt="너또랑 크루 5인조">
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-txt">
-      <h1>따뜻한 소리, 살아 숨 쉬는 <em>너또랑</em></h1>
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Connect of Future K + AI</p>
+      <h1 class="hero-title">너또랑<span class="en">(NEOTTORANG)</span></h1>
+      <p class="hero-slogan">따뜻한 소리, 살아 숨 쉬는 <em>너또랑</em></p>
       <div class="topics" role="list" aria-label="너또랑 4축 주제">
         <span class="topic t1" role="listitem"><b>01</b>청결한 공간음색</span>
         <span class="topic t2" role="listitem"><b>02</b>편안한 공간미학</span>
@@ -263,6 +288,9 @@ main{display:flex;flex-direction:column}
         <span class="topic t4" role="listitem"><b>04</b>행복한 힐링필드</span>
       </div>
     </div>
+    <figure class="hero-crew">
+      <img class="hero-crew-img" src="img/neottorang_crew_5girls_REAL_LIVE.jpg" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1493" height="640" decoding="async">
+    </figure>
   </section>
 
   <!-- ③ 세로 10칸 인물 띠 (5페이지 × 10명 = 50인) -->
@@ -283,7 +311,7 @@ main{display:flex;flex-direction:column}
   </section>
 </main>
 
-<!-- ④ 3D 마스코트 3종 — 화면 고정(fixed) 오버레이 : 칸 선택/호버·자동으로 랜덤 위치 뿅뿅 (pointer-events:none) -->
+<!-- ④ 3D 마스코트 3종 — v2.0 최상위 fixed 레이어(z-index 9999 !important, pointer-events:none) : 칸 호버·클릭·페이지 전환마다 펑!(연기 구름+별가루) 사라짐 → 새 좌표에 펑! 등장 -->
 <div class="mascots" id="mascotLayer" aria-hidden="true">
   <span class="mascot m-bear" data-m="bear"><img src="img/mascot_3d_bear.png" alt="" width="234" height="323" loading="eager" decoding="async"></span>
   <span class="mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png" alt="" width="222" height="296" loading="eager" decoding="async"></span>
@@ -429,38 +457,39 @@ const MC = (() => {
     const header = document.querySelector('header');
     const hb = header ? header.getBoundingClientRect().bottom : 0;
     const hero = rectOf(document.querySelector('.hero'));
+    const copy = rectOf(document.querySelector('.hero-copy'));
+    const crew = rectOf(document.querySelector('.hero-crew'));
     const strip = rectOf(document.querySelector('.strip'));
     const pager = rectOf(document.querySelector('.pager'));
     const desktop = matchMedia('(min-width:1024px)').matches;
     const bottomMax = desktop ? Math.min(H, pager.t - 4) : H - 6;
-    const excl = [pad(union(rectOf(document.querySelector('.hero-txt h1')), rectOf(document.querySelector('.topics'))), 4)];
-    if (desktop) excl.push({ l: W * 0.22, r: W * 0.80, t: hero.t, b: hero.b - Math.min(26, hero.h * 0.12) }); // 크루 5인 얼굴 중앙 보호
-    else if (hero.b > hb + 8) excl.push({ l: W * 0.08, r: W * 0.92, t: hb, b: Math.min(H, hero.b - 6) }); // 모바일: 히어로(크루 얼굴·제목) 보호
-    return { W, H, hb, hero, strip, pager, desktop, bottomMax, excl };
+    /* v2.0 보호 구역 : 왼쪽 슬로건 블록 전체 · 헤더 3D 로고 · 크루 얼굴 띠 · 하단 이름 캡션 */
+    const excl = [pad(copy, 6)];
+    const brand = document.querySelector('header .brand');
+    if (brand) excl.push(pad(rectOf(brand), 4));
+    if (desktop) excl.push({ l: crew.l - 4, r: crew.r + 4, t: crew.t - 4, b: crew.t + crew.h * 0.5 }); // 크루 5인 얼굴·상반신 보호
+    else excl.push(pad(crew, 4)); // 모바일: 크루 밴드 보호
+    document.querySelectorAll('#stripTrack .slice-cap').forEach(el => excl.push(pad(rectOf(el), 5))); // 하단 이름 캡션 보호
+    return { W, H, hb, hero, copy, crew, strip, pager, desktop, bottomMax, excl };
   }
 
-  /* 안전 스폰 후보 풀 — 데스크톱 17곳(+선택 칸 모서리 4곳), 모바일 14곳 */
+  /* 안전 스폰 후보 풀 — 데스크톱 : 히어로 하단 띠(크루 얼굴 아래) 4곳 + 칸 띠 상단·가장자리 7곳 + 선택 칸 윗 모서리 2곳, 모바일 14곳 + 윗 모서리 2곳 */
   function candidates(m, c, sliceRect) {
     const { W, H, hb, hero, strip, bottomMax, desktop } = c;
     const mw = m.mw, mh = m.mh, out = [];
     if (desktop) {
-      out.push({ id: 'hero-rt', g: 'R', x: W - mw - 24, y: hb + 8 });
-      out.push({ id: 'hero-rb', g: 'R', x: W - mw - 24, y: hero.b - mh - 6 });
-      out.push({ id: 'hero-rm', g: 'R', x: W - mw - 112, y: hb + Math.max(8, (hero.h - mh) / 2) });
-      out.push({ id: 'hero-lt', g: 'L', x: 16, y: hb + 6 });
-      out.push({ id: 'hero-lm', g: 'L', x: 16, y: hero.b - mh - 6 });
-      out.push({ id: 'hero-topc', g: 'T', x: W * 0.5 - mw / 2, y: hb + 6 });
-      out.push({ id: 'hero-topr', g: 'T', x: W * 0.64 - mw / 2, y: hb + 6 });
-      out.push({ id: 'strip-lt', g: 'L', x: 8, y: strip.t + 8 });
-      out.push({ id: 'strip-rt', g: 'R', x: W - mw - 8, y: strip.t + 8 });
-      out.push({ id: 'strip-lb', g: 'B', x: 8, y: bottomMax - mh });
-      out.push({ id: 'strip-rb', g: 'B', x: W - mw - 8, y: bottomMax - mh });
-      out.push({ id: 'strip-ct', g: 'C', x: W * 0.5 - mw / 2, y: strip.t - mh * 0.30 });
-      out.push({ id: 'strip-cb', g: 'B', x: W * 0.5 - mw / 2, y: bottomMax - mh });
-      out.push({ id: 'strip-q1b', g: 'B', x: W * 0.25 - mw / 2, y: bottomMax - mh });
-      out.push({ id: 'strip-q3b', g: 'B', x: W * 0.75 - mw / 2, y: bottomMax - mh });
-      out.push({ id: 'strip-q1t', g: 'C', x: W * 0.25 - mw / 2, y: strip.t - mh * 0.62 });
-      out.push({ id: 'strip-q3t', g: 'C', x: W * 0.75 - mw / 2, y: strip.t - mh * 0.62 });
+      const bandY = hero.b - mh - 2; // 히어로 하단 띠 — 크루 얼굴 아래 몸통 라인
+      out.push({ id: 'crew-b1', g: 'B', x: Math.round(W * 0.52), y: bandY });
+      out.push({ id: 'crew-b2', g: 'B', x: Math.round(W * 0.64 - mw / 2), y: bandY });
+      out.push({ id: 'crew-b3', g: 'B', x: Math.round(W * 0.77 - mw / 2), y: bandY });
+      out.push({ id: 'crew-b4', g: 'R', x: W - mw - 18, y: bandY });
+      out.push({ id: 'strip-ct', g: 'T', x: Math.round(W * 0.5 - mw / 2), y: Math.round(strip.t - mh * 0.30) });
+      out.push({ id: 'strip-q1t', g: 'T', x: Math.round(W * 0.25 - mw / 2), y: Math.round(strip.t - mh * 0.30) });
+      out.push({ id: 'strip-q3t', g: 'T', x: Math.round(W * 0.75 - mw / 2), y: Math.round(strip.t - mh * 0.30) });
+      out.push({ id: 'strip-lt', g: 'L', x: 10, y: strip.t + 10 });
+      out.push({ id: 'strip-rt', g: 'R', x: W - mw - 10, y: strip.t + 10 });
+      out.push({ id: 'strip-lm', g: 'L', x: 8, y: Math.round(strip.t + strip.h * 0.2) });
+      out.push({ id: 'strip-rm', g: 'R', x: W - mw - 8, y: Math.round(strip.t + strip.h * 0.2) });
     } else {
       out.push({ id: 'm-rt', g: 'R', x: W - mw - 8, y: hb + 8 });
       out.push({ id: 'm-lt', g: 'L', x: 8, y: hb + 8 });
@@ -481,8 +510,6 @@ const MC = (() => {
       const sr = sliceRect;
       out.push({ id: 'slice-tl', g: 'C', x: sr.left + 6, y: sr.top - mh * 0.74 });
       out.push({ id: 'slice-tr', g: 'C', x: sr.right - mw - 6, y: sr.top - mh * 0.74 });
-      out.push({ id: 'slice-bl', g: 'B', x: sr.left + 6, y: sr.bottom - mh * 0.34 });
-      out.push({ id: 'slice-br', g: 'B', x: sr.right - mw - 6, y: sr.bottom - mh * 0.34 });
     }
     return out;
   }
@@ -521,20 +548,53 @@ const MC = (() => {
   function clearTimers(m) { m.timers.forEach(t => clearTimeout(t)); m.timers = []; clearTimeout(m.idleT); m.token++; }
   function setXY(m, z) { m.x = z.x; m.y = z.y; m.zone = z.id; m.el.style.left = Math.round(z.x) + 'px'; m.el.style.top = Math.round(z.y) + 'px'; }
 
-  function place(m, z, tau) { // pop-out(0.22s) → 새 위치로 이동 → pop-in(0.35s) → idle float
+  function spawnPoof(cx, cy, kind) { // 홍길동식 펑! — 구름 퍼프 링 + 별가루 파티클 (순수 DOM/CSS, 0.9초 후 자동 제거)
+    if (reduce.matches) return;
+    const el = document.createElement('div');
+    el.className = 'poof ' + (kind === 'out' ? 'poof-out' : 'poof-in');
+    el.style.left = Math.round(cx) + 'px';
+    el.style.top = Math.round(cy) + 'px';
+    const ring = document.createElement('i'); ring.className = 'pf-ring'; el.appendChild(ring);
+    const flash = document.createElement('i'); flash.className = 'pf-flash'; el.appendChild(flash);
+    const n = kind === 'out' ? 7 : 8;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + Math.random() * 0.7;
+      const puff = document.createElement('i'); puff.className = 'pf-puff';
+      const d = 20 + Math.random() * 26;
+      puff.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+      puff.style.setProperty('--dy', (Math.sin(a) * d - 8).toFixed(1) + 'px');
+      puff.style.setProperty('--s', (0.55 + Math.random() * 0.6).toFixed(2));
+      puff.style.setProperty('--dl', Math.round(Math.random() * 70) + 'ms');
+      el.appendChild(puff);
+      const sp = document.createElement('i'); sp.className = 'pf-spark';
+      const a2 = a + Math.PI / n + Math.random() * 0.5;
+      const d2 = 28 + Math.random() * 36;
+      sp.style.setProperty('--dx', (Math.cos(a2) * d2).toFixed(1) + 'px');
+      sp.style.setProperty('--dy', (Math.sin(a2) * d2 - 16).toFixed(1) + 'px');
+      sp.style.setProperty('--rot', Math.round(Math.random() * 200 - 100) + 'deg');
+      sp.style.setProperty('--dl', Math.round(20 + Math.random() * 90) + 'ms');
+      el.appendChild(sp);
+    }
+    layer.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 950);
+  }
+
+  function place(m, z, tau) { // 펑!(사라짐 0.24s) → 새 위치로 이동 + 펑!(등장 0.46s 탄성 팝인) → idle float
     clearTimers(m);
     const tok = m.token;
     m.timers.push(setTimeout(() => {
       if (m.token !== tok) return;
+      if (m.x > -500 && m.mw) spawnPoof(m.x + m.mw / 2, m.y + m.mh * 0.55, 'out');
       m.el.classList.remove('is-in', 'is-idle');
       m.el.classList.add('is-out');
       m.timers.push(setTimeout(() => {
         if (m.token !== tok) return;
         setXY(m, z);
+        spawnPoof(z.x + m.mw / 2, z.y + m.mh * 0.55, 'in');
         m.el.classList.remove('is-out');
         m.el.classList.add('is-in');
-        m.idleT = setTimeout(() => { if (m.token !== tok) return; m.el.classList.remove('is-in'); m.el.classList.add('is-idle'); }, 370);
-      }, 235));
+        m.idleT = setTimeout(() => { if (m.token !== tok) return; m.el.classList.remove('is-in'); m.el.classList.add('is-idle'); }, 470);
+      }, 240));
     }, tau || 0));
   }
 
@@ -544,7 +604,8 @@ const MC = (() => {
     setXY(m, z);
     m.el.style.animationDelay = (delay / 1000) + 's';
     m.el.classList.add('is-in');
-    m.idleT = setTimeout(() => { if (m.token !== tok) return; m.el.style.animationDelay = ''; m.el.classList.remove('is-in'); m.el.classList.add('is-idle'); }, 380 + delay);
+    m.timers.push(setTimeout(() => { if (m.token === tok) spawnPoof(z.x + m.mw / 2, z.y + m.mh * 0.55, 'in'); }, delay + 30));
+    m.idleT = setTimeout(() => { if (m.token !== tok) return; m.el.style.animationDelay = ''; m.el.classList.remove('is-in'); m.el.classList.add('is-idle'); }, 480 + delay);
   }
 
   function jump(indices, sliceRect, stagger) {
