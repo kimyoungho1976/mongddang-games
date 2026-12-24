@@ -87,22 +87,29 @@ main{display:flex;flex-direction:column}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,23,41,.95) 0%,rgba(13,23,41,.86) 30%,rgba(13,23,41,.46) 56%,rgba(13,23,41,.08) 100%),linear-gradient(0deg,rgba(13,23,41,.45) 0%,rgba(13,23,41,0) 40%)}
 .hero-txt{position:relative;z-index:3;padding:20px 16px;color:#fff;max-width:840px;min-width:0}
-/* ②-1 HERO 3D MASCOTS — float + sway + drift */
-.mascots{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.mascot{position:absolute;display:block;pointer-events:none;will-change:transform;animation-duration:9.2s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
-.mascot img{display:block;width:100%;height:auto;pointer-events:none;will-change:transform;transform-origin:50% 88%;filter:drop-shadow(0 5px 9px rgba(6,12,24,.42))}
-.m-bear{width:78px;top:10px;right:26px;animation-name:mcDriftBear;animation-duration:9.2s;animation-delay:-1.2s}
-.m-bear img{animation:mcFloatBear 3.8s ease-in-out -0.4s infinite}
-.m-bird{width:68px;bottom:6px;right:22px;animation-name:mcDriftBird;animation-duration:6.4s;animation-delay:-2.3s}
-.m-bird img{animation:mcFloatBird 2.6s ease-in-out -1.0s infinite}
-.m-bell{width:64px;bottom:5px;right:132px;animation-name:mcDriftBell;animation-duration:7.6s;animation-delay:-0.7s}
-.m-bell img{animation:mcFloatBell 3.1s ease-in-out -1.8s infinite;filter:drop-shadow(0 0 9px rgba(243,210,142,.42)) drop-shadow(0 4px 8px rgba(6,12,24,.42))}
-@keyframes mcFloatBear{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3.5deg)}}
-@keyframes mcDriftBear{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) translateY(1px)}55%{transform:translateX(5px) translateY(-2px)}80%{transform:translateX(-3px) translateY(1px)}}
-@keyframes mcFloatBird{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-9px) rotate(4deg) scale(1.03)}}
-@keyframes mcDriftBird{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) translateY(2px)}50%{transform:translateX(8px) translateY(-3px)}75%{transform:translateX(-5px) translateY(1px)}}
-@keyframes mcFloatBell{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
-@keyframes mcDriftBell{0%,100%{transform:translateX(0)}33%{transform:translateX(8px) translateY(-1px)}66%{transform:translateX(-7px) translateY(1px)}}
+/* ②-1 3D MASCOTS — v1.9 화면 고정(fixed) 오버레이 : 칸 선택/호버 시 랜덤 위치 뿅! → 사라짐 → 다시 뿅! */
+.mascots{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:visible}
+.mascot{position:absolute;left:0;top:0;display:block;pointer-events:none;opacity:0;transform-origin:50% 100%;will-change:transform,left,top,opacity}
+.mascot img{display:block;width:100%;height:auto;pointer-events:none;will-change:transform;transform-origin:50% 92%;filter:drop-shadow(0 6px 10px rgba(6,12,24,.38));animation:mcSway 3.4s ease-in-out infinite}
+.m-bear{width:78px}
+.m-bell{width:64px}
+.m-bird{width:68px}
+.m-bear img{animation-duration:4.2s}
+.m-bell img{animation-duration:2.4s}
+.m-bird img{animation-duration:1.9s}
+.m-bell img{filter:drop-shadow(0 0 9px rgba(243,210,142,.42)) drop-shadow(0 4px 8px rgba(6,12,24,.38))}
+.mascot.is-out{animation:mcPopOut .22s cubic-bezier(.4,0,.9,.6) both}
+.mascot.is-in{animation:mcPopIn .35s cubic-bezier(.34,1.56,.64,1) both;opacity:1}
+.mascot.is-idle{animation:mcBob 3.2s ease-in-out infinite;opacity:1}
+.m-bear.is-idle{animation-name:mcBobBear;animation-duration:3.8s}
+.m-bell.is-idle{animation-name:mcBobBell;animation-duration:3.1s}
+.m-bird.is-idle{animation-name:mcBobBird;animation-duration:2.6s}
+@keyframes mcPopOut{0%{transform:scale(1);opacity:1}100%{transform:scale(.15) translateY(6px);opacity:0}}
+@keyframes mcPopIn{0%{transform:scale(0) translateY(12px);opacity:0}55%{opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes mcBobBear{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes mcBobBell{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes mcBobBird{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-9px) rotate(4deg) scale(1.03)}}
+@keyframes mcSway{0%,100%{transform:rotate(-2.5deg) scale(1)}50%{transform:rotate(2.5deg) scale(1.025)}}
 .hero-txt h1{margin:0 0 12px;font-size:clamp(22px,5vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:900;color:#fff}
 .hero-txt h1 em{color:#f3d28e;font-style:normal}
 .topics{display:flex;flex-wrap:wrap;gap:6px}
@@ -167,9 +174,14 @@ main{display:flex;flex-direction:column}
   .hero-txt{padding:18px 14px}
   .topic{font-size:12.5px;padding:4px 8px 4px 5px;gap:5px}
   .topic b{min-width:22px;font-size:10px;padding:2px 4px}
-  .m-bear{width:46px;top:auto;bottom:6px;right:8px}
-  .m-bird{width:48px;bottom:6px;right:62px}
-  .m-bell{width:44px;bottom:6px;right:116px}
+  .m-bear{width:48px}
+  .m-bird{width:48px}
+  .m-bell{width:44px}
+}
+@media (min-width:561px) and (max-width:1023px){
+  .m-bear{width:64px}
+  .m-bell{width:56px}
+  .m-bird{width:60px}
 }
 
 @media (max-width:380px){
@@ -242,11 +254,6 @@ main{display:flex;flex-direction:column}
   <section class="hero" aria-label="너또랑 소개">
     <img class="hero-bg" src="img/neottorang_crew_5girls_REAL_LIVE.jpg" alt="너또랑 크루 5인조">
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="mascots" aria-hidden="true">
-      <span class="mascot m-bear"><img src="img/mascot_3d_bear.png" alt="" width="234" height="323" loading="eager" decoding="async"></span>
-      <span class="mascot m-bell"><img src="img/mascot_3d_bell.png" alt="" width="222" height="296" loading="eager" decoding="async"></span>
-      <span class="mascot m-bird"><img src="img/mascot_3d_bird.png" alt="" width="214" height="281" loading="eager" decoding="async"></span>
-    </div>
     <div class="hero-txt">
       <h1>따뜻한 소리, 살아 숨 쉬는 <em>너또랑</em></h1>
       <div class="topics" role="list" aria-label="너또랑 4축 주제">
@@ -275,6 +282,13 @@ main{display:flex;flex-direction:column}
     </div>
   </section>
 </main>
+
+<!-- ④ 3D 마스코트 3종 — 화면 고정(fixed) 오버레이 : 칸 선택/호버·자동으로 랜덤 위치 뿅뿅 (pointer-events:none) -->
+<div class="mascots" id="mascotLayer" aria-hidden="true">
+  <span class="mascot m-bear" data-m="bear"><img src="img/mascot_3d_bear.png" alt="" width="234" height="323" loading="eager" decoding="async"></span>
+  <span class="mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png" alt="" width="222" height="296" loading="eager" decoding="async"></span>
+  <span class="mascot m-bird" data-m="bird"><img src="img/mascot_3d_bird.png" alt="" width="214" height="281" loading="eager" decoding="async"></span>
+</div>
 
 <script>
 /* ── 너또랑 크루 · 크리에이터 50인 : 새 사진·영상은 CREATORS 배열에 한 줄만 추가하면 칸·페이지가 자동으로 늘어납니다 ── */
@@ -377,6 +391,7 @@ function goPage(pg){
   const dir = pg > curPage ? 1 : -1;
   curPage = pg;
   renderPage(dir > 0 ? 'next' : 'prev');
+  if (window.__mcPageJump) window.__mcPageJump();
 }
 document.getElementById('pgPrev').addEventListener('click', () => goPage(curPage - 1));
 document.getElementById('pgNext').addEventListener('click', () => goPage(curPage + 1));
@@ -389,6 +404,218 @@ document.addEventListener('keydown', e => {
 });
 
 renderPage('none');
+
+/* ── v1.9 3D 마스코트 3종 — 화면 고정 오버레이 · 칸 선택/호버/페이지 전환 시 랜덤 위치 뿅! → 사라짐 → 뿅! · 4.5~6초 자동 ── */
+const MC = (() => {
+  const layer = document.getElementById('mascotLayer');
+  if (!layer) return null;
+  const ms = [...layer.querySelectorAll('.mascot')].map((el, i) => ({
+    el, key: el.dataset.m || ('m' + i), mw: 0, mh: 0, x: -999, y: -999, zone: '', timers: [], idleT: null, token: 0
+  }));
+  const ALL = ms.map((_, i) => i);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let autoT = null, lastSl = null, lastTrig = -99999;
+
+  const rnd = n => Math.floor(Math.random() * n);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  const rectOf = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+  const union = (a, b) => ({ l: Math.min(a.l, b.l), t: Math.min(a.t, b.t), r: Math.max(a.r, b.r), b: Math.max(a.b, b.b) });
+  const pad = (r, p) => ({ l: r.l - p, t: r.t - p, r: r.r + p, b: r.b + p });
+  const ov = (a, b, g) => { g = g || 0; return a.l < b.r + g && a.r > b.l - g && a.t < b.b + g && a.b > b.t - g; };
+  const rectM = m => ({ l: m.x, t: m.y, r: m.x + m.mw, b: m.y + m.mh });
+
+  function ctx() {
+    const W = innerWidth, H = innerHeight;
+    const header = document.querySelector('header');
+    const hb = header ? header.getBoundingClientRect().bottom : 0;
+    const hero = rectOf(document.querySelector('.hero'));
+    const strip = rectOf(document.querySelector('.strip'));
+    const pager = rectOf(document.querySelector('.pager'));
+    const desktop = matchMedia('(min-width:1024px)').matches;
+    const bottomMax = desktop ? Math.min(H, pager.t - 4) : H - 6;
+    const excl = [pad(union(rectOf(document.querySelector('.hero-txt h1')), rectOf(document.querySelector('.topics'))), 4)];
+    if (desktop) excl.push({ l: W * 0.22, r: W * 0.80, t: hero.t, b: hero.b - Math.min(26, hero.h * 0.12) }); // 크루 5인 얼굴 중앙 보호
+    else if (hero.b > hb + 8) excl.push({ l: W * 0.08, r: W * 0.92, t: hb, b: Math.min(H, hero.b - 6) }); // 모바일: 히어로(크루 얼굴·제목) 보호
+    return { W, H, hb, hero, strip, pager, desktop, bottomMax, excl };
+  }
+
+  /* 안전 스폰 후보 풀 — 데스크톱 17곳(+선택 칸 모서리 4곳), 모바일 14곳 */
+  function candidates(m, c, sliceRect) {
+    const { W, H, hb, hero, strip, bottomMax, desktop } = c;
+    const mw = m.mw, mh = m.mh, out = [];
+    if (desktop) {
+      out.push({ id: 'hero-rt', x: W - mw - 24, y: hb + 8 });
+      out.push({ id: 'hero-rb', x: W - mw - 24, y: hero.b - mh - 6 });
+      out.push({ id: 'hero-rm', x: W - mw - 112, y: hb + Math.max(8, (hero.h - mh) / 2) });
+      out.push({ id: 'hero-lt', x: 16, y: hb + 6 });
+      out.push({ id: 'hero-lm', x: 16, y: hero.b - mh - 6 });
+      out.push({ id: 'hero-topc', x: W * 0.5 - mw / 2, y: hb + 6 });
+      out.push({ id: 'hero-topr', x: W * 0.64 - mw / 2, y: hb + 6 });
+      out.push({ id: 'strip-lt', x: 8, y: strip.t + 8 });
+      out.push({ id: 'strip-rt', x: W - mw - 8, y: strip.t + 8 });
+      out.push({ id: 'strip-lb', x: 8, y: bottomMax - mh });
+      out.push({ id: 'strip-rb', x: W - mw - 8, y: bottomMax - mh });
+      out.push({ id: 'strip-ct', x: W * 0.5 - mw / 2, y: strip.t - mh * 0.30 });
+      out.push({ id: 'strip-cb', x: W * 0.5 - mw / 2, y: bottomMax - mh });
+      out.push({ id: 'strip-q1b', x: W * 0.25 - mw / 2, y: bottomMax - mh });
+      out.push({ id: 'strip-q3b', x: W * 0.75 - mw / 2, y: bottomMax - mh });
+      out.push({ id: 'strip-q1t', x: W * 0.25 - mw / 2, y: strip.t - mh * 0.62 });
+      out.push({ id: 'strip-q3t', x: W * 0.75 - mw / 2, y: strip.t - mh * 0.62 });
+    } else {
+      out.push({ id: 'm-rt', x: W - mw - 8, y: hb + 8 });
+      out.push({ id: 'm-lt', x: 8, y: hb + 8 });
+      out.push({ id: 'm-rm', x: W - mw - 8, y: Math.round(H * 0.28) });
+      out.push({ id: 'm-lm', x: 8, y: Math.round(H * 0.28) });
+      out.push({ id: 'm-rq', x: W - mw - 8, y: Math.round(H * 0.52) });
+      out.push({ id: 'm-lq', x: 8, y: Math.round(H * 0.52) });
+      out.push({ id: 'm-rb', x: W - mw - 8, y: H - mh - 56 });
+      out.push({ id: 'm-lb', x: 8, y: H - mh - 56 });
+      out.push({ id: 'm-bc', x: W / 2 - mw / 2, y: H - mh - 56 });
+      out.push({ id: 'm-br', x: W - mw - 8, y: H - mh - 8 });
+      out.push({ id: 'm-bl', x: 8, y: H - mh - 8 });
+      out.push({ id: 'm-bc2', x: W / 2 - mw / 2, y: H - mh - 8 });
+      out.push({ id: 'm-tr', x: W * 0.58, y: hb + 54 });
+      out.push({ id: 'm-tc', x: W / 2 - mw / 2, y: hb + 8 });
+    }
+    if (sliceRect) {
+      const sr = sliceRect;
+      out.push({ id: 'slice-tl', x: sr.left + 6, y: sr.top - mh * 0.74 });
+      out.push({ id: 'slice-tr', x: sr.right - mw - 6, y: sr.top - mh * 0.74 });
+      out.push({ id: 'slice-bl', x: sr.left + 6, y: sr.bottom - mh * 0.34 });
+      out.push({ id: 'slice-br', x: sr.right - mw - 6, y: sr.bottom - mh * 0.34 });
+    }
+    return out;
+  }
+
+  function choose(moving, sliceRect, c, busy) {
+    const picks = new Map(), used = new Set();
+    busy = busy.slice();
+    for (const m of shuffle(moving.slice())) {
+      const pool = shuffle(candidates(m, c, sliceRect));
+      const prev = { x: m.x, y: m.y };
+      let pick = null;
+      const scan = (relaxPrev, relaxExcl) => {
+        for (const z of pool) {
+          if (used.has(z.id)) continue;
+          if (z.x < 4 || z.y < c.hb + 4 || z.x + m.mw > c.W - 4 || z.y + m.mh > c.bottomMax) continue;
+          const r = { l: z.x, t: z.y, r: z.x + m.mw, b: z.y + m.mh };
+          if (!relaxExcl && c.excl.some(e => ov(r, e, 2))) continue;
+          if (busy.some(o => ov(r, o, 8))) continue;
+          if (!relaxPrev && prev.x > -500 && Math.hypot(z.x - prev.x, z.y - prev.y) < 56) continue;
+          pick = z; return;
+        }
+      };
+      scan(false, false);
+      if (!pick) scan(true, false);
+      if (!pick) scan(true, true);
+      if (!pick) pick = { id: 'stay', x: prev.x < 0 ? 16 : Math.max(4, Math.min(c.W - m.mw - 4, prev.x)), y: prev.y < 0 ? c.hb + 8 : Math.max(c.hb + 4, Math.min(c.bottomMax - m.mh, prev.y)) };
+      picks.set(m, pick); used.add(pick.id);
+      busy.push({ l: pick.x, t: pick.y, r: pick.x + m.mw, b: pick.y + m.mh });
+    }
+    return picks;
+  }
+
+  function sizeAll() { ms.forEach(m => { m.mw = m.el.offsetWidth; m.mh = m.el.offsetHeight; }); }
+  function clearTimers(m) { m.timers.forEach(t => clearTimeout(t)); m.timers = []; clearTimeout(m.idleT); m.token++; }
+  function setXY(m, z) { m.x = z.x; m.y = z.y; m.zone = z.id; m.el.style.left = Math.round(z.x) + 'px'; m.el.style.top = Math.round(z.y) + 'px'; }
+
+  function place(m, z, tau) { // pop-out(0.22s) → 새 위치로 이동 → pop-in(0.35s) → idle float
+    clearTimers(m);
+    const tok = m.token;
+    m.timers.push(setTimeout(() => {
+      if (m.token !== tok) return;
+      m.el.classList.remove('is-in', 'is-idle');
+      m.el.classList.add('is-out');
+      m.timers.push(setTimeout(() => {
+        if (m.token !== tok) return;
+        setXY(m, z);
+        m.el.classList.remove('is-out');
+        m.el.classList.add('is-in');
+        m.idleT = setTimeout(() => { if (m.token !== tok) return; m.el.classList.remove('is-in'); m.el.classList.add('is-idle'); }, 370);
+      }, 235));
+    }, tau || 0));
+  }
+
+  function placeInit(m, z, delay) {
+    clearTimers(m);
+    const tok = m.token;
+    setXY(m, z);
+    m.el.style.animationDelay = (delay / 1000) + 's';
+    m.el.classList.add('is-in');
+    m.idleT = setTimeout(() => { if (m.token !== tok) return; m.el.style.animationDelay = ''; m.el.classList.remove('is-in'); m.el.classList.add('is-idle'); }, 380 + delay);
+  }
+
+  function jump(indices, sliceRect, stagger) {
+    sizeAll();
+    const c = ctx(), moving = indices.map(i => ms[i]);
+    const busy = ms.filter(m => !moving.includes(m)).map(rectM);
+    const picks = choose(moving, sliceRect, c, busy);
+    moving.forEach((m, j) => place(m, picks.get(m), j * (stagger || 0)));
+  }
+  const jumpAll = (sliceRect, stagger) => { jump(ALL, sliceRect, stagger == null ? 55 : stagger); resetAuto(); };
+  const jumpSome = n => jump(shuffle(ALL.slice()).slice(0, n), midSliceRect(), 170);
+
+  function midSliceRect() {
+    const list = document.querySelectorAll('#stripTrack .slice');
+    if (!list.length) return null;
+    return list[Math.min(list.length - 1, Math.floor(list.length / 2))].getBoundingClientRect();
+  }
+
+  function resetAuto() {
+    clearTimeout(autoT);
+    if (reduce.matches) return;
+    autoT = setTimeout(() => {
+      if (!document.hidden) jumpSome(Math.random() < 0.55 ? 1 : 2); // 자동: 최대 2마리만 짧게 0.6초 전환
+      resetAuto();
+    }, 4500 + Math.random() * 1500);
+  }
+
+  function trig(sl) {
+    const now = performance.now();
+    if (now - lastTrig < 260) return;
+    lastTrig = now;
+    jumpAll(sl.getBoundingClientRect(), 55);
+  }
+
+  function pageJump() {
+    lastSl = null;
+    lastTrig = performance.now();
+    jumpAll(midSliceRect(), 55);
+  }
+  window.__mcPageJump = pageJump;
+
+  function onResize() {
+    sizeAll();
+    const c = ctx(), picks = choose(ms.slice(), null, c, []);
+    ms.forEach(m => setXY(m, picks.get(m)));
+  }
+
+  function init() {
+    sizeAll();
+    const c = ctx(), picks = choose(ms.slice(), null, c, []);
+    ms.forEach((m, j) => placeInit(m, picks.get(m), 80 + j * 110));
+    resetAuto();
+    const track = document.getElementById('stripTrack');
+    if (track) {
+      track.addEventListener('pointerover', e => {
+        const sl = e.target.closest ? e.target.closest('.slice') : null;
+        if (!sl) return;
+        if (e.relatedTarget && sl.contains(e.relatedTarget)) return;
+        if (sl === lastSl) return;
+        lastSl = sl;
+        trig(sl);
+      });
+      track.addEventListener('pointerleave', () => { lastSl = null; });
+      track.addEventListener('focusin', e => { const sl = e.target.closest('.slice'); if (sl) trig(sl); });
+      track.addEventListener('click', e => { const sl = e.target.closest('.slice'); if (sl) trig(sl); });
+    }
+    let rzT = null;
+    addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(onResize, 160); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) resetAuto(); });
+  }
+  init();
+  return { jumpAll, jumpSome, pageJump, ms };
+})();
 </script>
 <style>
 @keyframes sliceInNext{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
