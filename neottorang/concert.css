@@ -1,0 +1,358 @@
+/* ═════════════════════════════════════════════════════════════════════
+   너또랑 「전국 순회공연 콘서트방」 — dark dazzling concert hall
+   concert.html 전용 스타일 (접두사 c- / st- / sp- / tb- / ct- 사용)
+   · 무대(크루 5인 LED + 세로 MV + 조명 빔 + EQ) · 50명 객석 · 라이브 쇼
+   · ?obs=1 OBS 방송 모드(1280×720 풀프레임) · ?embed=1 메인 커튼 안 무대
+   ═════════════════════════════════════════════════════════════════════ */
+:root{
+  --navy:#16233b;--navy2:#0d1729;--gold:#c89d4e;--gold2:#f3d28e;--mint:#3f9c8f;--coral:#d66e58;
+  --ink:#eef2f9;--sub:#9fb0c8;--line:rgba(200,157,78,.38);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:#050a14;color:var(--ink);line-height:1.4;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+
+.app{
+  --t1:#ffd166;--t2:#3f6fd8;--tg:rgba(255,224,138,.5);
+  --s1:#8fd8ff;--s2:#3a6df0;--sg:#bfe8ff;
+  min-height:100vh;display:flex;flex-direction:column;
+  background:
+    radial-gradient(90% 46% at 50% 0%,rgba(40,70,140,.35) 0%,transparent 70%),
+    linear-gradient(180deg,#050a14 0%,#070d1b 45%,#050a14 100%);
+}
+
+/* ── ① 상단 바 ─────────────────────────────────────────────── */
+.c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;
+  background:rgba(8,14,28,.94);border-bottom:1px solid var(--line);flex:0 0 auto;position:relative;z-index:20}
+.c-back{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(22,35,59,.9);
+  color:var(--gold2);font-size:12.5px;font-weight:900;white-space:nowrap;transition:background .18s,border-color .18s}
+.c-back span{font-weight:800;color:#d8c48e;font-size:11.5px}
+.c-back:hover{background:#20335c;border-color:var(--gold2)}
+.c-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.c-brand img{height:34px;width:auto;border-radius:8px;background:rgba(251,248,243,.95);padding:1px 6px;flex:0 0 auto}
+.c-brand b{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-brand em{display:block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--gold);white-space:nowrap}
+.c-live{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;letter-spacing:.08em;color:#8ff0c4;border:1.5px solid rgba(95,224,168,.6);border-radius:999px;padding:3px 10px;background:rgba(10,40,30,.5);white-space:nowrap}
+.c-live i{width:8px;height:8px;border-radius:50%;background:#5fe0a8;box-shadow:0 0 8px #5fe0a8;animation:livePulse 1.4s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+
+/* ── ② 전국 순회공연 바 ────────────────────────────────────── */
+.tour-bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:linear-gradient(90deg,#0a1224,#13203b 50%,#0a1224);
+  border-bottom:1px solid var(--line);flex:0 0 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative;z-index:19}
+.tour-bar::-webkit-scrollbar{display:none}
+.tour-tag{flex:0 0 auto;font-size:12.5px;font-weight:900;color:var(--gold2);letter-spacing:-.02em;white-space:nowrap}
+.tour-chips{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
+.chip-tour{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1.5px solid rgba(200,157,78,.45);
+  background:rgba(13,23,41,.75);color:#dbe5f5;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1.15;transition:background .18s,border-color .18s,color .18s,transform .15s}
+.chip-tour small{font-size:10px;font-weight:800;color:#8ea3c4;letter-spacing:.02em}
+.chip-tour:hover{border-color:var(--gold2);background:#1b2c50}
+.chip-tour.on{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:#fff3cf;color:#16233b;box-shadow:0 0 16px var(--tg)}
+.chip-tour.on small{color:#4a3a16}
+.c-top .show-ctl{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:4px}
+.sc-label{font-size:11.5px;font-weight:900;color:#c9d4e6;margin-right:2px;white-space:nowrap}
+.st-stepbtn,.st-autobtn{flex:0 0 auto;padding:4px 9px;border-radius:999px;border:1.5px solid rgba(200,157,78,.4);background:rgba(13,23,41,.7);color:#dbe5f5;
+  font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1.15;transition:background .18s,border-color .18s,color .18s}
+.st-stepbtn:hover,.st-autobtn:hover{border-color:var(--gold2);background:#1b2c50}
+.st-stepbtn.on{background:var(--gold2);border-color:#fff3cf;color:#16233b}
+.st-autobtn{background:#20335c;border-color:rgba(243,210,142,.7);color:var(--gold2)}
+.st-autobtn[aria-pressed="false"]{background:transparent;color:#9fb0c8;border-color:rgba(255,255,255,.25)}
+.tour-atlas{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--gold2);border:1.5px solid rgba(243,210,142,.45);border-radius:999px;padding:4px 10px;white-space:nowrap;background:rgba(22,35,59,.7)}
+.tour-atlas:hover{background:#20335c}
+.sound-btn{flex:0 0 auto;font-size:12px;font-weight:900;color:#16233b;background:linear-gradient(135deg,#ffd98a,#e8b24d);border:1.5px solid #fff3cf;border-radius:999px;padding:4px 12px;white-space:nowrap;cursor:pointer;line-height:1.15;box-shadow:0 0 14px rgba(243,210,142,.4);transition:filter .15s,transform .15s}
+.sound-btn:hover{filter:brightness(1.08)}
+.sound-btn:active{transform:scale(.97)}
+.sound-btn.is-on{background:#20335c;color:#f3d28e;border-color:rgba(243,210,142,.7);box-shadow:none}
+
+/* ── ③ 메인 무대 ───────────────────────────────────────────── */
+.c-main{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.stage{position:relative;flex:0 0 auto;height:clamp(280px,calc(100vh - 500px),560px);overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(72% 62% at 50% 112%,var(--tg) 0%,transparent 62%),
+    radial-gradient(120% 120% at 50% -10%,#1a2f5c 0%,#0b1428 52%,#04070d 100%)}
+/* 회차(도시) 무드 띠 — 도시마다 다른 --t1/--t2 그라데이션 */
+.stage::before{content:'';position:absolute;left:0;right:0;top:16px;height:3px;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent 0%,var(--t1) 30%,var(--t2) 70%,transparent 100%);opacity:.85;box-shadow:0 0 14px var(--tg)}
+/* 트러스 (천장 조명 줄) */
+.truss{position:absolute;left:0;right:0;top:0;height:16px;z-index:2;
+  background:linear-gradient(180deg,#1b2436,#0a0f1a);border-bottom:1px solid rgba(255,255,255,.08)}
+.truss::after{content:'';position:absolute;left:0;right:0;top:4px;height:8px;
+  background:repeating-linear-gradient(90deg,transparent 0 26px,var(--s1) 26px 34px,transparent 34px 62px);
+  filter:blur(1.5px);opacity:.85;animation:trussBlink .9s steps(2,end) infinite}
+@keyframes trussBlink{0%{opacity:.9}100%{opacity:.45}}
+/* 조명 빔 */
+.beams{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
+.beam{position:absolute;top:-14%;height:150%;width:14%;transform-origin:top center;
+  background:linear-gradient(180deg,rgba(255,255,255,.0) 0%,var(--s1) 38%,transparent 100%);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(7px);opacity:.34;
+  animation:beamSweep 6.4s ease-in-out infinite alternate}
+.beam.b1{left:4%;animation-delay:-.4s;animation-duration:6.1s}
+.beam.b2{left:22%;animation-delay:-2.1s;animation-duration:7.2s;width:11%}
+.beam.b3{left:41%;animation-delay:-.9s;animation-duration:5.6s;width:15%}
+.beam.b4{left:59%;animation-delay:-3.0s;animation-duration:6.8s}
+.beam.b5{left:77%;animation-delay:-1.6s;animation-duration:5.9s;width:12%}
+.beam.b6{left:88%;animation-delay:-4.4s;animation-duration:7.5s;width:10%}
+@keyframes beamSweep{0%{transform:rotate(-15deg) scaleY(.94);opacity:.2}50%{opacity:.5}100%{transform:rotate(15deg) scaleY(1.04);opacity:.33}}
+.sweep{position:absolute;top:0;bottom:0;left:0;width:26%;opacity:0;transform:translateX(-140%) skewX(-12deg);
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);filter:blur(4px)}
+.stage.curtain-open .sweep{animation:sweepLight 1.15s ease-out .12s 1 both}
+@keyframes sweepLight{0%{transform:translateX(-140%) skewX(-12deg);opacity:.95}100%{transform:translateX(520%) skewX(-12deg);opacity:0}}
+
+/* 순회 도시 배너 */
+.stage-banner{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:9px;max-width:92%;
+  padding:5px 16px 5px 6px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(8,13,26,.78);backdrop-filter:blur(6px);
+  box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 22px var(--tg);white-space:nowrap;overflow:hidden}
+.tb-no{flex:0 0 auto;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#16233b;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 10px;letter-spacing:.02em}
+.tb-city{font-size:16px;font-weight:900;letter-spacing:-.02em;color:#fff}
+.tb-desc{font-style:normal;font-size:12px;font-weight:800;color:#e6d6ac;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* 현재 구간 배지 */
+.sec-badge{position:absolute;top:26px;right:12px;z-index:9;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  background:rgba(8,13,26,.78);border:1.5px solid var(--s1);color:var(--sg);font-size:12.5px;font-weight:900;white-space:nowrap;backdrop-filter:blur(6px)}
+.sec-badge i{width:8px;height:8px;border-radius:50%;background:var(--s1);box-shadow:0 0 10px var(--s1);animation:livePulse 1s ease-in-out infinite}
+
+/* LED 월 */
+.leds{position:absolute;left:5%;right:5%;top:58px;bottom:48px;z-index:3;display:flex;justify-content:center;align-items:stretch;gap:12px;
+  transform:translateY(0);opacity:1;transition:transform .95s cubic-bezier(.2,.9,.25,1.05),opacity .55s ease}
+.stage:not(.crew-up) .leds{transform:translateY(74%);opacity:0}
+.led-side{position:relative;flex:1 1 0;max-width:31%;border-radius:14px;overflow:hidden;background:#0a1020;
+  border:2px solid rgba(200,157,78,.55);box-shadow:0 0 26px var(--tg),inset 0 0 30px rgba(0,0,0,.55)}
+.led-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transition:opacity .7s ease}
+.led-img.on{opacity:1}
+.led-side::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,10,22,.25) 0%,transparent 22%,transparent 70%,rgba(6,10,22,.72) 100%),
+             repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px)}
+.led-tag{position:absolute;left:10px;bottom:8px;z-index:2;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--gold2);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.led-main{position:relative;flex:0 0 auto;height:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;z-index:4;
+  border:3px solid var(--gold2);box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 40px var(--tg)}
+.crew-video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+
+/* EQ 비트 바 */
+.eq{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:6;display:flex;align-items:flex-end;gap:3px;height:30px;pointer-events:none;
+  transition:height .5s ease,opacity .5s ease;opacity:.92}
+.eq i{display:block;width:4px;height:100%;border-radius:2px;background:linear-gradient(180deg,var(--s1),var(--s2));
+  box-shadow:0 0 6px var(--sg);transform-origin:bottom;animation:eqBar .5s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.11s)}
+@keyframes eqBar{0%{transform:scaleY(.22)}100%{transform:scaleY(1)}}
+.app[data-section="intro"] .eq{height:18px;opacity:.8}
+.app[data-section="verse"] .eq{height:26px}
+.app[data-section="chorus"] .eq{height:38px}
+.app[data-section="climax"] .eq{height:46px}
+.app[data-section="encore"] .eq{height:34px}
+
+/* 3D 마스코트 무대 감독 3인방 */
+.st-mascot{position:absolute;z-index:8;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));animation:mascotFloat 3.6s ease-in-out infinite;will-change:transform}
+.st-mascot img{display:block;width:100%;height:auto}
+.st-mascot.m-bell{left:1.6%;top:16%;width:76px}
+.st-mascot.m-bear{right:1.6%;top:38%;width:84px;animation-delay:-1.1s}
+.st-mascot.m-bird{right:12%;bottom:4%;width:66px;animation-delay:-2.2s}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.st-mascot.is-beat{animation-duration:.5s}
+.st-mascot.is-call img{filter:drop-shadow(0 0 14px var(--s1))}
+.m-bubble{position:absolute;top:4%;max-width:210px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.96);color:#16233b;
+  font-size:12px;font-weight:900;line-height:1.3;letter-spacing:-.01em;white-space:normal;width:max-content;z-index:2;
+  opacity:0;transform:translateY(6px) scale(.96);transition:opacity .28s ease,transform .28s ease;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m-bell .m-bubble{left:100%;margin-left:6px}
+.m-bear .m-bubble{right:100%;margin-right:6px}
+.m-bird .m-bubble{right:100%;bottom:20%;top:auto;margin-right:6px}
+.st-mascot.saying .m-bubble{opacity:1;transform:none}
+
+/* 객석 라이브 한마디 (무대 위 오버레이) */
+.live-chat{position:absolute;left:12px;bottom:10px;z-index:10;width:min(332px,42%);pointer-events:none}
+.lc-head{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:#8ff0c4;letter-spacing:.04em;margin-bottom:3px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.lc-head i{width:7px;height:7px;border-radius:50%;background:#5fe0a8;box-shadow:0 0 8px #5fe0a8;animation:livePulse 1.4s infinite}
+.lc-head b{color:var(--gold2)}
+.lc-head span{color:#c9d4e6;font-weight:800;letter-spacing:0}
+.lc-feed{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;max-height:118px;overflow:hidden}
+.lc-item{display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:10px;background:rgba(8,13,26,.72);border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(4px);animation:lcIn .32s ease both;min-width:0}
+.lc-item.is-out{animation:lcOut .3s ease both}
+.lc-ava{flex:0 0 auto;width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:50% 10%;border:1.5px solid var(--gold);background:#16233b}
+.lc-txt{min-width:0;flex:1 1 auto;font-size:11.5px;font-weight:700;line-height:1.3;color:#eef2f9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-txt b{color:var(--gold2);font-weight:900;margin-right:4px}
+@keyframes lcIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes lcOut{0%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+
+/* 축포·꽃가루 */
+.bursts{position:absolute;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+.bursts i{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;opacity:0;animation:confettiFall linear 1 both}
+@keyframes confettiFall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx,0px),var(--fall,420px),0) rotate(var(--rot,540deg))}}
+
+/* 개막 커튼 */
+.open-curtain{position:absolute;inset:0;z-index:30;pointer-events:none}
+.oc-half{position:absolute;top:0;bottom:0;width:50.4%;transition:transform .9s cubic-bezier(.77,0,.18,1);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.36) 0 5px,rgba(255,255,255,.06) 12px 18px,rgba(0,0,0,.36) 30px 38px),
+             linear-gradient(180deg,#213c6e 0%,#16233b 40%,#0b1426 100%)}
+.oc-half.left{left:0;border-right:3px solid var(--gold2);box-shadow:8px 0 26px rgba(243,210,142,.45)}
+.oc-half.right{right:0;border-left:3px solid var(--gold2);box-shadow:-8px 0 26px rgba(243,210,142,.45)}
+.stage.curtain-open .oc-half.left{transform:translateX(-101%)}
+.stage.curtain-open .oc-half.right{transform:translateX(101%)}
+.oc-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;color:var(--gold2);transition:opacity .35s ease;white-space:nowrap}
+.oc-title b{display:block;font-size:clamp(17px,2.6vw,30px);font-weight:900;letter-spacing:-.03em;text-shadow:0 4px 18px rgba(0,0,0,.75)}
+.oc-title em{font-style:normal;font-size:13px;font-weight:800;color:#d9c48e}
+.stage.curtain-open .oc-title{opacity:0}
+.stage.curtain-done .open-curtain{display:none}
+
+/* ── ④ 무대 위 라이브 쇼 (훅 → 상품 → CTA) ──────────────────── */
+.shop{flex:0 0 auto;position:relative;min-height:96px;display:flex;align-items:center;padding:8px 16px;overflow:hidden;
+  background:linear-gradient(90deg,#0b1428 0%,#16233b 50%,#0b1428 100%);border-top:2px solid var(--gold);border-bottom:1px solid rgba(200,157,78,.32)}
+.shop::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 140% at 50% 0%,rgba(243,210,142,.12),transparent 70%)}
+.shop-step{display:none;width:100%;max-width:1280px;margin:0 auto;align-items:center;gap:12px;position:relative;z-index:1}
+.shop[data-step="hook"] .sp-hook{display:flex;animation:shopUp .45s cubic-bezier(.2,.85,.3,1.05) both}
+.shop[data-step="main"] .sp-main{display:flex;flex-direction:column;align-items:stretch;gap:6px;animation:shopUp .45s cubic-bezier(.2,.85,.3,1.05) both}
+.shop[data-step="cta"] .sp-cta{display:flex;animation:shopUp .45s cubic-bezier(.2,.85,.3,1.05) both}
+@keyframes shopUp{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.sp-kicker{display:block;font-size:11.5px;font-weight:900;color:var(--gold2);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-kicker b{color:#fff}
+.sp-hook .sp-face{flex:0 0 auto;width:72px;height:72px;border-radius:14px;object-fit:cover;object-position:50% 8%;border:2.5px solid var(--gold2);box-shadow:0 0 20px rgba(243,210,142,.45);background:#16233b}
+.sp-body{min-width:0;flex:1 1 auto}
+.sp-quote{margin:3px 0 0;font-size:clamp(15px,1.7vw,20px);font-weight:900;letter-spacing:-.02em;color:#fff;line-height:1.28}
+.sp-next{flex:0 0 auto;font-size:11px;font-weight:800;color:#8ea3c4;border:1px dashed rgba(142,163,196,.5);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sp-main-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp-faces{display:inline-flex;gap:3px}
+.sp-faces img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 8%;border:1.5px solid var(--gold);background:#16233b}
+.sp-who{font-size:11px;font-weight:800;color:#a9bad4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-items{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0;padding:0}
+.sp-item{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(243,210,142,.34);min-width:0}
+.sp-item .ico{flex:0 0 auto;font-size:18px;line-height:1}
+.sp-item .nm{display:block;font-size:12px;font-weight:900;color:#fff;line-height:1.22;letter-spacing:-.01em}
+.sp-item .nt{display:block;font-size:10.5px;font-weight:700;color:#b9c7dc;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-item div{min-width:0}
+.sp-cta{justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sp-cta-txt{min-width:0}
+.sp-cta-main{margin:2px 0 0;font-size:clamp(16px,2vw,24px);font-weight:900;letter-spacing:-.03em;color:#fff;text-shadow:0 0 18px rgba(243,210,142,.45)}
+.sp-cta-btns{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cta-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:900;white-space:nowrap;line-height:1.15;border:1.5px solid transparent;transition:transform .15s,filter .15s,background .18s}
+.cta-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.cta-q{background:linear-gradient(135deg,#ffd98a,#e8b24d);color:#16233b;border-color:#fff3cf;box-shadow:0 4px 16px rgba(243,210,142,.4)}
+.cta-m{background:#20335c;color:#f3d28e;border-color:rgba(243,210,142,.65)}
+.cta-c{background:rgba(63,156,143,.22);color:#a8f0e2;border-color:rgba(95,224,168,.55)}
+
+/* ── ⑤ 50명 크루 객석 ──────────────────────────────────────── */
+.audience{flex:0 0 auto;padding:8px 12px 10px;background:linear-gradient(180deg,#070d1b 0%,#0b1428 100%);border-top:1px solid rgba(200,157,78,.28)}
+.aud-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;max-width:1280px;margin:0 auto 5px;min-height:20px}
+.aud-head b{font-size:14px;font-weight:900;color:var(--gold2);letter-spacing:-.02em}
+.aud-note{font-size:11.5px;font-weight:700;color:#9fb0c8;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aud-sec{font-size:11.5px;font-weight:900;color:var(--sg);white-space:nowrap}
+.seats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:48px;gap:4px;max-width:1280px;margin:0 auto}
+.seat{position:relative;display:block;border-radius:9px;overflow:hidden;background:#101b33;border:1.5px solid rgba(255,255,255,.13);
+  transition:transform .15s ease,border-color .2s,box-shadow .2s;will-change:transform}
+.seat:hover{border-color:var(--gold2);z-index:2}
+.seat-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block}
+.seat-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,22,0) 38%,rgba(6,10,22,.88) 100%)}
+.seat-no{position:absolute;left:4px;top:3px;font-size:8.5px;font-weight:900;color:#fff;background:rgba(8,13,26,.68);border-radius:999px;padding:1px 4px;line-height:1.2;letter-spacing:.01em}
+.seat-cap{position:absolute;left:5px;right:5px;bottom:3px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat-cap b{font-size:10.5px;font-weight:900;color:#fff;margin-right:3px}
+.seat-cap em{font-style:normal;font-size:9px;font-weight:800;color:var(--gold2)}
+/* 빛봉 */
+.seat-stick{position:absolute;right:4px;top:4px;width:14px;height:22px;transform-origin:60% 100%;transition:transform .22s ease;filter:drop-shadow(0 0 5px var(--s1))}
+.seat-stick::before{content:'';position:absolute;left:5px;top:6px;width:4px;height:15px;border-radius:2px;background:#dfe7f5}
+.seat-stick i{position:absolute;left:2px;top:0;width:10px;height:10px;border-radius:50%;background:var(--s1);box-shadow:0 0 8px var(--s1),0 0 15px var(--sg);animation:stickGlow 1s ease-in-out infinite alternate}
+@keyframes stickGlow{0%{opacity:.72;transform:scale(.9)}100%{opacity:1;transform:scale(1.08)}}
+/* 비트 반응 */
+.app[data-beat="1"] .seat{transform:translateY(-2px)}
+.app[data-beat="1"] .seat-stick{transform:translateY(-2px) rotate(-5deg)}
+/* 함성 반응 */
+.seat.cheer{border-color:var(--s1);box-shadow:0 0 0 2px var(--s1),0 0 22px var(--s1);z-index:3;animation:seatCheer .32s ease-in-out infinite alternate}
+.seat.cheer .seat-img{filter:brightness(1.18) saturate(1.12)}
+.seat.cheer .seat-stick{transform:translateY(-9px) rotate(-14deg) scale(1.15)}
+@keyframes seatCheer{0%{transform:translateY(-2px) scale(1.02)}100%{transform:translateY(-7px) scale(1.045)}}
+.seat-pop{position:absolute;left:50%;top:2px;transform:translateX(-50%);font-size:15px;pointer-events:none;z-index:4;animation:popUp .9s ease-out both;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+@keyframes popUp{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}25%{opacity:1;transform:translate(-50%,-4px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+
+.c-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px 12px;font-size:11px;font-weight:800;color:#7f90ab;background:#050a14}
+@media (min-width:1024px) and (max-height:840px){ .c-foot{display:none} }
+
+/* ── ⑥ 모바일 (<1024) ──────────────────────────────────────── */
+@media (max-width:1023px){
+  .c-top{height:44px;padding:0 10px}
+  .c-brand em{display:none}
+  .c-brand div{min-width:0;overflow:hidden}
+  .c-brand b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .c-brand img{height:30px}
+  .c-live{display:none}
+  .c-top .show-ctl{display:none}
+  .c-back span{display:none}
+  .c-back{font-size:12px;padding:5px 10px}
+  .tour-bar{height:38px;padding:0 8px;overflow:hidden}
+  .tour-tag{display:none}
+  .tour-chips{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .tour-chips::-webkit-scrollbar{display:none}
+  .tour-atlas{display:none}
+  .sound-btn{padding:3px 9px;font-size:11px}
+  .stage{height:clamp(300px,78vw,440px)}
+  .stage-banner{top:20px;padding:4px 12px 4px 5px;gap:6px}
+  .tb-city{font-size:13px}
+  .tb-desc{display:none}
+  .sec-badge{top:22px;right:8px;font-size:11px;padding:4px 9px}
+  .leds{left:6%;right:6%;top:52px;bottom:44px;gap:8px}
+  .led-side{display:none}
+  .led-main{height:100%}
+  .st-mascot.m-bell{width:52px;left:1%;top:44%}
+  .st-mascot.m-bear{width:58px;right:1%;top:42%}
+  .st-mascot.m-bird{width:46px;right:10%;bottom:4%}
+  .m-bubble{display:none}
+  .live-chat{left:6px;bottom:6px;width:min(250px,62%)}
+  .lc-feed{max-height:76px}
+  .lc-txt{font-size:10.5px}
+  .eq{gap:2px;bottom:6px}
+  .eq i{width:3px}
+  .shop{padding:8px 10px;min-height:0}
+  .sp-hook .sp-face{width:52px;height:52px}
+  .sp-quote{font-size:14px}
+  .sp-next{display:none}
+  .sp-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-who{display:none}
+  .sp-cta-main{font-size:16px}
+  .cta-btn{font-size:11.5px;padding:7px 11px}
+  .audience{padding:8px 8px 12px}
+  .aud-note{display:none}
+  .seats{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:76px;gap:5px}
+  .seat-cap b{font-size:11px}
+  .seat-cap em{display:none}
+  .c-foot{display:none}
+}
+
+@media (max-width:480px){ .c-brand b{display:none} .c-brand img{height:32px} }
+/* ── ⑦ OBS 방송 모드 (?obs=1) — 1280×720 풀프레임 ──────────── */
+body.obs{overflow:hidden;height:100vh}
+body.obs .app{height:100vh;min-height:0;display:grid;grid-template-rows:36px minmax(0,1fr) 96px 126px;overflow:hidden}
+body.obs .c-top{display:none}
+body.obs .tour-bar{height:36px;padding:0 10px;gap:8px}
+body.obs .tour-tag{font-size:12px}
+body.obs .chip-tour{display:none}
+body.obs .chip-tour.on{display:inline-flex}
+body.obs .show-ctl,body.obs .tour-atlas,body.obs .c-foot{display:none}
+body.obs .c-main{display:contents}
+body.obs .stage{height:auto;min-height:0}
+body.obs .stage-banner{top:26px}
+body.obs .leds{top:60px;bottom:44px}
+body.obs .shop{min-height:0;height:96px;padding:6px 14px}
+body.obs .audience{padding:5px 8px 6px;min-height:0;overflow:hidden}
+body.obs .aud-head{display:none}
+body.obs .seats{grid-template-columns:repeat(25,minmax(0,1fr));grid-auto-rows:54px;gap:4px;height:100%}
+body.obs .seat-cap{left:3px;right:3px;bottom:2px}
+body.obs .seat-cap b{font-size:9px}
+body.obs .seat-cap em{display:none}
+body.obs .seat-no{font-size:7.5px;padding:0 3px}
+body.obs .seat-stick{width:11px;height:17px;right:2px;top:2px}
+body.obs .seat-stick::before{left:4px;top:5px;width:3px;height:11px}
+body.obs .seat-stick i{left:1px;width:9px;height:9px}
+body.obs .st-mascot.m-bell{width:62px;top:15%}
+body.obs .st-mascot.m-bear{width:68px;top:39%}
+body.obs .st-mascot.m-bird{width:54px;bottom:5%}
+body.obs .m-bubble{font-size:11px;max-width:190px}
+body.obs .live-chat{width:min(300px,40%);bottom:8px}
+body.obs .lc-feed{max-height:96px}
+body.obs .lc-txt{font-size:11px}
+body.obs .eq{bottom:6px}
+body.obs .sp-hook .sp-face{width:64px;height:64px}
+body.obs .sp-items{gap:6px}
+
+/* ── ⑧ 모션 최소화 ─────────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .beam,.truss::after,.st-mascot,.eq i,.seat-stick i,.c-live i,.sec-badge i,.lc-head i{animation:none !important}
+  .leds,.oc-half,.led-img,.shop-step,.sweep{transition:none !important;animation:none !important}
+}

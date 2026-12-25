@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎤 너또랑 전국 순회공연 콘서트방 — 크루 5인 무대 · 50명 크루 객석</title>
+<meta name="description" content="너또랑 전국 순회공연 콘서트방. 크루 5인이 무대에 오르고 50명 크리에이터가 객석에서 빛봉을 흔듭니다. 서울 광화문부터 광주 충장로까지 전국 8개 도시 순회 무대, 객석 라이브 한마디와 무대 위 훅·상품·CTA 라이브 쇼.">
+<link rel="canonical" href="https://kimyoungho1976.github.io/mongddang-games/neottorang/concert.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="너또랑 (NEOTTORANG)">
+<meta property="og:title" content="🎤 너또랑 전국 순회공연 콘서트방">
+<meta property="og:description" content="크루 5인이 무대에 오르고, 50명 크리에이터가 객석에서 빛봉을 흔드는 전국 8개 도시 순회 콘서트방.">
+<meta property="og:url" content="https://kimyoungho1976.github.io/mongddang-games/neottorang/concert.html">
+<meta property="og:image" content="https://kimyoungho1976.github.io/mongddang-games/neottorang/img/crew_hero_01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1122">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316233b'/%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='none' stroke='%23c89d4e' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f3d28e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="concert.css?v=1">
+<script src="concert.js?v=1" defer></script>
+</head>
+<body>
+<div class="app" id="app" data-section="intro" data-beat="0">
+
+  <!-- ═══ 상단 바 (OBS 방송 모드 ?obs=1 에서는 숨김) ═══ -->
+  <header class="c-top" id="cTop">
+    <a class="c-back" id="cBack" href="index.html" aria-label="메인으로 돌아가기 — 커튼 닫기">← 메인으로 <span>(커튼 닫기)</span></a>
+    <div class="c-brand">
+      <img src="img/logo_neottorang_combined.png?v=29" alt="너또랑" width="92" height="46">
+      <div><b>🎤 너또랑 전국 순회공연</b><em>NEOTTORANG CONCERT TOUR · LIVE STAGE</em></div>
+    </div>
+    <div class="show-ctl" aria-label="무대 위 라이브 쇼 단계">
+      <span class="sc-label">🎬 라이브 쇼</span>
+      <button type="button" class="st-stepbtn" data-step="hook" aria-pressed="false">1️⃣ 훅</button>
+      <button type="button" class="st-stepbtn" data-step="main" aria-pressed="false">2️⃣ 상품</button>
+      <button type="button" class="st-stepbtn" data-step="cta" aria-pressed="false">3️⃣ CTA</button>
+      <button type="button" class="st-autobtn" id="cAuto" aria-pressed="true">⏸ 자동</button>
+    </div>
+    <div class="c-live"><i aria-hidden="true"></i>LIVE</div>
+  </header>
+
+  <!-- ═══ 전국 순회공연 회차 선택 ═══ -->
+  <nav class="tour-bar" aria-label="전국 순회공연 회차 선택">
+    <span class="tour-tag">🎪 전국 순회공연</span>
+    <div class="tour-chips" id="tourChips" role="tablist" aria-label="전국 8개 도시 순회 회차"></div>
+    <button type="button" class="sound-btn" id="cSound" aria-pressed="false">🔊 소리 켜기</button>
+    <a class="tour-atlas" href="../atlas/" target="_blank" rel="noopener">🗺️ 전국 여행 위성지도 ↗</a>
+  </nav>
+
+  <main class="c-main">
+
+    <!-- ═══ ① 메인 무대 ═══ -->
+    <section class="stage" id="stage" aria-label="너또랑 전국 순회공연 메인 무대">
+      <div class="truss" aria-hidden="true"></div>
+      <div class="beams" aria-hidden="true">
+        <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i>
+        <i class="beam b4"></i><i class="beam b5"></i><i class="beam b6"></i>
+        <i class="sweep"></i>
+      </div>
+
+      <div class="stage-banner" id="stageBanner">
+        <span class="tb-no" id="tbNo">TOUR #01</span>
+        <b class="tb-city" id="tbCity">서울 · 광화문</b>
+        <em class="tb-desc" id="tbDesc">도심 한복판, 별빛이 쏟아지는 광화문 무대</em>
+      </div>
+
+      <div class="sec-badge" id="secBadge" aria-live="polite"><i aria-hidden="true"></i><span id="secBadgeTxt">♪ 인트로</span></div>
+
+      <!-- LED 월 : 좌우 크루 5인 히어로 스크린 + 중앙 세로 MV -->
+      <div class="leds" id="leds">
+        <div class="led-side left" aria-hidden="true">
+          <img class="led-img on" id="ledL1" alt="" decoding="async">
+          <img class="led-img" id="ledL2" alt="" decoding="async">
+          <span class="led-tag">CREW 5 · LIVE</span>
+        </div>
+        <div class="led-main">
+          <video id="crewVideo" class="crew-video" src="vid/crew_mv_30s.mp4?v=1" poster="img/crew_hero_01.jpg?v=31" muted loop playsinline autoplay controls preload="auto" aria-label="너또랑 크루 5인 무대 영상 — 30초 세로 뮤직비디오"></video>
+        </div>
+        <div class="led-side right" aria-hidden="true">
+          <img class="led-img on" id="ledR1" alt="" decoding="async">
+          <img class="led-img" id="ledR2" alt="" decoding="async">
+          <span class="led-tag">NEOTTORANG STAGE</span>
+        </div>
+      </div>
+
+      <div class="eq" id="eq" aria-hidden="true"></div>
+
+      <!-- 3D 마스코트 무대 감독 3인방 -->
+      <div class="st-mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png?v=29" alt="별빛 종" width="222" height="296" decoding="async"><span class="m-bubble" role="status"></span></div>
+      <div class="st-mascot m-bear" data-m="bear"><img src="img/mascot_3d_bear.png?v=29" alt="구름 곰" width="234" height="323" decoding="async"><span class="m-bubble" role="status"></span></div>
+      <div class="st-mascot m-bird" data-m="bird"><img src="img/mascot_3d_bird.png?v=29" alt="아기 노래새" width="214" height="281" decoding="async"><span class="m-bubble" role="status"></span></div>
+
+      <!-- 객석 라이브 한마디 -->
+      <div class="live-chat" id="liveChat" aria-label="객석 라이브 한마디">
+        <div class="lc-head"><i aria-hidden="true"></i><b>💬 객석 라이브</b><span id="lcCount">50명 크루</span></div>
+        <div class="lc-feed" id="lcFeed"></div>
+      </div>
+
+      <div class="bursts" id="bursts" aria-hidden="true"></div>
+
+      <!-- 개막 : 커튼 → 조명 스윕 → 크루 상승 -->
+      <div class="open-curtain" id="openCurtain" aria-hidden="true">
+        <div class="oc-half left"></div>
+        <div class="oc-half right"></div>
+        <div class="oc-title"><b>🎤 너또랑 전국 순회공연</b><em>무대의 막이 오릅니다…</em></div>
+      </div>
+    </section>
+
+    <!-- ═══ ② 무대 위 라이브 쇼 : 훅 → 메인·상품 → CTA 선빵 ═══ -->
+    <section class="shop" id="shop" data-step="hook" aria-label="무대 위 라이브 쇼 — 훅, 상품 설명, CTA">
+      <div class="shop-step sp-hook" id="spHook">
+        <img class="sp-face" id="hookFace" src="img/gal_01_02.jpg?v=30" alt="쇼츠 훅 담당 한시온" width="76" height="76">
+        <div class="sp-body">
+          <span class="sp-kicker">1️⃣ 훅(HOOK) · <b id="hookWho">쇼츠 훅 담당 한시온</b></span>
+          <p class="sp-quote" id="hookQuote">“잠깐! 오늘 이 무대 그냥 지나치면 진짜 손해예요!”</p>
+        </div>
+        <span class="sp-next" aria-hidden="true">다음 → 2️⃣ 상품 설명</span>
+      </div>
+
+      <div class="shop-step sp-main" id="spMain">
+        <div class="sp-main-head">
+          <span class="sp-kicker">2️⃣ 메인 · 상품 설명 · <b>오늘의 무대 위 아이템</b></span>
+          <span class="sp-faces" aria-hidden="true">
+            <img src="img/gal_02_02.jpg?v=30" alt="" width="30" height="30" decoding="async">
+            <img src="img/gal_05_04.jpg?v=30" alt="" width="30" height="30" decoding="async">
+            <img src="img/gal_06_03.jpg?v=30" alt="" width="30" height="30" decoding="async">
+          </span>
+          <span class="sp-who">쇼핑쇼츠 윤다온 · KDP 홍보 이하린 · 프로그램 소개 박도윤</span>
+        </div>
+        <ul class="sp-items" id="spItems"></ul>
+      </div>
+
+      <div class="shop-step sp-cta" id="spCta">
+        <div class="sp-cta-txt">
+          <span class="sp-kicker">3️⃣ CTA 선빵 · <b>라이브·발표 강태오 · 브랜드 스토리 윤서연</b></span>
+          <p class="sp-cta-main">가격은??? 크루에게 물어보세요! 👇</p>
+        </div>
+        <div class="sp-cta-btns">
+          <a class="cta-btn cta-q" href="board.html?type=qna" target="_blank" rel="noopener">💬 크루에게 묻기 · Q&amp;A 게시판 ↗</a>
+          <a class="cta-btn cta-m" href="https://kimyoungho1976.github.io/mongddang-games/mall/ko/" target="_blank" rel="noopener">🛍️ 몽땅몰 구경하기 ↗</a>
+          <a class="cta-btn cta-c" href="index.html#chattok">⚡ 메인에서 선착순 챗톡</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ③ 50명 크루 객석 ═══ -->
+    <section class="audience" id="audience" aria-label="50명 크루 객석">
+      <div class="aud-head">
+        <b>🎟️ 50명 크루 객석</b>
+        <span class="aud-note">무대 위 크루를 향해 빛봉을 흔드는 50명 — 좌석을 누르면 그 크리에이터의 개인 페이지가 새 창으로 열려요</span>
+        <span class="aud-sec" id="audSec">♪ 인트로</span>
+      </div>
+      <div class="seats" id="seats" aria-label="크리에이터 50명 좌석"></div>
+    </section>
+
+    <footer class="c-foot">
+      <span>따뜻한 소리, 살아 숨 쉬는 너또랑 · 전국 순회공연 콘서트방</span>
+      <span>🎤 크루 5인 · 🎟️ 크루 50명 · 🔔🧸🐦 마스코트 3인방</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

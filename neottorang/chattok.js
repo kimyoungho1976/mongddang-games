@@ -370,10 +370,10 @@
     var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
     t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '');
     t = t.replace(/0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}/g, '');
-    t = t.replace(/크리스마스|성탄절|christmas/gi, '행사');
-    t = t.replace(/실사/g, '현장');
-    t = t.replace(/대표님/g, '팀장님');
-    t = t.replace(/목포/g, '우리 동네');
+    t = t.replace(/\uD06C\uB9AC\uC2A4\uB9C8\uC2A4|\uC131\uD0C4\uC808|christmas/gi, '행사');
+    t = t.replace(/\uC2E4\uC0AC/g, '현장');
+    t = t.replace(/\uB300\uD45C\uB2D8/g, '팀장님');
+    t = t.replace(/\uBAA9\uD3EC/g, '우리 동네');
     t = t.replace(/[<>"']/g, '').trim();
     if (t.length > 24) t = t.slice(0, 23) + '…';
     return t;
@@ -411,6 +411,7 @@
     var synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
     var supported = !!(synth && typeof window.SpeechSynthesisUtterance === 'function');
     var queue = [], speaking = false, enabled = false;
+    var TTS_OFF = true;   /* v3.3 : 목소리(TTS) 사용 안 함 — 읽는 속도를 따라가지 못해 완전 비활성 */
     var koVoice = null, voicesLoaded = false, koFound = false;
 
     function pick() {
@@ -426,11 +427,7 @@
         }
       } catch (e) { /* noop */ }
     }
-    if (supported) {
-      pick();
-      try { if (synth.addEventListener) synth.addEventListener('voiceschanged', pick); } catch (e) { /* noop */ }
-      try { synth.onvoiceschanged = pick; } catch (e) { /* noop */ }
-    }
+    /* v3.3 : TTS 비활성 — 음성 목록·이벤트 연결도 하지 않음 */
 
     function speakIt(item) {
       try {
@@ -456,7 +453,7 @@
       speakIt(it);
     }
     function enqueue(text, pitch, rate) {
-      if (!supported || !enabled || !text) return;
+      if (TTS_OFF || !supported || !enabled || !text) return;
       if (queue.length >= 12) queue.shift();          /* 항상 짧게 — 밀린 말은 버림 */
       queue.push({ text: String(text).slice(0, 160), pitch: pitch, rate: rate });
       next();
@@ -467,8 +464,8 @@
       if (supported) { try { synth.cancel(); } catch (e) { /* noop */ } }
     }
     function setEnabled(on) {
-      enabled = !!on && supported;
-      if (!enabled) cancel();
+      enabled = false;   /* v3.3 : TTS 완전 비활성 */
+      cancel();
     }
     return {
       get supported() { return supported; },
@@ -791,7 +788,6 @@
         '<div class="ct-head-top">' +
           '<div class="ct-title"><b>💬 선착순 챗톡</b><em>50인 크리에이터 · AI 역할 회의</em></div>' +
           '<div class="ct-head-btns">' +
-            '<button type="button" class="ct-vbtn" id="ctVoice" aria-pressed="false" title="누르면 새 대화를 소리로 읽어요">🔇 소리 꺼짐</button>' +
             '<button type="button" class="ct-x" id="ctClose" aria-label="선착순 챗톡 닫기">✕</button>' +
           '</div>' +
         '</div>' +
@@ -842,7 +838,7 @@
     el.toggle = $('ctToggle'); el.toggleBadge = $('ctToggleBadge');
     el.ticker = $('ctTicker'); el.tkBadge = $('ctTkBadge'); el.tkFeed = $('ctTkFeed'); el.tkState = $('ctTkState'); el.tkHide = $('ctTkHide'); el.tkOpen = $('ctTkOpen');
     el.scrim = $('ctScrim'); el.drawer = $('ctDrawer');
-    el.voice = $('ctVoice'); el.close = $('ctClose');
+    el.voice = null; /* v3.3 : 목소리 버튼 제거 */ el.close = $('ctClose');
     el.count = $('ctCount'); el.msgCount = $('ctMsgCount'); el.msgMax = $('ctMsgMax'); el.state = $('ctState');
     el.toast = $('ctToast'); el.arrived = $('ctArrived'); el.arrivedEmpty = $('ctArrivedEmpty');
     el.pause = $('ctPause'); el.all = $('ctAll'); el.rec = $('ctRec'); el.reset = $('ctReset'); el.copy = $('ctCopy'); el.save = $('ctSave');
@@ -861,8 +857,7 @@
     if (el.msgMax) el.msgMax.textContent = String(S.max);
     if (el.left) el.left.textContent = String(Math.max(0, S.max - S.count));
     if (el.tkState) {
-      el.tkState.textContent = Voice.enabled ? '목소리 켜짐 · 대화 진행 중'
-        : (S.state === 'running' ? '배경 대화 진행 중 · 음소거 / 눌러서 전체 열기' : '일시정지 · 눌러서 전체 열기');
+      el.tkState.textContent = S.state === 'running' ? '배경 대화 진행 중 · 눌러서 전체 열기' : '일시정지 · 눌러서 전체 열기';
     }
   }
 
@@ -946,13 +941,13 @@
     }
     el.tkFeed.appendChild(d);
     var items = Array.prototype.slice.call(el.tkFeed.children).filter(function (x) { return !x.classList.contains('is-out'); });
-    while (items.length > 3) {
+    while (items.length > 2) {
       (function (x) {
         x.classList.add('is-out');
         setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 360);
       })(items.shift());
     }
-    el.tkFeed.scrollLeft = el.tkFeed.scrollWidth;
+    el.tkFeed.scrollTop = el.tkFeed.scrollHeight;
   }
 
   function renderCreator(e, rank) {
@@ -1088,7 +1083,7 @@
     var done;
     if (S.sinceReview >= S.nextReviewAt && S.lastCreator) done = postReview();
     else done = postCreatorMsg();
-    if (!done && S.state === 'running') scheduleTalk(1700 + Math.floor(Math.random() * 500));
+    if (!done && S.state === 'running') scheduleTalk(4800 + Math.floor(Math.random() * 1200));
   }
   function joinNext(silent) {
     if (S.joinPtr >= S.order.length) return null;
@@ -1106,7 +1101,7 @@
     if (S.state !== 'running') return;
     if (S.joined.length >= TOTAL) return;
     joinNext(false);
-    if (S.joined.length < TOTAL) scheduleJoin(600 + Math.floor(Math.random() * 250));
+    if (S.joined.length < TOTAL) scheduleJoin(1800 + Math.floor(Math.random() * 600));
     else showToast('🎉 50명 전원 입장 완료! 이제 역할 회의가 계속됩니다.', null, true);
   }
 
@@ -1207,13 +1202,8 @@
 
   /* ───────────────────────── 9. 목소리 토글 · 드로어 ───────────────────────── */
   function setVoice(on) {
-    if (!Voice.supported) on = false;
-    Voice.setEnabled(on);
-    if (!el.voice) return;
-    el.voice.setAttribute('aria-pressed', String(!!on));
-    el.voice.textContent = on ? '🔊 목소리 켜짐' : '🔇 소리 꺼짐';
-    el.voice.title = on ? '누르면 목소리를 끕니다' : (Voice.hasKoreanVoice() ? '누르면 새 대화를 소리로 읽어요' : '한국어 음성팩이 없으면 기본 음성으로 읽어요');
-    updateCounters();
+    /* v3.3 : 목소리(TTS) 사용 안 함 — 항상 조용히 */
+    Voice.setEnabled(false);
   }
   function hasMini() {
     if (!hasMiniMQ) hasMiniMQ = window.matchMedia ? window.matchMedia('(min-width:1024px)') : { matches: false };
@@ -1366,10 +1356,6 @@
     }
     el.scrim.addEventListener('click', closeDrawer);
     el.close.addEventListener('click', closeDrawer);
-    el.voice.addEventListener('click', function () {
-      if (!Voice.supported) return;
-      setVoice(!Voice.enabled);
-    });
     el.pause.addEventListener('click', function () {
       if (S.state === 'running') pauseMeeting();
       else if (S.state === 'paused' || S.state === 'idle') startMeeting();
@@ -1436,14 +1422,7 @@
   }
 
   function initVoiceBtn() {
-    if (!Voice.supported) {
-      el.voice.disabled = true;
-      el.voice.textContent = '🔇 소리 꺼짐';
-      el.voice.title = '이 브라우저는 음성 읽기(TTS)를 지원하지 않아요.';
-      el.voice.setAttribute('aria-pressed', 'false');
-    } else {
-      el.voice.title = Voice.hasKoreanVoice() ? '누르면 새 대화를 소리로 읽어요 (기본 꺼짐)' : '한국어 음성팩이 없으면 기본 음성으로 읽어요 (기본 꺼짐)';
-    }
+    /* v3.3 : 목소리(TTS) 버튼 제거 — 아무것도 하지 않음 */
   }
 
   function boot() {

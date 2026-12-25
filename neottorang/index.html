@@ -282,8 +282,40 @@ body.mv-open{overflow:hidden}
 @media (max-width:560px){
   .btn-old{display:none}
 }
+
+/* v3.3 : 🎤 콘서트방 입장 — 히어로 버튼 나란히 + 중앙 갈라짐 극장 커튼 */
+.hero-actions{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.hero-actions .hero-mv{margin-top:0}
+.hero-concert{background:linear-gradient(135deg,#e9bd63,#ffe7a6 45%,#d9a94a);color:#16233b;border-color:#fff6dc;text-shadow:none;animation:concertGlow 2.4s ease-in-out infinite}
+.hero-concert:hover{background:linear-gradient(135deg,#ffd98a,#fff3cf 45%,#e8b95a);border-color:#fff;color:#0d1729}
+@keyframes concertGlow{0%,100%{box-shadow:0 0 0 0 rgba(243,210,142,.0),0 6px 18px rgba(6,12,24,.35)}50%{box-shadow:0 0 0 7px rgba(243,210,142,.22),0 8px 26px rgba(243,210,142,.55)}}
+.curtain-ov{position:fixed;inset:0;z-index:300;display:none;overflow:hidden;background:#04070d}
+.curtain-ov.open{display:block}
+.curtain-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#04070d;z-index:1}
+.curtain-half{position:absolute;top:0;bottom:0;width:50.4%;z-index:2;will-change:transform;transition:transform .85s cubic-bezier(.77,0,.18,1);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 5px,rgba(255,255,255,.06) 12px 18px,rgba(0,0,0,.34) 30px 38px),linear-gradient(180deg,#213c6e 0%,#16233b 38%,#0b1426 100%)}
+.curtain-half.left{left:0;box-shadow:inset -22px 0 34px rgba(0,0,0,.6)}
+.curtain-half.right{right:0;box-shadow:inset 22px 0 34px rgba(0,0,0,.6)}
+.curtain-half::before{content:'';position:absolute;top:0;bottom:0;width:10px;z-index:1;background:linear-gradient(90deg,#6d4f1c,#f3d28e 45%,#c89d4e 62%,#6d4f1c);box-shadow:0 0 20px rgba(243,210,142,.7)}
+.curtain-half.left::before{right:0}
+.curtain-half.right::before{left:0}
+.curtain-half::after{content:'';position:absolute;left:0;right:0;top:0;height:52px;background:linear-gradient(180deg,#8a6a2c,#c89d4e 55%,#8a6a2c);box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.curtain-ov.part .curtain-half.left{transform:translateX(-101%)}
+.curtain-ov.part .curtain-half.right{transform:translateX(101%)}
+.curtain-ov.closing .curtain-half{transition-duration:.62s}
+.curtain-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:#f3d28e;text-align:center;pointer-events:none;transition:opacity .28s ease;text-shadow:0 4px 18px rgba(0,0,0,.7);width:92%}
+.curtain-title img{border-radius:14px;background:rgba(251,248,243,.96);padding:6px 14px;height:clamp(48px,8vw,84px);width:auto}
+.curtain-title b{font-size:clamp(19px,3.2vw,34px);font-weight:900;letter-spacing:-.03em}
+.curtain-title em{font-style:normal;font-size:13px;font-weight:800;color:#e3cf9f}
+.curtain-ov.part .curtain-title{opacity:0}
+body.curtain-open{overflow:hidden}
+body.curtain-open .mascots{display:none !important}
+body.curtain-open #ctToggle{display:none !important}
+@media (max-width:560px){ .hero-actions{gap:6px} .hero-actions .hero-mv{padding:7px 12px;font-size:12px} }
 @media (prefers-reduced-motion:reduce){
   .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic,.pg-act,.hero-mv{transition:none !important}
+  .hero-concert{animation:none !important}
+  .curtain-half,.curtain-title{transition:none !important}
   .mascot,.mascot img{animation:none !important}
   .poof{display:none}
 }
@@ -369,7 +401,10 @@ body.mv-open{overflow:hidden}
         <span class="topic t3" role="listitem"><b>03</b>따뜻한 소리감성</span>
         <span class="topic t4" role="listitem"><b>04</b>행복한 힐링필드</span>
       </div>
-      <button type="button" class="hero-mv" id="heroMvBtn" aria-haspopup="dialog" aria-controls="heroMvModal">🎬 크루 MV 보기</button>
+      <div class="hero-actions">
+        <button type="button" class="hero-mv" id="heroMvBtn" aria-haspopup="dialog" aria-controls="heroMvModal">🎬 크루 MV 보기</button>
+        <button type="button" class="hero-mv hero-concert" id="heroConcertBtn" aria-haspopup="dialog" aria-controls="curtainOv">🎤 콘서트방 입장</button>
+      </div>
     </div>
   </section>
 
@@ -903,6 +938,53 @@ const MC = (() => {
     if (e.target === modal || (e.target && e.target.classList && e.target.classList.contains('mv-backdrop'))) close();
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+})();
+</script>
+<!-- ⑥ v3.3 🎤 콘서트방 입장 — 중앙 갈라짐 극장 커튼 + 전체 화면 무대(iframe) -->
+<div class="curtain-ov" id="curtainOv" aria-hidden="true">
+  <iframe id="curtainFrame" title="너또랑 전국 순회공연 콘서트방" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <div class="curtain-half left" aria-hidden="true"></div>
+  <div class="curtain-half right" aria-hidden="true"></div>
+  <div class="curtain-title" id="curtainTitle" aria-hidden="true">
+    <img src="img/logo_neottorang_combined.png?v=29" alt="">
+    <b>🎤 너또랑 전국 순회 콘서트방</b>
+    <em>무대의 막이 오릅니다…</em>
+  </div>
+</div>
+<script>
+/* v3.3 🎤 콘서트방 입장 — 닫힌 커튼 0.42초 → 중앙 갈라짐 0.85초 → concert.html?embed=1 무대
+   · 뒤로가기(← 메인으로 · 커튼 닫기)는 iframe 안에서 postMessage('neottorang-concert-close') → 커튼이 닫히며 메인 복귀 */
+(function(){
+  var ov = document.getElementById('curtainOv'), frame = document.getElementById('curtainFrame'), btn = document.getElementById('heroConcertBtn');
+  if (!ov || !frame || !btn) return;
+  var openT = null, closeT = null;
+  function openCurtain(){
+    if (ov.classList.contains('open')) return;
+    clearTimeout(closeT);
+    ov.classList.remove('part', 'closing'); ov.classList.add('open');
+    ov.setAttribute('aria-hidden', 'false'); document.body.classList.add('curtain-open');
+    frame.src = 'concert.html?embed=1';
+    try { history.pushState({ neottorangConcert: 1 }, ''); } catch (e) {}
+    openT = setTimeout(function(){ ov.classList.add('part'); }, 420);
+  }
+  function closeCurtain(){
+    if (!ov.classList.contains('open')) return;
+    clearTimeout(openT);
+    ov.classList.add('closing'); ov.classList.remove('part');
+    closeT = setTimeout(function(){
+      ov.classList.remove('open', 'closing'); ov.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('curtain-open'); frame.src = 'about:blank';
+      if (btn && btn.focus) { try { btn.focus(); } catch (e) {} }
+    }, 680);
+  }
+  btn.addEventListener('click', openCurtain);
+  window.addEventListener('message', function(ev){
+    if (ev.origin !== location.origin && ev.origin !== 'null') return;
+    if (ev.data && ev.data.type === 'neottorang-concert-close') closeCurtain();
+  });
+  window.addEventListener('popstate', function(){ if (ov.classList.contains('open')) closeCurtain(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ov.classList.contains('open')) closeCurtain(); });
+  window.__neottorangCurtain = { open: openCurtain, close: closeCurtain };
 })();
 </script>
 <script src="chattok.js?v=1" defer></script>

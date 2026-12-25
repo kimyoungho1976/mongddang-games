@@ -19,14 +19,14 @@ body.ct-drawer-open #ctToggle{opacity:0;pointer-events:none}
    · hero-txt(z 20)는 왼쪽, 이 띠는 왼쪽 47%부터 오른쪽 끝까지 → 글을 가리지 않음
    · 대화가 「진행 중」일 때만 opacity+translateY 0.45s 로 살며시 올라오고,
      일시정지·종료·숨기기 때는 아래로 사라져 순수 크루 히어로가 보임 */
-#ctTicker{display:none;position:absolute;left:47%;right:0;bottom:0;height:112px;z-index:5;overflow:hidden;cursor:pointer;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.35;
+#ctTicker{display:none;position:absolute;left:47%;right:0;bottom:0;height:148px;z-index:5;overflow:hidden;cursor:pointer;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.35;
   background:linear-gradient(90deg,rgba(13,23,41,0) 0%,rgba(13,23,41,.52) 7%,rgba(13,23,41,.8) 24%,rgba(13,23,41,.9) 100%);
   border-top:1.5px solid rgba(200,157,78,.0);
   opacity:0;transform:translateY(18px);pointer-events:none;
   transition:opacity .45s ease,transform .45s ease,border-color .45s ease}
 #ctTicker.ct-show{opacity:1;transform:none;pointer-events:auto;border-top-color:rgba(200,157,78,.78)}
 #ctTicker:focus-visible{outline:3px solid #d66e58;outline-offset:-3px}
-.ct-tk-head{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 26px;height:32px;background:linear-gradient(90deg,rgba(22,35,59,0) 0%,rgba(22,35,59,.92) 18%,rgba(22,35,59,.96) 100%);border-bottom:1px solid rgba(200,157,78,.42);white-space:nowrap}
+.ct-tk-head{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 26px;height:28px;background:linear-gradient(90deg,rgba(22,35,59,0) 0%,rgba(22,35,59,.92) 18%,rgba(22,35,59,.96) 100%);border-bottom:1px solid rgba(200,157,78,.42);white-space:nowrap}
 .ct-tk-live{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#8ff0c4}
 .ct-tk-live i{width:7px;height:7px;border-radius:50%;background:#5fe0a8;animation:ctPulse 1.6s infinite}
 .ct-tk-title{font-size:13.5px;font-weight:900;color:#f3d28e;letter-spacing:-.02em}
@@ -37,18 +37,18 @@ body.ct-drawer-open #ctToggle{opacity:0;pointer-events:none}
 .ct-tk-hide:hover{border-color:#f3d28e;color:#f3d28e}
 .ct-tk-open{background:#f3d28e;border:1px solid #f3d28e;color:#16233b}
 .ct-tk-open:hover{background:#fff0c4}
-.ct-tk-feed{display:flex;align-items:stretch;gap:8px;padding:7px 12px 8px 26px;height:79px;overflow:hidden;justify-content:flex-end}
-.ct-tk-item{display:flex;gap:7px;align-items:flex-start;flex:0 1 228px;min-width:0;padding:6px 9px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);animation:ctMfIn .4s cubic-bezier(.2,.8,.25,1) both}
+.ct-tk-feed{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:5px 12px 6px 26px;height:120px;overflow:hidden;justify-content:flex-end}
+.ct-tk-item{display:flex;gap:7px;align-items:center;flex:0 0 auto;width:100%;max-width:100%;min-width:0;padding:4px 9px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);animation:ctMfIn .4s cubic-bezier(.2,.8,.25,1) both}
 .ct-tk-item.is-out{animation:ctMfOut .34s ease both}
 .ct-tk-item.ct-tk-review{background:rgba(200,157,78,.26);border-color:rgba(243,210,142,.72)}
 @keyframes ctMfIn{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:none}}
 @keyframes ctMfOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px) scale(.96)}}
-.ct-tk-ava{flex:0 0 auto;width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1.5px solid #c89d4e;background:#16233b}
-.ct-tk-mas{flex:0 0 auto;width:24px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.ct-tk-ava{flex:0 0 auto;width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1.5px solid #c89d4e;background:#16233b}
+.ct-tk-mas{flex:0 0 auto;width:22px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .ct-tk-txt{min-width:0;flex:1 1 auto}
-.ct-tk-txt b{display:block;font-size:11.5px;font-weight:900;color:#f3d28e;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-tk-txt b{display:block;font-size:11px;font-weight:900;color:#f3d28e;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ct-tk-txt b em{font-style:normal;font-weight:800;color:#9fb0c8;font-size:10.5px;margin-left:4px}
-.ct-tk-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;font-weight:600;line-height:1.38;color:#eef2f9}
+.ct-tk-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;font-weight:600;line-height:1.28;color:#eef2f9}
 .ct-tk-empty{display:flex;align-items:center;font-size:12px;font-weight:800;color:#c9d4e6;padding-left:4px}
 
 /* ── ③ 배경 어둠막(모바일/태블릿에서만) ── */
