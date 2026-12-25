@@ -35,11 +35,11 @@
 
   /* ── ② 곡 구간 (30초 MV 기준 · 비율 0~1) ── */
   var SECTIONS = [
-    { key: 'intro', label: '인트로', from: 0, to: 0.17, c1: '#8fd8ff', c2: '#3a6df0', cg: '#bfe8ff', call: ['bell', '무대의 불이 켜진다! 다 같이 손 흔들어요!'] },
-    { key: 'verse', label: '벌스', from: 0.17, to: 0.40, c1: '#7ff0d0', c2: '#2f8f8f', cg: '#a8ffe6', call: ['bear', '따뜻한 목소리로 천천히 시작해 볼까요?'] },
-    { key: 'chorus', label: '후렴', from: 0.40, to: 0.60, c1: '#ffd166', c2: '#ff7a59', cg: '#ffe6a0', call: ['bird', '후렴이다! 다 같이 따라 불러요! 🎶'] },
-    { key: 'climax', label: '클라이맥스', from: 0.60, to: 0.84, c1: '#ff7ab8', c2: '#ff5a3c', cg: '#ffb0d6', call: ['bell', '절정! 객석 50명, 빛봉을 힘껏 흔들어요!'] },
-    { key: 'encore', label: '앵콜', from: 0.84, to: 1.01, c1: '#c59bff', c2: '#4fb8ff', cg: '#e0ccff', call: ['bear', '앵콜! 앵콜! 우리 크루가 최고예요!'] }
+    { key: 'intro', label: '인트로', from: 0, to: 0.17, c1: '#8fd8ff', c2: '#3a6df0', cg: '#bfe8ff', call: ['bell', '안녕하세요! 너또랑에 오신 걸 환영해요! 딸랑딸랑, 별빛 종이에요!'], voice: 'bell_hello' },
+    { key: 'verse', label: '벌스', from: 0.17, to: 0.40, c1: '#7ff0d0', c2: '#2f8f8f', cg: '#a8ffe6', call: ['bear', '편안한 공간미학, 따뜻한 소리감성! 함께 있으면 마음이 포근해져요!'], voice: 'bear_axis' },
+    { key: 'chorus', label: '후렴', from: 0.40, to: 0.60, c1: '#ffd166', c2: '#ff7a59', cg: '#ffe6a0', call: ['bird', '와아! 다 같이 박수 짝짝짝!'], voice: 'bird_cheer' },
+    { key: 'climax', label: '클라이맥스', from: 0.60, to: 0.84, c1: '#ff7ab8', c2: '#ff5a3c', cg: '#ffb0d6', call: ['bell', '오늘 무대 그냥 지나치면 진짜 손해예요!'], voice: 'bell_hook' },
+    { key: 'encore', label: '앵콜', from: 0.84, to: 1.01, c1: '#c59bff', c2: '#4fb8ff', cg: '#e0ccff', call: ['bear', '내일 또 만나요! 너또랑~'], voice: 'bear_bye' }
   ];
 
   /* ── ③ 크리에이터 50인 (index.html 과 같은 이름·역할) ── */
@@ -94,7 +94,7 @@
     chipEls.forEach(function (b, k) { var on = k === tourI; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
     document.title = t.tag + ' ' + t.city + ' ' + t.spot + ' — 🎤 너또랑 전국 순회공연 콘서트방';
     if (announce) {
-      mascotCall('bird', t.cheer + ' 반갑습니다! 이번 회차 시작!', 3600);
+      mascotSay('bird', t.cheer + ' 반갑습니다! 이번 회차 시작!', 3600, { voice: 'bird_hello' });
       pushCityCheers(t);
       crowd.cheer(0.66);
     }
@@ -116,10 +116,16 @@
       a.className = 'seat'; a.href = 'ambassador.html?id=' + no; a.target = '_blank'; a.rel = 'noopener';
       a.dataset.no = String(no);
       a.setAttribute('aria-label', c.name + ' 크리에이터 · ' + c.role + ' — 개인 페이지 새 창');
-      a.innerHTML = '<img class="seat-img" src="' + c.hug + '" alt="' + esc(c.name) + '" ' + (no <= 10 ? '' : 'loading="lazy" ') + 'decoding="async">' +
-        '<span class="seat-shade" aria-hidden="true"></span>' +
-        '<span class="seat-no">#' + pad(no) + '</span>' +
+      /* v3.5 : 좌석 번호(#01~#50)·네모 카드 제거 — 인물 캐릭터가 둥근 극장 의자에 앉은 미니 피규어.
+         이름·역할은 호버/포커스 말풍선(seat-cap)과 title·aria-label 로만 보여 준다. */
+      a.style.setProperty('--i', String((no - 1) % 25));
+      a.title = c.name + ' · ' + c.role;
+      a.innerHTML = '<span class="seat-fig">' +
+        '<span class="seat-back" aria-hidden="true"></span>' +
+        '<span class="seat-shoulders" aria-hidden="true"></span>' +
+        '<span class="seat-head"><img class="seat-img" src="' + c.hug + '" alt="" ' + (no <= 10 ? '' : 'loading="lazy" ') + 'decoding="async"></span>' +
         '<span class="seat-stick" aria-hidden="true"><i></i></span>' +
+        '</span>' +
         '<span class="seat-cap"><b>' + esc(c.name) + '</b><em>' + esc(c.role) + '</em></span>';
       frag.appendChild(a); seatEls.push(a);
     }
@@ -144,18 +150,81 @@
   var ledRNext = setupLed($('#ledR1'), $('#ledR2'), [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(function (k) { return HEROES[k]; }), 0);
   setInterval(function () { ledLNext(); ledRNext(); }, 4200);
 
-  /* ── ⑨ 마스코트 감독 3인방 ── */
+  /* ── ⑨ 마스코트 감독 3인방 (v3.5 : 말풍선 + 손 흔들기 + 공용 목소리 팩) ── */
   var mascots = {};
   $$('.st-mascot').forEach(function (m) { mascots[m.dataset.m] = m; });
-  var callT = null;
-  function mascotCall(key, text, ms) {
-    $$('.st-mascot').forEach(function (m) { m.classList.remove('saying', 'is-call'); });
+  var callTs = {}, waveTs = {};
+  function clearSays() { $$('.st-mascot').forEach(function (m) { m.classList.remove('saying', 'is-call'); clearTimeout(callTs[m.dataset.m]); }); }
+  /* mascotSay : 한 마리만 말하게 — 말풍선 + 손 흔들기(is-wave) + (opts.voice 있으면) 목소리 */
+  function mascotSay(key, text, ms, opts) {
     var m = mascots[key]; if (!m) return;
-    var b = m.querySelector('.m-bubble'); if (!b) return;
-    b.textContent = text; m.classList.add('saying', 'is-call');
-    clearTimeout(callT);
-    callT = setTimeout(function () { m.classList.remove('saying', 'is-call'); }, ms || 3600);
+    var b = m.querySelector('.m-bubble'); if (b) b.textContent = text;
+    m.classList.remove('is-wave');
+    void m.offsetWidth;
+    m.classList.add('saying', 'is-call', 'is-wave');
+    clearTimeout(callTs[key]);
+    callTs[key] = setTimeout(function () { m.classList.remove('saying', 'is-call'); }, ms || 3600);
+    clearTimeout(waveTs[key]);
+    waveTs[key] = setTimeout(function () { m.classList.remove('is-wave'); }, 1000);
+    if (opts && opts.voice) playVoice(opts.voice, opts.vol, { force: !!opts.force });
   }
+  /* mascotCall : 기존 호출 호환 — 다른 마스코트 말풍선을 닫고 한 마리만 */
+  function mascotCall(key, text, ms) {
+    clearSays();
+    mascotSay(key, text, ms);
+  }
+  /* v3.5 : 마스코트 공용 목소리 팩(3종 × 6상황 = 18 · audio/mascot/) */
+  var VOICE_LINES = {
+    bell: {
+      name: '별빛 종',
+      lines: {
+        hello: '안녕하세요! 너또랑에 오신 걸 환영해요! 딸랑딸랑, 별빛 종이에요!',
+        axis: '청결한 공간음색! 소음에서 벗어나 마음을 씻어 주는 또 하나의 세상이에요!',
+        cheer: '와아! 다 같이 박수 짝짝짝!',
+        hook: '오늘 무대 그냥 지나치면 진짜 손해예요!',
+        comfort: '오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!',
+        bye: '내일 또 만나요! 너또랑~'
+      }
+    },
+    bear: {
+      name: '구름 곰',
+      lines: {
+        hello: '안녕! 구름 곰이야. 너또랑에 온 걸 환영해!',
+        axis: '편안한 공간미학, 따뜻한 소리감성! 함께 있으면 마음이 포근해져요!',
+        cheer: '와아! 다 같이 박수 짝짝짝!',
+        hook: '오늘 무대 그냥 지나치면 진짜 손해예요!',
+        comfort: '오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!',
+        bye: '내일 또 만나요! 너또랑~'
+      }
+    },
+    bird: {
+      name: '아기 노래새',
+      lines: {
+        hello: '짹짹! 아기 노래새예요! 너또랑에 오신 걸 환영해요!',
+        axis: '따뜻한 소리감성, 행복한 힐링필드! 노래하는 세상이에요!',
+        cheer: '와아! 다 같이 박수 짝짝짝!',
+        hook: '오늘 무대 그냥 지나치면 진짜 손해예요!',
+        comfort: '오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!',
+        bye: '내일 또 만나요! 너또랑~'
+      }
+    }
+  };
+  var SIT_CYCLE = ['hello', 'axis', 'cheer', 'hook', 'comfort', 'bye'];
+  var sitIdx = { bell: 0, bear: 0, bird: 0 }, lastTalk = {};
+  function mascotTalk(key, force) {            // 호버/클릭 → 다음 상황 멘트 차례로
+    var v = VOICE_LINES[key]; if (!v) return;
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (!force && now - (lastTalk[key] || 0) < 700) return;
+    lastTalk[key] = now;
+    var sit = SIT_CYCLE[sitIdx[key] % SIT_CYCLE.length]; sitIdx[key]++;
+    mascotSay(key, v.lines[sit], 3200, { voice: key + '_' + sit, force: force });
+  }
+  $$('.st-mascot').forEach(function (m) {
+    var key = m.dataset.m;
+    m.addEventListener('mouseenter', function () { if (!m.classList.contains('is-call')) mascotTalk(key, false); });
+    m.addEventListener('click', function () { mascotTalk(key, true); });
+    m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mascotTalk(key, true); } });
+  });
 
   /* ── ⑩ 객석 라이브 한마디 ── */
   var CHAT_TPL = [
@@ -229,6 +298,7 @@
       var on = b.dataset.step === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
     });
     clearTimeout(showT);
+    if (key === 'cta') setTimeout(function () { askCrew(false); }, 150);
     if (showAuto) showT = setTimeout(function () { setStep(showI + 1); }, SHOW[showI].ms);
   }
   $$('.st-stepbtn').forEach(function (b, k) {
@@ -274,210 +344,93 @@
     syncSound();
   });
 
-  /* ── ⑫-b 🎉 Web Audio 함성·박수·객석 웅성거림 엔진 (0원 · 오디오 파일 0개) ──
-     · 🔊 소리 켜기를 누를 때만 AudioContext 생성(자동재생 정책 준수 — 음소거 중에는 아무 노드도 만들지 않음)
-     · bed  : 브라운 노이즈 → 밴드패스 620Hz → 저역통과 1900Hz, 0.08~0.13로 느린 LFO(0.055Hz) 호흡 +
-              공기층 '쉬~' 노이즈(2.6kHz 밴드패스, 0.02~0.045)
-     · 박수  : 노이즈 스웰(밴드패스 1.5kHz) + 짧은 clap 타격 버퍼 여러 개(시간·음높이·좌우 랜덤)
-     · 환호  : '우~'·'예~' 합창 — 톱니파 성대 → 피치 슬라이드 + 포먼트 밴드패스 2개(F1·F2) + 비브라토
-     · 이벤트: 개막 커튼 공개 · 후렴/클라이맥스/앵콜 구간 · 도시 회차 전환 · 객석 함성 급등 · 좌석 클릭 · 잔잔한 랜덤 환호 */
-  var crowd = (function () {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx = null, bus = null, master = null, bedGain = null, airGain = null, noiseBuf = null, clapBuf = null;
-    var enabled = true, active = false, started = false, cheers = 0;
-    var BED = 0.105, AIR = 0.032, LFO_BED = 0.022, LFO_AIR = 0.012;
-
-    function makeNoise(sec, brown) {
-      var sr = ctx.sampleRate, len = Math.floor(sr * sec);
-      var buf = ctx.createBuffer(2, len, sr);
-      for (var ch = 0; ch < 2; ch++) {
-        var d = buf.getChannelData(ch), last = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (var i = 0; i < len; i++) {
-          var w = Math.random() * 2 - 1;
-          if (brown) { last = (last + 0.028 * w) / 1.028; d[i] = last * 3.4; }
-          else {
-            b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
-            b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
-            d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
-          }
-        }
-      }
-      return buf;
-    }
-    function makeClap() {
-      var sr = ctx.sampleRate, len = Math.floor(sr * 0.22), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
-      var hits = [0, 0.014 + Math.random() * 0.01, 0.034 + Math.random() * 0.012];
-      for (var h = 0; h < hits.length; h++) {
-        var st = Math.floor(hits[h] * sr), n = Math.floor(sr * 0.05);
-        for (var i = 0; i < n && st + i < len; i++) d[st + i] += (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.011));
-      }
-      for (var j = 0; j < len; j++) d[j] *= 0.55;
-      return buf;
-    }
-    function panNode(v) {
-      if (ctx.createStereoPanner) {
-        var p = ctx.createStereoPanner();
-        p.pan.value = Math.max(-1, Math.min(1, (typeof v === 'number' && isFinite(v)) ? v : 0));
-        return p;
-      }
-      return ctx.createGain();
-    }
-    function init() {
-      if (!AC) return false;
-      if (ctx) return true;
-      try { ctx = new AC(); } catch (e) { ctx = null; return false; }
-      try {
-        var comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -18; comp.knee.value = 24; comp.ratio.value = 6; comp.attack.value = 0.006; comp.release.value = 0.24;
-        master = ctx.createGain(); master.gain.value = 0.9;
-        master.connect(comp); comp.connect(ctx.destination);
-        bus = ctx.createGain(); bus.gain.value = 0;
-        bus.connect(master);
-        noiseBuf = makeNoise(4, true);
-        clapBuf = makeClap();
-
-        /* ① 객석 웅성거림 bed */
-        var src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-        var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 620; bp.Q.value = 0.55;
-        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1900;
-        bedGain = ctx.createGain(); bedGain.gain.value = 0.0001;
-        src.connect(bp); bp.connect(lp); lp.connect(bedGain); bedGain.connect(bus);
-        src.start();
-
-        /* ①-b 공기층 — '쉬~' */
-        var src2 = ctx.createBufferSource(); src2.buffer = noiseBuf; src2.loop = true; src2.playbackRate.value = 1.31;
-        var bp2 = ctx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = 2600; bp2.Q.value = 0.5;
-        airGain = ctx.createGain(); airGain.gain.value = 0.0001;
-        src2.connect(bp2); bp2.connect(airGain); airGain.connect(bus);
-        src2.start();
-
-        /* 느린 호흡 LFO */
-        var lfo = ctx.createOscillator(); lfo.frequency.value = 0.055;
-        var lfoG = ctx.createGain(); lfoG.gain.value = LFO_BED;
-        lfo.connect(lfoG); lfoG.connect(bedGain.gain); lfo.start();
-        var lfo2 = ctx.createOscillator(); lfo2.frequency.value = 0.09;
-        var lfo2G = ctx.createGain(); lfo2G.gain.value = LFO_AIR;
-        lfo2.connect(lfo2G); lfo2G.connect(airGain.gain); lfo2.start();
-
-        var t = ctx.currentTime;
-        bedGain.gain.setValueAtTime(0.0001, t); bedGain.gain.linearRampToValueAtTime(BED, t + 2.2);
-        airGain.gain.setValueAtTime(0.0001, t); airGain.gain.linearRampToValueAtTime(AIR, t + 2.2);
-        started = true;
-      } catch (e) { ctx = null; started = false; bus = null; return false; }
+  /* ── ⑫-b 🎉 실제 CC0 박수·환호 SFX + 마스코트 공용 목소리 팩 (v3.5) ──
+     · 기존 합성 '브라운 노이즈 bed + 0.055Hz 호흡 LFO + 공기층 쉬~' → 「파도소리」 지적을 받아 **완전 삭제**
+     · SFX = Openverse(Freesound) CC0 1.0 실제 군중 박수·환호 MP3 2종 (audio/sfx/applause_cc0.mp3 · cheer_cc0.mp3, 2.8s·2.3s)
+     · 목소리 = edge-tts 0원 마스코트 공용 목소리 팩 22개 (audio/mascot/*.mp3)
+     · 🔊 소리 켜기 → 영상 소리 + 함성 + 목소리 / 🎉 함성 켜짐·끔 → SFX 토글
+     · 첫 사용자 클릭·키 입력에서 오디오 잠금 해제(자동재생 정책) — 그 전에는 조용히 말풍선만 */
+  var unlocked = false;
+  function unlockAudio() { unlocked = true; }
+  document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+  document.addEventListener('keydown', unlockAudio, true);
+  var voiceCur = null;
+  function soundIsOn() { return !!(video && !video.muted); }
+  function playVoice(name, vol, opts) {
+    var o = opts || {};
+    if (!unlocked) return false;
+    if (!o.force && !soundIsOn()) return false;
+    try {
+      if (voiceCur) { try { voiceCur.pause(); } catch (e) { } }
+      var a = new Audio('audio/mascot/' + name + '.mp3?v=1');
+      a.volume = (typeof vol === 'number') ? Math.max(0, Math.min(1, vol)) : 1;
+      voiceCur = a;
+      var p = a.play(); if (p && p.catch) p.catch(function () { });
       return true;
+    } catch (e) { return false; }
+  }
+
+  var crowd = (function () {
+    var enabled = true, active = false, cheers = 0;
+    var SRC = { a: 'audio/sfx/applause_cc0.mp3?v=1', c: 'audio/sfx/cheer_cc0.mp3?v=1' };
+    var pool = { a: [], c: [] }, idx = { a: 0, c: 0 };
+    function build(k, n) {
+      for (var i = 0; i < n; i++) {
+        try { var au = new Audio(SRC[k]); au.preload = 'auto'; pool[k].push(au); } catch (e) { }
+      }
     }
-    function applyGain() {
-      if (!ctx || !bus) return;
+    function play(key, vol) {
+      if (!unlocked || !active || !enabled) return;
+      var list = pool[key]; if (!list || !list.length) return;
+      var au = list[idx[key] % list.length]; idx[key]++;
       try {
-        var t = ctx.currentTime;
-        bus.gain.cancelScheduledValues(t);
-        bus.gain.setTargetAtTime((enabled && active) ? 1 : 0, t, 0.12);
+        au.pause(); au.currentTime = 0;
+        au.volume = Math.max(0.05, Math.min(1, vol));
+        var p = au.play(); if (p && p.catch) p.catch(function () { });
+        cheers++;
       } catch (e) { }
     }
     function start() {
-      if (!init()) return;
       active = true;
-      try { if (ctx.state === 'suspended' && ctx.resume) { var pr = ctx.resume(); if (pr && pr.catch) pr.catch(function () { }); } } catch (e) { }
-      applyGain();
+      if (!pool.a.length) { build('a', 2); build('c', 2); }
     }
-    function stop() { active = false; applyGain(); }
-    function setEnabled(on) { enabled = !!on; applyGain(); }
+    function stop() { active = false; }
+    function setEnabled(on) { enabled = !!on; }
     function toggle() { setEnabled(!enabled); return enabled; }
-
-    /* 환호 목소리 1명 — '우~'(F1 380 / F2 860) 또는 '예~'(F1 520 / F2 1850) */
-    function voice(kind, t, power, pan, durMul) {
-      var isWoo = kind === 'woo';
-      var f0 = isWoo ? 330 + Math.random() * 170 : 280 + Math.random() * 150;
-      var dur = (isWoo ? 1.05 : 0.7) * durMul;
-      var osc = ctx.createOscillator(); osc.type = 'sawtooth';
-      if (isWoo) {
-        osc.frequency.setValueAtTime(f0 * 0.86, t);
-        osc.frequency.exponentialRampToValueAtTime(f0 * 1.07, t + 0.2 + Math.random() * 0.08);
-        osc.frequency.setValueAtTime(f0 * 1.07, t + dur * 0.62);
-        osc.frequency.exponentialRampToValueAtTime(f0 * 0.82, t + dur);
-      } else {
-        osc.frequency.setValueAtTime(f0 * 1.15, t);
-        osc.frequency.exponentialRampToValueAtTime(f0, t + 0.085);
-        osc.frequency.setValueAtTime(f0, t + dur * 0.55);
-        osc.frequency.exponentialRampToValueAtTime(f0 * 0.88, t + dur);
-      }
-      var vib = ctx.createOscillator(); vib.frequency.value = 4.6 + Math.random() * 1.8;
-      var vibG = ctx.createGain(); vibG.gain.value = 4 + Math.random() * 4;
-      vib.connect(vibG); vibG.connect(osc.frequency);
-      vib.start(t); vib.stop(t + dur + 0.05);
-      var f1 = ctx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = isWoo ? 380 + Math.random() * 60 : 520 + Math.random() * 80; f1.Q.value = 4.2;
-      var f2 = ctx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = isWoo ? 860 + Math.random() * 120 : 1850 + Math.random() * 300; f2.Q.value = 6.5;
-      var g1 = ctx.createGain(); g1.gain.value = 1.0;
-      var g2 = ctx.createGain(); g2.gain.value = 0.5;
-      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600;
-      var env = ctx.createGain();
-      var peak = 0.04 * power;
-      env.gain.setValueAtTime(0.0001, t);
-      env.gain.linearRampToValueAtTime(peak, t + 0.09 + Math.random() * 0.05);
-      env.gain.setValueAtTime(peak, t + Math.max(0.12, dur * 0.5));
-      env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      osc.connect(f1); f1.connect(g1); g1.connect(lp);
-      osc.connect(f2); f2.connect(g2); g2.connect(lp);
-      lp.connect(env);
-      var pn = panNode(pan); env.connect(pn); pn.connect(bus);
-      osc.start(t); osc.stop(t + dur + 0.06);
-    }
-
-    /* 함성·박수 한 물결 — power 0.08(작게) ~ 1.15(클라이맥스) */
+    /* 함성·박수 한 물결 — power 0.08(작게) ~ 1.15(클라이맥스) → 볼륨 0.35 ~ 1.0 */
     function cheer(power, opts) {
-      if (!ctx || !started || !active || !enabled || ctx.state !== 'running') return;
       power = Math.max(0.08, Math.min(1.15, +power || 0.5));
-      var o = opts || {};
-      var basePan = typeof o.pan === 'number' ? o.pan : 0;
-      var t0 = ctx.currentTime + 0.02;
-      cheers++;
-
-      /* ② 박수 물결 — 노이즈 스웰 */
-      var dur = 1.6 + power * 1.9;
-      var src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-      src.playbackRate.value = 0.85 + Math.random() * 0.3;
-      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 420;
-      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500 + Math.random() * 500; bp.Q.value = 0.42;
-      var g = ctx.createGain();
-      var peak = 0.085 * power;
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.22 + 0.1 * power);
-      g.gain.exponentialRampToValueAtTime(peak * 0.72, t0 + dur * 0.5);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      var pn = panNode(basePan * 0.5);
-      src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(pn); pn.connect(bus);
-      src.start(t0); src.stop(t0 + dur + 0.08);
-
-      /* ②-b 박수 타격 — 짧은 clap 버퍼 여러 개 */
-      var n = Math.round(8 + power * 22);
-      for (var i = 0; i < n; i++) {
-        var ct = t0 + 0.04 + Math.random() * dur * 0.68;
-        var att = (ct - t0) / dur;
-        var cs = ctx.createBufferSource(); cs.buffer = clapBuf;
-        cs.playbackRate.value = 0.8 + Math.random() * 0.6;
-        var cf = ctx.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 1300 + Math.random() * 2400; cf.Q.value = 1.3;
-        var cg = ctx.createGain(); cg.gain.value = (0.05 + Math.random() * 0.07) * power * (1 - att * 0.45);
-        var cp = panNode(basePan + (Math.random() * 1.5 - 0.75));
-        cs.connect(cf); cf.connect(cg); cg.connect(cp); cp.connect(bus);
-        cs.start(ct); cs.stop(ct + 0.3);
+      var vol = Math.min(1, 0.3 + power * 0.62);
+      if (power >= 0.95) {                 // 클라이맥스: 환호 → 0.2초 뒤 박수
+        play('c', vol);
+        setTimeout(function () { play('a', vol * 0.92); }, 210);
+        return;
       }
-
-      /* ③ 환호성 — '우~'·'예~' 합창 여러 목소리 */
-      var vn = Math.round(2 + power * 3);
-      for (var v = 0; v < vn; v++) {
-        var kind = Math.random() < 0.58 ? 'woo' : 'hey';
-        var vt = t0 + 0.03 + Math.random() * 0.55;
-        voice(kind, vt, power * (0.7 + Math.random() * 0.3), basePan + (Math.random() * 1.5 - 0.75), 0.55 + Math.random() * 0.75);
-      }
+      play(power >= 0.55 || Math.random() < 0.45 ? 'a' : 'c', vol);
     }
     function debug() {
-      return { started: started, running: !!(ctx && ctx.state === 'running'), state: ctx ? ctx.state : 'none', enabled: enabled, active: active,
-        cheers: cheers, bed: BED, air: AIR, sampleRate: ctx ? ctx.sampleRate : 0 };
+      return { started: pool.a.length > 0, running: !!(enabled && active && unlocked), state: active ? 'running' : 'idle',
+        enabled: enabled, active: active, unlocked: unlocked, cheers: cheers,
+        clips: ['audio/sfx/applause_cc0.mp3', 'audio/sfx/cheer_cc0.mp3'] };
     }
     return { start: start, stop: stop, cheer: cheer, setEnabled: setEnabled, toggle: toggle,
       isEnabled: function () { return enabled; }, debug: debug };
   })();
   window.__ntCrowd = crowd;
+
+  /* 🎙️ 3️⃣ CTA — 마스코트 3인방 「가격은? 크루에게 물어보세요!」 (sound ON 이면 자동 재생, 버튼 클릭은 항상) */
+  var askBtn = $('#ctaAsk'), askPulseT = null;
+  function askCrew(force) {
+    ['bell', 'bear', 'bird'].forEach(function (k, i) {
+      setTimeout(function () { mascotSay(k, '가격은? 크루에게 물어보세요!', 3600); }, i * 90);
+    });
+    if (askBtn) {
+      askBtn.classList.remove('is-speaking'); void askBtn.offsetWidth; askBtn.classList.add('is-speaking');
+      clearTimeout(askPulseT); askPulseT = setTimeout(function () { askBtn.classList.remove('is-speaking'); }, 1100);
+    }
+    playVoice('ask_crew_trio', 1, { force: !!force });
+  }
+  if (askBtn) askBtn.addEventListener('click', function () { askCrew(true); });
 
   /* 🎉 함성 켜짐/끔 칩 (소리 켜기 옆 · 기본 켜짐) */
   var crowdBtn = $('#cCrowd');
@@ -490,11 +443,11 @@
   if (crowdBtn) crowdBtn.addEventListener('click', function () { crowd.toggle(); syncCrowdBtn(); });
   syncCrowdBtn();
 
-  /* 잔잔한 랜덤 환호 — 소리가 켜져 있을 때만, 7초마다 45% 확률로 아주 작게 */
+  /* 잔잔한 랜덤 환호 — 소리가 켜져 있을 때만, 9초마다 30% 확률로 아주 작게 (실제 CC0 MP3 · 파도소리 bed 없음) */
   setInterval(function () {
     if (!crowd.debug().running) return;
-    if (Math.random() < 0.45) crowd.cheer(0.2, { pan: Math.random() * 1.5 - 0.75 });
-  }, 7000);
+    if (Math.random() < 0.3) crowd.cheer(0.18);
+  }, 9000);
 
   /* ── ⑬ 구간 · 비트 · 함성 ── */
   var curSec = -1, lastBeat = -1, cheerAcc = 0, nextCheer = 500;
@@ -513,6 +466,7 @@
     if (secBadgeTxt) secBadgeTxt.textContent = '♪ ' + s.label;
     if (audSec) audSec.textContent = '♪ ' + s.label;
     mascotCall(s.call[0], s.call[1], 3400);
+    if (s.voice) setTimeout(function () { playVoice(s.voice, 0.95); }, s.key === 'intro' ? 500 : 150);
     if (s.key === 'chorus') crowd.cheer(0.62);
     if (s.key === 'climax') { burst(46); crowd.cheer(1.0); }
     if (s.key === 'encore') { burst(26); crowd.cheer(0.72); }
@@ -589,7 +543,7 @@
     if (reduce || params.get('skipintro') === '1') { goLive(); return; }
     setTimeout(function () { stage.classList.add('curtain-open'); }, 480);
     setTimeout(function () { stage.classList.add('crew-up'); }, 1120);
-    setTimeout(function () { stage.classList.add('curtain-done', 'is-live'); burst(40); mascotCall('bell', '짜잔! 무대가 열렸어요! 다 같이 즐겨요! 🎉', 3200); crowd.cheer(0.9); }, 2080);
+    setTimeout(function () { stage.classList.add('curtain-done', 'is-live'); burst(40); mascotCall('bell', '짜잔! 무대가 열렸어요! 다 같이 박수 짝짝짝! 🎉', 3200); playVoice('bell_cheer', 0.95); crowd.cheer(0.9); }, 2080);
     setTimeout(function () { setStep(showI); }, 2200);
   }
 

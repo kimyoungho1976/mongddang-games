@@ -328,7 +328,29 @@ body.curtain-open{overflow:hidden}
 body.curtain-open .mascots{display:none !important}
 body.curtain-open #ctToggle{display:none !important}
 @media (max-width:560px){ .hero-actions{gap:6px} .hero-actions .hero-mv{padding:7px 12px;font-size:12px} }
+/* v3.5 : 마스코트 말풍선 · 손 흔들기 · 크루 카드 한마디 말풍선 */
+.mascot{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mascot.is-out{pointer-events:none}
+@keyframes mcWave{0%,100%{transform:rotate(0) scale(1) translateY(0)}20%{transform:rotate(-13deg) scale(1.12) translateY(-5px)}45%{transform:rotate(11deg) scale(1.07) translateY(-2px)}70%{transform:rotate(-11deg) scale(1.12) translateY(-5px)}}
+.mascot.is-wave img{animation:mcWave .44s ease-in-out 2 !important}
+.mc-bubble{position:fixed;left:0;top:0;z-index:2147483647;max-width:min(270px,74vw);padding:9px 13px;border-radius:14px;background:#fff;color:#16233b;
+  font-size:13px;font-weight:800;line-height:1.35;letter-spacing:-.01em;word-break:keep-all;white-space:normal;text-align:center;
+  box-shadow:0 10px 28px rgba(6,12,24,.42),0 0 0 2px rgba(243,210,142,.7);pointer-events:none;
+  opacity:0;transform:translate(-50%,-100%) translateY(6px) scale(.96);transform-origin:50% 100%;transition:opacity .2s ease,transform .2s ease}
+.mc-bubble.on{opacity:1;transform:translate(-50%,-100%) translateY(0) scale(1)}
+.mc-bubble::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;width:0;height:0;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.mc-bubble.below{transform:translate(-50%,0) translateY(-6px) scale(.96);transform-origin:50% 0}
+.mc-bubble.below.on{transform:translate(-50%,0) translateY(0) scale(1)}
+.mc-bubble.below::after{bottom:auto;top:-7px;border-top:0;border-bottom-color:#fff}
+.slice-bub{position:absolute;left:7px;right:7px;top:34px;z-index:4;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.96);color:#16233b;
+  font-size:11.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.36);opacity:0;transform:translateY(-4px) scale(.97);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+.slice-bub::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;width:0;height:0;border:6px solid transparent;border-top-color:rgba(255,255,255,.96);border-bottom:0}
+.slice:hover .slice-bub,.slice:focus-visible .slice-bub,.slice.is-talk .slice-bub{opacity:1;transform:none}
+.topics .topic{cursor:pointer}
 @media (prefers-reduced-motion:reduce){
+  .mascot.is-wave img{animation:none !important}
+  .mc-bubble,.slice-bub{transition:none !important}
   .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic,.pg-act,.hero-mv{transition:none !important}
   .hero-concert{animation:none !important}
   .curtain-half,.curtain-title{transition:none !important}
@@ -501,6 +523,19 @@ const CREATORS = [
 ];
 const byNo = {};
 CREATORS.forEach(c => { byNo[c.no] = c; });
+/* v3.5 : 크루 카드 호버·포커스 말풍선 — 크리에이터 본인 목소리 한마디(역할별) */
+const CREATOR_QUOTES = {
+  '쇼츠 훅': '너또랑! 첫 3초에 시선 잡는 비결, 내가 보여줄게!',
+  '쇼핑쇼츠': '쓰기 전과 후가 이렇게 달라진다고? 너또랑 최고야!',
+  '현장영상': '사진이 아니라 살아있는 장면 — 너또랑이 딱이야!',
+  '스레드 홍보': '한 줄이면 퍼져 나가! 너또랑, 넌 나에게 최고의 동반자야!',
+  'KDP 홍보': '책 한 권의 온기를 너또랑 목소리로 전할게!',
+  '프로그램 소개': '누르면 바로 돼! 너또랑과 함께라면 어렵지 않아!',
+  '시니어 콘텐츠': '천천히, 오래 — 너또랑이 곁에 있어 든든해!',
+  '지역 홍보': '우리 동네 이야기를 너또랑과 영상으로 남길게!',
+  '라이브·발표': '오늘 이 자리, 너또랑과 함께라서 빛나!',
+  '브랜드 스토리': '이야기가 브랜드가 돼 — 너또랑, 넌 나에게 최고의 동반자야!'
+};
 const TOTAL = 50;
 const PAGE_SIZE = 10;
 const PAGES = Math.ceil(TOTAL / PAGE_SIZE);
@@ -545,10 +580,13 @@ function sliceHTML(no, idx){
     const vid = c.video
       ? `<video class="slice-video" src="${c.video}" poster="${c.img}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="slice-vid">▶ 영상</span>`
       : '';
+    const role = c.sub.split(' · ')[0];
+    const quote = CREATOR_QUOTES[role] || '너또랑, 넌 나에게 최고의 동반자야!';
     return `<a class="slice" href="ambassador.html?id=${no}" target="_blank" rel="noopener" data-no="${no}" style="--i:${idx}" aria-label="${c.name} — 개인 페이지 새 창">
       <img class="slice-img" src="${c.img}" alt="${c.name}" style="object-position:${c.pos || '50% 20%'}">${vid}
       <span class="slice-shade" aria-hidden="true"></span>
       <span class="slice-no">#${nop}</span>
+      <span class="slice-bub" aria-hidden="true">${quote}</span>
       <span class="slice-cap"><b>${c.name}</b><em>${c.sub}</em></span>
     </a>`;
   }
@@ -909,10 +947,11 @@ const MC = (() => {
 </style>
 <!-- ④ 3D 마스코트 3종 — v2.2 body의 맨 마지막 자식 · position:fixed · inset:0 · overflow:visible !important · z-index:2147483647 !important · pointer-events:none
      → 히어로·가로 10칸 인물 띠·하단·헤더 그 무엇에도 가리거나 잘리지 않고 항상 화면 맨 위. 칸 호버·클릭·페이지 전환마다 펑!(연기 구름+별가루) 사라짐 → 전체 화면 어딘가에 펑! 등장 -->
-<div class="mascots" id="mascotLayer" aria-hidden="true">
-  <span class="mascot m-bear" data-m="bear"><img src="img/mascot_3d_bear.png?v=29" alt="" width="234" height="323" loading="eager" decoding="async"></span>
-  <span class="mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png?v=29" alt="" width="222" height="296" loading="eager" decoding="async"></span>
-  <span class="mascot m-bird" data-m="bird"><img src="img/mascot_3d_bird.png?v=29" alt="" width="214" height="281" loading="eager" decoding="async"></span>
+<div class="mascots" id="mascotLayer">
+  <span class="mascot m-bear" data-m="bear" role="button" tabindex="0" aria-label="구름 곰 — 눌러서 목소리 듣기"><img src="img/mascot_3d_bear.png?v=29" alt="" width="234" height="323" loading="eager" decoding="async"></span>
+  <span class="mascot m-bell" data-m="bell" role="button" tabindex="0" aria-label="별빛 종 — 눌러서 목소리 듣기"><img src="img/mascot_3d_bell.png?v=29" alt="" width="222" height="296" loading="eager" decoding="async"></span>
+  <span class="mascot m-bird" data-m="bird" role="button" tabindex="0" aria-label="아기 노래새 — 눌러서 목소리 듣기"><img src="img/mascot_3d_bird.png?v=29" alt="" width="214" height="281" loading="eager" decoding="async"></span>
+  <div class="mc-bubble" id="mcBubble" role="status" aria-live="polite"></div>
 </div>
 
 <!-- ⑤ v3.2 크루 MV 모달 — 30초 세로 MV(로컬 12MB) + 148초 풀 MV(Drive 링크) -->
@@ -928,7 +967,7 @@ const MC = (() => {
     </div>
     <video id="heroMvVideo" class="mv-video" src="vid/crew_mv_30s.mp4?v=1" poster="img/crew_hero_01.jpg?v=31" controls playsinline preload="metadata"></video>
     <div class="mv-foot">
-      <span class="mv-note">🔇 소리는 영상의 🔊 버튼으로 · ↔️ 가로 크게 = 16:9 무대 화면으로 꽉 채워 보기</span>
+      <span class="mv-note">🔇 소리는 영상의 🔊 버튼으로 · ↔️ 가로 크게 = 16:9 경량(3.4MB) 무대 화면으로 꽉 채워 보기</span>
       <a class="mv-full" href="https://drive.google.com/file/d/1_np3o3eTVGVtnCgYPYYW4mjQ24IOq7e5/view" target="_blank" rel="noopener">148초 풀 MV 보기 ↗</a>
     </div>
   </div>
@@ -940,12 +979,25 @@ const MC = (() => {
   var btn = document.getElementById('heroMvBtn'), closeBtn = document.getElementById('heroMvClose');
   if (!modal || !vid || !btn) return;
   var card = modal.querySelector('.mv-card'), orient = document.getElementById('heroMvOrient'), mvSub = document.getElementById('mvSub');
-  /* v3.4 : ↔️ 가로 크게(16:9) ↔ ↕️ 세로 크게(9:16) 토글 — 진짜 16:9 영상이 들어오면 자동으로 가로 모드 */
+  /* v3.5 : 가로(16:9) 모드는 3.4MB 경량 16:9 파일(crew_mv_30s_16x9.mp4)로 교체 재생 — 끊김 없음. 세로는 원본 9:16 유지 */
+  var SRC_V = 'vid/crew_mv_30s.mp4?v=1', SRC_W = 'vid/crew_mv_30s_16x9.mp4?v=1';
+  function useSrc(wantWide){
+    var want = wantWide ? SRC_W : SRC_V;
+    if (vid.getAttribute('src') === want) return;
+    var wasPlaying = !vid.paused, t = vid.currentTime || 0;
+    vid.setAttribute('src', want); vid.load();
+    vid.addEventListener('loadedmetadata', function once(){
+      vid.removeEventListener('loadedmetadata', once);
+      try { if (t > 0) vid.currentTime = Math.min(t, isFinite(vid.duration) ? vid.duration : t); } catch(e){}
+      if (wasPlaying) { try { var pr = vid.play(); if (pr && typeof pr.catch === 'function') pr.catch(function(){}); } catch(e){} }
+    });
+  }
   function setWide(on){
     if (!card) return;
     card.classList.toggle('wide', !!on);
     if (orient){ orient.setAttribute('aria-pressed', String(!!on)); orient.textContent = on ? '↕️ 세로 크게' : '↔️ 가로 크게'; orient.title = on ? '세로 9:16 원본 그대로 크게 보기' : '가로 16:9 무대 화면으로 꽉 채워 크게 보기'; }
-    if (mvSub) mvSub.textContent = on ? '가로 16:9 무대 화면' : '30초 세로 버전 · 9:16';
+    if (mvSub) mvSub.textContent = on ? '가로 16:9 무대 화면 · 경량 3.4MB' : '30초 세로 버전 · 9:16';
+    useSrc(!!on);
   }
   if (orient) orient.addEventListener('click', function(){ setWide(!(card && card.classList.contains('wide'))); });
   vid.addEventListener('loadedmetadata', function(){ if (vid.videoWidth && vid.videoHeight && vid.videoWidth > vid.videoHeight) setWide(true); });
@@ -1014,6 +1066,106 @@ const MC = (() => {
   window.addEventListener('popstate', function(){ if (ov.classList.contains('open')) closeCurtain(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ov.classList.contains('open')) closeCurtain(); });
   window.__neottorangCurtain = { open: openCurtain, close: closeCurtain };
+})();
+</script>
+<script>
+/* ═════════════════════════════════════════════════════════════════════
+   v3.5 : 마스코트 3인방 공용 목소리 팩(audio/mascot/ · edge-tts 0원) · 말풍선 · 손 흔들기
+   · 마스코트 호버/클릭 → 다음 상황 멘트(hello→axis→cheer→hook→comfort→bye) 말풍선 + 손 흔들기 + 목소리
+   · 4축 배지(청결한 공간음색 등) 호버/포커스 → 크리에이터 목소리 말풍선
+   · 첫 클릭/키 입력에서 오디오 잠금 해제(자동재생 정책) — 그 전에는 조용히 말풍선·손 흔들기만
+   ═════════════════════════════════════════════════════════════════════ */
+(function(){
+  var VOICES = {
+    bell: { name:'별빛 종', lines: {
+      hello:'안녕하세요! 너또랑에 오신 걸 환영해요! 딸랑딸랑, 별빛 종이에요!',
+      axis:'청결한 공간음색! 소음에서 벗어나 마음을 씻어 주는 또 하나의 세상이에요!',
+      cheer:'와아! 다 같이 박수 짝짝짝!',
+      hook:'오늘 무대 그냥 지나치면 진짜 손해예요!',
+      comfort:'오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!',
+      bye:'내일 또 만나요! 너또랑~' } },
+    bear: { name:'구름 곰', lines: {
+      hello:'안녕! 구름 곰이야. 너또랑에 온 걸 환영해!',
+      axis:'편안한 공간미학, 따뜻한 소리감성! 함께 있으면 마음이 포근해져요!',
+      cheer:'와아! 다 같이 박수 짝짝짝!',
+      hook:'오늘 무대 그냥 지나치면 진짜 손해예요!',
+      comfort:'오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!',
+      bye:'내일 또 만나요! 너또랑~' } },
+    bird: { name:'아기 노래새', lines: {
+      hello:'짹짹! 아기 노래새예요! 너또랑에 오신 걸 환영해요!',
+      axis:'따뜻한 소리감성, 행복한 힐링필드! 노래하는 세상이에요!',
+      cheer:'와아! 다 같이 박수 짝짝짝!',
+      hook:'오늘 무대 그냥 지나치면 진짜 손해예요!',
+      comfort:'오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!',
+      bye:'내일 또 만나요! 너또랑~' } }
+  };
+  var SIT = ['hello','axis','cheer','hook','comfort','bye'];
+  var bub = document.getElementById('mcBubble');
+  var unlocked = false, curA = null, bubT = null, sitIdx = { bell:0, bear:0, bird:0 }, lastSay = {};
+  function unlock(){ unlocked = true; }
+  document.addEventListener('pointerdown', unlock, { capture:true, passive:true });
+  document.addEventListener('keydown', unlock, true);
+  function playVoice(name){
+    if (!unlocked) return;
+    try {
+      if (curA) { try { curA.pause(); } catch(e){} }
+      var a = new Audio('audio/mascot/' + name + '.mp3?v=1'); a.volume = 0.95; curA = a;
+      var p = a.play(); if (p && p.catch) p.catch(function(){});
+    } catch(e){}
+  }
+  function showBub(el, text, ms){
+    if (!bub || !el) return;
+    bub.textContent = text;
+    bub.classList.remove('on', 'below');
+    bub.style.left = '0px'; bub.style.top = '0px';
+    var r = el.getBoundingClientRect();
+    var w = bub.offsetWidth || 220, h = bub.offsetHeight || 44;
+    var half = w / 2 + 8, vw = window.innerWidth || 360;
+    var left = Math.min(vw - half, Math.max(half, r.left + r.width / 2));
+    var top = r.top - 10;
+    if (top - h < 8) { bub.classList.add('below'); bub.style.left = left + 'px'; bub.style.top = (r.bottom + 12) + 'px'; }
+    else { bub.style.left = left + 'px'; bub.style.top = top + 'px'; }
+    void bub.offsetWidth;
+    bub.classList.add('on');
+    clearTimeout(bubT); bubT = setTimeout(function(){ bub.classList.remove('on'); }, ms || 3200);
+  }
+  function wave(el){
+    el.classList.remove('is-wave'); void el.offsetWidth; el.classList.add('is-wave');
+    clearTimeout(el.__wv); el.__wv = setTimeout(function(){ el.classList.remove('is-wave'); }, 1000);
+  }
+  function talk(el, force){
+    var key = el.dataset.m, v = VOICES[key]; if (!v) return;
+    var now = performance.now();
+    if (!force && now - (lastSay[key] || 0) < 600) return;
+    lastSay[key] = now;
+    var sit = SIT[sitIdx[key] % SIT.length]; sitIdx[key]++;
+    showBub(el, v.lines[sit], 3200);
+    wave(el);
+    playVoice(key + '_' + sit);
+  }
+  document.querySelectorAll('#mascotLayer .mascot').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ talk(el, false); });
+    el.addEventListener('click', function(e){ e.stopPropagation(); talk(el, true); });
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); talk(el, true); } });
+  });
+  /* 4축 배지 — 호버/포커스/탭 시 크리에이터 목소리 말풍선 */
+  var AXIS = {
+    t1:'청결한 공간음색이라는 것은 소음에서 벗어나 마음을 씻겨주는 또 하나의 세상이에요!',
+    t2:'편안한 공간미학 — 함께 있으면 마음이 포근해지는 공간이에요!',
+    t3:'따뜻한 소리감성 — 귀를 간질이는 따뜻한 목소리, 느껴보세요!',
+    t4:'행복한 힐링필드 — 너또랑과 함께면 매일이 힐링이에요!'
+  };
+  document.querySelectorAll('.topics .topic').forEach(function(b){
+    b.setAttribute('tabindex', '0');
+    var k = b.classList.contains('t1') ? 't1' : b.classList.contains('t2') ? 't2' : b.classList.contains('t3') ? 't3' : 't4';
+    var line = AXIS[k];
+    b.addEventListener('mouseenter', function(){ showBub(b, line, 3600); });
+    b.addEventListener('focus', function(){ showBub(b, line, 3600); });
+    b.addEventListener('click', function(e){ e.preventDefault(); showBub(b, line, 3600); });
+  });
+  /* MV 모달/콘서트 커튼이 열리면 말풍선·목소리 정지 */
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && curA) { try { curA.pause(); } catch(e){} } });
+  window.__ntVoice = { talk: talk, showBub: showBub };
 })();
 </script>
 <script src="chattok.js?v=1" defer></script>
