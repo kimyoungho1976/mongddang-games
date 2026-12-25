@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "site": {
   "brand": "몽땅 컴퍼니몰",
   "operator": "(주)몽땅컴퍼니",
@@ -637,6 +637,51 @@
     }
    ],
    "empty": "책 목록을 준비 중입니다."
+  },
+  {
+   "id": "neottorang",
+   "tab": "🎵 너또랑",
+   "tabShort": "🎵 너또랑",
+   "kind": "links",
+   "fit": "contain",
+   "title": "너또랑 (NEOTTORANG) — 51-허브·이야기 책장·창작 동화·3D 마스코트 {n}종",
+   "lead": "(주)몽땅컴퍼니의 통합 브랜드 「너또랑 (NEOTTORANG)」입니다. 지금 무료로 열리는 51-허브와 「이야기 책장」 1호 테스트 킷, 제작 중인 창작 동화 2트랙(40/100권), 3D 마스코트 3종을 지금 상태 그대로 적었습니다.",
+   "cta": "열어 보기",
+   "items": [
+    {
+     "name": "너또랑 51-허브 (크리에이터 50인 + 통합 허브)",
+     "desc": "너또랑 크루 5인조와 크리에이터 50인(#01~#50) 개인 홈, Q&A·홍보 게시판을 한곳에 모은 통합 허브. 로그인 없이 무료로 바로 열립니다.",
+     "url": "https://kimyoungho1976.github.io/mongddang-games/neottorang/",
+     "img": "assets/neottorang/crew_hero_01.jpg",
+     "badge": "● 공개 중 · 무료",
+     "cta": "51-허브 열기"
+    },
+    {
+     "name": "너또랑 · 이야기 책장 (어린이집·가정 동화 오디오북 1호 테스트 킷)",
+     "desc": "큰 글씨 동화 화면 · 반별 코드(1101·2202·3303) 같이 듣기 · 청취 횟수 1/2/3/무제한 · 오프라인 QR · A4 홀로그램 피라미드 도안까지 들어 있는 1호 테스트 킷. 정식 판매 전 무료 체험판입니다.",
+     "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/storybook/",
+     "img": "assets/neottorang/storybook_thumbnail.png",
+     "badge": "○ 무료 체험 · 판매 전",
+     "cta": "무료 체험 열기"
+    },
+    {
+     "name": "너또랑 창작 동화 2트랙 (40/100권 진행 중)",
+     "desc": "유아·어린이집 트랙과 전연령·성장 트랙 2트랙, 3~5세 / 6~8세 / 9~12세 / 13세+·어른 4단계 연령대. 2026-12-25 기준 100권 중 40권 원고 확보, 나머지 집필 중. 출간·판매 전입니다.",
+     "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/#stories",
+     "img": "assets/neottorang/art_01_sleepy_star.jpg",
+     "badge": "○ 제작 중 · 40/100권",
+     "cta": "제작 현황 보기"
+    },
+    {
+     "name": "너또랑 3D 마스코트 3종 (별빛 종 · 구름 곰 · 아기 노래새)",
+     "desc": "🔔 별빛 종 · 🧸 동화 구름 곰 · 🐦 헤드폰 아기 노래새 — 너또랑의 오리지널 3D 마스코트 3종. 브랜드 IP 미리보기 단계이며 굿즈 판매는 아직 결정 전입니다.",
+     "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/#mascots",
+     "img": "assets/neottorang/logo_neottorang_3d_horiz.png",
+     "badge": "○ 브랜드 IP 미리보기",
+     "cta": "마스코트 보기"
+    }
+   ],
+   "empty": "너또랑 항목을 준비 중입니다."
   },
   {
    "id": "pairs",

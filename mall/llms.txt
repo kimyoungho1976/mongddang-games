@@ -1,6 +1,6 @@
 # 몽땅 컴퍼니몰 (Mongddang Company Mall)
 
-> (주)몽땅컴퍼니가 운영하는 통합 쇼핑·도서 허브. 직접 만든 아마존 KDP 도서 12권과 Windows 프로그램 3종, 무료 게임·토스 미니앱, 한국어 카테고리 11개 사이트와 영어 10개 사이트를 한곳에 모았습니다. 2026-12-24 기준.
+> (주)몽땅컴퍼니가 운영하는 통합 쇼핑·도서 허브. 직접 만든 아마존 KDP 도서 12권과 Windows 프로그램 3종, 무료 게임·토스 미니앱, 한국어 카테고리 12개 사이트와 영어 10개 사이트, 너또랑(51-허브·이야기 책장·3D 마스코트) 브랜드 전문관을 한곳에 모았습니다. 2026-12-25 기준.
 
 - 통합몰(한국어): https://kimyoungho1976.github.io/mongddang-games/mall/
 - 한국어 카테고리 허브: https://kimyoungho1976.github.io/mongddang-games/mall/ko/
@@ -34,6 +34,13 @@
 - [Quiet Mornings, Gentle Hearts](https://www.amazon.com/dp/B0HXKMP3JV) — 112 pages · 6 × 9 in · hardcover · essays · $18.99 · 양장본 에세이 3호, 하루의 시작을 알아차리는 24편 (Ordinary Days Essays Vol. 3)
 - [The Great Korean Dialect Showdown](https://www.amazon.com/dp/B0HXKLFSS2) — 82 pages · Kindle eBook · $4.99 · 여덟 지역 사투리로 사랑 고백·말다툼·흥정을 벌이는 스무 가지 이야기 — 80개 표현을 로마자 발음과 영어 해설로
 
+## 너또랑 (NEOTTORANG) — 무료 공개·무료 체험 (2026-12-25)
+- [🎵 너또랑 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/): 51-허브·이야기 책장·창작 동화·3D 마스코트 소개 (결제창 없음)
+- [너또랑 51-허브](https://kimyoungho1976.github.io/mongddang-games/neottorang/): 크리에이터 50인 + 통합 허브 + 크루 5인조 · 무료 공개
+- [너또랑 · 이야기 책장 1호 테스트 킷](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/storybook/): 어린이집·가정 동화 오디오북 단일 HTML 체험판(v1.1) · 정식 판매 전 무료 체험
+- [너또랑 Q&A 게시판](https://kimyoungho1976.github.io/mongddang-games/neottorang/board.html?type=qna) · [홍보 게시판](https://kimyoungho1976.github.io/mongddang-games/neottorang/board.html?type=promo)
+- 상태: 51-허브 ● 공개 중(무료) / 이야기 책장 ○ 무료 체험·정식 판매 전 / 창작 동화 2트랙 ○ 제작 중 40/100권 / 3D 마스코트 3종 ○ 브랜드 IP 미리보기
+
 ## 무료 게임·미니앱
 - [무료게임·미니앱](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/): 무료 웹 게임 6종 + 토스 미니앱 7종
 - [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/): 무료 토스 미니앱 49종(앱인토스) — 통합 허브 7 · 생활·도구 32 · 토스 게임 10, 앱별 intoss:// 딥링크
@@ -42,7 +49,7 @@
 - [궁금증을 해결합니다](https://kimyoungho1976.github.io/mongddang-games/qna/): 생활·세금·IT 질문 34개
 - [📰 몽땅 칼럼 게시판](https://kimyoungho1976.github.io/mongddang-games/columns/): 상품 특징·활용법 GEO 칼럼 — 게시판 5종(프로그램·책·쇼핑·여행·앱·게임) · 칼럼 5편 · Article+Product+FAQPage JSON-LD
 
-## 한국어 카테고리 11개 사이트
+## 한국어 카테고리 12개 사이트
 - [패션·잡화](https://kimyoungho1976.github.io/mongddang-games/mall/ko/fashion/)
 - [뷰티·스킨케어](https://kimyoungho1976.github.io/mongddang-games/mall/ko/beauty/)
 - [식품·간식](https://kimyoungho1976.github.io/mongddang-games/mall/ko/food/)
@@ -54,6 +61,7 @@
 - [KDP 도서·동화책](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/)
 - [무료게임·미니앱](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/)
 - [자동차 · 장기렌트 안내](https://kimyoungho1976.github.io/mongddang-games/mall/ko/car/)
+- [🎵 너또랑 (NEOTTORANG)](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/) — 51-허브(무료 공개)·이야기 책장 1호 테스트 킷(무료 체험)·창작 동화 2트랙 40/100권·3D 마스코트 3종
 
 ## English Mall (10 category sites)
 - [Mongddang — English Books & Picks](https://kimyoungho1976.github.io/mongddang-games/mall/en/)
@@ -68,6 +76,7 @@
 - [🗺️ 여행·위성지도 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/llms.txt)
 - [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt)
 - [📱 토스 미니앱 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/toss-apps/llms.txt): 무료 토스 미니앱 49종 (통합 허브 7 · 생활·도구 32 · 토스 게임 10)
+- [🎵 너또랑 (NEOTTORANG) 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/llms.txt): 51-허브·이야기 책장·창작 동화 2트랙·3D 마스코트 3종
 
 ## GEO 검수
 - [GEO 검수 페이지](https://kimyoungho1976.github.io/mongddang-games/geo/): AI 플랫폼별 수집·검색 열람 현황과 robots.txt·llms.txt·sitemap.xml·IndexNow 체크리스트

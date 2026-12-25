@@ -1,17 +1,17 @@
 # 몽땅 컴퍼니몰 — 전체 상세 문서 (mall/llms-full.txt)
 
-> 몽땅 컴퍼니몰의 전체 상세 문서입니다. 기준일 2026-12-18. 요약본은 https://kimyoungho1976.github.io/mongddang-games/mall/llms.txt, 회사 전체 문서는 https://kimyoungho1976.github.io/mongddang-games/llms-full.txt 입니다.
+> 몽땅 컴퍼니몰의 전체 상세 문서입니다. 기준일 2026-12-25. 요약본은 https://kimyoungho1976.github.io/mongddang-games/mall/llms.txt, 회사 전체 문서는 https://kimyoungho1976.github.io/mongddang-games/llms-full.txt 입니다.
 
 ## 1. 사이트 구성
 - 통합몰(한국어, 동적 카탈로그): https://kimyoungho1976.github.io/mongddang-games/mall/
-- 한국어 카테고리 허브(11개): https://kimyoungho1976.github.io/mongddang-games/mall/ko/
+- 한국어 카테고리 허브(12개): https://kimyoungho1976.github.io/mongddang-games/mall/ko/
 - English Mall(영어 허브 + 10개 카테고리): https://kimyoungho1976.github.io/mongddang-games/mall/en/
 - 프로그램 스토어: https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/
 - GEO 칼럼 게시판: https://kimyoungho1976.github.io/mongddang-games/columns/ (게시판 5종 · 칼럼 5편 · Article+Product+FAQPage JSON-LD)
 - Q&A: https://kimyoungho1976.github.io/mongddang-games/qna/ · 전국 여행 지도: https://kimyoungho1976.github.io/mongddang-games/travel-map/ · 위성지도: https://kimyoungho1976.github.io/mongddang-games/atlas/
-- 데이터: https://kimyoungho1976.github.io/mongddang-games/mall/data.json (updated 2026-12-13) · https://kimyoungho1976.github.io/mongddang-games/mall/data-en.json (updated 2026-12-14)
+- 데이터: https://kimyoungho1976.github.io/mongddang-games/mall/data.json (updated 2026-12-25) · https://kimyoungho1976.github.io/mongddang-games/mall/data-en.json (updated 2026-12-14)
 
-## 2. 한국어 카테고리 11개
+## 2. 한국어 카테고리 12개
 - [패션·잡화](https://kimyoungho1976.github.io/mongddang-games/mall/ko/fashion/)
 - [뷰티·스킨케어](https://kimyoungho1976.github.io/mongddang-games/mall/ko/beauty/)
 - [식품·간식](https://kimyoungho1976.github.io/mongddang-games/mall/ko/food/)
@@ -23,6 +23,18 @@
 - [KDP 도서·동화책](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/)
 - [무료게임·미니앱](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/)
 - [자동차 · 장기렌트 안내](https://kimyoungho1976.github.io/mongddang-games/mall/ko/car/)
+- [🎵 너또랑 (NEOTTORANG)](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/) — 51-허브(무료 공개)·이야기 책장 1호 테스트 킷(무료 체험)·창작 동화 2트랙 40/100권·3D 마스코트 3종
+
+## 2-1. 🎵 너또랑 (NEOTTORANG) — 통합 브랜드 전문관
+- [🎵 너또랑 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/): 51-허브·이야기 책장·창작 동화·3D 마스코트 소개 (결제창 없음)
+  - llms.txt: https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/llms.txt
+- 슬로건: 따뜻한 소리, 살아 숨 쉬는 너또랑 · 4축 철학: 청결한 공간음색 · 편안한 공간미학 · 따뜻한 소리감성 · 행복한 힐링필드
+- [너또랑 51-허브](https://kimyoungho1976.github.io/mongddang-games/neottorang/): 51번 통합 메인 + 크리에이터 50인(#01 한시온~#50 홍서후) 개인 홈(ambassador.html?id=1~50) + Q&A·홍보 게시판(board.html). 크루 5인조(너또랑·별빛또랑·밤하늘또랑·또랑이·뿌잉또랑), 공식 데뷔곡 v1(150초), 2분 30초 풀 MV, 148초 모바일 MV. 무료 공개.
+- [너또랑 · 이야기 책장 1호 테스트 킷](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/storybook/): 어린이집·가정 동화 오디오북 단일 HTML 체험판(v1.1). 큰 글씨 동화(「별님이 꺼지던 밤」 21블록·약 3분), 반별 코드(1101·2202·3303) 같이 듣기, 청취 횟수 1/2/3/무제한(0회 시 자동 파기), 오프라인 QR, 텔레프롬프터, 홀로그램 4방향 보기. 앱 설치 0 · 아이 사진·이름·음성 수집 0 · 외부 전송 0. 정식 판매 전 무료 체험판(어린이집 현장 테스트 전).
+  - A4 피라미드 홀로그램 도안 PDF: https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/storybook/pyramid_hologram_A4.pdf (2쪽 · 50,789B)
+- 창작 동화 2트랙: 2026-12-25 기준 100권 중 40권 원고 확보(제작 중·출간 전). 유아·어린이집 트랙(3~5세·6~8세) + 전연령·성장 트랙(9~12세·13세+·어른). 8장면×5문장, 끝에 쉬운 영어 2줄, 3분 낭독 분량.
+- 3D 마스코트 3종: 🔔 별빛 종 · 🧸 동화 구름 곰 · 🐦 헤드폰 아기 노래새 (브랜드 IP 미리보기 · 굿즈 판매 미정).
+- 안내: 온라인 결제창 없음 · 창작 동화·마스코트 굿즈는 판매 전 · 문의는 프로그램 스토어 접수 폼(https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#buy).
 
 ## 3. 직접 만든 Windows 프로그램 3종
 - [쇼츠로 쇼핑하기 PRO](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#p13) — STANDARD 99,000원 / DELUXE 199,000원 / PREMIUM 299,000원 · Windows 10/11, 설치 없음(.exe)

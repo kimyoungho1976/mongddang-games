@@ -1,0 +1,21 @@
+# 몽땅 컴퍼니몰 — 🎵 너또랑 (NEOTTORANG) 전문관 (llms.txt)
+
+> (주)몽땅컴퍼니의 통합 브랜드 「너또랑 (NEOTTORANG)」 전문관입니다. 크리에이터 50인과 크루 5인조의 51-허브(무료 공개), 어린이집·가정 동화 오디오북 「이야기 책장」 1호 테스트 킷(무료 체험), 창작 동화 2트랙 40/100권(제작 중), 3D 마스코트 3종을 소개합니다. 기준일 2026-12-25.
+
+- 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/
+- 51-허브(무료 공개): https://kimyoungho1976.github.io/mongddang-games/neottorang/
+- Q&A 게시판: https://kimyoungho1976.github.io/mongddang-games/neottorang/board.html?type=qna · 홍보 게시판: https://kimyoungho1976.github.io/mongddang-games/neottorang/board.html?type=promo
+- 슬로건: 따뜻한 소리, 살아 숨 쉬는 너또랑 · 4축 철학: 청결한 공간음색 · 편안한 공간미학 · 따뜻한 소리감성 · 행복한 힐링필드
+
+## 지금 무료로 열리는 것
+- [너또랑 51-허브](https://kimyoungho1976.github.io/mongddang-games/neottorang/) — 51번 통합 메인 + 크리에이터 50인(#01 한시온~#50 홍서후) 개인 홈(ambassador.html?id=1~50) + 게시판. 크루 5인조(너또랑·별빛또랑·밤하늘또랑·또랑이·뿌잉또랑), 공식 데뷔곡 v1(150초), 2분 30초 풀 MV, 148초 모바일 MV. 무료.
+- [너또랑 · 이야기 책장 1호 테스트 킷](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/storybook/) — 단일 HTML 체험판(v1.1). 큰 글씨 동화(「별님이 꺼지던 밤」 21블록·약 3분), 반별 코드(1101·2202·3303) 같이 듣기, 청취 횟수 1/2/3/무제한(0회 시 자동 파기), 오프라인 QR, 텔레프롬프터, 홀로그램 4방향 보기. 앱 설치 0 · 아이 사진·이름·음성 수집 0 · 외부 전송 0. 정식 판매 전 무료 체험판이며 어린이집 현장 테스트 전입니다.
+- [A4 피라미드 홀로그램 도안 PDF](https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/storybook/pyramid_hologram_A4.pdf) — 2쪽 · 50,789B.
+
+## 제작 중 (판매 전)
+- **너또랑 창작 동화 2트랙** — 2026-12-25 기준 100권 중 40권 원고 확보. 유아·어린이집 트랙(3~5세·6~8세) + 전연령·성장 트랙(9~12세·13세+·어른) 4단계 연령대. 8장면×5문장, 끝에 쉬운 영어 2줄, 3분 낭독 분량.
+- **너또랑 3D 마스코트 3종** — 🔔 별빛 종 · 🧸 동화 구름 곰 · 🐦 헤드폰 아기 노래새. 브랜드 IP 미리보기, 굿즈 판매 미정.
+
+## 안내
+- 이 전문관에는 온라인 결제창이 없습니다. 창작 동화·마스코트 굿즈는 아직 판매하지 않습니다.
+- 문의: https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/#buy (프로그램 스토어 접수 폼). 개인 연락처 없음.

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>몽땅 컴퍼니몰 — 우리 KDP 도서·인기 상품·무료 게임·무료 미니앱</title>
-<meta name="description" content="몽땅 컴퍼니몰. (주)몽땅컴퍼니가 직접 만들고 아마존 KDP에 출간해 지금 판매 중인 컬러링북·그림책·에세이·한국 문화·유머까지 12권과, 쿠팡·토스쇼핑 인기 상품, 설치 없이 바로 하는 무료 게임·토스 미니앱을 한 페이지에 모았습니다." />
+<meta name="description" content="몽땅 컴퍼니몰. (주)몽땅컴퍼니가 직접 만들고 아마존 KDP에 출간해 지금 판매 중인 컬러링북·그림책·에세이·한국 문화·유머까지 12권과, 쿠팡·토스쇼핑 인기 상품, 설치 없이 바로 하는 무료 게임·토스 미니앱, 너또랑(51-허브·이야기 책장·3D 마스코트) 브랜드 전문관을 한 페이지에 모았습니다." />
 <meta name="theme-color" content="#FBF6EE" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="몽땅 컴퍼니몰" />
@@ -139,6 +139,8 @@
     display:flex;flex-direction:column}
   .game .shot{position:relative;aspect-ratio:16/10;background:#1B2130;overflow:hidden}
   .game .shot img{width:100%;height:100%;object-fit:cover}
+  .game .shot.fit{background:#FFF8EC}
+  .game .shot.fit img{object-fit:contain;padding:7px}
   .game .shot .bd{position:absolute;left:7px;top:7px;background:rgba(22,28,43,.82);color:#FFD79B;font-size:10px;
     font-weight:800;padding:2.5px 7px;border-radius:6px;letter-spacing:.2px}
   .game .gb{padding:9px 10px 11px;display:flex;flex-direction:column;flex:1}
@@ -321,14 +323,14 @@
    "publisher": {
     "@id": "https://kimyoungho1976.github.io/mongddang-games/#organization"
    },
-   "description": "(주)몽땅컴퍼니가 직접 만든 KDP 도서 12권, Windows 프로그램 3종, 무료 게임·미니앱과 생활 상품을 모은 통합몰."
+   "description": "(주)몽땅컴퍼니가 직접 만든 KDP 도서 12권, Windows 프로그램 3종, 무료 게임·미니앱, 너또랑(51-허브·이야기 책장·3D 마스코트) 브랜드 전문관과 생활 상품을 모은 통합몰."
   },
   {
    "@type": "CollectionPage",
    "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/#webpage",
    "url": "https://kimyoungho1976.github.io/mongddang-games/mall/",
    "name": "몽땅 컴퍼니몰 — 우리 KDP 도서·인기 상품·무료 게임·무료 미니앱",
-   "description": "(주)몽땅컴퍼니가 직접 만들고 아마존 KDP에 출간해 판매 중인 책 12권, Windows 프로그램 3종, 쿠팡·토스쇼핑 인기 상품, 무료 게임과 토스 미니앱을 모은 통합몰.",
+   "description": "(주)몽땅컴퍼니가 직접 만들고 아마존 KDP에 출간해 판매 중인 책 12권, Windows 프로그램 3종, 쿠팡·토스쇼핑 인기 상품, 무료 게임과 토스 미니앱, 너또랑 브랜드 전문관을 모은 통합몰.",
    "isPartOf": {
     "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/#website"
    },
@@ -831,6 +833,64 @@
      }
     }
    ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "너또랑 (NEOTTORANG) — 51-허브·이야기 책장·창작 동화·3D 마스코트 4종",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "WebPage",
+      "name": "너또랑 51-허브 (크리에이터 50인 + 통합 허브)",
+      "description": "너또랑 크루 5인조와 크리에이터 50인(#01~#50) 개인 홈, Q&A·홍보 게시판을 한곳에 모은 통합 허브. 로그인 없이 무료로 바로 열립니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/neottorang/",
+      "isPartOf": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/#website"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "WebPage",
+      "name": "너또랑 · 이야기 책장 (어린이집·가정 동화 오디오북 1호 테스트 킷)",
+      "description": "큰 글씨 동화 화면 · 반별 코드(1101·2202·3303) 같이 듣기 · 청취 횟수 1/2/3/무제한 · 오프라인 QR · A4 홀로그램 피라미드 도안까지 들어 있는 1호 테스트 킷. 정식 판매 전 무료 체험판입니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/storybook/",
+      "isPartOf": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/#website"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "WebPage",
+      "name": "너또랑 창작 동화 2트랙 (40/100권 진행 중)",
+      "description": "유아·어린이집 트랙과 전연령·성장 트랙 2트랙, 3~5세 / 6~8세 / 9~12세 / 13세+·어른 4단계 연령대. 2026-12-25 기준 100권 중 40권 원고 확보, 나머지 집필 중. 출간·판매 전입니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/#stories",
+      "isPartOf": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/#website"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "WebPage",
+      "name": "너또랑 3D 마스코트 3종 (별빛 종 · 구름 곰 · 아기 노래새)",
+      "description": "🔔 별빛 종 · 🧸 동화 구름 곰 · 🐦 헤드폰 아기 노래새 — 너또랑의 오리지널 3D 마스코트 3종. 브랜드 IP 미리보기 단계이며 굿즈 판매는 아직 결정 전입니다.",
+      "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/neottorang/#mascots",
+      "isPartOf": {
+       "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/#website"
+      }
+     }
+    }
+   ]
   }
  ]
 }
@@ -865,6 +925,7 @@
     <a href="ko/travel/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">🗺️ 여행·위성지도</a>
     <a href="ko/games/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">🎮 게임·오락실</a>
     <a href="ko/toss-apps/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">📱 토스 미니앱 49종</a>
+    <a href="ko/neottorang/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">🎵 너또랑</a>
     <a href="en/shopping/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">🇬🇧 Shopping</a>
     <a href="en/books/" style="font-size:12px;font-weight:800;border:1px solid #E9DECC;background:#fff;border-radius:999px;padding:7px 11px">🇬🇧 Books</a>
   </nav>
@@ -1237,10 +1298,10 @@
     if(!items.length){ $('#view').innerHTML = head + emptyBox(s); return; }
     $('#view').innerHTML = head + '<div class="grid" style="margin-top:11px">' + items.map(function(x){
       return '<article class="game">'+
-        '<div class="shot">'+(x.img?'<img src="'+esc(x.img)+'" alt="'+esc(x.name)+' 화면" loading="lazy" />':'')+
+        '<div class="shot'+(s.fit==='contain'?' fit':'')+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="'+esc(x.name)+' 화면" loading="lazy" />':'')+
           (x.badge?'<span class="bd">'+esc(x.badge)+'</span>':'')+'</div>'+
         '<div class="gb"><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc||'')+'</p>'+
-        '<a class="play" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(s.cta||'열기')+
+        '<a class="play" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.cta||s.cta||'열기')+
         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" style="margin-left:4px"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>'+
       '</article>';
     }).join('') + '</div>';
