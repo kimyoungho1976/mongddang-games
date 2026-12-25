@@ -72,7 +72,7 @@ button{font-family:inherit}
 header{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;height:54px;padding:0 16px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0;white-space:nowrap;text-decoration:none}
-.brand-mark{display:block;height:38px;width:auto;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(22,35,59,.16))}
+.brand-mark{display:block;height:40px;width:auto;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(22,35,59,.16))}
 .brand-txt{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .brand-umbrella{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;line-height:1;color:#96742f;text-transform:uppercase;white-space:nowrap}
 .brand-main{display:flex;align-items:baseline;gap:5px;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.02;color:var(--navy);white-space:nowrap}
@@ -89,7 +89,8 @@ main{display:flex;flex-direction:column}
 .hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;pointer-events:none;z-index:0 !important;transition:opacity .45s ease}
 .hero-shade{position:absolute;inset:0;z-index:1 !important;pointer-events:none;background:linear-gradient(90deg,rgba(13,23,41,.95) 0%,rgba(13,23,41,.86) 30%,rgba(13,23,41,.46) 56%,rgba(13,23,41,.08) 100%),linear-gradient(0deg,rgba(13,23,41,.45) 0%,rgba(13,23,41,0) 40%)}
 /* 글 + 아래 4축 배지 한 줄 — 항상 최상단 텍스트 레이어(z-index 20 !important, 정적, 페이드·숨김 애니메이션 없음) */
-.hero-txt{position:relative !important;z-index:20 !important;opacity:1 !important;visibility:visible !important;isolation:isolate;padding:20px 16px;color:#fff;max-width:840px;min-width:0}
+/* v2.8 : h1(위 글) + .topics(4축 슬로건) 가운데 정렬 — 글 블록 자체는 왼쪽 네이비 영역 안에 둔다 */
+.hero-txt{position:relative !important;z-index:20 !important;opacity:1 !important;visibility:visible !important;isolation:isolate;padding:20px 16px;color:#fff;max-width:840px;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center}
 .hero-txt h1{margin:0 0 12px;font-size:clamp(22px,5vw,42px);line-height:1.16;letter-spacing:-.03em;font-weight:900;color:#fff}
 .hero-txt h1 em{color:#f3d28e;font-style:normal}
 /* ②-1 3D MASCOTS — v2.1 최상위 레이어 : body 직속 fixed · z-index 9999 !important — 크루 이미지·히어로·10칸 띠·헤더 그 무엇에도 가리지 않고 항상 맨 앞 */
@@ -127,7 +128,7 @@ main{display:flex;flex-direction:column}
 @keyframes mcBobBell{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
 @keyframes mcBobBird{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-9px) rotate(4deg) scale(1.03)}}
 @keyframes mcSway{0%,100%{transform:rotate(-2.5deg) scale(1)}50%{transform:rotate(2.5deg) scale(1.025)}}
-.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .topic{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;word-break:keep-all;border-radius:12px;padding:5px 10px 5px 6px;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.25;border:1px solid}
 .topic b{display:inline-grid;place-items:center;min-width:26px;padding:2px 5px;border-radius:999px;font-size:11px;font-weight:900;color:#fff;letter-spacing:.01em}
 .topic.t1{background:#eef2f9;border-color:#c3d0e6;color:#16233b}.topic.t1 b{background:#16233b}
@@ -177,7 +178,7 @@ main{display:flex;flex-direction:column}
 @media (max-width:560px){
   .brand-en{display:none}
   .brand{gap:6px}
-  .brand-mark{height:26px}
+  .brand-mark{height:34px}
   .brand-txt{gap:2px}
   .brand-umbrella{font-size:6.3px;letter-spacing:0}
   .brand-main{font-size:15px}
@@ -215,13 +216,13 @@ main{display:flex;flex-direction:column}
   .hero{flex:0 0 34%;min-height:0}
   /* v2.1 : 크루 이미지는 v1.8/v1.9 와 같은 풀 크기 그대로, 자리만 오른쪽으로 한 칸(--crew-shift) 이동 — 왼쪽 가장자리는 마스크로 네이비에 자연 페이드 */
   .hero-bg{left:var(--crew-shift);width:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 9%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 9%)}
-  .hero-txt{padding:0 20px}
+  .hero-txt{padding:0;width:43vw;max-width:760px}
   .hero-txt h1{font-size:clamp(28px,2.9vw,44px);margin-bottom:14px}
-  .brand-mark{height:36px}
+  .brand-mark{height:42px}
   .brand-main{font-size:18px}
-  .topics{gap:8px}
-  .topic{font-size:14px;gap:7px;padding:7px 13px 7px 7px}
-  .topic b{min-width:28px;font-size:12px}
+  .topics{gap:6px}
+  .topic{font-size:clamp(11.5px,0.9vw,14px);gap:5px;padding:5px 10px 5px 5px}
+  .topic b{min-width:24px;font-size:11px;padding:1px 4px}
   .strip-wrap{flex:1 1 auto;min-height:0;padding:8px 20px 6px;gap:6px}
   .strip{flex:1 1 auto;min-height:0}
   .strip-track{height:100%;gap:6px;overflow:visible;padding:0;scroll-snap-type:none}
@@ -235,6 +236,10 @@ main{display:flex;flex-direction:column}
   .strip-arrow.next{right:10px}
   .pager{flex:0 0 auto}
   .pg-dot{width:24px;height:24px;font-size:11px}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .hero-txt{width:44vw}
+  .topics{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:6px}
 }
 @media (min-width:1024px) and (max-height:740px){
   .strip-wrap{padding-top:6px;padding-bottom:4px}
@@ -263,7 +268,7 @@ main{display:flex;flex-direction:column}
 <header>
   <div class="nav">
     <a class="brand" href="./" aria-label="Connect of Future K + AI — 너또랑 (NEOTTORANG) 홈">
-      <img class="brand-mark" src="img/logo_neottorang_3d_horiz.png?v=27" alt="너또랑 NEOTTORANG — 3D 마스코트 3종 통합 로고" width="1040" height="260">
+      <img class="brand-mark" src="img/logo_neottorang_combined.png?v=28" alt="너또랑 NEOTTORANG — 글자와 마스코트 3종이 하나로 결합된 로고" width="896" height="450">
     </a>
     <div class="head-right">
       <a class="btn-link btn-board" href="board.html?type=qna" target="_blank" rel="noopener">Q&amp;A 게시판 ↗</a>
@@ -276,40 +281,35 @@ main{display:flex;flex-direction:column}
 </header>
 
 <main>
-  <!-- ② 히어로 v2.2 : 크루 5인조 히어로 사진 10장 중 오늘의 1장(7일 랜덤 회전 · KST 자정 교체) · 왼쪽 38%는 어두운 무대 공간이라 글·배지가 그 위에 선명 -->
+  <!-- ② 히어로 v2.8 : 크루 5인조 히어로 사진 10장 중 새로고침·재방문마다 직전과 다른 1장 랜덤 · 왼쪽 38%는 어두운 무대 공간이라 글·배지가 그 위에 선명 -->
   <section class="hero" aria-label="너또랑 소개">
     <img class="hero-bg" id="heroBg" src="img/crew_hero_01.jpg?v=27" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1536" height="667" decoding="async" fetchpriority="high">
     <script>
-    /* ── v2.2 히어로 크루 사진 10장 · 7일 랜덤 회전 ──
-       KST 자정마다 사진이 바뀝니다. 7일 = 한 주기(블록), 블록마다 10장 풀을 블록 시드로 셔플해 앞의 7장을 하루씩 배정
-       → 7일 연속 같은 사진 0(안 겹침) · 주기가 바뀌면 새 랜덤 순서로 다시 뽑아 10장 풀 전체를 고루 사용.
-       ?hero=1~10 을 붙이면 오늘 사진 대신 그 번호 사진을 미리 볼 수 있습니다(QA·미리보기용). */
+    /* ── v2.8 히어로 크루 사진 10장 · 새로고침·재방문할 때마다 랜덤 변경 ──
+       직전에 보여 준 번호를 localStorage('neottorang_last_hero')에 저장해 두고, 새로고침·재방문 시
+       직전 번호를 제외한 나머지 9장 중에서 Math.random()으로 고릅니다 → 같은 사진이 연달아 뜨지 않음.
+       ?hero=1~10 을 붙이면 그 번호 사진 고정(미리보기·QA용, localStorage는 건드리지 않음).
+       localStorage가 막힌 환경에서도 try/catch로 안전하게 동작합니다. */
     (function(){
       var POOL = []; for (var i = 1; i <= 10; i++) POOL.push('img/crew_hero_' + String(i).padStart(2, '0') + '.jpg?v=27');
-      var DAY = 86400000, KST = 9 * 3600000;
-      function dayNum(t){ return Math.floor(((t == null ? Date.now() : t) + KST) / DAY); }
-      function pickHero(n){
-        var block = Math.floor(n / 7), slot = ((n % 7) + 7) % 7;
-        var s = (block * 2654435761 + 1013904223) >>> 0;              /* 7일 블록 시드 */
-        function rnd(){ s = (s + 0x6D2B79F5) >>> 0; var r = Math.imul(s ^ (s >>> 15), 1 | s); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }
-        var a = POOL.map(function(_, k){ return k; });
-        for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; }
-        return { n: n, block: block, slot: slot, idx: a[slot], week: a.slice(0, 7) };
-      }
+      var KEY = 'neottorang_last_hero';
       var el = document.getElementById('heroBg'), cur = null;
       function show(idx){ el.src = POOL[idx]; el.setAttribute('data-hero', String(idx + 1)); el.alt = '너또랑 크루 5인조 — 메인 아이돌 그룹 (히어로 ' + (idx + 1) + '/10)'; }
-      function apply(n, instant){
-        var p = pickHero(n);
-        if (cur && cur.idx === p.idx) { cur = p; return p; }
-        if (!cur || instant) { show(p.idx); }
-        else { el.style.opacity = '0'; setTimeout(function(){ show(p.idx); var done = function(){ el.style.opacity = '1'; el.removeEventListener('load', done); }; el.addEventListener('load', done); setTimeout(done, 1200); }, 330); }
-        cur = p; return p;
+      function readLast(){ try { var v = parseInt(localStorage.getItem(KEY), 10); return (v >= 1 && v <= 10) ? v : 0; } catch(e){ return 0; } }
+      function writeLast(n){ try { localStorage.setItem(KEY, String(n)); } catch(e){} }
+      function randomPick(except){                     /* 직전 번호를 뺀 나머지 9장 중 랜덤 */
+        var cand = []; for (var i = 1; i <= 10; i++) if (i !== except) cand.push(i);
+        return cand[Math.floor(Math.random() * cand.length)];
       }
       var q = parseInt(new URLSearchParams(location.search).get('hero') || '', 10);
-      if (q >= 1 && q <= 10) { cur = { n: dayNum(), idx: q - 1, forced: true }; show(q - 1); }
-      else { cur = apply(dayNum(), true); }
-      setInterval(function(){ if (cur && !cur.forced && cur.n !== dayNum()) cur = apply(dayNum(), false); }, 20000);
-      window.__heroRot = { dayNum: dayNum, pickHero: pickHero, pool: POOL, current: function(){ return cur; } };
+      if (q >= 1 && q <= 10) { cur = { n: q, idx: q - 1, forced: true }; show(q - 1); }
+      else {
+        var pick = randomPick(readLast());
+        writeLast(pick);
+        cur = { n: pick, idx: pick - 1, forced: false };
+        show(pick - 1);
+      }
+      window.__heroRot = { pool: POOL, last: readLast, randomPick: randomPick, current: function(){ return cur; } };
     })();
     </script>
     <div class="hero-shade" aria-hidden="true"></div>
