@@ -1,28 +1,29 @@
 {
   "name": "neottorang_mascot_voices",
-  "version": "1.0",
+  "version": "2.0",
   "created": "2026-12-25",
+  "revised": "2026-12-25 13:15 KST — 상쾌하고 밝은 목소리(v2) · 과피치/저음 남성 제거 · ask_crew_trio 솔로",
   "engine": "edge-tts (Microsoft neural TTS · 0원)",
-  "loudness": "-14 LUFS (all clips -13.8 ~ -15.0)",
+  "loudness": "-14 LUFS (all clips −13.2 ~ −14.8, ebur128 실측 보정)",
   "format": "MP3 48kbps 24kHz mono",
   "mascots": {
     "bell": {
-      "ko": "별빛 종 (맑고 발랄)",
+      "ko": "별빛 종 (맑고 상쾌·밝게)",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+12%",
-      "pitch": "+24Hz"
+      "rate": "+8%",
+      "pitch": "+10Hz"
     },
     "bear": {
-      "ko": "구름 곰 (포근하고 따뜻)",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz"
+      "ko": "구름 곰 (밝고 상쾌한 남성)",
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+6%",
+      "pitch": "+8Hz"
     },
     "bird": {
       "ko": "아기 노래새 (톡톡 튀는 경쾌함)",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+18%",
-      "pitch": "+38Hz"
+      "rate": "+12%",
+      "pitch": "+14Hz"
     }
   },
   "situations": [
@@ -59,9 +60,11 @@
       "situation_ko": "인사/환영",
       "text": "안녕하세요! 너또랑에 오신 걸 환영해요! 딸랑딸랑, 별빛 종이에요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+12%",
-      "pitch": "+24Hz",
-      "bytes": 35804
+      "rate": "+8%",
+      "pitch": "+10Hz",
+      "bytes": 37100,
+      "duration_s": 6.07,
+      "lufs": -13.4
     },
     {
       "file": "bear_hello.mp3",
@@ -69,10 +72,12 @@
       "situation": "hello",
       "situation_ko": "인사/환영",
       "text": "안녕! 구름 곰이야. 너또랑에 온 걸 환영해!",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz",
-      "bytes": 34364
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+6%",
+      "pitch": "+8Hz",
+      "bytes": 26012,
+      "duration_s": 4.24,
+      "lufs": -13.4
     },
     {
       "file": "bird_hello.mp3",
@@ -81,9 +86,11 @@
       "situation_ko": "인사/환영",
       "text": "짹짹! 아기 노래새예요! 너또랑에 오신 걸 환영해요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "bytes": 27020
+      "rate": "+12%",
+      "pitch": "+14Hz",
+      "bytes": 28460,
+      "duration_s": 4.64,
+      "lufs": -13.9
     },
     {
       "file": "bell_axis.mp3",
@@ -92,9 +99,11 @@
       "situation_ko": "4축 브랜드 소개",
       "text": "청결한 공간음색! 소음에서 벗어나 마음을 씻어 주는 또 하나의 세상이에요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+12%",
-      "pitch": "+24Hz",
-      "bytes": 31052
+      "rate": "+8%",
+      "pitch": "+10Hz",
+      "bytes": 32060,
+      "duration_s": 5.25,
+      "lufs": -14.5
     },
     {
       "file": "bear_axis.mp3",
@@ -102,10 +111,12 @@
       "situation": "axis",
       "situation_ko": "4축 브랜드 소개",
       "text": "편안한 공간미학, 따뜻한 소리감성! 함께 있으면 마음이 포근해져요!",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz",
-      "bytes": 41708
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+6%",
+      "pitch": "+8Hz",
+      "bytes": 35228,
+      "duration_s": 5.77,
+      "lufs": -14.0
     },
     {
       "file": "bird_axis.mp3",
@@ -114,9 +125,11 @@
       "situation_ko": "4축 브랜드 소개",
       "text": "따뜻한 소리감성, 행복한 힐링필드! 노래하는 세상이에요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "bytes": 26156
+      "rate": "+12%",
+      "pitch": "+14Hz",
+      "bytes": 27452,
+      "duration_s": 4.47,
+      "lufs": -13.6
     },
     {
       "file": "bell_cheer.mp3",
@@ -125,9 +138,11 @@
       "situation_ko": "호응/박수 유도",
       "text": "와아! 다 같이 박수 짝짝짝!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+12%",
-      "pitch": "+24Hz",
-      "bytes": 18092
+      "rate": "+8%",
+      "pitch": "+10Hz",
+      "bytes": 18668,
+      "duration_s": 3.01,
+      "lufs": -14.6
     },
     {
       "file": "bear_cheer.mp3",
@@ -135,10 +150,12 @@
       "situation": "cheer",
       "situation_ko": "호응/박수 유도",
       "text": "와아! 다 같이 박수 짝짝짝!",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz",
-      "bytes": 22124
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+6%",
+      "pitch": "+8Hz",
+      "bytes": 17516,
+      "duration_s": 2.82,
+      "lufs": -13.7
     },
     {
       "file": "bird_cheer.mp3",
@@ -147,9 +164,11 @@
       "situation_ko": "호응/박수 유도",
       "text": "와아! 다 같이 박수 짝짝짝!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "bytes": 17228
+      "rate": "+12%",
+      "pitch": "+14Hz",
+      "bytes": 18092,
+      "duration_s": 2.92,
+      "lufs": -13.8
     },
     {
       "file": "bell_hook.mp3",
@@ -158,9 +177,11 @@
       "situation_ko": "콘서트/상품 훅",
       "text": "오늘 무대 그냥 지나치면 진짜 손해예요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+12%",
-      "pitch": "+24Hz",
-      "bytes": 15212
+      "rate": "+8%",
+      "pitch": "+10Hz",
+      "bytes": 15644,
+      "duration_s": 2.51,
+      "lufs": -13.5
     },
     {
       "file": "bear_hook.mp3",
@@ -168,10 +189,12 @@
       "situation": "hook",
       "situation_ko": "콘서트/상품 훅",
       "text": "오늘 무대 그냥 지나치면 진짜 손해예요!",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz",
-      "bytes": 16364
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+6%",
+      "pitch": "+8Hz",
+      "bytes": 18524,
+      "duration_s": 2.98,
+      "lufs": -14.4
     },
     {
       "file": "bird_hook.mp3",
@@ -180,9 +203,11 @@
       "situation_ko": "콘서트/상품 훅",
       "text": "오늘 무대 그냥 지나치면 진짜 손해예요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "bytes": 14492
+      "rate": "+12%",
+      "pitch": "+14Hz",
+      "bytes": 15212,
+      "duration_s": 2.43,
+      "lufs": -13.5
     },
     {
       "file": "bell_comfort.mp3",
@@ -191,9 +216,11 @@
       "situation_ko": "응원 한마디",
       "text": "오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+12%",
-      "pitch": "+24Hz",
-      "bytes": 23132
+      "rate": "+8%",
+      "pitch": "+10Hz",
+      "bytes": 23852,
+      "duration_s": 3.88,
+      "lufs": -13.9
     },
     {
       "file": "bear_comfort.mp3",
@@ -201,10 +228,12 @@
       "situation": "comfort",
       "situation_ko": "응원 한마디",
       "text": "오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz",
-      "bytes": 29612
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+6%",
+      "pitch": "+8Hz",
+      "bytes": 27020,
+      "duration_s": 4.41,
+      "lufs": -13.4
     },
     {
       "file": "bird_comfort.mp3",
@@ -213,9 +242,11 @@
       "situation_ko": "응원 한마디",
       "text": "오늘 하루도 정말 수고했어요! 너또랑이 응원할게요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "bytes": 21980
+      "rate": "+12%",
+      "pitch": "+14Hz",
+      "bytes": 23132,
+      "duration_s": 3.75,
+      "lufs": -13.8
     },
     {
       "file": "bell_bye.mp3",
@@ -224,9 +255,11 @@
       "situation_ko": "다음 만남 인사",
       "text": "내일 또 만나요! 너또랑~",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+12%",
-      "pitch": "+24Hz",
-      "bytes": 15500
+      "rate": "+8%",
+      "pitch": "+10Hz",
+      "bytes": 16076,
+      "duration_s": 2.58,
+      "lufs": -13.5
     },
     {
       "file": "bear_bye.mp3",
@@ -234,10 +267,12 @@
       "situation": "bye",
       "situation_ko": "다음 만남 인사",
       "text": "내일 또 만나요! 너또랑~",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "-4%",
-      "pitch": "-2Hz",
-      "bytes": 20828
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+6%",
+      "pitch": "+8Hz",
+      "bytes": 14780,
+      "duration_s": 2.37,
+      "lufs": -14.6
     },
     {
       "file": "bird_bye.mp3",
@@ -246,9 +281,11 @@
       "situation_ko": "다음 만남 인사",
       "text": "내일 또 만나요! 너또랑~",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "bytes": 14780
+      "rate": "+12%",
+      "pitch": "+14Hz",
+      "bytes": 15500,
+      "duration_s": 2.49,
+      "lufs": -13.5
     },
     {
       "file": "ask_crew_bell.mp3",
@@ -257,9 +294,11 @@
       "situation_ko": "시그니처 · 가격은? 크루에게 물어보세요!",
       "text": "가격은? 크루에게 물어보세요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+14%",
-      "pitch": "+26Hz",
-      "bytes": 15788
+      "rate": "+10%",
+      "pitch": "+10Hz",
+      "bytes": 16364,
+      "duration_s": 2.63,
+      "lufs": -13.4
     },
     {
       "file": "ask_crew_bear.mp3",
@@ -267,10 +306,12 @@
       "situation": "ask_crew",
       "situation_ko": "시그니처 · 가격은? 크루에게 물어보세요!",
       "text": "가격은? 크루에게 물어보세요!",
-      "voice": "ko-KR-InJoonNeural",
-      "rate": "+4%",
-      "pitch": "+2Hz",
-      "bytes": 19388
+      "voice": "ko-KR-HyunsuMultilingualNeural",
+      "rate": "+8%",
+      "pitch": "+8Hz",
+      "bytes": 16796,
+      "duration_s": 2.71,
+      "lufs": -13.5
     },
     {
       "file": "ask_crew_bird.mp3",
@@ -279,20 +320,27 @@
       "situation_ko": "시그니처 · 가격은? 크루에게 물어보세요!",
       "text": "가격은? 크루에게 물어보세요!",
       "voice": "ko-KR-SunHiNeural",
-      "rate": "+20%",
-      "pitch": "+40Hz",
-      "bytes": 15212
+      "rate": "+12%",
+      "pitch": "+14Hz",
+      "bytes": 16076,
+      "duration_s": 2.59,
+      "lufs": -14.7
     },
     {
       "file": "ask_crew_trio.mp3",
       "mascot": "trio",
       "situation": "ask_crew",
-      "situation_ko": "시그니처 3인 합창",
+      "situation_ko": "시그니처 · 가격은? 크루에게 물어보세요! (솔로 크리스프)",
       "text": "가격은? 크루에게 물어보세요!",
-      "voice": "bell+bear+bird layered (0/80/160ms)",
-      "bytes": 19964
+      "voice": "ko-KR-SunHiNeural",
+      "rate": "+10%",
+      "pitch": "+10Hz",
+      "note": "v2: 3인 레이어 겹침 제거 — 한 목소리 솔로",
+      "bytes": 16364,
+      "duration_s": 2.63,
+      "lufs": -13.5
     }
   ],
   "count": 22,
-  "total_bytes": 495800
+  "total_bytes": 475928
 }

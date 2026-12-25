@@ -23,15 +23,20 @@
 
   /* ── ① 전국 순회공연 8개 도시 (공개 지역만 — 개인 주소·사적 정보 없음) ── */
   var TOURS = [
-    { tag: 'TOUR #01', city: '서울', spot: '광화문', desc: '도심 한복판, 별빛이 쏟아지는 광화문 무대', c1: '#ffd166', c2: '#3f6fd8', glow: 'rgba(255,209,102,.55)', cheer: '서울 광화문!' },
-    { tag: 'TOUR #02', city: '부산', spot: '해운대', desc: '파도 소리와 함께 터지는 해운대 밤바다 무대', c1: '#5ee0d6', c2: '#2a6fe0', glow: 'rgba(94,224,214,.55)', cheer: '부산 해운대!' },
-    { tag: 'TOUR #03', city: '강릉', spot: '경포', desc: '호수 위 달빛이 번지는 경포 호수 무대', c1: '#9fd8ff', c2: '#3f9c8f', glow: 'rgba(159,216,255,.55)', cheer: '강릉 경포!' },
-    { tag: 'TOUR #04', city: '제주', spot: '애월', desc: '노을빛 바다가 무대가 되는 애월 해안 무대', c1: '#ff9a6b', c2: '#7a4fd8', glow: 'rgba(255,154,107,.55)', cheer: '제주 애월!' },
-    { tag: 'TOUR #05', city: '전주', spot: '한옥마을', desc: '기와지붕 아래 울려 퍼지는 한옥마을 무대', c1: '#f3c26b', c2: '#b4453a', glow: 'rgba(243,194,107,.55)', cheer: '전주 한옥마을!' },
-    { tag: 'TOUR #06', city: '대구', spot: '수성못', desc: '수성못 분수쇼 위로 빛이 오르는 호수 무대', c1: '#7fe3ff', c2: '#8a5cf0', glow: 'rgba(127,227,255,.55)', cheer: '대구 수성못!' },
-    { tag: 'TOUR #07', city: '대전', spot: '엑스포', desc: '한빛탑 불빛처럼 퍼지는 엑스포 광장 무대', c1: '#8ab4ff', c2: '#e05fd0', glow: 'rgba(138,180,255,.55)', cheer: '대전 엑스포!' },
-    { tag: 'TOUR #08', city: '광주', spot: '충장로', desc: '충장로 밤거리, 흥이 넘치는 광주 무대', c1: '#9ff08a', c2: '#e0a030', glow: 'rgba(159,240,138,.55)', cheer: '광주 충장로!' }
+    { tag: 'TOUR #01', city: '서울', spot: '광화문', desc: '도심 한복판, 별빛이 쏟아지는 광화문 무대', c1: '#ffd166', c2: '#3f6fd8', glow: 'rgba(255,209,102,.55)', cheer: '서울 광화문!', atlas: { city: '11010', slug: 'seoul' } },
+    { tag: 'TOUR #02', city: '부산', spot: '해운대', desc: '파도 소리와 함께 터지는 해운대 밤바다 무대', c1: '#5ee0d6', c2: '#2a6fe0', glow: 'rgba(94,224,214,.55)', cheer: '부산 해운대!', atlas: { city: '21090', slug: 'busan' } },
+    { tag: 'TOUR #03', city: '강릉', spot: '경포', desc: '호수 위 달빛이 번지는 경포 호수 무대', c1: '#9fd8ff', c2: '#3f9c8f', glow: 'rgba(159,216,255,.55)', cheer: '강릉 경포!', atlas: { city: '32030', slug: 'gangneung' } },
+    { tag: 'TOUR #04', city: '제주', spot: '애월', desc: '노을빛 바다가 무대가 되는 애월 해안 무대', c1: '#ff9a6b', c2: '#7a4fd8', glow: 'rgba(255,154,107,.55)', cheer: '제주 애월!', atlas: { city: '39010', slug: 'jeju' } },
+    { tag: 'TOUR #05', city: '전주', spot: '한옥마을', desc: '기와지붕 아래 울려 퍼지는 한옥마을 무대', c1: '#f3c26b', c2: '#b4453a', glow: 'rgba(243,194,107,.55)', cheer: '전주 한옥마을!', atlas: { city: '35011', slug: 'jeonju' } },
+    { tag: 'TOUR #06', city: '대구', spot: '수성못', desc: '수성못 분수쇼 위로 빛이 오르는 호수 무대', c1: '#7fe3ff', c2: '#8a5cf0', glow: 'rgba(127,227,255,.55)', cheer: '대구 수성못!', atlas: { city: '22060', slug: 'daegu' } },
+    { tag: 'TOUR #07', city: '대전', spot: '엑스포', desc: '한빛탑 불빛처럼 퍼지는 엑스포 광장 무대', c1: '#8ab4ff', c2: '#e05fd0', glow: 'rgba(138,180,255,.55)', cheer: '대전 엑스포!', atlas: { city: '25040', slug: 'daejeon' } },
+    { tag: 'TOUR #08', city: '광주', spot: '충장로', desc: '충장로 밤거리, 흥이 넘치는 광주 무대', c1: '#9ff08a', c2: '#e0a030', glow: 'rgba(159,240,138,.55)', cheer: '광주 충장로!', atlas: { city: '24010', slug: 'gwangju' } }
   ];
+  /* v3.6 : 전국 여행 위성지도 도시 잠금 링크 — ?city=11010&lock=1&tour=seoul&label=서울&spot=광화문 */
+  function atlasHref(t) {
+    return '../atlas/?city=' + t.atlas.city + '&lock=1&tour=' + t.atlas.slug +
+      '&label=' + encodeURIComponent(t.city) + '&spot=' + encodeURIComponent(t.spot);
+  }
 
   /* ── ② 곡 구간 (30초 MV 기준 · 비율 0~1) ── */
   var SECTIONS = [
@@ -54,6 +59,12 @@
     '스레드 홍보': '한 줄이 퍼져 나가요', 'KDP 홍보': '책 한 권을 소개합니다', '프로그램 소개': '누르면 바로 됩니다',
     '시니어 콘텐츠': '천천히, 오래 쓰는 것', '지역 홍보': '우리 동네를 영상으로', '라이브·발표': '오늘 이 자리에서', '브랜드 스토리': '이야기가 브랜드가 됩니다'
   };
+  /* v3.6 : 객석 말풍선 세 번째 줄 — 역할별 짧은 활기찬 한마디 */
+  var ROLE_LINES = {
+    '쇼츠 훅': '첫 3초에 시선 잡아!', '쇼핑쇼츠': '쓰기 전과 후가 달라!', '현장영상': '사진보다 살아있는 장면!',
+    '스레드 홍보': '한 줄이면 퍼져 나가!', 'KDP 홍보': '책 한 권의 온기를 전해!', '프로그램 소개': '누르면 바로 돼!',
+    '시니어 콘텐츠': '천천히, 오래 듣는 힘!', '지역 홍보': '우리 동네를 영상으로!', '라이브·발표': '오늘 이 자리, 빛나게!', '브랜드 스토리': '이야기가 브랜드가 돼!'
+  };
   var CREATORS = [null];
   for (var ci = 1; ci <= 50; ci++) {
     var i0 = ci - 1;
@@ -67,7 +78,7 @@
 
   /* ── ④ DOM 캐시 ── */
   var stage = $('#stage'), lcFeed = $('#lcFeed'), lcCount = $('#lcCount'), seatsWrap = $('#seats'), bursts = $('#bursts');
-  var tbNo = $('#tbNo'), tbCity = $('#tbCity'), tbDesc = $('#tbDesc');
+  var tbNo = $('#tbNo'), tbCity = $('#tbCity'), tbDesc = $('#tbDesc'), tourAtlas = $('#tourAtlas');
   var secBadgeTxt = $('#secBadgeTxt'), audSec = $('#audSec'), tourChips = $('#tourChips');
   var shop = $('#shop'), cAuto = $('#cAuto');
 
@@ -91,10 +102,16 @@
     tbNo.textContent = t.tag;
     tbCity.textContent = t.city + ' · ' + t.spot;
     tbDesc.textContent = t.desc;
+    /* v3.6 : 도시가 바뀌면 「🗺️ ○○ 투어 지도 ↗」 링크도 그 도시 잠금 주소로 바뀜 */
+    if (tourAtlas) {
+      tourAtlas.href = atlasHref(t);
+      tourAtlas.textContent = '🗺️ ' + t.city + ' 투어 지도 ↗';
+      tourAtlas.setAttribute('aria-label', t.city + ' ' + t.spot + ' 투어 — 전국 여행 위성지도에서 ' + t.city + '만 보기');
+    }
     chipEls.forEach(function (b, k) { var on = k === tourI; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
     document.title = t.tag + ' ' + t.city + ' ' + t.spot + ' — 🎤 너또랑 전국 순회공연 콘서트방';
     if (announce) {
-      mascotSay('bird', t.cheer + ' 반갑습니다! 이번 회차 시작!', 3600, { voice: 'bird_hello' });
+      mascotSay('bird', t.cheer + ' 반갑습니다! 이번 회차 시작!', 3600, { voice: 'bird_hello', force: true });
       pushCityCheers(t);
       crowd.cheer(0.66);
     }
@@ -126,11 +143,26 @@
         '<span class="seat-head"><img class="seat-img" src="' + c.hug + '" alt="" ' + (no <= 10 ? '' : 'loading="lazy" ') + 'decoding="async"></span>' +
         '<span class="seat-stick" aria-hidden="true"><i></i></span>' +
         '</span>' +
-        '<span class="seat-cap"><b>' + esc(c.name) + '</b><em>' + esc(c.role) + '</em></span>';
+        '<span class="seat-cap"><b>' + esc(c.name) + '</b><em>' + esc(c.role) + '</em><span class="seat-line">' + esc(ROLE_LINES[c.role] || c.sub) + '</span></span>';
       frag.appendChild(a); seatEls.push(a);
     }
     seatsWrap.appendChild(frag);
   })();
+  /* v3.6 : 객석 말풍선이 화면 왼쪽·오른쪽 밖으로 잘리지 않게 좌우 보정(--cap-dx) */
+  function clampSeatCap(seat) {
+    var cap = seat.querySelector('.seat-cap'); if (!cap) return;
+    seat.style.setProperty('--cap-dx', '0px');
+    var r = seat.getBoundingClientRect();
+    var cw = cap.offsetWidth || 0, half = cw / 2 + 8;
+    var cx = r.left + r.width / 2, vw = window.innerWidth || 1280, dx = 0;
+    if (cx - half < 6) dx = 6 - (cx - half);
+    else if (cx + half > vw - 6) dx = (vw - 6) - (cx + half);
+    if (dx) seat.style.setProperty('--cap-dx', Math.round(dx) + 'px');
+  }
+  if (seatsWrap) {
+    seatsWrap.addEventListener('mouseover', function (e) { var a = e.target && e.target.closest ? e.target.closest('.seat') : null; if (a) clampSeatCap(a); });
+    seatsWrap.addEventListener('focusin', function (e) { var a = e.target && e.target.closest ? e.target.closest('.seat') : null; if (a) clampSeatCap(a); });
+  }
   if (lcCount) lcCount.textContent = '50명 크루';
 
   /* ── ⑧ 크루 5인 LED 좌우 스크린 슬라이드쇼 ── */
@@ -166,7 +198,10 @@
     callTs[key] = setTimeout(function () { m.classList.remove('saying', 'is-call'); }, ms || 3600);
     clearTimeout(waveTs[key]);
     waveTs[key] = setTimeout(function () { m.classList.remove('is-wave'); }, 1000);
-    if (opts && opts.voice) playVoice(opts.voice, opts.vol, { force: !!opts.force });
+    if (opts && opts.voice) {
+      if (opts.force) cancelAutoVoice();
+      playVoice(opts.voice, opts.vol, opts.force ? { force: true } : { auto: true });
+    }
   }
   /* mascotCall : 기존 호출 호환 — 다른 마스코트 말풍선을 닫고 한 마리만 */
   function mascotCall(key, text, ms) {
@@ -225,6 +260,29 @@
     m.addEventListener('click', function () { mascotTalk(key, true); });
     m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mascotTalk(key, true); } });
   });
+
+  /* ── ⑨-b 너또랑 크루 5인 공용 말풍선 (v3.6) — 무대 구간에 맞춰 멘트 · 누르면 다음 멘트 + ask_crew_trio ── */
+  var crewBubble = $('#crewBubble'), crewBubbleLine = $('#crewBubbleLine');
+  var CREW_LINES = [
+    '안녕하세요! 너또랑 크루예요 ✨',
+    '오늘도 청결한 공간음색으로 힐링해요!',
+    '가격은? 크루에게 물어보세요!',
+    '따뜻한 소리, 살아 숨 쉬는 너또랑 🎶'
+  ];
+  var CREW_SEC = { intro: 0, verse: 1, chorus: 3, climax: 2, encore: 1 };
+  var crewI = 0;
+  function crewSay(i, pop) {
+    if (!crewBubbleLine) return;
+    crewI = ((i % CREW_LINES.length) + CREW_LINES.length) % CREW_LINES.length;
+    crewBubbleLine.textContent = CREW_LINES[crewI];
+    if (pop && crewBubble) { crewBubble.classList.remove('is-pop'); void crewBubble.offsetWidth; crewBubble.classList.add('is-pop'); }
+  }
+  if (crewBubble) crewBubble.addEventListener('click', function () {
+    cancelAutoVoice();
+    crewSay(crewI + 1, true);
+    playVoice('ask_crew_trio', 1, { force: true });
+  });
+  crewSay(0, false);
 
   /* ── ⑩ 객석 라이브 한마디 ── */
   var CHAT_TPL = [
@@ -317,58 +375,97 @@
     setStep(SHOW.map(function (s) { return s.key; }).indexOf(fixedShow));
   }
 
-  /* ── ⑫ 소리 버튼 · 영상 ── */
-  var video = $('#crewVideo'), soundBtn = $('#cSound');
+  /* ── ⑫ 소리 버튼 · 영상 (v3.6 : 들어오면 기본 소리 켜짐 — 무음 아님!) ── */
+  var video = $('#crewVideo'), soundBtn = $('#cSound'), sndHint = $('#sndHint');
+  var unlocked = false, blockedMuted = false, oneShotBound = false;
   function syncSound() {
     if (!soundBtn || !video) return;
     soundBtn.textContent = video.muted ? '🔊 소리 켜기' : '🔇 소리 끄기';
     soundBtn.setAttribute('aria-pressed', String(!video.muted));
     soundBtn.classList.toggle('is-on', !video.muted);
   }
+  function showHint(on) { if (sndHint) sndHint.hidden = !on; }
+  function tryPlay() {
+    if (!video) return null;
+    try { var p = video.play(); if (p && p.catch) p.catch(function () { }); return p; } catch (e) { return null; }
+  }
+  /* 브라우저가 「소리 있는 자동재생」을 막았을 때만 : 잠깐 무음 재생 + 안내 칩 + 첫 터치에서 즉시 소리 켬 */
+  function fallbackMuted() {
+    if (!video || unlocked) return;
+    blockedMuted = true;
+    video.muted = true; syncSound(); tryPlay(); showHint(true);
+    bindOneShot();
+  }
+  function bindOneShot() {
+    if (oneShotBound) return; oneShotBound = true;
+    document.addEventListener('pointerdown', firstTouch, { capture: true, passive: true });
+    document.addEventListener('keydown', firstTouch, true);
+  }
+  function firstTouch() {
+    document.removeEventListener('pointerdown', firstTouch, { capture: true });
+    document.removeEventListener('keydown', firstTouch, true);
+    oneShotBound = false;
+    unlockAll(true);
+  }
+  /* 첫 터치·클릭 → 음소거 해제 + 영상 재생 + 함성·목소리 잠금 해제 + 안내 칩 숨김 */
+  function unlockAll(unmute) {
+    unlocked = true; blockedMuted = false;
+    if (window.NTVoice) window.NTVoice.unlock();
+    showHint(false);
+    if (video && unmute) {
+      video.muted = false;
+      try { var p = video.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { }
+    }
+    if (unmute) crowd.start();
+    syncSound();
+  }
   if (video) {
-    video.muted = true; syncSound();
-    var tryPlay = function () { try { var p = video.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { } };
-    tryPlay();
-    video.addEventListener('loadeddata', tryPlay);
+    video.muted = false;              /* v3.6 — 기본부터 소리 켜짐 */
+    syncSound();
+    var pp0 = tryPlay();
+    if (pp0 && pp0.then) {
+      pp0.then(function () {
+        if (!blockedMuted) { unlocked = true; if (window.NTVoice) window.NTVoice.unlock(); showHint(false); crowd.start(); }
+      }).catch(function (err) { if (err && err.name === 'NotAllowedError') fallbackMuted(); });
+    }
+    video.addEventListener('loadeddata', function () { if (!blockedMuted) tryPlay(); });
     video.addEventListener('volumechange', syncSound);
   }
   if (soundBtn) soundBtn.addEventListener('click', function () {
     if (!video) return;
-    video.muted = !video.muted;
-    if (!video.muted) {
-      try { var p = video.play(); if (p && p.catch) p.catch(function () { }); } catch (e) { }
-      crowd.start();
-    } else {
-      crowd.stop();
-    }
-    syncSound();
+    if (video.muted) { unlockAll(true); }
+    else { video.muted = true; crowd.stop(); showHint(false); syncSound(); }
   });
+  if (sndHint) sndHint.addEventListener('click', function () { unlockAll(true); });
+  /* ?sound=1 (메인 「🎤 콘서트방 입장」 클릭에서 전달) — 사용자 제스처와 함께 들어오면 곧바로 소리 재생 시도 */
+  if (params.get('sound') === '1' && video) {
+    video.muted = false; syncSound();
+    var ps1 = tryPlay();
+    if (ps1 && ps1.catch) ps1.catch(function (err) { if (err && err.name === 'NotAllowedError') fallbackMuted(); });
+  }
 
-  /* ── ⑫-b 🎉 실제 CC0 박수·환호 SFX + 마스코트 공용 목소리 팩 (v3.5) ──
-     · 기존 합성 '브라운 노이즈 bed + 0.055Hz 호흡 LFO + 공기층 쉬~' → 「파도소리」 지적을 받아 **완전 삭제**
-     · SFX = Openverse(Freesound) CC0 1.0 실제 군중 박수·환호 MP3 2종 (audio/sfx/applause_cc0.mp3 · cheer_cc0.mp3, 2.8s·2.3s)
-     · 목소리 = edge-tts 0원 마스코트 공용 목소리 팩 22개 (audio/mascot/*.mp3)
-     · 🔊 소리 켜기 → 영상 소리 + 함성 + 목소리 / 🎉 함성 켜짐·끔 → SFX 토글
-     · 첫 사용자 클릭·키 입력에서 오디오 잠금 해제(자동재생 정책) — 그 전에는 조용히 말풍선만 */
-  var unlocked = false;
-  function unlockAudio() { unlocked = true; }
-  document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
-  document.addEventListener('keydown', unlockAudio, true);
-  var voiceCur = null;
+  /* ── ⑫-b 🎉 실제 CC0 박수·환호 SFX + 공용 단일 목소리 재생기(voice-bus.js) ──
+     · v3.6 : 한 번에 한 목소리만 — 새 목소리가 시작되면 이전 목소리를 즉시 pause()+currentTime=0 (겹침 0)
+     · 자동 구간 멘트(auto)는 사용자가 누른 목소리가 말하는 중에는 끼어들지 않는다 */
+  var voiceBus = window.NTVoice || null;
+  var autoVoiceT = null;
   function soundIsOn() { return !!(video && !video.muted); }
   function playVoice(name, vol, opts) {
     var o = opts || {};
-    if (!unlocked) return false;
     if (!o.force && !soundIsOn()) return false;
-    try {
-      if (voiceCur) { try { voiceCur.pause(); } catch (e) { } }
-      var a = new Audio('audio/mascot/' + name + '.mp3?v=1');
-      a.volume = (typeof vol === 'number') ? Math.max(0, Math.min(1, vol)) : 1;
-      voiceCur = a;
-      var p = a.play(); if (p && p.catch) p.catch(function () { });
+    if (!voiceBus) return false;
+    if (o.auto && o.delay) {
+      clearTimeout(autoVoiceT);
+      autoVoiceT = setTimeout(function () { autoVoiceT = null; voiceBus.play(name, { volume: (typeof vol === 'number') ? vol : 1, auto: true }); }, o.delay);
       return true;
-    } catch (e) { return false; }
+    }
+    return voiceBus.play(name, { volume: (typeof vol === 'number') ? vol : 1, force: !!o.force, auto: !!o.auto });
   }
+  function autoVoice(name, vol, delay) {
+    clearTimeout(autoVoiceT);
+    autoVoiceT = setTimeout(function () { autoVoiceT = null; playVoice(name, vol, { auto: true }); }, delay || 0);
+  }
+  function cancelAutoVoice() { clearTimeout(autoVoiceT); autoVoiceT = null; }
 
   var crowd = (function () {
     var enabled = true, active = false, cheers = 0;
@@ -428,7 +525,8 @@
       askBtn.classList.remove('is-speaking'); void askBtn.offsetWidth; askBtn.classList.add('is-speaking');
       clearTimeout(askPulseT); askPulseT = setTimeout(function () { askBtn.classList.remove('is-speaking'); }, 1100);
     }
-    playVoice('ask_crew_trio', 1, { force: !!force });
+    if (force) cancelAutoVoice();
+    playVoice('ask_crew_trio', 1, force ? { force: true } : { auto: true });
   }
   if (askBtn) askBtn.addEventListener('click', function () { askCrew(true); });
 
@@ -466,7 +564,8 @@
     if (secBadgeTxt) secBadgeTxt.textContent = '♪ ' + s.label;
     if (audSec) audSec.textContent = '♪ ' + s.label;
     mascotCall(s.call[0], s.call[1], 3400);
-    if (s.voice) setTimeout(function () { playVoice(s.voice, 0.95); }, s.key === 'intro' ? 500 : 150);
+    if (s.voice) autoVoice(s.voice, 0.95, s.key === 'intro' ? 500 : 150);
+    if (CREW_SEC[s.key] != null) crewSay(CREW_SEC[s.key], true);
     if (s.key === 'chorus') crowd.cheer(0.62);
     if (s.key === 'climax') { burst(46); crowd.cheer(1.0); }
     if (s.key === 'encore') { burst(26); crowd.cheer(0.72); }
@@ -543,7 +642,7 @@
     if (reduce || params.get('skipintro') === '1') { goLive(); return; }
     setTimeout(function () { stage.classList.add('curtain-open'); }, 480);
     setTimeout(function () { stage.classList.add('crew-up'); }, 1120);
-    setTimeout(function () { stage.classList.add('curtain-done', 'is-live'); burst(40); mascotCall('bell', '짜잔! 무대가 열렸어요! 다 같이 박수 짝짝짝! 🎉', 3200); playVoice('bell_cheer', 0.95); crowd.cheer(0.9); }, 2080);
+    setTimeout(function () { stage.classList.add('curtain-done', 'is-live'); burst(40); mascotCall('bell', '짜잔! 무대가 열렸어요! 다 같이 박수 짝짝짝! 🎉', 3200); autoVoice('bell_cheer', 0.95, 0); crowd.cheer(0.9); }, 2080);
     setTimeout(function () { setStep(showI); }, 2200);
   }
 

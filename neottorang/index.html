@@ -333,8 +333,9 @@ body.curtain-open #ctToggle{display:none !important}
 .mascot.is-out{pointer-events:none}
 @keyframes mcWave{0%,100%{transform:rotate(0) scale(1) translateY(0)}20%{transform:rotate(-13deg) scale(1.12) translateY(-5px)}45%{transform:rotate(11deg) scale(1.07) translateY(-2px)}70%{transform:rotate(-11deg) scale(1.12) translateY(-5px)}}
 .mascot.is-wave img{animation:mcWave .44s ease-in-out 2 !important}
-.mc-bubble{position:fixed;left:0;top:0;z-index:2147483647;max-width:min(270px,74vw);padding:9px 13px;border-radius:14px;background:#fff;color:#16233b;
-  font-size:13px;font-weight:800;line-height:1.35;letter-spacing:-.01em;word-break:keep-all;white-space:normal;text-align:center;
+/* v3.6 : 말풍선 자동 크기 — 글자가 다 들어가게(width:max-content · 줄임표/클램프 제거 · 넉넉한 여백) */
+.mc-bubble{position:fixed;left:0;top:0;z-index:2147483647;width:max-content;min-width:140px;max-width:min(380px,88vw);height:auto;padding:12px 16px;border-radius:16px;background:#fff;color:#16233b;
+  font-size:14px;font-weight:800;line-height:1.5;letter-spacing:-.01em;word-break:keep-all;white-space:normal;overflow:visible;text-align:center;
   box-shadow:0 10px 28px rgba(6,12,24,.42),0 0 0 2px rgba(243,210,142,.7);pointer-events:none;
   opacity:0;transform:translate(-50%,-100%) translateY(6px) scale(.96);transform-origin:50% 100%;transition:opacity .2s ease,transform .2s ease}
 .mc-bubble.on{opacity:1;transform:translate(-50%,-100%) translateY(0) scale(1)}
@@ -342,15 +343,28 @@ body.curtain-open #ctToggle{display:none !important}
 .mc-bubble.below{transform:translate(-50%,0) translateY(-6px) scale(.96);transform-origin:50% 0}
 .mc-bubble.below.on{transform:translate(-50%,0) translateY(0) scale(1)}
 .mc-bubble.below::after{bottom:auto;top:-7px;border-top:0;border-bottom-color:#fff}
-.slice-bub{position:absolute;left:7px;right:7px;top:34px;z-index:4;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.96);color:#16233b;
-  font-size:11.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;text-align:center;
-  box-shadow:0 8px 20px rgba(0,0,0,.36);opacity:0;transform:translateY(-4px) scale(.97);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
-.slice-bub::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;width:0;height:0;border:6px solid transparent;border-top-color:rgba(255,255,255,.96);border-bottom:0}
-.slice:hover .slice-bub,.slice:focus-visible .slice-bub,.slice.is-talk .slice-bub{opacity:1;transform:none}
+/* v3.6 : 히어로 안 「너또랑 크루」 5인조 공용 말풍선 — 크루 이미지 왼쪽 아래 여백(얼굴·제목 안 가림) */
+.crew-bubble{position:absolute;left:12px;bottom:8px;z-index:32;display:inline-flex;align-items:center;gap:6px;width:max-content;min-width:140px;max-width:min(560px,58vw);height:auto;
+  padding:9px 16px;border-radius:18px 18px 18px 6px;background:rgba(255,255,255,.97);color:#16233b;border:1.5px solid #f3d28e;cursor:pointer;
+  font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;word-break:keep-all;white-space:normal;text-align:left;overflow:visible;
+  box-shadow:0 10px 24px rgba(6,12,24,.42),0 0 16px rgba(243,210,142,.35);transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
+.crew-bubble .cb-who{color:#8a5a12;font-weight:900;white-space:nowrap;font-size:12.5px}
+.crew-bubble .cb-line{color:#16233b;font-weight:800}
+.crew-bubble:hover{transform:translateY(-2px)}
+.crew-bubble:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.crew-bubble::before{content:'';position:absolute;left:18px;bottom:100%;margin-bottom:-1px;width:0;height:0;border:8px solid transparent;border-top:0;border-bottom-color:#f3d28e}
+.crew-bubble.is-pop{animation:crewPop .34s ease}
+.crew-bubble.is-muted{opacity:0;pointer-events:none;transform:translateY(4px)}
+@keyframes crewPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (max-width:1023px){
+  .crew-bubble{left:6px;bottom:4px;max-width:calc(100vw - 100px);font-size:11px;padding:6px 10px;gap:4px;border-radius:14px 14px 14px 5px}
+  .crew-bubble .cb-who{font-size:10.5px}
+}
 .topics .topic{cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   .mascot.is-wave img{animation:none !important}
-  .mc-bubble,.slice-bub{transition:none !important}
+  .mc-bubble,.crew-bubble{transition:none !important}
+  .crew-bubble.is-pop{animation:none !important}
   .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic,.pg-act,.hero-mv{transition:none !important}
   .hero-concert{animation:none !important}
   .curtain-half,.curtain-title{transition:none !important}
@@ -359,6 +373,7 @@ body.curtain-open #ctToggle{display:none !important}
 }
 </style>
 <link rel="stylesheet" href="chattok.css?v=1">
+<script src="voice-bus.js?v=1"></script>
 </head>
 <body>
 <header>
@@ -444,6 +459,11 @@ body.curtain-open #ctToggle{display:none !important}
         <button type="button" class="hero-mv hero-concert" id="heroConcertBtn" aria-haspopup="dialog" aria-controls="curtainOv">🎤 콘서트방 입장</button>
       </div>
     </div>
+    <!-- v3.6 : 너또랑 크루 5인조 공용 말풍선 — 히어로 왼쪽 아래 안전 여백(얼굴·제목 안 가림) · 누르면 다음 멘트 + ask_crew_trio -->
+    <button type="button" class="crew-bubble" id="crewBubble" aria-label="너또랑 크루 한마디 — 누르면 다음 멘트와 목소리">
+      <span class="cb-who">🎤 너또랑 크루</span>
+      <span class="cb-line" id="crewBubbleLine">안녕하세요! 너또랑 크루예요 ✨</span>
+    </button>
   </section>
 
   <!-- ③ 세로 10칸 인물 띠 (5페이지 × 10명 = 50인) -->
@@ -581,12 +601,10 @@ function sliceHTML(no, idx){
       ? `<video class="slice-video" src="${c.video}" poster="${c.img}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="slice-vid">▶ 영상</span>`
       : '';
     const role = c.sub.split(' · ')[0];
-    const quote = CREATOR_QUOTES[role] || '너또랑, 넌 나에게 최고의 동반자야!';
     return `<a class="slice" href="ambassador.html?id=${no}" target="_blank" rel="noopener" data-no="${no}" style="--i:${idx}" aria-label="${c.name} — 개인 페이지 새 창">
       <img class="slice-img" src="${c.img}" alt="${c.name}" style="object-position:${c.pos || '50% 20%'}">${vid}
       <span class="slice-shade" aria-hidden="true"></span>
       <span class="slice-no">#${nop}</span>
-      <span class="slice-bub" aria-hidden="true">${quote}</span>
       <span class="slice-cap"><b>${c.name}</b><em>${c.sub}</em></span>
     </a>`;
   }
@@ -1002,6 +1020,7 @@ const MC = (() => {
   if (orient) orient.addEventListener('click', function(){ setWide(!(card && card.classList.contains('wide'))); });
   vid.addEventListener('loadedmetadata', function(){ if (vid.videoWidth && vid.videoHeight && vid.videoWidth > vid.videoHeight) setWide(true); });
   function open(){
+    if (window.NTVoice) window.NTVoice.stop();
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
     document.body.classList.add('mv-open');
     try { vid.currentTime = 0; var pr = vid.play(); if (pr && typeof pr.catch === 'function') pr.catch(function(){}); } catch(e){}
@@ -1044,7 +1063,8 @@ const MC = (() => {
     clearTimeout(closeT);
     ov.classList.remove('part', 'closing'); ov.classList.add('open');
     ov.setAttribute('aria-hidden', 'false'); document.body.classList.add('curtain-open');
-    frame.src = 'concert.html?embed=1';
+    frame.src = 'concert.html?embed=1&sound=1';
+    if (window.NTVoice) window.NTVoice.stop();
     try { history.pushState({ neottorangConcert: 1 }, ''); } catch (e) {}
     openT = setTimeout(function(){ ov.classList.add('part'); }, 420);
   }
@@ -1101,33 +1121,36 @@ const MC = (() => {
   };
   var SIT = ['hello','axis','cheer','hook','comfort','bye'];
   var bub = document.getElementById('mcBubble');
-  var unlocked = false, curA = null, bubT = null, sitIdx = { bell:0, bear:0, bird:0 }, lastSay = {};
-  function unlock(){ unlocked = true; }
-  document.addEventListener('pointerdown', unlock, { capture:true, passive:true });
-  document.addEventListener('keydown', unlock, true);
+  var bubT = null, sitIdx = { bell:0, bear:0, bird:0 }, lastSay = {};
+  /* v3.6 : 공용 단일 목소리 재생기(voice-bus.js) — 한 번에 한 목소리만, 새 목소리가 이전 목소리를 즉시 끊음 */
   function playVoice(name){
-    if (!unlocked) return;
-    try {
-      if (curA) { try { curA.pause(); } catch(e){} }
-      var a = new Audio('audio/mascot/' + name + '.mp3?v=1'); a.volume = 0.95; curA = a;
-      var p = a.play(); if (p && p.catch) p.catch(function(){});
-    } catch(e){}
+    if (window.NTVoice) window.NTVoice.play(name, { volume: 0.95 });
   }
-  function showBub(el, text, ms){
+  function showBub(el, text, ms, opts){
     if (!bub || !el) return;
+    var o = opts || {};
     bub.textContent = text;
     bub.classList.remove('on', 'below');
     bub.style.left = '0px'; bub.style.top = '0px';
-    var r = el.getBoundingClientRect();
+    var anchor = o.anchor || el;
+    var r = anchor.getBoundingClientRect();
     var w = bub.offsetWidth || 220, h = bub.offsetHeight || 44;
-    var half = w / 2 + 8, vw = window.innerWidth || 360;
-    var left = Math.min(vw - half, Math.max(half, r.left + r.width / 2));
+    var half = w / 2 + 8, vw = window.innerWidth || 360, vh = window.innerHeight || 640;
+    var cx = (o.align === 'left') ? (half + 4) : (r.left + r.width / 2);
+    var left = Math.min(vw - half, Math.max(half, cx));
     var top = r.top - 10;
-    if (top - h < 8) { bub.classList.add('below'); bub.style.left = left + 'px'; bub.style.top = (r.bottom + 12) + 'px'; }
-    else { bub.style.left = left + 'px'; bub.style.top = top + 'px'; }
+    var useBelow = !!o.below || (top - h < 8);
+    if (useBelow) {
+      var bt = r.bottom + 10;
+      if (bt + h > vh - 6) bt = Math.max(8, vh - 6 - h);
+      bub.classList.add('below'); bub.style.left = left + 'px'; bub.style.top = bt + 'px';
+    } else {
+      bub.style.left = left + 'px'; bub.style.top = top + 'px';
+    }
     void bub.offsetWidth;
     bub.classList.add('on');
-    clearTimeout(bubT); bubT = setTimeout(function(){ bub.classList.remove('on'); }, ms || 3200);
+    if (crewB) crewB.classList.add('is-muted');
+    clearTimeout(bubT); bubT = setTimeout(function(){ bub.classList.remove('on'); if (crewB) crewB.classList.remove('is-muted'); }, ms || 3200);
   }
   function wave(el){
     el.classList.remove('is-wave'); void el.offsetWidth; el.classList.add('is-wave');
@@ -1148,24 +1171,61 @@ const MC = (() => {
     el.addEventListener('click', function(e){ e.stopPropagation(); talk(el, true); });
     el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); talk(el, true); } });
   });
-  /* 4축 배지 — 호버/포커스/탭 시 크리에이터 목소리 말풍선 */
+  /* 4축 배지 — 말풍선을 제목(h1)을 안 가리게 버튼줄 아래·왼쪽으로 내려서 표시 */
   var AXIS = {
     t1:'청결한 공간음색이라는 것은 소음에서 벗어나 마음을 씻겨주는 또 하나의 세상이에요!',
     t2:'편안한 공간미학 — 함께 있으면 마음이 포근해지는 공간이에요!',
     t3:'따뜻한 소리감성 — 귀를 간질이는 따뜻한 목소리, 느껴보세요!',
     t4:'행복한 힐링필드 — 너또랑과 함께면 매일이 힐링이에요!'
   };
+  var axisAnchor = document.querySelector('.hero-actions');
   document.querySelectorAll('.topics .topic').forEach(function(b){
     b.setAttribute('tabindex', '0');
     var k = b.classList.contains('t1') ? 't1' : b.classList.contains('t2') ? 't2' : b.classList.contains('t3') ? 't3' : 't4';
     var line = AXIS[k];
-    b.addEventListener('mouseenter', function(){ showBub(b, line, 3600); });
-    b.addEventListener('focus', function(){ showBub(b, line, 3600); });
-    b.addEventListener('click', function(e){ e.preventDefault(); showBub(b, line, 3600); });
+    var opt = { below: true, align: 'left', anchor: axisAnchor || b };
+    b.addEventListener('mouseenter', function(){ showBub(b, line, 3600, opt); });
+    b.addEventListener('focus', function(){ showBub(b, line, 3600, opt); });
+    b.addEventListener('click', function(e){ e.preventDefault(); showBub(b, line, 3600, opt); });
   });
+  /* v3.6 : 크리에이터 50인 카드 말풍선 — 카드 안에서 잘리지 않게 공용 포털 말풍선(#mcBubble · 최상위 z-index)으로 표시 */
+  var stripTrackEl = document.getElementById('stripTrack'), lastSlice = null;
+  function sliceTalk(sl){
+    if (!sl || !sl.getAttribute) return;
+    var no = parseInt(sl.getAttribute('data-no') || '0', 10);
+    var c = (typeof byNo !== 'undefined') ? byNo[no] : null; if (!c) return;
+    var role = c.sub.split(' · ')[0];
+    var quote = (typeof CREATOR_QUOTES !== 'undefined' && CREATOR_QUOTES[role]) || '너또랑, 넌 나에게 최고의 동반자야!';
+    showBub(sl, c.name + ' · ' + role + ' — ' + quote, 3600);
+  }
+  if (stripTrackEl) {
+    stripTrackEl.addEventListener('mouseover', function(e){ var sl = e.target && e.target.closest ? e.target.closest('.slice') : null; if (sl && sl !== lastSlice) { lastSlice = sl; sliceTalk(sl); } });
+    stripTrackEl.addEventListener('mouseout', function(e){ var sl = e.target && e.target.closest ? e.target.closest('.slice') : null; if (sl && !(e.relatedTarget && sl.contains(e.relatedTarget))) lastSlice = null; });
+    stripTrackEl.addEventListener('focusin', function(e){ var sl = e.target && e.target.closest ? e.target.closest('.slice') : null; if (sl) sliceTalk(sl); });
+  }
+  /* v3.6 : 히어로 「너또랑 크루」 5인조 공용 말풍선 — 4줄 자동 순환 · 누르면 다음 멘트 + ask_crew_trio */
+  var crewB = document.getElementById('crewBubble'), crewLine = document.getElementById('crewBubbleLine');
+  var CREW_LINES = [
+    '안녕하세요! 너또랑 크루예요 ✨',
+    '오늘도 청결한 공간음색으로 힐링해요!',
+    '가격은? 크루에게 물어보세요!',
+    '따뜻한 소리, 살아 숨 쉬는 너또랑 🎶'
+  ];
+  var crewI = 0;
+  function crewSet(i, pop){
+    if (!crewLine) return;
+    crewI = ((i % CREW_LINES.length) + CREW_LINES.length) % CREW_LINES.length;
+    crewLine.textContent = CREW_LINES[crewI];
+    if (pop && crewB) { crewB.classList.remove('is-pop'); void crewB.offsetWidth; crewB.classList.add('is-pop'); }
+  }
+  if (crewB) crewB.addEventListener('click', function(){
+    crewSet(crewI + 1, true);
+    playVoice('ask_crew_trio');
+  });
+  setInterval(function(){ if (!document.hidden && crewLine) crewSet(crewI + 1, true); }, 5200);
   /* MV 모달/콘서트 커튼이 열리면 말풍선·목소리 정지 */
-  document.addEventListener('visibilitychange', function(){ if (document.hidden && curA) { try { curA.pause(); } catch(e){} } });
-  window.__ntVoice = { talk: talk, showBub: showBub };
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && window.NTVoice) window.NTVoice.stop(); });
+  window.__ntVoice = { talk: talk, showBub: showBub, crewSet: crewSet };
 })();
 </script>
 <script src="chattok.js?v=1" defer></script>

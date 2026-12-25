@@ -15,8 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1122">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316233b'/%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='none' stroke='%23c89d4e' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f3d28e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="concert.css?v=3">
-<script src="concert.js?v=3" defer></script>
+<link rel="stylesheet" href="concert.css?v=4">
+<script src="voice-bus.js?v=1"></script>
+<script src="concert.js?v=4" defer></script>
 </head>
 <body>
 <div class="app" id="app" data-section="intro" data-beat="0">
@@ -44,7 +45,7 @@
     <div class="tour-chips" id="tourChips" role="tablist" aria-label="전국 8개 도시 순회 회차"></div>
     <button type="button" class="sound-btn" id="cSound" aria-pressed="false">🔊 소리 켜기</button>
     <button type="button" class="crowd-btn" id="cCrowd" aria-pressed="true" aria-label="객석 함성·박수 소리 켜짐·끔">🎉 함성 켜짐</button>
-    <a class="tour-atlas" href="../atlas/" target="_blank" rel="noopener">🗺️ 전국 여행 위성지도 ↗</a>
+    <a class="tour-atlas" id="tourAtlas" href="../atlas/?city=11010&amp;lock=1&amp;tour=seoul&amp;label=%EC%84%9C%EC%9A%B8&amp;spot=%EA%B4%91%ED%99%94%EB%AC%B8" target="_blank" rel="noopener" aria-label="서울 광화문 투어 — 전국 여행 위성지도에서 서울만 보기">🗺️ 서울 투어 지도 ↗</a>
   </nav>
 
   <main class="c-main">
@@ -90,6 +91,15 @@
       <div class="st-mascot m-bell" data-m="bell" role="button" tabindex="0" aria-label="별빛 종 — 눌러서 목소리 듣기"><img src="img/mascot_3d_bell.png?v=29" alt="별빛 종" width="222" height="296" decoding="async"><span class="m-bubble" role="status"></span></div>
       <div class="st-mascot m-bear" data-m="bear" role="button" tabindex="0" aria-label="구름 곰 — 눌러서 목소리 듣기"><img src="img/mascot_3d_bear.png?v=29" alt="구름 곰" width="234" height="323" decoding="async"><span class="m-bubble" role="status"></span></div>
       <div class="st-mascot m-bird" data-m="bird" role="button" tabindex="0" aria-label="아기 노래새 — 눌러서 목소리 듣기"><img src="img/mascot_3d_bird.png?v=29" alt="아기 노래새" width="214" height="281" decoding="async"><span class="m-bubble" role="status"></span></div>
+
+      <!-- 너또랑 크루 5인 공용 말풍선 — 무대 왼쪽 아래 안전 여백(노래하는 5인 얼굴을 가리지 않음) · 누르면 다음 멘트 + ask_crew_trio -->
+      <button type="button" class="crew-bubble stage-crew" id="crewBubble" aria-label="너또랑 크루 한마디 — 누르면 다음 멘트와 목소리">
+        <b class="cb-who">🎤 너또랑 크루</b>
+        <span class="cb-line" id="crewBubbleLine">안녕하세요! 너또랑 크루예요 ✨</span>
+      </button>
+
+      <!-- 브라우저가 소리 자동재생을 막았을 때만 보이는 안내 칩 (첫 터치로 즉시 소리 켜짐) -->
+      <button type="button" class="snd-hint" id="sndHint" hidden>🔊 한 번 터치하면 소리가 바로 켜져요</button>
 
       <!-- 객석 라이브 한마디 -->
       <div class="live-chat" id="liveChat" aria-label="객석 라이브 한마디">
