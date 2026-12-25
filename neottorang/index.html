@@ -250,6 +250,31 @@ main{display:flex;flex-direction:column}
 /* v2.4 : 헤더에 Q&A·홍보 게시판 버튼 추가 — 좁은 화면에서도 한 줄 유지 */
 .btn-link.btn-board{background:#fffdf7;border-color:#e0c98f;color:#16233b}
 .btn-link.btn-board:hover{border-color:var(--gold);background:#fbf3e1}
+
+/* v3.2 : 히어로 🎬 크루 MV 버튼 · 영상 모달 · 50명 랜덤 섞기 버튼 */
+.hero-mv{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:999px;border:1.5px solid #c89d4e;background:rgba(22,35,59,.88);color:#f3d28e;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(6,12,24,.35);transition:background .18s,border-color .18s,transform .15s}
+.hero-mv:hover{background:#20335c;border-color:#f3d28e}
+.hero-mv:active{transform:scale(.97)}
+.hero-mv:focus-visible{outline:3px solid #d66e58;outline-offset:3px}
+.mv-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.mv-modal.open{display:flex}
+.mv-backdrop{position:absolute;inset:0;background:rgba(6,12,24,.78);backdrop-filter:blur(4px)}
+.mv-card{position:relative;z-index:1;width:min(430px,94vw);max-height:94vh;display:flex;flex-direction:column;background:#0d1729;border:2px solid #c89d4e;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.mv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;background:#16233b;border-bottom:1px solid rgba(200,157,78,.5);color:#f3d28e}
+.mv-head b{font-size:15px;font-weight:900;letter-spacing:-.02em}
+.mv-head b span{font-size:11.5px;font-weight:800;color:#c9d4e6;margin-left:6px}
+.mv-x{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(243,210,142,.55);background:transparent;color:#fff;font-size:17px;font-weight:900;cursor:pointer;line-height:1;padding:0}
+.mv-x:hover{background:#20335c}
+.mv-video{display:block;width:100%;aspect-ratio:9/16;max-height:70vh;background:#000;object-fit:contain}
+.mv-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;background:#16233b;border-top:1px solid rgba(200,157,78,.5);font-size:12px;font-weight:800;color:#c9d4e6}
+.mv-foot .mv-full{color:#f3d28e;font-weight:900;text-decoration:none;border:1px solid rgba(243,210,142,.55);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.mv-foot .mv-full:hover{background:#20335c}
+body.mv-open{overflow:hidden}
+.pg-act{height:26px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1;transition:border-color .18s,background .18s,color .18s}
+.pg-act:hover{border-color:var(--gold);background:#fbf3e1}
+.pg-act.on{background:var(--navy);border-color:var(--navy);color:#f3d28e}
+.pg-act:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (max-width:560px){ .pg-act{height:28px;padding:0 9px;font-size:11px} }
 @media (max-width:900px) and (min-width:561px){
   .btn-old{display:none}
   .btn-link{padding:4px 9px;font-size:11px}
@@ -258,11 +283,12 @@ main{display:flex;flex-direction:column}
   .btn-old{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic{transition:none !important}
+  .slice,.slice-img,.slice-video,.pg-dot,.btn-link,.topic,.pg-act,.hero-mv{transition:none !important}
   .mascot,.mascot img{animation:none !important}
   .poof{display:none}
 }
 </style>
+<link rel="stylesheet" href="chattok.css?v=1">
 </head>
 <body>
 <header>
@@ -281,35 +307,57 @@ main{display:flex;flex-direction:column}
 </header>
 
 <main>
-  <!-- ② 히어로 v2.8 : 크루 5인조 히어로 사진 10장 중 새로고침·재방문마다 직전과 다른 1장 랜덤 · 왼쪽 38%는 어두운 무대 공간이라 글·배지가 그 위에 선명 -->
+  <!-- ② 히어로 v3.2 : 크루 5인조 히어로 사진 10장 — 셔플 덱 큐(localStorage 'neottorang_hero_deck')에서 한 장씩 뽑아
+       새로고침 · bfcache 뒤로가기(pageshow persisted) · 탭 복귀(3초+)마다 다음 사진으로 자동 교체 · 10장 모두 보이기 전 반복 없음 -->
   <section class="hero" aria-label="너또랑 소개">
-    <img class="hero-bg" id="heroBg" src="img/crew_hero_01.jpg?v=29" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1536" height="667" decoding="async" fetchpriority="high">
+    <img class="hero-bg" id="heroBg" alt="너또랑 크루 5인조 — 메인 아이돌 그룹" width="1536" height="667" decoding="async" fetchpriority="high">
     <script>
-    /* ── v2.8 히어로 크루 사진 10장 · 새로고침·재방문할 때마다 랜덤 변경 ──
-       직전에 보여 준 번호를 localStorage('neottorang_last_hero')에 저장해 두고, 새로고침·재방문 시
-       직전 번호를 제외한 나머지 9장 중에서 Math.random()으로 고릅니다 → 같은 사진이 연달아 뜨지 않음.
-       ?hero=1~10 을 붙이면 그 번호 사진 고정(미리보기·QA용, localStorage는 건드리지 않음).
-       localStorage가 막힌 환경에서도 try/catch로 안전하게 동작합니다. */
+    /* ── v3.2 히어로 크루 사진 10장 · 셔플 덱 큐 ──
+       localStorage('neottorang_hero_deck')에 섞인 [1..10] 덱을 저장하고 방문마다 한 장씩 뽑습니다.
+       덱이 비면 다시 섞되 「방금 보여 준 사진」은 첫 장으로 피합니다 → 10장 모두 보이기 전에 반복 없음.
+       pageshow(persisted, 크리에이터 페이지에서 뒤로가기) + visibilitychange(3초 이상 다른 탭 → 복귀) 때도 새로 뽑습니다.
+       ?hero=1~10 을 붙이면 그 번호 사진 고정(미리보기·QA용, 덱·localStorage는 건드리지 않음). */
     (function(){
-      var POOL = []; for (var i = 1; i <= 10; i++) POOL.push('img/crew_hero_' + String(i).padStart(2, '0') + '.jpg?v=29');
-      var KEY = 'neottorang_last_hero';
-      var el = document.getElementById('heroBg'), cur = null;
-      function show(idx){ el.src = POOL[idx]; el.setAttribute('data-hero', String(idx + 1)); el.alt = '너또랑 크루 5인조 — 메인 아이돌 그룹 (히어로 ' + (idx + 1) + '/10)'; }
-      function readLast(){ try { var v = parseInt(localStorage.getItem(KEY), 10); return (v >= 1 && v <= 10) ? v : 0; } catch(e){ return 0; } }
-      function writeLast(n){ try { localStorage.setItem(KEY, String(n)); } catch(e){} }
-      function randomPick(except){                     /* 직전 번호를 뺀 나머지 9장 중 랜덤 */
-        var cand = []; for (var i = 1; i <= 10; i++) if (i !== except) cand.push(i);
-        return cand[Math.floor(Math.random() * cand.length)];
+      var POOL = []; for (var i = 1; i <= 10; i++) POOL.push('img/crew_hero_' + String(i).padStart(2, '0') + '.jpg?v=31');
+      var DECK = 'neottorang_hero_deck', LAST = 'neottorang_last_hero';
+      var el = document.getElementById('heroBg'), cur = 0, lastShown = 0, hideT = null, hiddenAt = 0, forced = false;
+      function rnd(n){ return Math.floor(Math.random() * n); }
+      function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+      function readDeck(){ try { var v = JSON.parse(localStorage.getItem(DECK) || '[]'); if (!Array.isArray(v)) return []; return v.filter(function(n){ return n >= 1 && n <= 10; }); } catch(e){ return []; } }
+      function writeDeck(a){ try { localStorage.setItem(DECK, JSON.stringify(a)); } catch(e){} }
+      function readLast(){ try { var v = parseInt(localStorage.getItem(LAST) || '0', 10); return (v >= 1 && v <= 10) ? v : 0; } catch(e){ return 0; } }
+      function writeLast(n){ try { localStorage.setItem(LAST, String(n)); } catch(e){} }
+      function apply(n){ el.src = POOL[n - 1]; el.setAttribute('data-hero', String(n)); el.alt = '너또랑 크루 5인조 — 메인 아이돌 그룹 (히어로 ' + n + '/10)'; }
+      function nextCard(){
+        var deck = readDeck();
+        if (!deck.length) {
+          deck = shuffle([1,2,3,4,5,6,7,8,9,10]);
+          if (deck[0] === lastShown) { var j = 1 + rnd(9), t = deck[0]; deck[0] = deck[j]; deck[j] = t; }
+        }
+        var pick = deck.shift();
+        if (pick === lastShown && deck.length) { deck.push(pick); pick = deck.shift(); }
+        writeDeck(deck); writeLast(pick); lastShown = pick;
+        return pick;
       }
+      function show(n, instant){
+        if (n === cur) return;
+        cur = n;
+        if (instant || !el.getAttribute('src')) { apply(n); el.style.opacity = '1'; return; }
+        clearTimeout(hideT);
+        el.style.transition = 'opacity .22s ease';
+        el.style.opacity = '0.12';
+        hideT = setTimeout(function(){ apply(n); el.style.opacity = '1'; }, 160);
+      }
+      function draw(instant){ if (forced) return; show(nextCard(), instant); }
       var q = parseInt(new URLSearchParams(location.search).get('hero') || '', 10);
-      if (q >= 1 && q <= 10) { cur = { n: q, idx: q - 1, forced: true }; show(q - 1); }
-      else {
-        var pick = randomPick(readLast());
-        writeLast(pick);
-        cur = { n: pick, idx: pick - 1, forced: false };
-        show(pick - 1);
-      }
-      window.__heroRot = { pool: POOL, last: readLast, randomPick: randomPick, current: function(){ return cur; } };
+      if (q >= 1 && q <= 10) { forced = true; cur = q; apply(q); el.style.opacity = '1'; }
+      else { lastShown = readLast(); draw(true); }
+      window.addEventListener('pageshow', function(e){ if (e.persisted) draw(false); });
+      document.addEventListener('visibilitychange', function(){
+        if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+        if (document.visibilityState === 'visible' && hiddenAt && Date.now() - hiddenAt > 3000) { hiddenAt = 0; draw(false); }
+      });
+      window.__heroRot = { pool: POOL, last: readLast, nextCard: nextCard, current: function(){ return { n: cur, idx: cur - 1, forced: forced }; } };
     })();
     </script>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -321,6 +369,7 @@ main{display:flex;flex-direction:column}
         <span class="topic t3" role="listitem"><b>03</b>따뜻한 소리감성</span>
         <span class="topic t4" role="listitem"><b>04</b>행복한 힐링필드</span>
       </div>
+      <button type="button" class="hero-mv" id="heroMvBtn" aria-haspopup="dialog" aria-controls="heroMvModal">🎬 크루 MV 보기</button>
     </div>
   </section>
 
@@ -338,6 +387,8 @@ main{display:flex;flex-direction:column}
     <div class="pager" role="group" aria-label="크리에이터 10명씩 페이지 넘기기">
       <span class="pg-info" id="pgInfo" aria-live="polite">1 / 5 페이지 · 01~10번</span>
       <div class="pg-dots" id="pgDots" role="group" aria-label="페이지 번호 선택"></div>
+      <button type="button" class="pg-act" id="pgShuffle" title="50명 자리 순서를 랜덤으로 다시 섞기">🔀 랜덤 섞기</button>
+      <button type="button" class="pg-act" id="pgOrig" aria-pressed="false" title="원래 번호 순서 1→50으로 보기">원래 순서 1→50</button>
     </div>
   </section>
 </main>
@@ -405,6 +456,37 @@ const PAGES = Math.ceil(TOTAL / PAGE_SIZE);
 let curPage = 1;
 let animTimer = null;
 
+/* ── v3.2 50명 자리 순서 랜덤(Fisher-Yates) ──
+   새로고침·재방문마다 50장이 섞이고, 직전 첫 카드(localStorage 'neottorang_last_first_creator')는 피합니다.
+   카드의 #NN 배지·슬라이스 링크(ambassador.html?id=NN)는 원래 번호 그대로 유지 → #37 카드는 계속 37번 페이지로 연결.
+   ?order=orig 로 열면 원래 순서 1→50 고정(QA·미리보기용). */
+const ORDER_KEY = 'neottorang_last_first_creator';
+let ORDER_MODE = 'random';   // 'random' | 'orig'
+let ORDER = [];
+function fisherYates(nos){
+  const a = nos.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function shuffledOrder(avoidFirst){
+  const a = fisherYates(CREATORS.map(c => c.no));
+  if (avoidFirst && a[0] === avoidFirst) { const j = 1 + Math.floor(Math.random() * (a.length - 1)); const t = a[0]; a[0] = a[j]; a[j] = t; }
+  return a;
+}
+(function initOrder(){
+  let prevFirst = 0;
+  try { prevFirst = parseInt(localStorage.getItem(ORDER_KEY) || '0', 10) || 0; } catch(e){}
+  const q = new URLSearchParams(location.search).get('order');
+  if (q === 'orig' || q === '1to50') { ORDER_MODE = 'orig'; ORDER = CREATORS.map(c => c.no); }
+  else {
+    ORDER = shuffledOrder(prevFirst);
+    try { localStorage.setItem(ORDER_KEY, String(ORDER[0])); } catch(e){}
+  }
+  const sh = document.getElementById('pgShuffle'), og = document.getElementById('pgOrig');
+  if (sh) sh.classList.toggle('on', ORDER_MODE === 'random');
+  if (og) { og.classList.toggle('on', ORDER_MODE === 'orig'); og.setAttribute('aria-pressed', String(ORDER_MODE === 'orig')); }
+})();
+
 function sliceHTML(no, idx){
   const c = byNo[no];
   const nop = String(no).padStart(2, '0');
@@ -430,6 +512,10 @@ function rangeLabel(start, count){
   const b = start + count;
   return String(a).padStart(2, '0') + '~' + String(b).padStart(2, '0') + '번';
 }
+function posLabel(start, count){
+  if (ORDER_MODE === 'orig') return rangeLabel(start, count);
+  return (start + 1) + '~' + (start + count) + '번째 · 랜덤 순서';
+}
 function renderPage(mode){
   curPage = Math.min(Math.max(1, curPage), PAGES);
   const start = (curPage - 1) * PAGE_SIZE;
@@ -437,7 +523,7 @@ function renderPage(mode){
   const g = document.getElementById('stripTrack');
   g.querySelectorAll('video').forEach(v => { try { v.pause(); } catch(err){} });
   let html = '';
-  for (let i = 0; i < count; i++) html += sliceHTML(start + i + 1, i);
+  for (let i = 0; i < count; i++) html += sliceHTML(ORDER[start + i], i);
   g.innerHTML = html;
   if (mode === 'next' || mode === 'prev') {
     g.style.animation = 'none';
@@ -463,7 +549,7 @@ function wireSlices(g){
   });
 }
 function updatePager(start, count){
-  document.getElementById('pgInfo').textContent = `${curPage} / ${PAGES} 페이지 · ${rangeLabel(start, count)}`;
+  document.getElementById('pgInfo').textContent = `${curPage} / ${PAGES} 페이지 · ${posLabel(start, count)}`;
   const prev = document.getElementById('pgPrev');
   const next = document.getElementById('pgNext');
   prev.disabled = curPage <= 1;
@@ -478,7 +564,7 @@ function updatePager(start, count){
     b.type = 'button';
     b.className = 'pg-dot' + (pg === curPage ? ' on' : '');
     b.textContent = String(pg);
-    b.setAttribute('aria-label', `${pg}페이지 (${rangeLabel(s, PAGE_SIZE)})`);
+    b.setAttribute('aria-label', `${pg}페이지 (${ORDER_MODE === 'orig' ? rangeLabel(s, PAGE_SIZE) : (s + 1) + '~' + (s + PAGE_SIZE) + '번째'})`);
     if (pg === curPage) b.setAttribute('aria-current', 'page');
     b.addEventListener('click', () => goPage(pg));
     dots.appendChild(b);
@@ -493,6 +579,20 @@ function goPage(pg){
 }
 document.getElementById('pgPrev').addEventListener('click', () => goPage(curPage - 1));
 document.getElementById('pgNext').addEventListener('click', () => goPage(curPage + 1));
+function applyOrder(newOrder, mode){
+  ORDER = newOrder; ORDER_MODE = mode;
+  if (mode === 'random') { try { localStorage.setItem(ORDER_KEY, String(ORDER[0])); } catch(e){} }
+  const sh = document.getElementById('pgShuffle'), og = document.getElementById('pgOrig');
+  if (sh) sh.classList.toggle('on', mode === 'random');
+  if (og) { og.classList.toggle('on', mode === 'orig'); og.setAttribute('aria-pressed', String(mode === 'orig')); }
+  renderPage('next');
+  if (window.__mcPageJump) window.__mcPageJump();
+}
+document.getElementById('pgShuffle').addEventListener('click', () => { applyOrder(shuffledOrder(ORDER[0]), 'random'); });
+document.getElementById('pgOrig').addEventListener('click', () => {
+  if (ORDER_MODE === 'orig') applyOrder(shuffledOrder(ORDER[0]), 'random');
+  else applyOrder(CREATORS.map(c => c.no), 'orig');
+});
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const t = (e.target && e.target.tagName || '').toLowerCase();
@@ -763,5 +863,48 @@ const MC = (() => {
   <span class="mascot m-bell" data-m="bell"><img src="img/mascot_3d_bell.png?v=29" alt="" width="222" height="296" loading="eager" decoding="async"></span>
   <span class="mascot m-bird" data-m="bird"><img src="img/mascot_3d_bird.png?v=29" alt="" width="214" height="281" loading="eager" decoding="async"></span>
 </div>
+
+<!-- ⑤ v3.2 크루 MV 모달 — 30초 세로 MV(로컬 12MB) + 148초 풀 MV(Drive 링크) -->
+<div class="mv-modal" id="heroMvModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="너또랑 크루 뮤직비디오">
+  <div class="mv-backdrop" data-mv-close></div>
+  <div class="mv-card" role="document">
+    <div class="mv-head">
+      <b>🎬 너또랑 크루 MV <span>30초 세로 버전</span></b>
+      <button type="button" class="mv-x" id="heroMvClose" aria-label="영상 창 닫기">✕</button>
+    </div>
+    <video id="heroMvVideo" class="mv-video" src="vid/crew_mv_30s.mp4?v=1" poster="img/crew_hero_01.jpg?v=31" controls playsinline preload="metadata"></video>
+    <div class="mv-foot">
+      <span class="mv-note">🔇 소리는 영상 오른쪽 아래 🔊 버튼으로 켤 수 있어요.</span>
+      <a class="mv-full" href="https://drive.google.com/file/d/1_np3o3eTVGVtnCgYPYYW4mjQ24IOq7e5/view" target="_blank" rel="noopener">148초 풀 MV 보기 ↗</a>
+    </div>
+  </div>
+</div>
+<script>
+/* v3.2 크루 MV 모달 — 🎬 크루 MV 보기 → 열면 재생, ✕/배경 클릭/Escape로 닫으면 영상 정지 */
+(function(){
+  var modal = document.getElementById('heroMvModal'), vid = document.getElementById('heroMvVideo');
+  var btn = document.getElementById('heroMvBtn'), closeBtn = document.getElementById('heroMvClose');
+  if (!modal || !vid || !btn) return;
+  function open(){
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('mv-open');
+    try { vid.currentTime = 0; var pr = vid.play(); if (pr && typeof pr.catch === 'function') pr.catch(function(){}); } catch(e){}
+    if (closeBtn) closeBtn.focus();
+  }
+  function close(){
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('mv-open');
+    try { vid.pause(); } catch(e){}
+    if (btn) btn.focus();
+  }
+  btn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function(e){
+    if (e.target === modal || (e.target && e.target.classList && e.target.classList.contains('mv-backdrop'))) close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+})();
+</script>
+<script src="chattok.js?v=1" defer></script>
 </body>
 </html>

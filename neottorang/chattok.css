@@ -1,0 +1,183 @@
+/* ═══════════════════════════════════════════════════════════════════
+   너또랑 「선착순 챗톡」 — 0원 · 클라이언트 사이드 AI 역할 회의 (v1)
+   50명 크리에이터 선착순 입장 + 역할별 가상 회의 + 검수관 3인방
+   + 목소리(TTS) + 한도 자동종료 + 녹화 + 회의록 내보내기
+   ※ 이 파일은 앞에 ct- 접두사만 씁니다. #mascotLayer·.hero-txt 는 건드리지 않음.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── ① 모바일/태블릿(<1024) 플로팅 알약 버튼 ── */
+#ctToggle{position:fixed;right:10px;bottom:12px;top:auto;z-index:55;display:flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid #c89d4e;border-radius:999px;background:#16233b;color:#f3d28e;font-family:inherit;font-size:14.5px;font-weight:900;letter-spacing:-.01em;line-height:1.1;cursor:pointer;box-shadow:0 8px 22px rgba(13,23,41,.34);white-space:nowrap;transition:transform .18s ease,background .18s ease,opacity .2s ease}
+#ctToggle:hover{background:#20335c}
+#ctToggle:active{transform:scale(.96)}
+#ctToggle:focus-visible{outline:3px solid #d66e58;outline-offset:3px}
+#ctToggle .ct-toggle-ico{font-size:18px;line-height:1}
+#ctToggle .ct-toggle-badge{font-size:12px;font-weight:900;background:#f3d28e;color:#16233b;border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums}
+body.ct-drawer-open #ctToggle{opacity:0;pointer-events:none}
+
+/* ── ② 데스크톱(>=1024) 히어로 아래쪽에 살며시 떠오르는 라이브 챗 티커 띠 ──
+   · .hero 안에 absolute 로 붙음(overflow:hidden) → 페이지 높이·스크롤에 영향 0
+   · hero-txt(z 20)는 왼쪽, 이 띠는 왼쪽 47%부터 오른쪽 끝까지 → 글을 가리지 않음
+   · 대화가 「진행 중」일 때만 opacity+translateY 0.45s 로 살며시 올라오고,
+     일시정지·종료·숨기기 때는 아래로 사라져 순수 크루 히어로가 보임 */
+#ctTicker{display:none;position:absolute;left:47%;right:0;bottom:0;height:112px;z-index:5;overflow:hidden;cursor:pointer;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.35;
+  background:linear-gradient(90deg,rgba(13,23,41,0) 0%,rgba(13,23,41,.52) 7%,rgba(13,23,41,.8) 24%,rgba(13,23,41,.9) 100%);
+  border-top:1.5px solid rgba(200,157,78,.0);
+  opacity:0;transform:translateY(18px);pointer-events:none;
+  transition:opacity .45s ease,transform .45s ease,border-color .45s ease}
+#ctTicker.ct-show{opacity:1;transform:none;pointer-events:auto;border-top-color:rgba(200,157,78,.78)}
+#ctTicker:focus-visible{outline:3px solid #d66e58;outline-offset:-3px}
+.ct-tk-head{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 26px;height:32px;background:linear-gradient(90deg,rgba(22,35,59,0) 0%,rgba(22,35,59,.92) 18%,rgba(22,35,59,.96) 100%);border-bottom:1px solid rgba(200,157,78,.42);white-space:nowrap}
+.ct-tk-live{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#8ff0c4}
+.ct-tk-live i{width:7px;height:7px;border-radius:50%;background:#5fe0a8;animation:ctPulse 1.6s infinite}
+.ct-tk-title{font-size:13.5px;font-weight:900;color:#f3d28e;letter-spacing:-.02em}
+.ct-tk-badge{font-size:11px;font-weight:900;background:#f3d28e;color:#16233b;border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.ct-tk-state{font-size:11px;font-weight:800;color:#c9d4e6;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+.ct-tk-hide,.ct-tk-open{flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;min-height:24px;cursor:pointer;white-space:nowrap;line-height:1.1}
+.ct-tk-hide{background:transparent;border:1px solid rgba(255,255,255,.3);color:#c9d4e6}
+.ct-tk-hide:hover{border-color:#f3d28e;color:#f3d28e}
+.ct-tk-open{background:#f3d28e;border:1px solid #f3d28e;color:#16233b}
+.ct-tk-open:hover{background:#fff0c4}
+.ct-tk-feed{display:flex;align-items:stretch;gap:8px;padding:7px 12px 8px 26px;height:79px;overflow:hidden;justify-content:flex-end}
+.ct-tk-item{display:flex;gap:7px;align-items:flex-start;flex:0 1 228px;min-width:0;padding:6px 9px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);animation:ctMfIn .4s cubic-bezier(.2,.8,.25,1) both}
+.ct-tk-item.is-out{animation:ctMfOut .34s ease both}
+.ct-tk-item.ct-tk-review{background:rgba(200,157,78,.26);border-color:rgba(243,210,142,.72)}
+@keyframes ctMfIn{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes ctMfOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px) scale(.96)}}
+.ct-tk-ava{flex:0 0 auto;width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:1.5px solid #c89d4e;background:#16233b}
+.ct-tk-mas{flex:0 0 auto;width:24px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.ct-tk-txt{min-width:0;flex:1 1 auto}
+.ct-tk-txt b{display:block;font-size:11.5px;font-weight:900;color:#f3d28e;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-tk-txt b em{font-style:normal;font-weight:800;color:#9fb0c8;font-size:10.5px;margin-left:4px}
+.ct-tk-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;font-weight:600;line-height:1.38;color:#eef2f9}
+.ct-tk-empty{display:flex;align-items:center;font-size:12px;font-weight:800;color:#c9d4e6;padding-left:4px}
+
+/* ── ③ 배경 어둠막(모바일/태블릿에서만) ── */
+#ctScrim{position:fixed;inset:0;z-index:60;background:rgba(13,23,41,.42);opacity:0;pointer-events:none;transition:opacity .26s ease}
+body.ct-drawer-open #ctScrim{opacity:1;pointer-events:auto}
+
+/* ── ④ 오른쪽 슬라이드 드로어 ── */
+#ctDrawer{position:fixed;top:0;right:0;bottom:0;width:392px;max-width:100vw;z-index:65;display:flex;flex-direction:column;background:#fbf8f3;color:#1b2432;border-left:2px solid #c89d4e;box-shadow:-16px 0 44px rgba(13,23,41,.36);transform:translateX(103%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.25,1),visibility 0s linear .3s;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.5}
+#ctDrawer.ct-open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.25,1),visibility 0s linear 0s}
+#ctDrawer *{box-sizing:border-box}
+#ctDrawer button{font-family:inherit}
+.ct-head{flex:0 0 auto;background:#16233b;color:#fff;padding:11px 11px 9px 14px;border-bottom:2px solid #c89d4e}
+.ct-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct-title{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ct-title b{font-size:18px;font-weight:900;color:#f3d28e;letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
+.ct-title em{font-style:normal;font-size:12px;font-weight:700;color:#c9d4e6;white-space:nowrap}
+.ct-head-btns{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.ct-vbtn{min-height:38px;padding:5px 10px;border-radius:999px;border:1.5px solid #c89d4e;background:#20335c;color:#f3d28e;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1.15}
+.ct-vbtn:hover:not(:disabled){background:#2a4270}
+.ct-vbtn[aria-pressed="true"]{background:#f3d28e;color:#16233b}
+.ct-vbtn:disabled{opacity:.45;cursor:not-allowed}
+.ct-x{width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid rgba(243,210,142,.55);background:transparent;color:#fff;font-size:17px;font-weight:900;cursor:pointer;line-height:1;padding:0}
+.ct-x:hover{background:#20335c}
+.ct-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;font-weight:800;color:#dbe3ee}
+.ct-live{display:inline-flex;align-items:center;gap:5px}
+.ct-live i{width:8px;height:8px;border-radius:50%;background:#5fe0a8;box-shadow:0 0 0 0 rgba(95,224,168,.7);animation:ctPulse 1.6s infinite}
+@keyframes ctPulse{0%{box-shadow:0 0 0 0 rgba(95,224,168,.75)}70%{box-shadow:0 0 0 7px rgba(95,224,168,0)}100%{box-shadow:0 0 0 0 rgba(95,224,168,0)}}
+.ct-pill{display:inline-flex;align-items:center;gap:4px;background:#20335c;border:1px solid rgba(243,210,142,.42);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:900;color:#f3d28e;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct-pill b{color:#fff}
+.ct-state-pill{background:#0f1a2c;border-color:rgba(95,224,168,.5);color:#8ff0c4}
+.ct-state-pill.ct-state-paused{background:#20335c;border-color:#c89d4e;color:#f3d28e}
+.ct-state-pill.ct-state-ended{background:#fbf3e1;border-color:#c89d4e;color:#7a5817}
+
+/* ── ⑤ 입장 토스트 ── */
+.ct-toast{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 13px;background:#fbf3e1;border-bottom:1.5px solid #e4cb98;color:#6b4a12;font-size:13.5px;font-weight:900;line-height:1.35}
+.ct-toast img{flex:0 0 auto;width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid #c89d4e;background:#fff}
+.ct-toast span{min-width:0;flex:1 1 auto}
+.ct-toast.ct-pop{animation:ctToastPop .5s ease}
+@keyframes ctToastPop{0%{background:#f3d28e}100%{background:#fbf3e1}}
+
+/* ── ⑥ 선착순 입장 미니 얼굴 띠 ── */
+.ct-arrived{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;overflow-y:hidden;background:#fff;border-bottom:1.5px solid #e7dfd1;min-height:58px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.ct-arrived-empty{font-size:12.5px;font-weight:800;color:#7a8495;padding:4px 2px;line-height:1.4}
+.ct-mini{position:relative;flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:2px solid #e7dfd1;overflow:hidden;background:#16233b;display:block;transition:transform .18s,border-color .18s,box-shadow .18s}
+.ct-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;pointer-events:none}
+.ct-mini .ct-mini-r{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);background:#16233b;color:#f3d28e;font-size:9px;font-weight:900;padding:0 4px;border-radius:6px 6px 0 0;line-height:1.35;pointer-events:none;font-variant-numeric:tabular-nums}
+.ct-mini:hover{border-color:#c89d4e;transform:translateY(-2px)}
+.ct-mini.ct-new{animation:ctMiniIn .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes ctMiniIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.ct-mini.ct-speaking{border-color:#c89d4e;box-shadow:0 0 0 3px rgba(200,157,78,.5)}
+.ct-mini.ct-on{opacity:.85}
+
+/* ── ⑦ 컨트롤 버튼 (2열 × 3줄) ── */
+.ct-controls{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px;background:#fffdf7;border-bottom:1.5px solid #e7dfd1}
+.ct-controls button{min-height:40px;border-radius:10px;border:1.5px solid #d9cdb5;background:#fff;color:#16233b;font-size:13.5px;font-weight:900;cursor:pointer;padding:4px 6px;white-space:nowrap;line-height:1.2;transition:background .15s,border-color .15s}
+.ct-controls button:hover:not(:disabled){border-color:#c89d4e;background:#fbf3e1}
+.ct-controls button:disabled{opacity:.42;cursor:not-allowed}
+.ct-controls #ctPause{background:#16233b;color:#f3d28e;border-color:#16233b}
+.ct-controls #ctPause:hover:not(:disabled){background:#20335c;border-color:#c89d4e}
+.ct-controls #ctRec.ct-rec-on{background:#b23a2c;border-color:#b23a2c;color:#fff;animation:ctRecPulse 1.2s infinite}
+@keyframes ctRecPulse{0%,100%{box-shadow:0 0 0 0 rgba(214,110,88,.6)}50%{box-shadow:0 0 0 5px rgba(214,110,88,0)}}
+.ct-controls #ctCopy{background:#e7f5f0;border-color:#3f9c8f;color:#1f5f55}
+.ct-controls #ctCopy:hover:not(:disabled){background:#d5efe5}
+
+/* ── ⑧ 채팅 본문 ── */
+.ct-chat{flex:1 1 auto;min-height:0;overflow-y:auto;padding:11px 12px 16px;display:flex;flex-direction:column;gap:10px;background:#fbf8f3;overflow-anchor:none}
+.ct-msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+.ct-ava{flex:0 0 auto;width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid #c89d4e;background:#16233b;display:block}
+.ct-ava img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.ct-body{min-width:0;flex:1 1 auto}
+.ct-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px;font-size:13px;line-height:1.2}
+.ct-name{font-size:14px;font-weight:900;color:#16233b}
+.ct-role{font-size:11.5px;font-weight:900;background:#eef2f9;border:1px solid #c3d0e6;color:#16233b;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.ct-rank{font-size:11px;font-weight:800;color:#96742f;white-space:nowrap}
+.ct-bubble{display:inline-block;background:#fff;border:1.5px solid #e7dfd1;border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:15px;line-height:1.55;color:#1b2432;font-weight:600;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(22,35,59,.05)}
+
+/* 검수관 3인방 버블 */
+.ct-review{display:flex;gap:8px;align-items:flex-start;background:#fbf3e1;border:2px solid #c89d4e;border-radius:14px;padding:9px 10px 10px;box-shadow:0 4px 12px rgba(200,157,78,.18);max-width:100%}
+.ct-review.ct-rev-bear{background:#e7f5f0;border-color:#3f9c8f;box-shadow:0 4px 12px rgba(63,156,143,.18)}
+.ct-review.ct-rev-bird{background:#fff8e4;border-color:#c89d4e;border-left:6px solid #3f9c8f}
+.ct-mascot{flex:0 0 auto;width:42px;height:52px;object-fit:contain;display:block;filter:drop-shadow(0 3px 4px rgba(22,35,59,.28));animation:ctMasPop .46s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes ctMasPop{0%{transform:scale(.2) rotate(-10deg);opacity:0}60%{transform:scale(1.14) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.ct-review .ct-name{color:#7a5817}
+.ct-review.ct-rev-bear .ct-name{color:#1f6b5f}
+.ct-review .ct-role{background:#f3d28e;border-color:#c89d4e;color:#5a3f0a}
+.ct-review.ct-rev-bear .ct-role{background:#b8e6da;border-color:#3f9c8f;color:#154f46}
+.ct-review .ct-bubble{display:block;background:transparent;border:0;padding:0 2px 0 0;box-shadow:none;font-weight:700;color:#4a3710;font-size:14.5px}
+.ct-review.ct-rev-bear .ct-bubble{color:#173f39}
+.ct-qatag{font-weight:900;color:#96742f}
+.ct-review.ct-rev-bear .ct-qatag{color:#1f6b5f}
+
+/* 시스템 줄 · 한도 배너 */
+.ct-sys{align-self:center;max-width:95%;text-align:center;font-size:12.5px;font-weight:800;color:#5e6879;background:#f3ede2;border:1px solid #e7dfd1;border-radius:999px;padding:5px 12px;line-height:1.45}
+.ct-sys.ct-topic{background:#eef2f9;border-color:#c3d0e6;color:#16233b;border-radius:12px}
+.ct-sys.ct-limit{align-self:stretch;max-width:none;text-align:left;background:#fbf3e1;border:2px solid #c89d4e;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:900;color:#16233b;line-height:1.5}
+
+/* ── ⑨ 안건 입력 + 한도 칩 ── */
+.ct-topicbox{flex:0 0 auto;background:#fff;border-top:2px solid #e7dfd1;padding:8px 12px 10px;display:flex;flex-direction:column;gap:7px}
+.ct-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ct-chip{border:1.5px solid #c3d0e6;background:#eef2f9;color:#16233b;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1.2}
+.ct-chip:hover{border-color:#c89d4e;background:#fbf3e1}
+.ct-form{display:flex;gap:6px}
+.ct-form input{flex:1 1 auto;min-width:0;height:44px;border:2px solid #c3d0e6;border-radius:12px;padding:0 12px;font-size:15px;font-weight:700;color:#1b2432;background:#fff;font-family:inherit}
+.ct-form input:focus{outline:none;border-color:#c89d4e;box-shadow:0 0 0 3px rgba(200,157,78,.25)}
+.ct-form button{flex:0 0 auto;height:44px;padding:0 14px;border-radius:12px;border:2px solid #16233b;background:#16233b;color:#f3d28e;font-size:14.5px;font-weight:900;cursor:pointer}
+.ct-form button:hover{background:#20335c}
+.ct-limitrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:#5e6879;flex-wrap:wrap}
+.ct-lset{display:flex;gap:4px;align-items:center}
+.ct-lchip{min-height:30px;padding:2px 10px;border-radius:999px;border:1.5px solid #d9cdb5;background:#fff;color:#16233b;font-size:12.5px;font-weight:900;cursor:pointer;line-height:1.2}
+.ct-lchip.on{background:#16233b;color:#f3d28e;border-color:#16233b}
+.ct-lnow{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── ⑩ 미디어 쿼리 ── */
+@media (min-width:1024px){
+  #ctToggle{display:flex;top:76px;right:14px;bottom:auto;padding:8px 12px;font-size:13.5px;gap:6px;box-shadow:0 6px 18px rgba(13,23,41,.3)}
+  #ctTicker{display:block}
+  #ctScrim{display:none}
+  #ctDrawer{width:392px}
+}
+@media (max-width:1023px){
+  body.ct-drawer-open{overflow:hidden}
+}
+@media (max-width:480px){
+  #ctDrawer{width:100vw;border-left:0}
+  .ct-head{padding:10px 9px 8px 12px}
+  .ct-title b{font-size:17px}
+  .ct-controls button{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  #ctDrawer{transition:none}
+  .ct-tk-item,.ct-mascot,.ct-mini.ct-new,.ct-live i,#ctRec.ct-rec-on{animation:none !important}
+}
