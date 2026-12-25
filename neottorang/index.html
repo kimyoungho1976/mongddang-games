@@ -256,20 +256,36 @@ main{display:flex;flex-direction:column}
 .hero-mv:hover{background:#20335c;border-color:#f3d28e}
 .hero-mv:active{transform:scale(.97)}
 .hero-mv:focus-visible{outline:3px solid #d66e58;outline-offset:3px}
-.mv-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+/* v3.4 : 크루 MV 모달 대형화 — 9:16 세로(기본)를 화면 가득 크게 · ↔️ 가로 크게 16:9 무대 화면 토글 */
+.mv-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:8px}
 .mv-modal.open{display:flex}
-.mv-backdrop{position:absolute;inset:0;background:rgba(6,12,24,.78);backdrop-filter:blur(4px)}
-.mv-card{position:relative;z-index:1;width:min(430px,94vw);max-height:94vh;display:flex;flex-direction:column;background:#0d1729;border:2px solid #c89d4e;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.mv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;background:#16233b;border-bottom:1px solid rgba(200,157,78,.5);color:#f3d28e}
-.mv-head b{font-size:15px;font-weight:900;letter-spacing:-.02em}
-.mv-head b span{font-size:11.5px;font-weight:800;color:#c9d4e6;margin-left:6px}
-.mv-x{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(243,210,142,.55);background:transparent;color:#fff;font-size:17px;font-weight:900;cursor:pointer;line-height:1;padding:0}
+.mv-backdrop{position:absolute;inset:0;background:rgba(4,8,18,.86);backdrop-filter:blur(5px)}
+.mv-card{position:relative;z-index:1;width:auto;max-width:96vw;max-height:97vh;display:flex;flex-direction:column;background:#0d1729;border:2px solid #c89d4e;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 40px rgba(243,210,142,.25)}
+.mv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 14px;background:#16233b;border-bottom:1px solid rgba(200,157,78,.5);color:#f3d28e;width:0;min-width:100%;box-sizing:border-box;overflow:hidden}
+.mv-head b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mv-head b span{font-size:11px;font-weight:800;color:#c9d4e6;margin-left:6px}
+.mv-head-r{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.mv-orient{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(95,224,168,.55);background:rgba(63,156,143,.2);color:#a8f0e2;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1;transition:background .18s,border-color .18s}
+.mv-orient:hover{background:rgba(63,156,143,.36);border-color:#8ff0c4}
+.mv-orient[aria-pressed="true"]{background:rgba(243,210,142,.2);border-color:rgba(243,210,142,.7);color:#f3d28e}
+.mv-x{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(243,210,142,.55);background:transparent;color:#fff;font-size:16px;font-weight:900;cursor:pointer;line-height:1;padding:0;flex:0 0 auto}
 .mv-x:hover{background:#20335c}
-.mv-video{display:block;width:100%;aspect-ratio:9/16;max-height:70vh;background:#000;object-fit:contain}
-.mv-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;background:#16233b;border-top:1px solid rgba(200,157,78,.5);font-size:12px;font-weight:800;color:#c9d4e6}
-.mv-foot .mv-full{color:#f3d28e;font-weight:900;text-decoration:none;border:1px solid rgba(243,210,142,.55);border-radius:999px;padding:4px 10px;white-space:nowrap}
+/* 세로(9:16) 기본 — 화면을 크게: 높이 min(84vh,920px), 너비는 비율대로(auto) */
+.mv-video{display:block;height:min(84vh,920px);width:auto;max-width:94vw;aspect-ratio:9/16;background:#000;object-fit:contain;margin:0 auto}
+/* 가로(16:9) 크게 — 너비 min(94vw,1140px), 16:9 박스, 최대 82vh.
+   crew_mv_30s.mp4(1080×1920 캔버스)는 가운데 656~1264행이 실제 16:9 MV 밴드라 cover로 두면 그 밴드만 꽉 채워 잘린다(얼굴 안 잘림). 진짜 16:9 영상이면 그대로 꽉 채움 */
+.mv-card.wide .mv-video{width:min(94vw,1140px,calc(82vh * 16 / 9));height:auto;max-width:none;max-height:82vh;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%}
+.mv-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;background:#16233b;border-top:1px solid rgba(200,157,78,.5);font-size:11.5px;font-weight:800;color:#c9d4e6;width:0;min-width:100%;box-sizing:border-box;overflow:hidden}
+.mv-card:not(.wide) .mv-note{display:none}
+.mv-foot .mv-full{color:#f3d28e;font-weight:900;text-decoration:none;border:1px solid rgba(243,210,142,.55);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .mv-foot .mv-full:hover{background:#20335c}
 body.mv-open{overflow:hidden}
+body.mv-open .mascots{display:none !important}
+@media (max-width:600px){
+  .mv-card:not(.wide){width:min(94vw,calc(84vh * 0.5625 + 4px))}
+  .mv-card:not(.wide) .mv-video{width:100%;height:auto;max-width:none;aspect-ratio:9/16}
+  .mv-note{display:none}
+}
 .pg-act{height:26px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;line-height:1;transition:border-color .18s,background .18s,color .18s}
 .pg-act:hover{border-color:var(--gold);background:#fbf3e1}
 .pg-act.on{background:var(--navy);border-color:var(--navy);color:#f3d28e}
@@ -904,12 +920,15 @@ const MC = (() => {
   <div class="mv-backdrop" data-mv-close></div>
   <div class="mv-card" role="document">
     <div class="mv-head">
-      <b>🎬 너또랑 크루 MV <span>30초 세로 버전</span></b>
-      <button type="button" class="mv-x" id="heroMvClose" aria-label="영상 창 닫기">✕</button>
+      <b>🎬 너또랑 크루 MV <span id="mvSub">30초 세로 버전 · 9:16</span></b>
+      <div class="mv-head-r">
+        <button type="button" class="mv-orient" id="heroMvOrient" aria-pressed="false" title="가로 16:9 무대 화면으로 꽉 채워 크게 보기">↔️ 가로 크게</button>
+        <button type="button" class="mv-x" id="heroMvClose" aria-label="영상 창 닫기">✕</button>
+      </div>
     </div>
     <video id="heroMvVideo" class="mv-video" src="vid/crew_mv_30s.mp4?v=1" poster="img/crew_hero_01.jpg?v=31" controls playsinline preload="metadata"></video>
     <div class="mv-foot">
-      <span class="mv-note">🔇 소리는 영상 오른쪽 아래 🔊 버튼으로 켤 수 있어요.</span>
+      <span class="mv-note">🔇 소리는 영상의 🔊 버튼으로 · ↔️ 가로 크게 = 16:9 무대 화면으로 꽉 채워 보기</span>
       <a class="mv-full" href="https://drive.google.com/file/d/1_np3o3eTVGVtnCgYPYYW4mjQ24IOq7e5/view" target="_blank" rel="noopener">148초 풀 MV 보기 ↗</a>
     </div>
   </div>
@@ -920,6 +939,16 @@ const MC = (() => {
   var modal = document.getElementById('heroMvModal'), vid = document.getElementById('heroMvVideo');
   var btn = document.getElementById('heroMvBtn'), closeBtn = document.getElementById('heroMvClose');
   if (!modal || !vid || !btn) return;
+  var card = modal.querySelector('.mv-card'), orient = document.getElementById('heroMvOrient'), mvSub = document.getElementById('mvSub');
+  /* v3.4 : ↔️ 가로 크게(16:9) ↔ ↕️ 세로 크게(9:16) 토글 — 진짜 16:9 영상이 들어오면 자동으로 가로 모드 */
+  function setWide(on){
+    if (!card) return;
+    card.classList.toggle('wide', !!on);
+    if (orient){ orient.setAttribute('aria-pressed', String(!!on)); orient.textContent = on ? '↕️ 세로 크게' : '↔️ 가로 크게'; orient.title = on ? '세로 9:16 원본 그대로 크게 보기' : '가로 16:9 무대 화면으로 꽉 채워 크게 보기'; }
+    if (mvSub) mvSub.textContent = on ? '가로 16:9 무대 화면' : '30초 세로 버전 · 9:16';
+  }
+  if (orient) orient.addEventListener('click', function(){ setWide(!(card && card.classList.contains('wide'))); });
+  vid.addEventListener('loadedmetadata', function(){ if (vid.videoWidth && vid.videoHeight && vid.videoWidth > vid.videoHeight) setWide(true); });
   function open(){
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
     document.body.classList.add('mv-open');
