@@ -174,7 +174,7 @@ img{max-width:100%}
 .lc-head i{width:7px;height:7px;border-radius:50%;background:#5fe0a8;box-shadow:0 0 8px #5fe0a8;animation:livePulse 1.4s infinite}
 .lc-head b{color:var(--gold2)}
 .lc-head span{color:#c9d4e6;font-weight:800;letter-spacing:0}
-.lc-feed{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;max-height:84px;overflow:hidden}
+.lc-feed{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;max-height:92px;overflow:hidden}
 .lc-item{display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:10px;background:rgba(8,13,26,.72);border:1px solid rgba(255,255,255,.13);
   backdrop-filter:blur(4px);animation:lcIn .32s ease both;min-width:0}
 .lc-item.is-out{animation:lcOut .3s ease both}
@@ -294,7 +294,7 @@ img{max-width:100%}
   .tour-atlas{display:none}
   .sound-btn{padding:3px 9px;font-size:11px}
   .crowd-btn{padding:3px 8px;font-size:11px}
-  .stage{height:calc(161px + 51.75vw);min-height:300px}
+  .stage{height:calc(171px + 51.75vw);min-height:300px}
   .stage-banner{top:8px;padding:4px 12px 4px 5px;gap:6px}
   .tb-city{font-size:13px}
   .tb-desc{display:none}
@@ -307,7 +307,7 @@ img{max-width:100%}
   .st-mascot.m-bird{left:auto;right:30%;top:auto;bottom:2%;width:40px}
   .m-bubble{display:none}
   .live-chat{left:4px;bottom:4px;width:min(214px,56%)}
-  .lc-feed{max-height:84px}
+  .lc-feed{max-height:92px}
   .lc-txt{font-size:10.5px}
   .eq{gap:2px;bottom:2px;display:none}
   .eq i{width:3px}
@@ -358,7 +358,7 @@ body.obs .st-mascot.m-bear{width:68px;top:39%}
 body.obs .st-mascot.m-bird{width:52px;bottom:4%}
 body.obs .m-bubble{font-size:11px;max-width:170px}
 body.obs .live-chat{width:206px;bottom:6px}
-body.obs .lc-feed{max-height:84px}
+body.obs .lc-feed{max-height:92px}
 body.obs .lc-txt{font-size:11px}
 body.obs .eq{bottom:1px}
 body.obs .sp-hook .sp-face{width:58px;height:58px}
