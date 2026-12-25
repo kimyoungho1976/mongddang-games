@@ -174,6 +174,11 @@ button,input,select,textarea{font-family:inherit}
 .bd-status:empty{display:none}
 .bd-list{display:flex;flex-direction:column;gap:10px}
 .bd-empty{margin:0;padding:22px 16px;text-align:center;font-size:15px;font-weight:800;color:var(--sub);background:#fff;border:1px dashed var(--line);border-radius:16px}
+.bd-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.bd-pg-btn{min-width:40px;height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line,#d9d4c9);background:#fff;color:#16233b;font-size:15px;font-weight:800;cursor:pointer;transition:all .15s}
+.bd-pg-btn:hover{border-color:#c89d4e;background:#fffaf0}
+.bd-pg-btn.is-active{background:#16233b;color:#f3d28e;border-color:#c89d4e;box-shadow:0 3px 10px rgba(22,35,59,.18)}
+.bd-pg-btn:disabled{opacity:.42;cursor:default}
 
 /* post card */
 .post{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(22,35,59,.05);overflow:hidden}
@@ -328,6 +333,7 @@ button,input,select,textarea{font-family:inherit}
       <p class="bd-status" id="boardStatus" role="status"></p>
       <div class="bd-list" id="postList"></div>
       <p class="bd-empty" id="emptyMsg" hidden>조건에 맞는 글이 없습니다. 첫 글을 써 보세요.</p>
+      <nav class="bd-pager" id="boardPager" aria-label="게시판 페이지 번호"></nav>
     </div>
 
     <aside class="bd-write-col" aria-label="새 글 쓰기">
@@ -594,6 +600,9 @@ const CATS = TYPE === 'promo' ? PROMO_CATS : QNA_CATS;
 let store = { posts: [], comments: {}, deleted: [] };
 let activeCat = '전체';
 let query = '';
+let currentPage = 1;
+const PAGE_SIZE = 10;
+const MIN_PAGES = 5;
 const openIds = new Set();
 let dataMsgTimer = null;
 let boardMsgTimer = null;
@@ -839,14 +848,41 @@ function postHTML(p){
   return h;
 }
 
+function renderPager(totalPages){
+  const pager = document.getElementById('boardPager');
+  if (!pager) return;
+  let h = '';
+  h += '<button type="button" class="bd-pg-btn" data-page="' + Math.max(1, currentPage - 1) + '"' + (currentPage <= 1 ? ' disabled' : '') + ' aria-label="이전 페이지">‹</button>';
+  for (let i = 1; i <= totalPages; i++) {
+    h += '<button type="button" class="bd-pg-btn' + (i === currentPage ? ' is-active' : '') + '" data-page="' + i + '" aria-label="' + i + '페이지"' + (i === currentPage ? ' aria-current="page"' : '') + '>' + i + '</button>';
+  }
+  h += '<button type="button" class="bd-pg-btn" data-page="' + Math.min(totalPages, currentPage + 1) + '"' + (currentPage >= totalPages ? ' disabled' : '') + ' aria-label="다음 페이지">›</button>';
+  pager.innerHTML = h;
+}
+
 function render(){
   renderCats();
   const list = visiblePosts();
+  const totalPages = Math.max(MIN_PAGES, Math.ceil(list.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = list.slice(start, start + PAGE_SIZE);
   const el = document.getElementById('postList');
-  el.innerHTML = list.map(postHTML).join('');
-  document.getElementById('emptyMsg').hidden = list.length > 0;
+  el.innerHTML = pageItems.map(postHTML).join('');
+  const emptyEl = document.getElementById('emptyMsg');
+  if (list.length === 0) {
+    emptyEl.textContent = '조건에 맞는 글이 없습니다. 첫 글을 써 보세요.';
+    emptyEl.hidden = false;
+  } else if (pageItems.length === 0) {
+    emptyEl.textContent = currentPage + '페이지에 아직 글이 없습니다. 곧 GEO 게시글이 채워집니다.';
+    emptyEl.hidden = false;
+  } else {
+    emptyEl.hidden = true;
+  }
+  renderPager(totalPages);
   let cc = 0; list.forEach(function(p){ cc += commentsFor(p).length; });
-  document.getElementById('listCount').textContent = '총 ' + list.length + '개 글 · 댓글 ' + cc + '개' + (query ? ' (검색: "' + query.trim() + '")' : '');
+  document.getElementById('listCount').textContent = '총 ' + list.length + '개 글 · 댓글 ' + cc + '개 · ' + currentPage + '/' + totalPages + '쪽' + (query ? ' (검색: "' + query.trim() + '")' : '');
 }
 
 /* ── 댓글 ── */
@@ -1016,13 +1052,29 @@ function wire(){
     const b = e.target.closest ? e.target.closest('.bd-cat') : null;
     if (!b) return;
     activeCat = b.getAttribute('data-cat');
+    currentPage = 1;
     render();
   });
 
   document.getElementById('searchInput').addEventListener('input', function(e){
     query = e.target.value || '';
+    currentPage = 1;
     render();
   });
+
+  const pagerEl = document.getElementById('boardPager');
+  if (pagerEl) {
+    pagerEl.addEventListener('click', function(e){
+      const b = e.target.closest ? e.target.closest('.bd-pg-btn') : null;
+      if (!b || b.disabled) return;
+      const p = parseInt(b.getAttribute('data-page'), 10);
+      if (!p || p === currentPage) return;
+      currentPage = p;
+      render();
+      const topEl = document.querySelector('.bd-tools');
+      if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   document.getElementById('crSelect').addEventListener('change', function(e){
     const v = e.target.value;
