@@ -367,6 +367,43 @@ h1{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.25;white-space:no
 .creator-bubble.is-pop{animation:cbPop .34s ease}
 @keyframes cbPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
 @media (max-width:560px){ .creator-bubble{font-size:12.5px;padding:9px 12px;bottom:56px} .creator-bubble .cb-line{font-size:12.5px} }
+/* ── v3.7 : 컷 06~10 현장 화보 250장 — 얼굴 중심 object-position (데스크톱 5칸 세로칸은 가로 %, 모바일 정사각은 가로·세로 %) ── */
+.thumb.bpfit img{object-position:var(--bxs,50%) var(--bys,50%)}
+@media (min-width:1024px){ .thumb.bpfit img{object-position:var(--bxt,50%) 50% !important} }
+/* ── v3.7 : big-window-photo v1.1.0 — 사진 클릭 → 칸 밖 최상위 전체 화면 큰 팝업 (position:fixed; inset:0; z-index:99999) ── */
+.bigphoto{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(9,15,29,.93);backdrop-filter:blur(6px)}
+.bigphoto[hidden]{display:none}
+.bigphoto-card{position:relative;width:min(92vw,1280px);height:min(90vh,900px);display:flex;flex-direction:column;background:#0d1729;border:2px solid #c99a3f;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.6);overflow:hidden}
+.bigphoto-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:linear-gradient(90deg,#16233b,#22345a);border-bottom:1px solid rgba(200,157,78,.6);color:#f3d28e}
+.bigphoto-title{min-width:0;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bigphoto-title small{display:block;font-size:13.5px;font-weight:700;color:#cfd7e6;overflow:hidden;text-overflow:ellipsis}
+.bigphoto-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.bigphoto-open{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:999px;background:#f3d28e;color:#16233b;font-size:14px;font-weight:900;white-space:nowrap}
+.bigphoto-open:hover{background:#ffe2a6}
+.bigphoto-close{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid #ffd166;background:#b42318;color:#fff;font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap}
+.bigphoto-close:hover{background:#8f1c13}
+.bigphoto-close:focus-visible,.bigphoto-open:focus-visible,.bigphoto-nav:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.bigphoto-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 76px 34px}
+.bigphoto-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#0d1729}
+.bigphoto-nav{position:absolute;top:50%;transform:translateY(-50%);width:60px;height:60px;min-width:44px;min-height:44px;border-radius:50%;border:2px solid #f3d28e;background:rgba(22,35,59,.9);color:#f3d28e;font-size:30px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.bigphoto-nav:hover:not(:disabled){background:#20335c}
+.bigphoto-nav:disabled{opacity:.35;cursor:not-allowed}
+.bigphoto-prev{left:10px}
+.bigphoto-next{right:10px}
+.bigphoto-count{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(13,23,41,.86);color:#f3d28e;font-size:14px;font-weight:900;padding:3px 12px;border-radius:999px;white-space:nowrap}
+@media (max-width:640px){
+  .bigphoto{padding:6px}
+  .bigphoto-card{width:96vw;height:92vh;border-radius:16px}
+  .bigphoto-head{padding:8px 10px}
+  .bigphoto-title{font-size:14.5px}
+  .bigphoto-title small{font-size:12px}
+  .bigphoto-open{min-height:42px;padding:0 10px;font-size:12.5px}
+  .bigphoto-close{min-height:44px;padding:0 12px;font-size:14px}
+  .bigphoto-stage{padding:6px 8px 34px}
+  .bigphoto-nav{width:46px;height:46px;font-size:24px}
+  .bigphoto-prev{left:4px}
+  .bigphoto-next{right:4px}
+}
 </style>
 <script src="voice-bus.js?v=1"></script>
 </head>
@@ -486,6 +523,25 @@ h1{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.25;white-space:no
   </div>
 </div>
 
+<!-- 🖼️ v3.7 : big-window-photo v1.1.0 — 사진 클릭 → 칸 밖 최상위 큰 팝업 (position:fixed; inset:0; z-index:99999) -->
+<div class="bigphoto" id="bigPhoto" role="dialog" aria-modal="true" aria-labelledby="bpTitle" hidden>
+  <div class="bigphoto-card">
+    <div class="bigphoto-head">
+      <div class="bigphoto-title"><span id="bpTitle">사진</span><small id="bpDesc"></small></div>
+      <div class="bigphoto-tools">
+        <a class="bigphoto-open" id="bpOpen" href="#" target="_blank" rel="noopener">원본 새 창 ↗</a>
+        <button class="bigphoto-close" id="bpClose" type="button" aria-label="사진 크게 보기 닫기">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="bigphoto-stage" id="bpStage">
+      <button type="button" class="bigphoto-nav bigphoto-prev" id="bpPrev" aria-label="이전 사진">‹</button>
+      <img class="bigphoto-img" id="bpImg" src="" alt="">
+      <button type="button" class="bigphoto-nav bigphoto-next" id="bpNext" aria-label="다음 사진">›</button>
+      <span class="bigphoto-count" id="bpCount"></span>
+    </div>
+  </div>
+</div>
+
 <script>
 const params = new URLSearchParams(location.search);
 const raw = parseInt(params.get('id') || '1', 10);
@@ -549,6 +605,51 @@ const presets = {
     "img": "img/gal_01_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "한시온 — 쇼츠 훅 역할 체험 사진",
+    "img": "img/gal_01_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:49.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "한시온 — 쇼츠 훅 현장 시연 사진",
+    "img": "img/gal_01_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:44.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "한시온 — 쇼츠 훅 홍보 장면 사진",
+    "img": "img/gal_01_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:78.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "한시온 — 쇼츠 훅 작업 과정 사진",
+    "img": "img/gal_01_09.webp?v=31",
+    "video": "",
+    "pos": "50% 10.0%",
+    "bp": "--bxt:62.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "한시온 — 쇼츠 훅 마무리 화보 사진",
+    "img": "img/gal_01_10.webp?v=31",
+    "video": "",
+    "pos": "50% 38.3%",
+    "bp": "--bxt:100.0%;--bxs:50.0%;--bys:36.6%"
    }
   ],
   "titleLine": "한시온 크리에이터 : 쇼츠 훅 - 첫 3초에 시선을 잡는 영상 오프닝 제작 담당자"
@@ -605,6 +706,51 @@ const presets = {
     "img": "img/gal_02_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "윤다온 — 쇼핑쇼츠 역할 체험 사진",
+    "img": "img/gal_02_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:44.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "윤다온 — 쇼핑쇼츠 현장 시연 사진",
+    "img": "img/gal_02_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:49.1%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "윤다온 — 쇼핑쇼츠 홍보 장면 사진",
+    "img": "img/gal_02_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:55.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "윤다온 — 쇼핑쇼츠 작업 과정 사진",
+    "img": "img/gal_02_09.webp?v=31",
+    "video": "",
+    "pos": "50% 24.6%",
+    "bp": "--bxt:29.7%;--bxs:50.0%;--bys:23.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "윤다온 — 쇼핑쇼츠 마무리 화보 사진",
+    "img": "img/gal_02_10.webp?v=31",
+    "video": "",
+    "pos": "50% 30.5%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:29.8%"
    }
   ],
   "titleLine": "윤다온 크리에이터 : 쇼핑쇼츠 - 제품 장점을 짧고 명확하게 보여주는 쇼핑쇼츠 제작 담당자"
@@ -661,6 +807,51 @@ const presets = {
     "img": "img/gal_03_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "서지후 — 현장영상 역할 체험 사진",
+    "img": "img/gal_03_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:39.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "서지후 — 현장영상 현장 시연 사진",
+    "img": "img/gal_03_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:53.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "서지후 — 현장영상 홍보 장면 사진",
+    "img": "img/gal_03_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:18.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "서지후 — 현장영상 작업 과정 사진",
+    "img": "img/gal_03_09.webp?v=31",
+    "video": "",
+    "pos": "50% 30.2%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:29.3%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "서지후 — 현장영상 마무리 화보 사진",
+    "img": "img/gal_03_10.webp?v=31",
+    "video": "",
+    "pos": "50% 16.9%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:16.0%"
    }
   ],
   "titleLine": "서지후 크리에이터 : 현장영상 - 영화의 한 장면 같은 현장 영상 제작 담당자"
@@ -717,6 +908,51 @@ const presets = {
     "img": "img/gal_04_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "김라온 — 스레드 홍보 역할 체험 사진",
+    "img": "img/gal_04_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:38.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "김라온 — 스레드 홍보 현장 시연 사진",
+    "img": "img/gal_04_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:41.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "김라온 — 스레드 홍보 홍보 장면 사진",
+    "img": "img/gal_04_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:26.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "김라온 — 스레드 홍보 작업 과정 사진",
+    "img": "img/gal_04_09.webp?v=31",
+    "video": "",
+    "pos": "50% 51.6%",
+    "bp": "--bxt:68.9%;--bxs:50.0%;--bys:49.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "김라온 — 스레드 홍보 마무리 화보 사진",
+    "img": "img/gal_04_10.webp?v=31",
+    "video": "",
+    "pos": "50% 0.0%",
+    "bp": "--bxt:57.5%;--bxs:50.0%;--bys:0.0%"
    }
   ],
   "titleLine": "김라온 크리에이터 : 스레드 홍보 - 읽고 공유하게 되는 스레드 홍보 글 제작 담당자"
@@ -773,6 +1009,51 @@ const presets = {
     "img": "img/gal_05_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "이하린 — KDP 홍보 역할 체험 사진",
+    "img": "img/gal_05_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:44.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "이하린 — KDP 홍보 현장 시연 사진",
+    "img": "img/gal_05_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:45.8%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "이하린 — KDP 홍보 홍보 장면 사진",
+    "img": "img/gal_05_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:47.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "이하린 — KDP 홍보 작업 과정 사진",
+    "img": "img/gal_05_09.webp?v=31",
+    "video": "",
+    "pos": "50% 15.5%",
+    "bp": "--bxt:76.8%;--bxs:50.0%;--bys:14.3%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "이하린 — KDP 홍보 마무리 화보 사진",
+    "img": "img/gal_05_10.webp?v=31",
+    "video": "",
+    "pos": "50% 38.3%",
+    "bp": "--bxt:100.0%;--bxs:50.0%;--bys:37.1%"
    }
   ],
   "titleLine": "이하린 크리에이터 : KDP 홍보 - 해외 출간 전자책·종이책 소개 콘텐츠 제작 담당자"
@@ -829,6 +1110,51 @@ const presets = {
     "img": "img/gal_06_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "박도윤 — 프로그램 소개 역할 체험 사진",
+    "img": "img/gal_06_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:70.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "박도윤 — 프로그램 소개 현장 시연 사진",
+    "img": "img/gal_06_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:17.5%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "박도윤 — 프로그램 소개 홍보 장면 사진",
+    "img": "img/gal_06_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:34.1%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "박도윤 — 프로그램 소개 작업 과정 사진",
+    "img": "img/gal_06_09.webp?v=31",
+    "video": "",
+    "pos": "50% 29.9%",
+    "bp": "--bxt:54.6%;--bxs:50.0%;--bys:27.3%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "박도윤 — 프로그램 소개 마무리 화보 사진",
+    "img": "img/gal_06_10.webp?v=31",
+    "video": "",
+    "pos": "50% 4.1%",
+    "bp": "--bxt:46.8%;--bxs:50.0%;--bys:1.5%"
    }
   ],
   "titleLine": "박도윤 크리에이터 : 프로그램 소개 - 복잡한 기능을 쉬운 사용 장면으로 보여주는 프로그램 소개 담당자"
@@ -885,6 +1211,51 @@ const presets = {
     "img": "img/gal_07_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "정미소 — 시니어 콘텐츠 역할 체험 사진",
+    "img": "img/gal_07_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:2.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "정미소 — 시니어 콘텐츠 현장 시연 사진",
+    "img": "img/gal_07_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:61.5%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "정미소 — 시니어 콘텐츠 홍보 장면 사진",
+    "img": "img/gal_07_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:78.1%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "정미소 — 시니어 콘텐츠 작업 과정 사진",
+    "img": "img/gal_07_09.webp?v=31",
+    "video": "",
+    "pos": "50% 32.2%",
+    "bp": "--bxt:57.6%;--bxs:50.0%;--bys:29.6%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "정미소 — 시니어 콘텐츠 마무리 화보 사진",
+    "img": "img/gal_07_10.webp?v=31",
+    "video": "",
+    "pos": "50% 9.7%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:8.8%"
    }
   ],
   "titleLine": "정미소 크리에이터 : 시니어 콘텐츠 - 어르신도 편하게 보는 크고 분명한 시니어 콘텐츠 제작 담당자"
@@ -941,6 +1312,51 @@ const presets = {
     "img": "img/gal_08_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "최해솔 — 지역 홍보 역할 체험 사진",
+    "img": "img/gal_08_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:41.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "최해솔 — 지역 홍보 현장 시연 사진",
+    "img": "img/gal_08_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:58.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "최해솔 — 지역 홍보 홍보 장면 사진",
+    "img": "img/gal_08_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:21.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "최해솔 — 지역 홍보 작업 과정 사진",
+    "img": "img/gal_08_09.webp?v=31",
+    "video": "",
+    "pos": "50% 32.4%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:31.4%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "최해솔 — 지역 홍보 마무리 화보 사진",
+    "img": "img/gal_08_10.webp?v=31",
+    "video": "",
+    "pos": "50% 21.4%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:20.5%"
    }
   ],
   "titleLine": "최해솔 크리에이터 : 지역 홍보 - 가게와 동네의 매력을 영상으로 연결하는 지역 홍보 콘텐츠 제작 담당자"
@@ -997,6 +1413,51 @@ const presets = {
     "img": "img/gal_09_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "강태오 — 라이브·발표 역할 체험 사진",
+    "img": "img/gal_09_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "강태오 — 라이브·발표 현장 시연 사진",
+    "img": "img/gal_09_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:60.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "강태오 — 라이브·발표 홍보 장면 사진",
+    "img": "img/gal_09_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:48.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "강태오 — 라이브·발표 작업 과정 사진",
+    "img": "img/gal_09_09.webp?v=31",
+    "video": "",
+    "pos": "50% 35.0%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:35.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "강태오 — 라이브·발표 마무리 화보 사진",
+    "img": "img/gal_09_10.webp?v=31",
+    "video": "",
+    "pos": "50% 26.6%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:25.7%"
    }
   ],
   "titleLine": "강태오 크리에이터 : 라이브·발표 - 발표와 소개 영상을 또렷한 흐름으로 진행하는 라이브·발표 담당자"
@@ -1053,6 +1514,51 @@ const presets = {
     "img": "img/gal_10_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "윤서연 — 브랜드 스토리 역할 체험 사진",
+    "img": "img/gal_10_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:86.5%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "윤서연 — 브랜드 스토리 현장 시연 사진",
+    "img": "img/gal_10_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:32.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "윤서연 — 브랜드 스토리 홍보 장면 사진",
+    "img": "img/gal_10_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:67.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "윤서연 — 브랜드 스토리 작업 과정 사진",
+    "img": "img/gal_10_09.webp?v=31",
+    "video": "",
+    "pos": "50% 16.0%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:15.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "윤서연 — 브랜드 스토리 마무리 화보 사진",
+    "img": "img/gal_10_10.webp?v=31",
+    "video": "",
+    "pos": "50% 40.2%",
+    "bp": "--bxt:0.0%;--bxs:50.0%;--bys:38.7%"
    }
   ],
   "titleLine": "윤서연 크리에이터 : 브랜드 스토리 - 회사의 이야기를 기억에 남는 장면으로 만드는 브랜드 스토리 담당자"
@@ -1109,6 +1615,51 @@ const presets = {
     "img": "img/gal_11_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "한지안 — 쇼츠 훅 역할 체험 사진",
+    "img": "img/gal_11_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:47.8%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "한지안 — 쇼츠 훅 현장 시연 사진",
+    "img": "img/gal_11_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:69.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "한지안 — 쇼츠 훅 홍보 장면 사진",
+    "img": "img/gal_11_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:31.5%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "한지안 — 쇼츠 훅 작업 과정 사진",
+    "img": "img/gal_11_09.webp?v=31",
+    "video": "",
+    "pos": "50% 27.6%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:26.7%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "한지안 — 쇼츠 훅 마무리 화보 사진",
+    "img": "img/gal_11_10.webp?v=31",
+    "video": "",
+    "pos": "50% 33.9%",
+    "bp": "--bxt:47.3%;--bxs:50.0%;--bys:29.7%"
    }
   ],
   "titleLine": "한지안 크리에이터 : 쇼츠 훅 - 첫 3초에 시선을 잡는 영상 오프닝 제작 담당자"
@@ -1165,6 +1716,51 @@ const presets = {
     "img": "img/gal_12_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "오채원 — 쇼핑쇼츠 역할 체험 사진",
+    "img": "img/gal_12_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:50.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "오채원 — 쇼핑쇼츠 현장 시연 사진",
+    "img": "img/gal_12_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:48.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "오채원 — 쇼핑쇼츠 홍보 장면 사진",
+    "img": "img/gal_12_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:49.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "오채원 — 쇼핑쇼츠 작업 과정 사진",
+    "img": "img/gal_12_09.webp?v=31",
+    "video": "",
+    "pos": "50% 0.0%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "오채원 — 쇼핑쇼츠 마무리 화보 사진",
+    "img": "img/gal_12_10.webp?v=31",
+    "video": "",
+    "pos": "50% 48.9%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:47.9%"
    }
   ],
   "titleLine": "오채원 크리에이터 : 쇼핑쇼츠 - 제품 장점을 짧고 명확하게 보여주는 쇼핑쇼츠 제작 담당자"
@@ -1221,6 +1817,51 @@ const presets = {
     "img": "img/gal_13_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "문준서 — 현장영상 역할 체험 사진",
+    "img": "img/gal_13_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:54.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "문준서 — 현장영상 현장 시연 사진",
+    "img": "img/gal_13_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:52.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "문준서 — 현장영상 홍보 장면 사진",
+    "img": "img/gal_13_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:18.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "문준서 — 현장영상 작업 과정 사진",
+    "img": "img/gal_13_09.webp?v=31",
+    "video": "",
+    "pos": "50% 25.7%",
+    "bp": "--bxt:100.0%;--bxs:50.0%;--bys:24.6%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "문준서 — 현장영상 마무리 화보 사진",
+    "img": "img/gal_13_10.webp?v=31",
+    "video": "",
+    "pos": "50% 22.7%",
+    "bp": "--bxt:0.0%;--bxs:50.0%;--bys:21.6%"
    }
   ],
   "titleLine": "문준서 크리에이터 : 현장영상 - 영화의 한 장면 같은 현장 영상 제작 담당자"
@@ -1277,6 +1918,51 @@ const presets = {
     "img": "img/gal_14_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "배소율 — 스레드 홍보 역할 체험 사진",
+    "img": "img/gal_14_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:47.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "배소율 — 스레드 홍보 현장 시연 사진",
+    "img": "img/gal_14_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:49.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "배소율 — 스레드 홍보 홍보 장면 사진",
+    "img": "img/gal_14_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:71.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "배소율 — 스레드 홍보 작업 과정 사진",
+    "img": "img/gal_14_09.webp?v=31",
+    "video": "",
+    "pos": "50% 41.6%",
+    "bp": "--bxt:90.3%;--bxs:50.0%;--bys:40.5%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "배소율 — 스레드 홍보 마무리 화보 사진",
+    "img": "img/gal_14_10.webp?v=31",
+    "video": "",
+    "pos": "50% 44.8%",
+    "bp": "--bxt:0.0%;--bxs:50.0%;--bys:43.7%"
    }
   ],
   "titleLine": "배소율 크리에이터 : 스레드 홍보 - 읽고 공유하게 되는 스레드 홍보 글 제작 담당자"
@@ -1333,6 +2019,51 @@ const presets = {
     "img": "img/gal_15_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "신예린 — KDP 홍보 역할 체험 사진",
+    "img": "img/gal_15_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:47.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "신예린 — KDP 홍보 현장 시연 사진",
+    "img": "img/gal_15_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:45.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "신예린 — KDP 홍보 홍보 장면 사진",
+    "img": "img/gal_15_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:52.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "신예린 — KDP 홍보 작업 과정 사진",
+    "img": "img/gal_15_09.webp?v=31",
+    "video": "",
+    "pos": "50% 28.8%",
+    "bp": "--bxt:55.6%;--bxs:50.0%;--bys:26.3%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "신예린 — KDP 홍보 마무리 화보 사진",
+    "img": "img/gal_15_10.webp?v=31",
+    "video": "",
+    "pos": "50% 38.8%",
+    "bp": "--bxt:52.0%;--bxs:50.0%;--bys:37.3%"
    }
   ],
   "titleLine": "신예린 크리에이터 : KDP 홍보 - 해외 출간 전자책·종이책 소개 콘텐츠 제작 담당자"
@@ -1389,6 +2120,51 @@ const presets = {
     "img": "img/gal_16_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "조현우 — 프로그램 소개 역할 체험 사진",
+    "img": "img/gal_16_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:66.1%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "조현우 — 프로그램 소개 현장 시연 사진",
+    "img": "img/gal_16_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:79.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "조현우 — 프로그램 소개 홍보 장면 사진",
+    "img": "img/gal_16_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:55.1%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "조현우 — 프로그램 소개 작업 과정 사진",
+    "img": "img/gal_16_09.webp?v=31",
+    "video": "",
+    "pos": "50% 35.0%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:26.6%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "조현우 — 프로그램 소개 마무리 화보 사진",
+    "img": "img/gal_16_10.webp?v=31",
+    "video": "",
+    "pos": "50% 35.5%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:34.6%"
    }
   ],
   "titleLine": "조현우 크리에이터 : 프로그램 소개 - 복잡한 기능을 쉬운 사용 장면으로 보여주는 프로그램 소개 담당자"
@@ -1445,6 +2221,51 @@ const presets = {
     "img": "img/gal_17_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "임가온 — 시니어 콘텐츠 역할 체험 사진",
+    "img": "img/gal_17_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:100.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "임가온 — 시니어 콘텐츠 현장 시연 사진",
+    "img": "img/gal_17_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:38.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "임가온 — 시니어 콘텐츠 홍보 장면 사진",
+    "img": "img/gal_17_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "임가온 — 시니어 콘텐츠 작업 과정 사진",
+    "img": "img/gal_17_09.webp?v=31",
+    "video": "",
+    "pos": "50% 30.2%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:29.3%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "임가온 — 시니어 콘텐츠 마무리 화보 사진",
+    "img": "img/gal_17_10.webp?v=31",
+    "video": "",
+    "pos": "50% 46.0%",
+    "bp": "--bxt:22.6%;--bxs:50.0%;--bys:43.4%"
    }
   ],
   "titleLine": "임가온 크리에이터 : 시니어 콘텐츠 - 어르신도 편하게 보는 크고 분명한 시니어 콘텐츠 제작 담당자"
@@ -1501,6 +2322,51 @@ const presets = {
     "img": "img/gal_18_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "남지호 — 지역 홍보 역할 체험 사진",
+    "img": "img/gal_18_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "남지호 — 지역 홍보 현장 시연 사진",
+    "img": "img/gal_18_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:55.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "남지호 — 지역 홍보 홍보 장면 사진",
+    "img": "img/gal_18_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:22.8%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "남지호 — 지역 홍보 작업 과정 사진",
+    "img": "img/gal_18_09.webp?v=31",
+    "video": "",
+    "pos": "50% 100.0%",
+    "bp": "--bxt:45.3%;--bxs:50.0%;--bys:100.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "남지호 — 지역 홍보 마무리 화보 사진",
+    "img": "img/gal_18_10.webp?v=31",
+    "video": "",
+    "pos": "50% 31.3%",
+    "bp": "--bxt:1.4%;--bxs:50.0%;--bys:29.0%"
    }
   ],
   "titleLine": "남지호 크리에이터 : 지역 홍보 - 가게와 동네의 매력을 영상으로 연결하는 지역 홍보 콘텐츠 제작 담당자"
@@ -1557,6 +2423,51 @@ const presets = {
     "img": "img/gal_19_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "권민재 — 라이브·발표 역할 체험 사진",
+    "img": "img/gal_19_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:47.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "권민재 — 라이브·발표 현장 시연 사진",
+    "img": "img/gal_19_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "권민재 — 라이브·발표 홍보 장면 사진",
+    "img": "img/gal_19_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:50.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "권민재 — 라이브·발표 작업 과정 사진",
+    "img": "img/gal_19_09.webp?v=31",
+    "video": "",
+    "pos": "50% 54.8%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:53.9%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "권민재 — 라이브·발표 마무리 화보 사진",
+    "img": "img/gal_19_10.webp?v=31",
+    "video": "",
+    "pos": "50% 34.3%",
+    "bp": "--bxt:41.5%;--bxs:50.0%;--bys:31.7%"
    }
   ],
   "titleLine": "권민재 크리에이터 : 라이브·발표 - 발표와 소개 영상을 또렷한 흐름으로 진행하는 라이브·발표 담당자"
@@ -1613,6 +2524,51 @@ const presets = {
     "img": "img/gal_20_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "홍다인 — 브랜드 스토리 역할 체험 사진",
+    "img": "img/gal_20_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:77.8%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "홍다인 — 브랜드 스토리 현장 시연 사진",
+    "img": "img/gal_20_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:21.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "홍다인 — 브랜드 스토리 홍보 장면 사진",
+    "img": "img/gal_20_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:72.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "홍다인 — 브랜드 스토리 작업 과정 사진",
+    "img": "img/gal_20_09.webp?v=31",
+    "video": "",
+    "pos": "50% 39.1%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:38.3%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "홍다인 — 브랜드 스토리 마무리 화보 사진",
+    "img": "img/gal_20_10.webp?v=31",
+    "video": "",
+    "pos": "50% 40.6%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:39.8%"
    }
   ],
   "titleLine": "홍다인 크리에이터 : 브랜드 스토리 - 회사의 이야기를 기억에 남는 장면으로 만드는 브랜드 스토리 담당자"
@@ -1669,6 +2625,51 @@ const presets = {
     "img": "img/gal_21_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "서윤슬 — 쇼츠 훅 역할 체험 사진",
+    "img": "img/gal_21_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:46.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "서윤슬 — 쇼츠 훅 현장 시연 사진",
+    "img": "img/gal_21_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:39.0%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "서윤슬 — 쇼츠 훅 홍보 장면 사진",
+    "img": "img/gal_21_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:28.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "서윤슬 — 쇼츠 훅 작업 과정 사진",
+    "img": "img/gal_21_09.webp?v=31",
+    "video": "",
+    "pos": "50% 35.7%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:34.8%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "서윤슬 — 쇼츠 훅 마무리 화보 사진",
+    "img": "img/gal_21_10.webp?v=31",
+    "video": "",
+    "pos": "50% 39.9%",
+    "bp": "--bxt:41.2%;--bxs:50.0%;--bys:31.9%"
    }
   ],
   "titleLine": "서윤슬 크리에이터 : 쇼츠 훅 - 첫 3초에 시선을 잡는 영상 오프닝 제작 담당자"
@@ -1725,6 +2726,51 @@ const presets = {
     "img": "img/gal_22_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "김나래 — 쇼핑쇼츠 역할 체험 사진",
+    "img": "img/gal_22_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:52.1%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "김나래 — 쇼핑쇼츠 현장 시연 사진",
+    "img": "img/gal_22_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:57.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "김나래 — 쇼핑쇼츠 홍보 장면 사진",
+    "img": "img/gal_22_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:45.8%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "김나래 — 쇼핑쇼츠 작업 과정 사진",
+    "img": "img/gal_22_09.webp?v=31",
+    "video": "",
+    "pos": "50% 34.4%",
+    "bp": "--bxt:62.4%;--bxs:50.0%;--bys:31.9%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "김나래 — 쇼핑쇼츠 마무리 화보 사진",
+    "img": "img/gal_22_10.webp?v=31",
+    "video": "",
+    "pos": "50% 31.7%",
+    "bp": "--bxt:60.0%;--bxs:50.0%;--bys:29.2%"
    }
   ],
   "titleLine": "김나래 크리에이터 : 쇼핑쇼츠 - 제품 장점을 짧고 명확하게 보여주는 쇼핑쇼츠 제작 담당자"
@@ -1781,6 +2827,51 @@ const presets = {
     "img": "img/gal_23_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "이도현 — 현장영상 역할 체험 사진",
+    "img": "img/gal_23_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:62.5%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "이도현 — 현장영상 현장 시연 사진",
+    "img": "img/gal_23_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:54.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "이도현 — 현장영상 홍보 장면 사진",
+    "img": "img/gal_23_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:25.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "이도현 — 현장영상 작업 과정 사진",
+    "img": "img/gal_23_09.webp?v=31",
+    "video": "",
+    "pos": "50% 46.7%",
+    "bp": "--bxt:0.0%;--bxs:50.0%;--bys:44.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "이도현 — 현장영상 마무리 화보 사진",
+    "img": "img/gal_23_10.webp?v=31",
+    "video": "",
+    "pos": "50% 35.2%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:34.3%"
    }
   ],
   "titleLine": "이도현 크리에이터 : 현장영상 - 영화의 한 장면 같은 현장 영상 제작 담당자"
@@ -1837,6 +2928,51 @@ const presets = {
     "img": "img/gal_24_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "박서윤 — 스레드 홍보 역할 체험 사진",
+    "img": "img/gal_24_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:62.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "박서윤 — 스레드 홍보 현장 시연 사진",
+    "img": "img/gal_24_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "박서윤 — 스레드 홍보 홍보 장면 사진",
+    "img": "img/gal_24_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:40.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "박서윤 — 스레드 홍보 작업 과정 사진",
+    "img": "img/gal_24_09.webp?v=31",
+    "video": "",
+    "pos": "50% 48.4%",
+    "bp": "--bxt:50.0%;--bxs:50.0%;--bys:47.4%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "박서윤 — 스레드 홍보 마무리 화보 사진",
+    "img": "img/gal_24_10.webp?v=31",
+    "video": "",
+    "pos": "50% 39.8%",
+    "bp": "--bxt:40.6%;--bxs:50.0%;--bys:37.2%"
    }
   ],
   "titleLine": "박서윤 크리에이터 : 스레드 홍보 - 읽고 공유하게 되는 스레드 홍보 글 제작 담당자"
@@ -1893,6 +3029,51 @@ const presets = {
     "img": "img/gal_25_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "최지민 — KDP 홍보 역할 체험 사진",
+    "img": "img/gal_25_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:48.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "최지민 — KDP 홍보 현장 시연 사진",
+    "img": "img/gal_25_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:52.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "최지민 — KDP 홍보 홍보 장면 사진",
+    "img": "img/gal_25_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:43.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "최지민 — KDP 홍보 작업 과정 사진",
+    "img": "img/gal_25_09.webp?v=31",
+    "video": "",
+    "pos": "50% 26.9%",
+    "bp": "--bxt:90.4%;--bxs:50.0%;--bys:25.7%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "최지민 — KDP 홍보 마무리 화보 사진",
+    "img": "img/gal_25_10.webp?v=31",
+    "video": "",
+    "pos": "50% 22.0%",
+    "bp": "--bxt:0.0%;--bxs:50.0%;--bys:22.3%"
    }
   ],
   "titleLine": "최지민 크리에이터 : KDP 홍보 - 해외 출간 전자책·종이책 소개 콘텐츠 제작 담당자"
@@ -1949,6 +3130,51 @@ const presets = {
     "img": "img/gal_26_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "정우진 — 프로그램 소개 역할 체험 사진",
+    "img": "img/gal_26_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:62.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "정우진 — 프로그램 소개 현장 시연 사진",
+    "img": "img/gal_26_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:93.6%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "정우진 — 프로그램 소개 홍보 장면 사진",
+    "img": "img/gal_26_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:36.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "정우진 — 프로그램 소개 작업 과정 사진",
+    "img": "img/gal_26_09.webp?v=31",
+    "video": "",
+    "pos": "50% 16.4%",
+    "bp": "--bxt:61.2%;--bxs:50.0%;--bys:14.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "정우진 — 프로그램 소개 마무리 화보 사진",
+    "img": "img/gal_26_10.webp?v=31",
+    "video": "",
+    "pos": "50% 1.4%",
+    "bp": "--bxt:70.5%;--bxs:50.0%;--bys:0.0%"
    }
   ],
   "titleLine": "정우진 크리에이터 : 프로그램 소개 - 복잡한 기능을 쉬운 사용 장면으로 보여주는 프로그램 소개 담당자"
@@ -2005,6 +3231,51 @@ const presets = {
     "img": "img/gal_27_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "한봄이 — 시니어 콘텐츠 역할 체험 사진",
+    "img": "img/gal_27_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "한봄이 — 시니어 콘텐츠 현장 시연 사진",
+    "img": "img/gal_27_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:27.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "한봄이 — 시니어 콘텐츠 홍보 장면 사진",
+    "img": "img/gal_27_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:78.1%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "한봄이 — 시니어 콘텐츠 작업 과정 사진",
+    "img": "img/gal_27_09.webp?v=31",
+    "video": "",
+    "pos": "50% 31.6%",
+    "bp": "--bxt:14.5%;--bxs:50.0%;--bys:29.8%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "한봄이 — 시니어 콘텐츠 마무리 화보 사진",
+    "img": "img/gal_27_10.webp?v=31",
+    "video": "",
+    "pos": "50% 35.0%",
+    "bp": "--bxt:42.5%;--bxs:50.0%;--bys:34.2%"
    }
   ],
   "titleLine": "한봄이 크리에이터 : 시니어 콘텐츠 - 어르신도 편하게 보는 크고 분명한 시니어 콘텐츠 제작 담당자"
@@ -2061,6 +3332,51 @@ const presets = {
     "img": "img/gal_28_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "오하준 — 지역 홍보 역할 체험 사진",
+    "img": "img/gal_28_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:50.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "오하준 — 지역 홍보 현장 시연 사진",
+    "img": "img/gal_28_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:61.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "오하준 — 지역 홍보 홍보 장면 사진",
+    "img": "img/gal_28_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:72.5%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "오하준 — 지역 홍보 작업 과정 사진",
+    "img": "img/gal_28_09.webp?v=31",
+    "video": "",
+    "pos": "50% 32.3%",
+    "bp": "--bxt:27.9%;--bxs:50.0%;--bys:29.6%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "오하준 — 지역 홍보 마무리 화보 사진",
+    "img": "img/gal_28_10.webp?v=31",
+    "video": "",
+    "pos": "50% 56.0%",
+    "bp": "--bxt:9.3%;--bxs:50.0%;--bys:53.4%"
    }
   ],
   "titleLine": "오하준 크리에이터 : 지역 홍보 - 가게와 동네의 매력을 영상으로 연결하는 지역 홍보 콘텐츠 제작 담당자"
@@ -2117,6 +3433,51 @@ const presets = {
     "img": "img/gal_29_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "윤채아 — 라이브·발표 역할 체험 사진",
+    "img": "img/gal_29_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:46.9%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "윤채아 — 라이브·발표 현장 시연 사진",
+    "img": "img/gal_29_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:69.7%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "윤채아 — 라이브·발표 홍보 장면 사진",
+    "img": "img/gal_29_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:48.5%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "윤채아 — 라이브·발표 작업 과정 사진",
+    "img": "img/gal_29_09.webp?v=31",
+    "video": "",
+    "pos": "50% 41.2%",
+    "bp": "--bxt:57.7%;--bxs:50.0%;--bys:37.4%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "윤채아 — 라이브·발표 마무리 화보 사진",
+    "img": "img/gal_29_10.webp?v=31",
+    "video": "",
+    "pos": "50% 45.4%",
+    "bp": "--bxt:14.0%;--bxs:50.0%;--bys:41.6%"
    }
   ],
   "titleLine": "윤채아 크리에이터 : 라이브·발표 - 발표와 소개 영상을 또렷한 흐름으로 진행하는 라이브·발표 담당자"
@@ -2173,6 +3534,51 @@ const presets = {
     "img": "img/gal_30_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "김태린 — 브랜드 스토리 역할 체험 사진",
+    "img": "img/gal_30_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:77.2%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "김태린 — 브랜드 스토리 현장 시연 사진",
+    "img": "img/gal_30_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:79.3%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "김태린 — 브랜드 스토리 홍보 장면 사진",
+    "img": "img/gal_30_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:75.4%;--bxs:50.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "김태린 — 브랜드 스토리 작업 과정 사진",
+    "img": "img/gal_30_09.webp?v=31",
+    "video": "",
+    "pos": "50% 33.8%",
+    "bp": "--bxt:68.5%;--bxs:50.0%;--bys:31.2%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "김태린 — 브랜드 스토리 마무리 화보 사진",
+    "img": "img/gal_30_10.webp?v=31",
+    "video": "",
+    "pos": "50% 37.5%",
+    "bp": "--bxt:48.3%;--bxs:50.0%;--bys:34.9%"
    }
   ],
   "titleLine": "김태린 크리에이터 : 브랜드 스토리 - 회사의 이야기를 기억에 남는 장면으로 만드는 브랜드 스토리 담당자"
@@ -2229,6 +3635,51 @@ const presets = {
     "img": "img/gal_31_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "이시우 — 쇼츠 훅 역할 체험 사진",
+    "img": "img/gal_31_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:49.9%;--bxs:49.6%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "이시우 — 쇼츠 훅 현장 시연 사진",
+    "img": "img/gal_31_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:36.7%;--bxs:10.7%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "이시우 — 쇼츠 훅 홍보 장면 사진",
+    "img": "img/gal_31_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:74.3%;--bxs:100.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "이시우 — 쇼츠 훅 작업 과정 사진",
+    "img": "img/gal_31_09.webp?v=31",
+    "video": "",
+    "pos": "50% 21.2%",
+    "bp": "--bxt:48.9%;--bxs:50.0%;--bys:17.7%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "이시우 — 쇼츠 훅 마무리 화보 사진",
+    "img": "img/gal_31_10.webp?v=31",
+    "video": "",
+    "pos": "50% 40.0%",
+    "bp": "--bxt:40.2%;--bxs:50.0%;--bys:36.5%"
    }
   ],
   "titleLine": "이시우 크리에이터 : 쇼츠 훅 - 첫 3초에 시선을 잡는 영상 오프닝 제작 담당자"
@@ -2285,6 +3736,51 @@ const presets = {
     "img": "img/gal_32_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "장유나 — 쇼핑쇼츠 역할 체험 사진",
+    "img": "img/gal_32_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.3%;--bxs:53.9%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "장유나 — 쇼핑쇼츠 현장 시연 사진",
+    "img": "img/gal_32_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:53.5%;--bxs:60.2%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "장유나 — 쇼핑쇼츠 홍보 장면 사진",
+    "img": "img/gal_32_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:53.6%;--bxs:60.8%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "장유나 — 쇼핑쇼츠 작업 과정 사진",
+    "img": "img/gal_32_09.webp?v=31",
+    "video": "",
+    "pos": "50% 25.6%",
+    "bp": "--bxt:52.2%;--bxs:50.0%;--bys:24.2%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "장유나 — 쇼핑쇼츠 마무리 화보 사진",
+    "img": "img/gal_32_10.webp?v=31",
+    "video": "",
+    "pos": "50% 28.7%",
+    "bp": "--bxt:41.9%;--bxs:50.0%;--bys:27.3%"
    }
   ],
   "titleLine": "장유나 크리에이터 : 쇼핑쇼츠 - 제품 장점을 짧고 명확하게 보여주는 쇼핑쇼츠 제작 담당자"
@@ -2341,6 +3837,51 @@ const presets = {
     "img": "img/gal_33_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "박건우 — 현장영상 역할 체험 사진",
+    "img": "img/gal_33_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:31.6%;--bxs:0.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "박건우 — 현장영상 현장 시연 사진",
+    "img": "img/gal_33_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:55.0%;--bxs:64.7%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "박건우 — 현장영상 홍보 장면 사진",
+    "img": "img/gal_33_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:22.4%;--bxs:0.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "박건우 — 현장영상 작업 과정 사진",
+    "img": "img/gal_33_09.webp?v=31",
+    "video": "",
+    "pos": "50% 5.7%",
+    "bp": "--bxt:48.0%;--bxs:50.0%;--bys:3.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "박건우 — 현장영상 마무리 화보 사진",
+    "img": "img/gal_33_10.webp?v=31",
+    "video": "",
+    "pos": "50% 14.6%",
+    "bp": "--bxt:49.8%;--bxs:50.0%;--bys:11.9%"
    }
   ],
   "titleLine": "박건우 크리에이터 : 현장영상 - 영화의 한 장면 같은 현장 영상 제작 담당자"
@@ -2397,6 +3938,51 @@ const presets = {
     "img": "img/gal_34_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "최아린 — 스레드 홍보 역할 체험 사진",
+    "img": "img/gal_34_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:49.2%;--bxs:47.5%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "최아린 — 스레드 홍보 현장 시연 사진",
+    "img": "img/gal_34_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:52.6%;--bxs:57.7%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "최아린 — 스레드 홍보 홍보 장면 사진",
+    "img": "img/gal_34_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:19.8%;--bxs:0.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "최아린 — 스레드 홍보 작업 과정 사진",
+    "img": "img/gal_34_09.webp?v=31",
+    "video": "",
+    "pos": "50% 36.7%",
+    "bp": "--bxt:52.7%;--bxs:50.0%;--bys:30.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "최아린 — 스레드 홍보 마무리 화보 사진",
+    "img": "img/gal_34_10.webp?v=31",
+    "video": "",
+    "pos": "50% 26.9%",
+    "bp": "--bxt:42.6%;--bxs:50.0%;--bys:20.4%"
    }
   ],
   "titleLine": "최아린 크리에이터 : 스레드 홍보 - 읽고 공유하게 되는 스레드 홍보 글 제작 담당자"
@@ -2453,6 +4039,51 @@ const presets = {
     "img": "img/gal_35_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "정다은 — KDP 홍보 역할 체험 사진",
+    "img": "img/gal_35_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:48.0%;--bxs:44.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "정다은 — KDP 홍보 현장 시연 사진",
+    "img": "img/gal_35_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.7%;--bxs:54.9%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "정다은 — KDP 홍보 홍보 장면 사진",
+    "img": "img/gal_35_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:48.5%;--bxs:45.7%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "정다은 — KDP 홍보 작업 과정 사진",
+    "img": "img/gal_35_09.webp?v=31",
+    "video": "",
+    "pos": "50% 24.1%",
+    "bp": "--bxt:41.0%;--bxs:50.0%;--bys:21.9%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "정다은 — KDP 홍보 마무리 화보 사진",
+    "img": "img/gal_35_10.webp?v=31",
+    "video": "",
+    "pos": "50% 34.3%",
+    "bp": "--bxt:44.5%;--bxs:50.0%;--bys:32.2%"
    }
   ],
   "titleLine": "정다은 크리에이터 : KDP 홍보 - 해외 출간 전자책·종이책 소개 콘텐츠 제작 담당자"
@@ -2509,6 +4140,51 @@ const presets = {
     "img": "img/gal_36_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "서민준 — 프로그램 소개 역할 체험 사진",
+    "img": "img/gal_36_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:60.0%;--bxs:79.6%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "서민준 — 프로그램 소개 현장 시연 사진",
+    "img": "img/gal_36_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:73.5%;--bxs:100.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "서민준 — 프로그램 소개 홍보 장면 사진",
+    "img": "img/gal_36_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:36.7%;--bxs:10.6%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "서민준 — 프로그램 소개 작업 과정 사진",
+    "img": "img/gal_36_09.webp?v=31",
+    "video": "",
+    "pos": "50% 44.5%",
+    "bp": "--bxt:39.1%;--bxs:50.0%;--bys:41.5%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "서민준 — 프로그램 소개 마무리 화보 사진",
+    "img": "img/gal_36_10.webp?v=31",
+    "video": "",
+    "pos": "50% 5.2%",
+    "bp": "--bxt:52.7%;--bxs:50.0%;--bys:2.2%"
    }
   ],
   "titleLine": "서민준 크리에이터 : 프로그램 소개 - 복잡한 기능을 쉬운 사용 장면으로 보여주는 프로그램 소개 담당자"
@@ -2565,6 +4241,51 @@ const presets = {
     "img": "img/gal_37_05.jpg?v=30",
     "video": "",
     "pos": "50% 0%"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "김효린 — 시니어 콘텐츠 역할 체험 사진",
+    "img": "img/gal_37_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.7%;--bxs:55.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "김효린 — 시니어 콘텐츠 현장 시연 사진",
+    "img": "img/gal_37_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:38.8%;--bxs:16.9%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "김효린 — 시니어 콘텐츠 홍보 장면 사진",
+    "img": "img/gal_37_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:53.6%;--bxs:60.8%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "김효린 — 시니어 콘텐츠 작업 과정 사진",
+    "img": "img/gal_37_09.webp?v=31",
+    "video": "",
+    "pos": "50% 42.7%",
+    "bp": "--bxt:1.8%;--bxs:50.0%;--bys:38.9%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "김효린 — 시니어 콘텐츠 마무리 화보 사진",
+    "img": "img/gal_37_10.webp?v=31",
+    "video": "",
+    "pos": "50% 10.7%",
+    "bp": "--bxt:40.1%;--bxs:50.0%;--bys:7.0%"
    }
   ],
   "titleLine": "김효린 크리에이터 : 시니어 콘텐츠 - 어르신도 편하게 보는 크고 분명한 시니어 콘텐츠 제작 담당자"
@@ -2625,6 +4346,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "이로운 — 지역 홍보 역할 체험 사진",
+    "img": "img/gal_38_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:43.3%;--bxs:30.1%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "이로운 — 지역 홍보 현장 시연 사진",
+    "img": "img/gal_38_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:55.2%;--bxs:65.4%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "이로운 — 지역 홍보 홍보 장면 사진",
+    "img": "img/gal_38_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:60.8%;--bxs:82.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "이로운 — 지역 홍보 작업 과정 사진",
+    "img": "img/gal_38_09.webp?v=31",
+    "video": "",
+    "pos": "50% 14.1%",
+    "bp": "--bxt:55.4%;--bxs:50.0%;--bys:12.4%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "이로운 — 지역 홍보 마무리 화보 사진",
+    "img": "img/gal_38_10.webp?v=31",
+    "video": "",
+    "pos": "50% 43.1%",
+    "bp": "--bxt:0.0%;--bxs:50.0%;--bys:41.4%"
    }
   ],
   "titleLine": "이로운 크리에이터 : 지역 홍보 - 가게와 동네의 매력을 영상으로 연결하는 지역 홍보 콘텐츠 제작 담당자"
@@ -2685,6 +4451,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "박지아 — 라이브·발표 역할 체험 사진",
+    "img": "img/gal_39_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:45.3%;--bxs:36.1%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "박지아 — 라이브·발표 현장 시연 사진",
+    "img": "img/gal_39_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:48.4%;--bxs:45.2%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "박지아 — 라이브·발표 홍보 장면 사진",
+    "img": "img/gal_39_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:50.3%;--bxs:50.8%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "박지아 — 라이브·발표 작업 과정 사진",
+    "img": "img/gal_39_09.webp?v=31",
+    "video": "",
+    "pos": "50% 56.0%",
+    "bp": "--bxt:42.4%;--bxs:50.0%;--bys:53.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "박지아 — 라이브·발표 마무리 화보 사진",
+    "img": "img/gal_39_10.webp?v=31",
+    "video": "",
+    "pos": "50% 21.0%",
+    "bp": "--bxt:37.1%;--bxs:50.0%;--bys:18.0%"
    }
   ],
   "titleLine": "박지아 크리에이터 : 라이브·발표 - 발표와 소개 영상을 또렷한 흐름으로 진행하는 라이브·발표 담당자"
@@ -2745,6 +4556,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "한서준 — 브랜드 스토리 역할 체험 사진",
+    "img": "img/gal_40_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:69.5%;--bxs:100.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "한서준 — 브랜드 스토리 현장 시연 사진",
+    "img": "img/gal_40_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:28.4%;--bxs:0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "한서준 — 브랜드 스토리 홍보 장면 사진",
+    "img": "img/gal_40_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:50.5%;--bxs:51.5%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "한서준 — 브랜드 스토리 작업 과정 사진",
+    "img": "img/gal_40_09.webp?v=31",
+    "video": "",
+    "pos": "50% 8.0%",
+    "bp": "--bxt:15.5%;--bxs:50.0%;--bys:3.7%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "한서준 — 브랜드 스토리 마무리 화보 사진",
+    "img": "img/gal_40_10.webp?v=31",
+    "video": "",
+    "pos": "50% 14.2%",
+    "bp": "--bxt:41.6%;--bxs:50.0%;--bys:9.9%"
    }
   ],
   "titleLine": "한서준 크리에이터 : 브랜드 스토리 - 회사의 이야기를 기억에 남는 장면으로 만드는 브랜드 스토리 담당자"
@@ -2805,6 +4661,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "윤하윤 — 쇼츠 훅 역할 체험 사진",
+    "img": "img/gal_41_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:37.8%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "윤하윤 — 쇼츠 훅 현장 시연 사진",
+    "img": "img/gal_41_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:35.0%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "윤하윤 — 쇼츠 훅 홍보 장면 사진",
+    "img": "img/gal_41_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:27.0%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "윤하윤 — 쇼츠 훅 작업 과정 사진",
+    "img": "img/gal_41_09.webp?v=31",
+    "video": "",
+    "pos": "50% 34.9%",
+    "bp": "--bxt:61.0%;--bxs:50.0%;--bys:32.5%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "윤하윤 — 쇼츠 훅 마무리 화보 사진",
+    "img": "img/gal_41_10.webp?v=31",
+    "video": "",
+    "pos": "50% 36.1%",
+    "bp": "--bxt:36.4%;--bxs:50.0%;--bys:33.7%"
    }
   ],
   "titleLine": "윤하윤 크리에이터 : 쇼츠 훅 - 첫 3초에 시선을 잡는 영상 오프닝 제작 담당자"
@@ -2865,6 +4766,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "김도아 — 쇼핑쇼츠 역할 체험 사진",
+    "img": "img/gal_42_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:43.4%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "김도아 — 쇼핑쇼츠 현장 시연 사진",
+    "img": "img/gal_42_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:40.7%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "김도아 — 쇼핑쇼츠 홍보 장면 사진",
+    "img": "img/gal_42_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:25.3%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "김도아 — 쇼핑쇼츠 작업 과정 사진",
+    "img": "img/gal_42_09.webp?v=31",
+    "video": "",
+    "pos": "50% 0.0%",
+    "bp": "--bxt:56.5%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "김도아 — 쇼핑쇼츠 마무리 화보 사진",
+    "img": "img/gal_42_10.webp?v=31",
+    "video": "",
+    "pos": "50% 22.3%",
+    "bp": "--bxt:59.3%;--bxs:50.0%;--bys:19.1%"
    }
   ],
   "titleLine": "김도아 크리에이터 : 쇼핑쇼츠 - 제품 장점을 짧고 명확하게 보여주는 쇼핑쇼츠 제작 담당자"
@@ -2925,6 +4871,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "이준혁 — 현장영상 역할 체험 사진",
+    "img": "img/gal_43_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:32.3%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "이준혁 — 현장영상 현장 시연 사진",
+    "img": "img/gal_43_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:41.4%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "이준혁 — 현장영상 홍보 장면 사진",
+    "img": "img/gal_43_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:12.6%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "이준혁 — 현장영상 작업 과정 사진",
+    "img": "img/gal_43_09.webp?v=31",
+    "video": "",
+    "pos": "50% 26.7%",
+    "bp": "--bxt:53.2%;--bxs:50.0%;--bys:21.9%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "이준혁 — 현장영상 마무리 화보 사진",
+    "img": "img/gal_43_10.webp?v=31",
+    "video": "",
+    "pos": "50% 31.5%",
+    "bp": "--bxt:31.8%;--bxs:50.0%;--bys:26.6%"
    }
   ],
   "titleLine": "이준혁 크리에이터 : 현장영상 - 영화의 한 장면 같은 현장 영상 제작 담당자"
@@ -2985,6 +4976,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "정세린 — 스레드 홍보 역할 체험 사진",
+    "img": "img/gal_44_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:35.0%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "정세린 — 스레드 홍보 현장 시연 사진",
+    "img": "img/gal_44_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:46.5%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "정세린 — 스레드 홍보 홍보 장면 사진",
+    "img": "img/gal_44_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:92.1%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "정세린 — 스레드 홍보 작업 과정 사진",
+    "img": "img/gal_44_09.webp?v=31",
+    "video": "",
+    "pos": "50% 43.9%",
+    "bp": "--bxt:53.7%;--bxs:50.0%;--bys:42.7%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "정세린 — 스레드 홍보 마무리 화보 사진",
+    "img": "img/gal_44_10.webp?v=31",
+    "video": "",
+    "pos": "50% 49.8%",
+    "bp": "--bxt:84.0%;--bxs:50.0%;--bys:48.5%"
    }
   ],
   "titleLine": "정세린 크리에이터 : 스레드 홍보 - 읽고 공유하게 되는 스레드 홍보 글 제작 담당자"
@@ -3045,6 +5081,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "오민서 — KDP 홍보 역할 체험 사진",
+    "img": "img/gal_45_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:29.9%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "오민서 — KDP 홍보 현장 시연 사진",
+    "img": "img/gal_45_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:41.9%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "오민서 — KDP 홍보 홍보 장면 사진",
+    "img": "img/gal_45_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:45.4%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "오민서 — KDP 홍보 작업 과정 사진",
+    "img": "img/gal_45_09.webp?v=31",
+    "video": "",
+    "pos": "50% 6.1%",
+    "bp": "--bxt:42.4%;--bxs:50.0%;--bys:1.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "오민서 — KDP 홍보 마무리 화보 사진",
+    "img": "img/gal_45_10.webp?v=31",
+    "video": "",
+    "pos": "50% 33.0%",
+    "bp": "--bxt:54.2%;--bxs:50.0%;--bys:28.0%"
    }
   ],
   "titleLine": "오민서 크리에이터 : KDP 홍보 - 해외 출간 전자책·종이책 소개 콘텐츠 제작 담당자"
@@ -3105,6 +5186,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "강지훈 — 프로그램 소개 역할 체험 사진",
+    "img": "img/gal_46_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:31.3%;--bxs:0.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "강지훈 — 프로그램 소개 현장 시연 사진",
+    "img": "img/gal_46_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:31.3%;--bxs:0.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "강지훈 — 프로그램 소개 홍보 장면 사진",
+    "img": "img/gal_46_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:59.8%;--bxs:79.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "강지훈 — 프로그램 소개 작업 과정 사진",
+    "img": "img/gal_46_09.webp?v=31",
+    "video": "",
+    "pos": "50% 16.4%",
+    "bp": "--bxt:40.6%;--bxs:50.0%;--bys:14.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "강지훈 — 프로그램 소개 마무리 화보 사진",
+    "img": "img/gal_46_10.webp?v=31",
+    "video": "",
+    "pos": "50% 28.9%",
+    "bp": "--bxt:60.8%;--bxs:50.0%;--bys:26.5%"
    }
   ],
   "titleLine": "강지훈 크리에이터 : 프로그램 소개 - 복잡한 기능을 쉬운 사용 장면으로 보여주는 프로그램 소개 담당자"
@@ -3165,6 +5291,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "배은채 — 시니어 콘텐츠 역할 체험 사진",
+    "img": "img/gal_47_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:40.0%;--bxs:20.4%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "배은채 — 시니어 콘텐츠 현장 시연 사진",
+    "img": "img/gal_47_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:60.0%;--bxs:79.5%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "배은채 — 시니어 콘텐츠 홍보 장면 사진",
+    "img": "img/gal_47_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:51.8%;--bxs:55.2%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "배은채 — 시니어 콘텐츠 작업 과정 사진",
+    "img": "img/gal_47_09.webp?v=31",
+    "video": "",
+    "pos": "50% 0.0%",
+    "bp": "--bxt:65.5%;--bxs:50.0%;--bys:0.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "배은채 — 시니어 콘텐츠 마무리 화보 사진",
+    "img": "img/gal_47_10.webp?v=31",
+    "video": "",
+    "pos": "50% 57.8%",
+    "bp": "--bxt:23.1%;--bxs:50.0%;--bys:51.8%"
    }
   ],
   "titleLine": "배은채 크리에이터 : 시니어 콘텐츠 - 어르신도 편하게 보는 크고 분명한 시니어 콘텐츠 제작 담당자"
@@ -3225,6 +5396,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "문태양 — 지역 홍보 역할 체험 사진",
+    "img": "img/gal_48_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:52.0%;--bxs:55.9%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "문태양 — 지역 홍보 현장 시연 사진",
+    "img": "img/gal_48_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:70.8%;--bxs:100.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "문태양 — 지역 홍보 홍보 장면 사진",
+    "img": "img/gal_48_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:72.9%;--bxs:100%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "문태양 — 지역 홍보 작업 과정 사진",
+    "img": "img/gal_48_09.webp?v=31",
+    "video": "",
+    "pos": "50% 19.7%",
+    "bp": "--bxt:2.1%;--bxs:50.0%;--bys:18.0%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "문태양 — 지역 홍보 마무리 화보 사진",
+    "img": "img/gal_48_10.webp?v=31",
+    "video": "",
+    "pos": "50% 20.0%",
+    "bp": "--bxt:3.9%;--bxs:50.0%;--bys:18.3%"
    }
   ],
   "titleLine": "문태양 크리에이터 : 지역 홍보 - 가게와 동네의 매력을 영상으로 연결하는 지역 홍보 콘텐츠 제작 담당자"
@@ -3285,6 +5501,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "신채린 — 라이브·발표 역할 체험 사진",
+    "img": "img/gal_49_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:42.9%;--bxs:28.9%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "신채린 — 라이브·발표 현장 시연 사진",
+    "img": "img/gal_49_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:96.9%;--bxs:100.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "신채린 — 라이브·발표 홍보 장면 사진",
+    "img": "img/gal_49_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:77.0%;--bxs:100%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "신채린 — 라이브·발표 작업 과정 사진",
+    "img": "img/gal_49_09.webp?v=31",
+    "video": "",
+    "pos": "50% 16.8%",
+    "bp": "--bxt:41.3%;--bxs:50.0%;--bys:15.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "신채린 — 라이브·발표 마무리 화보 사진",
+    "img": "img/gal_49_10.webp?v=31",
+    "video": "",
+    "pos": "50% 26.1%",
+    "bp": "--bxt:81.8%;--bxs:50.0%;--bys:34.3%"
    }
   ],
   "titleLine": "신채린 크리에이터 : 라이브·발표 - 발표와 소개 영상을 또렷한 흐름으로 진행하는 라이브·발표 담당자"
@@ -3345,6 +5606,51 @@ const presets = {
     "video": "",
     "pos": "50% 50%",
     "fit": "contain"
+   },
+   {
+    "tag": "컷 06",
+    "title": "역할 체험",
+    "desc": "홍서후 — 브랜드 스토리 역할 체험 사진",
+    "img": "img/gal_50_06.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:11.3%;--bxs:0.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 07",
+    "title": "현장 시연",
+    "desc": "홍서후 — 브랜드 스토리 현장 시연 사진",
+    "img": "img/gal_50_07.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:67.5%;--bxs:100%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 08",
+    "title": "홍보 장면",
+    "desc": "홍서후 — 브랜드 스토리 홍보 장면 사진",
+    "img": "img/gal_50_08.webp?v=31",
+    "video": "",
+    "pos": "50% 0%",
+    "bp": "--bxt:60.8%;--bxs:82.0%;--bys:50.0%"
+   },
+   {
+    "tag": "컷 09",
+    "title": "작업 과정",
+    "desc": "홍서후 — 브랜드 스토리 작업 과정 사진",
+    "img": "img/gal_50_09.webp?v=31",
+    "video": "",
+    "pos": "50% 29.8%",
+    "bp": "--bxt:86.5%;--bxs:50.0%;--bys:28.1%"
+   },
+   {
+    "tag": "컷 10",
+    "title": "마무리 화보",
+    "desc": "홍서후 — 브랜드 스토리 마무리 화보 사진",
+    "img": "img/gal_50_10.webp?v=31",
+    "video": "",
+    "pos": "50% 29.1%",
+    "bp": "--bxt:75.8%;--bxs:50.0%;--bys:27.4%"
    }
   ],
   "titleLine": "홍서후 크리에이터 : 브랜드 스토리 - 회사의 이야기를 기억에 남는 장면으로 만드는 브랜드 스토리 담당자"
@@ -3722,8 +6028,10 @@ function cardHTML(it, idx, offset){
       ? `<video class="thumb-video-el" src="${it.video}" poster="${it.img}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="vid-badge">▶ 영상</span>`
       : '';
     const fitCls = it.fit === 'contain' ? ' fit-contain' : '';
-    const imgStyle = it.fit === 'contain' ? 'object-fit:contain;object-position:center' : `object-position:${it.pos || '50% 50%'}`;
-    const thumb = `<div class="thumb${it.video ? ' thumb-video' : ''}${fitCls}"><span class="no-pill">${tag}</span><img src="${it.img}" alt="${it.title}" style="${imgStyle}" draggable="false">${vid}`
+    /* v3.7 : 컷 06~10 현장 화보 250장 — 얼굴 중심 잘림 보정(박사 검출 좌표 → --bxt 데스크톱 세로칸 · --bxs/--bys 정사각칸) */
+    const bpCls = it.bp ? ' bpfit' : '';
+    const imgStyle = it.fit === 'contain' ? 'object-fit:contain;object-position:center' : (it.bp ? `${it.bp};object-position:var(--bxs,50%) var(--bys,50%)` : `object-position:${it.pos || '50% 50%'}`);
+    const thumb = `<div class="thumb${it.video ? ' thumb-video' : ''}${fitCls}${bpCls}"><span class="no-pill">${tag}</span><img src="${it.img}" alt="${it.title}" style="${imgStyle}" draggable="false">${vid}`
       + `<span class="thumb-frame" aria-hidden="true"></span><span class="pop-ribbon">원본 사진 새 창 ↗</span></div>`;
     return `<div class="p-card real" ${drag} data-door="${door}" data-img="${it.img}" style="--i:${idx}">${thumb}
       <h4>${it.title}</h4><small>${it.desc}</small>
@@ -3762,9 +6070,13 @@ function wireCards(g){
   g.querySelectorAll('.p-card').forEach(card => {
     card.addEventListener('click', e => {
       if(dragJustEnded) return;
-      if(e.target.closest('a')) return;
       const img = card.getAttribute('data-img');
-      if(img) window.open(img, '_blank', 'noopener');
+      if(!img) return;
+      if(e.metaKey || e.ctrlKey || e.shiftKey) return; /* 새 탭 열기 단축키는 그대로 존중 */
+      /* v3.7 : big-window-photo v1.1.0 — 클릭하면 칸 밖 최상위 큰 팝업으로 */
+      if(e.target.closest('a')) e.preventDefault();
+      if(window.bigPhotoOpen) window.bigPhotoOpen(img);
+      else window.open(img, '_blank', 'noopener');
     });
     const v = card.querySelector('video');
     if(!v) return;
@@ -3986,7 +6298,58 @@ function closeMascot(){
 mascotBtn.addEventListener('click', openMascot);
 mascotModal.addEventListener('click', e => { if(e.target.hasAttribute && e.target.hasAttribute('data-close')) closeMascot(); });
 
+/* ── v3.7 : big-window-photo v1.1.0 — 사진 클릭 → 칸 밖 최상위 큰 팝업 (position:fixed; inset:0; z-index:99999) ── */
+(function(){
+  const bp = document.getElementById('bigPhoto');
+  if(!bp) return;
+  const bpImg = document.getElementById('bpImg'), bpTitle = document.getElementById('bpTitle'), bpDesc = document.getElementById('bpDesc');
+  const bpCount = document.getElementById('bpCount'), bpPrev = document.getElementById('bpPrev'), bpNext = document.getElementById('bpNext');
+  const bpClose = document.getElementById('bpClose'), bpOpen = document.getElementById('bpOpen'), bpStage = document.getElementById('bpStage');
+  let bpList = [], bpIdx = 0, bpLastFocus = null;
+  function bpShow(i){
+    if(!bpList.length) return;
+    bpIdx = ((i % bpList.length) + bpList.length) % bpList.length;
+    const it = bpList[bpIdx];
+    bpImg.src = it.img;
+    bpImg.alt = `${it.title} — ${it.desc || p.name}`;
+    bpTitle.textContent = `${it.tag || ''} · ${it.title}`;
+    bpDesc.textContent = it.desc || '';
+    bpCount.textContent = `${bpIdx + 1} / ${bpList.length}`;
+    bpOpen.href = it.img;
+    bpPrev.disabled = bpList.length < 2;
+    bpNext.disabled = bpList.length < 2;
+  }
+  function openBigPhoto(src){
+    bpList = items.filter(it => it.img);
+    const idx = bpList.findIndex(it => it.img === src);
+    if(idx < 0) return;
+    bpLastFocus = document.activeElement;
+    bp.hidden = false;
+    bpShow(idx);
+    try { bpClose.focus({preventScroll:true}); } catch(err){ bpClose.focus(); }
+  }
+  function closeBigPhoto(){
+    bp.hidden = true;
+    bpImg.removeAttribute('src');
+    if(bpLastFocus && bpLastFocus.focus){ try { bpLastFocus.focus({preventScroll:true}); } catch(err){} }
+  }
+  bpClose.addEventListener('click', closeBigPhoto);
+  bpPrev.addEventListener('click', e => { e.stopPropagation(); bpShow(bpIdx - 1); });
+  bpNext.addEventListener('click', e => { e.stopPropagation(); bpShow(bpIdx + 1); });
+  bp.addEventListener('click', e => { if(e.target === bp) closeBigPhoto(); });
+  bpStage.addEventListener('click', e => { if(e.target === bpStage) closeBigPhoto(); });
+  window.bigPhotoOpen = openBigPhoto;
+  window.__bigPhotoKey = e => {
+    if(bp.hidden) return false;
+    if(e.key === 'Escape'){ e.preventDefault(); closeBigPhoto(); return true; }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); bpShow(bpIdx - 1); return true; }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); bpShow(bpIdx + 1); return true; }
+    return false;
+  };
+})();
+
 document.addEventListener('keydown', e => {
+  if(window.__bigPhotoKey && window.__bigPhotoKey(e)) return;
   if(e.key === 'Escape' && !modal.hidden){ closeLyrics(); return; }
   if(e.key === 'Escape' && !mascotModal.hidden){ closeMascot(); return; }
   if(!modal.hidden || !mascotModal.hidden) return;
