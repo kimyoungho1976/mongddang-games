@@ -20491,7 +20491,7 @@ const V3222 = {
         CANVAS.addEventListener('mousedown', () => {
           if (!this.isFirstPerson()) return;
           if (G.modal) return; /* v3.2.24: 모달(영입 제안 등)이 떠 있으면 포인터 락 금지 — 커서로 버튼 클릭 */
-          try { if (document.pointerLockElement !== CANVAS && CANVAS.requestPointerLock) { const pr = CANVAS.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } } catch (e) {}
+          /* v3.2.24: 1인칭에서도 포인터 락을 걸지 않는다 — 커서로 조준·클릭(HUD 버튼·모달) 가능하게 */
         });
       }
     } catch (e) {}
