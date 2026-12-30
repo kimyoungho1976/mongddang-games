@@ -4415,8 +4415,8 @@ function tickPatState(e, dt, p) {
 }
 
 /* v3.2.11: 적 공격력 2~2.5배 상향 (1.7 → 3.6 ≈ ×2.1) — 제대로 맞으면 실제 사망 → 중앙 광장 부활 */
-const ENEMY_DMG_MUL = 3.6;
-const ENEMY_CD_MUL = 1.0;   // v3.2.20 §87: 0.62 → 1.0 (적 공격 간격 여유 · 묵직)
+const ENEMY_DMG_MUL = 1.8;   // v3.2.25: 3.6 → 1.8 (일반 Lv1 5×1.8=9 · 보스도 한 방 사망 없음 — 초반 생존 여유)
+const ENEMY_CD_MUL = 1.35;   // v3.2.25: 1.0 → 1.35 (적 공격 간격 35% 여유)
 
 /* ---------------------------------------------------------------- 스킬 발동 */
 function castSkill(skillId, opt) {
@@ -4441,8 +4441,12 @@ function castSkill(skillId, opt) {
   const _ed = (e) => dist(e.x, e.y, p.x, p.y);
   alive.sort((a, b) => _ed(a) - _ed(b));
   const onScr = alive.filter(e => e.x > G.cam.x - 40 && e.x < G.cam.x + v22VW() + 40 && e.y > G.cam.y - 60 && e.y < G.cam.y + v22VH() + 60);
-  const tgt = onScr[0] || alive[0] || null;          // 범위에 없으면 화면 안 가장 가까운 악당
-  const ap = tgt ? { x: tgt.x, y: tgt.y } : aimPoint();
+  // v3.2.25: 내가 커서로 지정한 악당에게 우선 발동 — 커서가 적 위에 없으면 조준 방향 위의 적 → 그래도 없으면 화면 안 가장 가까운 적
+  let tgt = null;
+  try { if (typeof V3225 !== 'undefined' && V3225.pickSkillTarget) tgt = V3225.pickSkillTarget(); } catch (e) {}
+  if (!tgt) tgt = onScr[0] || alive[0] || null;
+  try { if (typeof V3225 !== 'undefined') V3225.lastTgt = tgt; } catch (e) {}
+  const ap = tgt ? { x: tgt.x, y: tgt.y } : ((typeof V3225 !== 'undefined' && V3225.aimGround) ? V3225.aimGround() : aimPoint());
   let tD = tgt ? _ed(tgt) : 0;
   const inR = (x, y, r) => G.enemies.filter(e => !e.dead && dist(e.x, e.y, x, y) <= r + e.r);
   SFX.play('skill_' + skillId);
@@ -5141,7 +5145,7 @@ function updatePlayer(dt) {
   // v3.2.9: 알바 행동 중(3초) — 제자리 작업 모션, 이동·사격·회피 잠금
     if (G.job) {
     p.moving = false; p.mvx = 0; p.mvy = 0; p.blocking = false; p.dashT = 0; p.dodgeT = 0;
-    if (G.mouse.inside) p.face = Math.atan2(G.mouse.wy - p.y, G.mouse.wx - p.x);
+    if (G.mouse.inside && !(typeof V3222 !== 'undefined' && V3222.isFirstPerson && V3222.isFirstPerson())) p.face = Math.atan2(G.mouse.wy - p.y, G.mouse.wx - p.x);
     return;
   }
   // v3.2.10: 태풍에 떠오른 공중 — 이동·사격·회피 잠금 (빙글빙글 떠올랐다가 떨어질 때까지)
@@ -5213,7 +5217,8 @@ function updatePlayer(dt) {
   } else {
     p.moving = false; p.mvx = 0; p.mvy = 0;
   }
-  if (G.mouse.inside) p.face = Math.atan2(G.mouse.wy - p.y, G.mouse.wx - p.x);
+  // v3.2.25: 1인칭에서는 시선(p.face)을 마우스 월드점으로 덮지 않는다 — 커서 오프셋만큼 매 프레임 더해져 "빙글빙글" 돌던 원인
+  if (G.mouse.inside && !(typeof V3222 !== 'undefined' && V3222.isFirstPerson && V3222.isFirstPerson())) p.face = Math.atan2(G.mouse.wy - p.y, G.mouse.wx - p.x);
   // 사격
   tryFire(dt);
   p.comboResetT -= 0;   // (콤보 타이머는 위에서 처리)
@@ -6393,7 +6398,8 @@ function spawnCrystalAt(x, y) {
 function mazeTarget(m, p) {
   if (m.bossDead) {
     const e = m.hotspots.find(h => h.type === 'exit');
-    return { kind: 'exit', x: e.x, y: e.y, color: '#ffe07a', label: L('출구', 'Exit') };
+    const nl = (typeof m.stageNo === 'number' && m.stageNo < 5) ? ('아래층 계단 → B' + (m.stageNo + 1)) : '금수저 구역 출구';
+    return { kind: 'exit', x: e.x, y: e.y, color: '#ffe07a', label: L(nl, 'Down stairs') };
   }
   const ungot = m.keys.filter(k => !k.got);
   if (ungot.length && m.keysGot < m.doorsLeft) {
@@ -6466,11 +6472,9 @@ function updateMaze(dt) {
       c.got = true; m.crystalsGot++; collectCrystal();
     }
   }
-  // 핫스팟 근접
+  // 핫스팟 근접 (v3.2.25: 가장 가까운 것 — 출구와 위층 계단이 겹쳐도 출구 우선)
   G.nearSpot = null; G.nearBuilding = null;
-  for (const h of m.hotspots) {
-    if (dist(p.x, p.y, h.x, h.y) < 74) { G.nearSpot = h; break; }
-  }
+  { let bd = 74, bh = null; for (const h of m.hotspots) { const dd = dist(p.x, p.y, h.x, h.y); if (dd < (h.type === 'exit' ? 84 : 74) && (dd < bd || (h.type === 'exit' && dd < (bd + 12)))) { bd = dd; bh = h; } } if (bh) G.nearSpot = bh; }
   // 보스 알림
   if (!m.bossDead) {
     const b = m.boss;
@@ -7531,7 +7535,11 @@ function onMazeBossDead(e) {
   G.player.money += bonus; G.player.fame += 3;
   G.counters.mazeClear = Math.max(G.counters.mazeClear || 0, def.no);
   addFloater(e.x, e.y - 70, L('보스 격파! +' + fmtWon(bonus), 'Boss down! +' + fmtWon(bonus)), '#ffe07a', 24, 2.2);
-  showBanner(L('보스 격파 — 황금 포털이 열렸다!', 'Boss defeated — the golden portal opened!'), L('나침반 황금 화살표를 따라 출구로 · F를 누르면 ' + (def.no < 4 ? '다음 미궁' : '금수저 구역') + '으로', 'Follow the golden arrow to the exit and press F'), '#ffe07a', 3.2);
+  showBanner(L('보스 격파 — 황금 포털이 열렸다!', 'Boss defeated — the golden portal opened!'), L('나침반 황금 화살표를 따라 출구로 · F를 누르면 ' + (def.no < 5 ? '아래층 B' + (def.no + 1) + '층 미궁' : '금수저 구역') + '으로', 'Follow the golden arrow to the exit and press F'), '#ffe07a', 3.2);
+  try {
+    const nl2 = def.no < 5 ? ('아래층 계단이 열렸습니다! 황금 화살표와 바닥 화살표를 따라 보스방 가운데 「아래층 계단 → B' + (def.no + 1) + '」에서 [F]를 누르세요.') : 'B5 최종 보스 격파! 황금 화살표를 따라 보스방 가운데 「금수저 구역 출구」에서 [F]를 누르면 금수저 구역으로 갑니다.';
+    if (typeof V3223 !== 'undefined' && V3223.guide) V3223.guide(nl2, 5.0);
+  } catch (e) {}
   const grant = Math.min(9, 5 + def.no);
   if (def.no >= 3 && !G.player.ownedW[grant]) { G.player.ownedW[grant] = true; G.player.weapon = grant; addToast(L('대박! ' + WEAPONS[grant].name + ' 획득·장착', 'Jackpot! got ' + WEAPONS[grant].name), '#ffe07a', 3.2); }
   else { const b2 = 500000 * def.no; G.player.money += b2; addToast(L('대박! +' + fmtWon(b2), 'Jackpot! +' + fmtWon(b2)), '#ffe07a', 2.4); }
@@ -11525,7 +11533,12 @@ function drawSkillMarket(ctx, m) {
   if (!owned) {
     const can = p.money >= total;
     // v3.2.22 §5: 자동 장착 = 첫 번째 빈 슬롯(1→2→3). 3칸 모두 차 있으면 누를 때 [교체/취소] 선택창
-    const emptyIdx = (m.slot != null && !p.skillSlots[m.slot]) ? m.slot : (p.skillSlots.indexOf(null) >= 0 ? p.skillSlots.indexOf(null) : -1);
+    // v3.2.25: 해금된 칸(3~9) 기준으로 빈 칸/가득 참을 계산
+    const _unl25 = (typeof V3223 !== 'undefined' && V3223.unlockedSlots) ? V3223.unlockedSlots(p) : 3;
+    let _ei25 = -1;
+    if (m.slot != null && m.slot < _unl25 && !p.skillSlots[m.slot]) _ei25 = m.slot;
+    else { for (let i = 0; i < _unl25; i++) { if (!p.skillSlots[i]) { _ei25 = i; break; } } }
+    const emptyIdx = _ei25;
     const full = emptyIdx < 0;
     const bLbl = !can ? (L('소지금 부족 (부가세 포함 ', 'Not enough cash (incl. VAT ') + fmtWonFull(total) + ')')
       : full ? (L('구매 — 3칸 모두 참 · 교체할 칸 고르기 ', 'Buy — 3 slots full · choose a slot ') + fmtWonFull(total))
@@ -11535,31 +11548,34 @@ function drawSkillMarket(ctx, m) {
     txt(ctx, full ? L('누르면 [', 'Press to choose [') + '1' + L('번 교체] [2번 교체] [3번 교체] [취소]', '] [2] [3] [Cancel]') : L('누르면 구매 즉시 왼쪽 [', 'Auto-equips into slot [') + (emptyIdx + 1) + L('번] 슬롯에 자동 등록돼요!', '] immediately on purchase!'), px + pw / 2, iy + 58, 10.5, '#9beeb8', 'center', 700);
   } else {
     const eqNow = p.skillSlots.indexOf(sk.id);
-    txt(ctx, eqNow >= 0 ? L('현재 [', 'Equipped in [') + (eqNow + 1) + L('번] 장착 중 — 옮길 칸 클릭 (1~3)', '] — click slot to move (1-3)') : L('미장착! 등록할 칸을 클릭하세요 (1~3)', 'Not equipped! Click slot to register (1-3)'), px + 16, iy + 2, 12.2, '#9beeb8', 'left', 800);
-    const bw = (pw - 24 - (SKILL_SLOT_MAX - 1) * 6) / SKILL_SLOT_MAX;
-    for (let s = 0; s < SKILL_SLOT_MAX; s++) {
+    const _unl25b = (typeof V3223 !== 'undefined' && V3223.unlockedSlots) ? V3223.unlockedSlots(p) : SKILL_SLOT_MAX;
+    txt(ctx, eqNow >= 0 ? L('현재 [', 'Equipped in [') + (eqNow + 1) + L('번] 장착 중 — 옮길 칸 클릭 (1~' + _unl25b + ')', '] — click slot to move (1-' + _unl25b + ')') : L('미장착! 등록할 칸을 클릭하세요 (1~' + _unl25b + ')', 'Not equipped! Click slot to register (1-' + _unl25b + ')'), px + 16, iy + 2, 12.2, '#9beeb8', 'left', 800);
+    const bw = (pw - 24 - (_unl25b - 1) * 6) / _unl25b;
+    for (let s = 0; s < _unl25b; s++) {
       const bx = px + 12 + s * (bw + 6);
       const cur = p.skillSlots[s] === sk.id;
       const occ = p.skillSlots[s] ? SKILL_BY_ID[p.skillSlots[s]].ko : L('빈 칸', 'empty');
-      drawButton(ctx, bx, iy + 16, bw, 38, (s + 1) + L('번', '') + (cur ? ' ✓' : ''), 'skill_equip_slot', s, { active: cur, size: 14, stroke: cur ? '#9beeb8' : '#ffd27a' });
-      txt(ctx, occ.length > 8 ? occ.slice(0, 8) + '…' : occ, bx + bw / 2, iy + 64, 10.2, cur ? '#9beeb8' : '#a8aec0', 'center', 600);
+      drawButton(ctx, bx, iy + 16, bw, 38, (s + 1) + L('번', '') + (cur ? ' ✓' : ''), 'skill_equip_slot', s, { active: cur, size: _unl25b > 3 ? 12 : 14, stroke: cur ? '#9beeb8' : '#ffd27a' });
+      if (_unl25b <= 3) txt(ctx, occ.length > 8 ? occ.slice(0, 8) + '…' : occ, bx + bw / 2, iy + 64, 10.2, cur ? '#9beeb8' : '#a8aec0', 'center', 600);
     }
+    if (_unl25b > 3) txt(ctx, p.skillSlots.map((s2, i) => s2 && i < _unl25b ? (i + 1) + ':' + SKILL_BY_ID[s2].ko : null).filter(Boolean).join(' · ') || L('아직 장착 없음', 'none equipped'), px + 16, iy + 66, 10.2, '#a8aec0', 'left', 600);
   }
   // ── v3.2.22 §5: 3칸 모두 찼을 때 교체 선택창 [1번 교체] [2번 교체] [3번 교체] [취소]
   if (m.pendingBuy && SKILL_BY_ID[m.pendingBuy]) {
     const pd = SKILL_BY_ID[m.pendingBuy];
+    const _unl25c = (typeof V3223 !== 'undefined' && V3223.unlockedSlots) ? V3223.unlockedSlots(p) : SKILL_SLOT_MAX;
     ctx.fillStyle = 'rgba(2,3,8,0.78)'; ctx.fillRect(x, y, pnl.w, pnl.h);
-    const bw = 620, bh = 258, bx = VIEW_W / 2 - bw / 2, by = VIEW_H / 2 - bh / 2;
+    const bw = 620, bh = 258 + Math.max(0, _unl25c - 3) * 38, bx = VIEW_W / 2 - bw / 2, by = VIEW_H / 2 - bh / 2;
     fillRound(ctx, bx, by, bw, bh, 14, 'rgba(18,14,8,0.98)', '#ffd27a', 2.2);
-    txt(ctx, L('3칸 모두 장착 중 — 어느 칸을 교체할까요?', 'All 3 slots are full — which slot to replace?'), bx + bw / 2, by + 30, 18, '#fff3c4', 'center', 900);
+    txt(ctx, L('장착 칸이 모두 찼습니다 — 어느 칸을 교체할까요?', 'All slots are full — which slot to replace?'), bx + bw / 2, by + 30, 18, '#fff3c4', 'center', 900);
     txt(ctx, '「' + pd.ko + '」 · ' + fmtWonFull(skillTotal(p, pd.id)) + L(' (부가세 포함)', ' (incl. VAT)'), bx + bw / 2, by + 58, 14.5, '#ffd27a', 'center', 800);
-    for (let s2 = 0; s2 < SKILL_SLOT_MAX; s2++) {
+    for (let s2 = 0; s2 < _unl25c; s2++) {
       const cur = p.skillSlots[s2] ? SKILL_BY_ID[p.skillSlots[s2]].ko : L('빈 칸', 'empty');
-      const keyB = ['Z', 'X', 'C'][s2];
+      const keyB = (typeof V23_SLOT_KEYS !== 'undefined' && V23_SLOT_KEYS[s2]) || String(s2 + 1);
       drawButton(ctx, bx + 24, by + 78 + s2 * 38, 400, 33, '[' + keyB + '] ' + L((s2 + 1) + '번 교체 → ', 'Replace ' + (s2 + 1) + ' → ') + cur, 'skill_replace', s2, { size: 13.5, stroke: '#ffd27a' });
     }
     drawButton(ctx, bx + 440, by + 78, 156, 33, L('취소', 'Cancel'), 'skill_replace_cancel', null, { size: 14, stroke: '#7e8494', color: '#c7cede', bg: 'rgba(26,28,40,0.92)' });
-    txt(ctx, L('취소하면 소지금은 그대로입니다 (결제 안 함).', 'Cancel keeps your cash untouched.'), bx + bw / 2, by + 78 + 3 * 38 + 10, 11.5, '#a8aec0', 'center', 600);
+    txt(ctx, L('취소하면 소지금은 그대로입니다 (결제 안 함).', 'Cancel keeps your cash untouched.'), bx + bw / 2, by + 78 + _unl25c * 38 + 10, 11.5, '#a8aec0', 'center', 600);
     m._replaceChooser = { x: bx, y: by, w: bw, h: bh, pending: m.pendingBuy };
   } else m._replaceChooser = null;
 }
@@ -20596,14 +20612,15 @@ function v23CurveHp(def) {
   const lv = Math.max(1, def.lv || 1);
   const boss = !!def.boss, elite = def.tier === 'elite';
   if (boss) return Math.round(600 + (lv - 1) * 130);                 // 보스 1,500~3,000 (고레벨 최종보스 포함)
-  if (elite) return Math.round(150 + (lv - 1) * 65);
-  return Math.round(60 + (lv - 1) * 40);                              // 일반 Lv.1 60 ~ Lv.10 420/Lv.20 820
+  if (elite) return Math.round(160 + (lv - 1) * 65);
+  return Math.round(70 + (lv - 1) * 40);                              // v3.2.25: Lv.1 60 → 70 (동전 1~2방에 성기지 않게)
 }
 function v23CurveAtk(def) {
   const lv = Math.max(1, def.lv || 1);
-  if (def.boss) return Math.round(16 + (lv - 1) * 4.5);
-  if (def.tier === 'elite') return Math.round(10 + (lv - 1) * 3.2);
-  return Math.round(5 + (lv - 1) * 1.9);
+  // v3.2.25: 적 공격력 완만화 (×ENEMY_DMG_MUL 1.8 과 함께 — 초반 생존 여유)
+  if (def.boss) return Math.round(14 + (lv - 1) * 2.6);
+  if (def.tier === 'elite') return Math.round(9 + (lv - 1) * 2.4);
+  return Math.round(5 + (lv - 1) * 1.6);
 }
 function v23ApplyCurve() {
   const seen = {};
@@ -21859,7 +21876,7 @@ startMaze = function (stageNo) {
   }
   m.v23safe = null; v23MazeZones();
   addToast(L('B' + m.stageNo + ' · 미궁 ' + m.stageNo + '층 「' + m.def.ko + '」 — 보스: ' + m.bossName + ' · 아래층 계단은 보스 격파 후', 'B' + m.stageNo + ' · ' + m.def.en), '#e8d8ff', 2.8);
-  V3223.guide(L('B' + m.stageNo + ' 미궁 ' + m.stageNo + '층에 들어왔습니다. 보스 ' + m.bossName + '를 잡으면 아래층 계단이 열립니다. 세이프 존 세 곳에서 숨을 돌리세요.'), 5.0);
+  V3223.guide(L('B' + m.stageNo + ' 미궁 ' + m.stageNo + '층 「' + m.def.ko + '」입니다. 화면 가장자리 화살표를 따라가세요 — 노란 화살표 = 열쇠(잠긴 문 앞에서 자동 열림) → 빨간 화살표 = 보스 「' + m.bossName + '」 → 보스를 잡으면 황금 화살표로 「' + (m.stageNo < 5 ? '아래층 계단 → B' + (m.stageNo + 1) : '금수저 구역 출구') + '」가 열립니다. 그 앞에서 [F]!'), 8.0);
   try { G.flags.nextMazeStage = m.stageNo; } catch (e) {}
 };
 /* ── §1 useSpot 래퍼: 아래층 계단(B1→…→B5→금수저) + 위층 계단 */
@@ -22300,6 +22317,674 @@ try {
     }
   } catch (e) {}
 })();
+
+/* ============================================================================
+ * 《흑수저 vs 금수저》 v3.2.25 — 2026-12-31 사용자 실플레이 지적 일괄 수정
+ *  ① 채팅방: 로비 입구·T 키 상시(모달/리스폰 포함) · 글씨·버튼 확대 · 빠른 상대 선택 바 · 한글 IME Enter 보호 · 모바일 전체화면
+ *  ② 좌우 패널 → 가로 「한 줄」: 왼쪽 스킬 9칸 1행(Z~9) · 오른쪽 메뉴·소지금·지대·칩 1행
+ *  ③ 너무 빨리 죽는 밸런스 + 1인칭 커서 조준 적중
+ *  ④ 미궁 B1→B5 완주 보장 + 입구/다음 층 계단 안내 (필드 표지·화살표·거리)
+ *  ⑤ 스킬 구매·자동 장착(2번 빈칸) · 초반 5,000원으로 살 수 있는 가격
+ *  ⑥ 스킬 = 커서가 지정한 악당에게 · 스킬 모양대로 발동
+ * ============================================================================ */
+'use strict';
+
+const V25 = 'v3.2.25';
+try { if (typeof V3223 !== 'undefined') V3223.VERSION = V25; } catch (e) {}
+try { if (typeof V3222 !== 'undefined') V3222.VERSION = V25; } catch (e) {}
+try {
+  if (typeof V3217 !== 'undefined' && V3217.docTitle) {
+    const _dt25 = V3217.docTitle.bind(V3217);
+    V3217.docTitle = function () { return _dt25().replace(/v3\.2\.24/g, V25); };
+    try { document.title = V3217.docTitle(); } catch (e) {}
+  }
+} catch (e) {}
+try { const b0 = document.getElementById('boot'); if (b0) b0.textContent = '《흑수저 vs 금수저》 ' + V25; } catch (e) {}
+
+/* ============================================================================
+ * ① 채팅방 — 입구·키·조작·글씨 크기
+ * ============================================================================ */
+const V3225 = {
+  VERSION: V25,
+  _chatBoosted: false,
+  _lastTgt: null,
+  _fxLog: [],
+
+  /* ------------------------------------------------ 채팅방 강화 (DOM/CSS) */
+  chatBoost() {
+    if (this._chatBoosted) return; this._chatBoosted = true;
+    const CH = (typeof CHAT !== 'undefined') ? CHAT : null; if (!CH || !CH.root) return;
+    try {
+      const st = document.createElement('style'); st.id = 'chatStyle225';
+      st.textContent = `
+#chatRoom { z-index: 75; }
+#chatRoom .ch-person { min-height: 2.9em; padding: .34em .3em; }
+#chatRoom .ch-tab { font-size: .92em; padding: .58em .2em; }
+#chatRoom .ch-pname { font-size: .88em; }
+#chatRoom .ch-prole { font-size: .76em; }
+#chatRoom .ch-pskill { font-size: .74em; }
+#chatRoom .ch-text { font-size: .94em; }
+#chatRoom .ch-who { font-size: .76em; }
+#chatRoom .ch-chan { font-size: .8em; padding: .5em .7em; white-space: normal; line-height: 1.25; }
+#chatRoom .ch-title { font-size: 1.28em; }
+#chatRoom .ch-x { width: auto; padding: 0 .55em; height: 1.9em; font-size: .92em; font-weight: 900; background: rgba(120,26,52,0.85); white-space: nowrap; flex: 0 0 auto; }
+#chatRoom .ch-title { white-space: nowrap; }
+#chatRoom .ch-av { width: 2.4em; height: 2.4em; }
+#chatRoom .ch-send { padding: 0 1.05em; font-size: .95em; min-width: 3.2em; }
+#chInput { font-size: .95em; padding: .55em .65em; }
+#chatQuick { display: flex; gap: 4px; padding: 4px 6px 5px; background: rgba(0,0,0,.28); flex-wrap: wrap; align-items: center; }
+#chatQuick .qLab { flex: 0 0 auto; font-size: .74em; font-weight: 800; color: #ffd27a; margin-right: 2px; }
+#chatQuick button { flex: 0 0 auto; padding: 5px 7px; font-family: inherit; font-size: .78em; font-weight: 800; color: #fff3c4; background: rgba(30,22,44,0.95); border: 1px solid rgba(255,154,192,0.5); border-radius: 8px; cursor: pointer; white-space: nowrap; }
+#chatQuick button.on { background: rgba(104,44,76,0.96); border-color: #ffd27a; color: #fff; }
+#chatRoom .ch-closeBig { display: none; }
+@media (max-width: 900px), (max-height: 520px) {
+  #chatRoom { left: 1vw !important; top: 1vh !important; width: 98vw !important; height: 96vh !important; font-size: 15px !important; z-index: 95; }
+  #chatRoom .ch-closeBig { display: inline-block; }
+}
+`;
+      document.head.appendChild(st);
+    } catch (e) {}
+    try {
+      // 상대 빠른 선택 바 (탭 아래)
+      const head = CH.root.querySelector('.ch-head');
+      const sub = document.createElement('div'); sub.id = 'chatQuick';
+      const btns = [{ id: 'plazaQ', label: '전체 광장', tab: 'plaza' }, { id: 'botsQ', label: '크루봇 50 수다', tab: 'bots' }];
+      sub.innerHTML = '<span class="qLab">누구와 대화?</span>' + btns.map(b => '<button data-tabq="' + b.tab + '">' + b.label + '</button>').join('') +
+        (typeof CHAT_NPC_ORDER !== 'undefined' ? CHAT_NPC_ORDER.map(id => '<button data-dmq="' + id + '">' + CHAT_NPCS[id].name + '</button>').join('') : '');
+      const tabsEl = CH.root.querySelector('.ch-tabs');
+      if (tabsEl && tabsEl.parentNode) tabsEl.parentNode.insertBefore(sub, tabsEl.nextSibling);
+      sub.addEventListener('click', (e) => {
+        const b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+        const tq = b.getAttribute('data-tabq'), dq = b.getAttribute('data-dmq');
+        if (tq) CHAT.setTab(tq); else if (dq) CHAT.dm(dq);
+        try { SFX.play('click'); } catch (er) {}
+      });
+      // 닫기 버튼 크게 (모바일은 헤더에 큰 닫기 추가)
+      const xb = CH.root.querySelector('.ch-x'); if (xb) xb.textContent = '✕ 닫기';
+    } catch (e) {}
+    // 렌더 후 빠른 바 활성 표시
+    try {
+      const _ra = CHAT._renderAll.bind(CHAT);
+      CHAT._renderAll = function () {
+        const r = _ra();
+        try {
+          const q = document.getElementById('chatQuick'); if (q) {
+            q.querySelectorAll('button').forEach(b => {
+              const tq = b.getAttribute('data-tabq'), dq = b.getAttribute('data-dmq');
+              let on = false;
+              if (tq) on = (CHAT.tab === tq);
+              else if (dq) on = (CHAT.tab === 'dm' && CHAT.dmId === dq);
+              b.classList.toggle('on', on);
+            });
+          }
+          const xb = CHAT.root && CHAT.root.querySelector('.ch-x'); if (xb) xb.textContent = '✕ 닫기';
+        } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+    // 한글 IME 조합 중 Enter 는 전송하지 않는다 (window 캡처가 root 캡처보다 먼저)
+    try {
+      window.addEventListener('keydown', (e) => {
+        if (e.isComposing && e.target && e.target.id === 'chInput') { e.stopPropagation(); }
+      }, true);
+    } catch (e) {}
+    // 모바일: 채팅방 열려 있으면 게임 터치(조이스틱) 무시
+    try {
+      window.addEventListener('touchstart', (e) => {
+        if (CHAT.open && e.target && CHAT.root && CHAT.root.contains(e.target)) e.stopPropagation();
+      }, true);
+    } catch (e) {}
+  },
+
+  toggleChat() {
+    if (typeof CHAT === 'undefined' || !CHAT) return false;
+    this.chatBoost();
+    if (CHAT.open) CHAT.close(); else CHAT.openChat();
+    return true;
+  },
+
+  /* 채팅방이 열려 있으면 게임 입력(이동·사격) 정지용 */
+  chatOpen() { try { return !!(typeof CHAT !== 'undefined' && CHAT && CHAT.open); } catch (e) { return false; } },
+};
+
+/* T 키: 로비·모달·리스폰·컷인 등 어느 상태에서도 채팅방 토글 (입력 중이면 글자 't' 로) */
+(function () {
+  try {
+    const _ok25 = onKeyDown;
+    onKeyDown = function (e) {
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (k === 't' && (G.state === 'play' || G.state === 'lobby' || G.state === 'ending')) {
+        let typing = false; try { typing = !!(typeof CHAT !== 'undefined' && CHAT && CHAT.isTyping && CHAT.isTyping()); } catch (er) {}
+        if (!typing) {
+          // 모달이 열려 있으면 닫고 채팅 (겹침 방지)
+          if (G.modal) { try { closeModal(); } catch (er) {} }
+          V3225.toggleChat();
+          return;
+        }
+      }
+      return _ok25(e);
+    };
+  } catch (e) {}
+})();
+
+/* 로비: 「💬 캐릭터 채팅방 (T)」 큰 버튼 (좌하단 로스터 버튼 옆) */
+(function () {
+  try {
+    if (typeof V3223 === 'undefined' || !V3223.drawLobbyExtra) return;
+    const _dle25 = V3223.drawLobbyExtra.bind(V3223);
+    V3223.drawLobbyExtra = function (ctx, t) {
+      _dle25(ctx, t);
+      if (G.modal) return;
+      try {
+        const cx = 296, cy = 810, cw = 266, chh = 66;
+        const on = V3225.chatOpen();
+        drawButton(ctx, cx, cy, cw, chh, L('💬 캐릭터 채팅방 (T)', '💬 Chat Room (T)') + (CHAT && CHAT.unread > 0 ? ' · ' + Math.min(99, CHAT.unread) : ''),
+          'v25_open_chat', null, { size: 17, weight: 900, stroke: on ? '#ff9ac0' : '#ffe07a', color: '#fff3c4', bg: on ? 'rgba(70,26,44,0.96)' : 'rgba(24,20,10,0.94)', hoverBg: 'rgba(60,44,20,0.96)' });
+        txt(ctx, L('크루봇 50 · 황금 성녀 · 1:1 귓속말', 'Crew 50 · Saintess · DM'), cx + cw / 2, cy + chh - 12, 11, '#ffc7dc', 'center', 700);
+      } catch (e) {}
+    };
+  } catch (e) {}
+})();
+
+/* ============================================================================
+ * ② 좌우 패널 → 가로 한 줄 HUD (왼쪽: 스킬 9칸 1행 · 오른쪽: 메뉴·소지금 1행)
+ * ============================================================================ */
+V3225.drawHUD = function (ctx, t) {
+  const p = G.player; if (!p) return;
+  const VM = V3223;
+  const c = CLASSES[p.cls];
+  const W = VIEW_W, H = VIEW_H;
+  const vm = VM.viewMode();
+  const BX0 = 164, BY0 = 780, BH = 86;            // 하단 띠 (780~866) · 하단 키안내 870~894
+  const SKX = 168, SKY = 787, CELL = 72, GAP = 6;  // 스킬 9칸 1행 → 168..864
+  const RX0 = 876, RW = 716;                       // 오른쪽 띠 876..1592
+
+  /* ── 상단 가운데 1줄 슬림 바 ── */
+  {
+    const TW = 620, x0 = W / 2 - TW / 2, y0 = 4, h = 26;
+    const inMaze = G.scene === 'maze' && G.maze;
+    const zone = inMaze ? ('B' + G.maze.stageNo + ' · 미궁 ' + G.maze.stageNo + '층 「' + G.maze.def.ko + '」') : (G.zone === 'rags' ? L('흑수저 구역', 'Rags Quarter') : L('금수저 구역', 'Gold Quarter'));
+    const wId = curWeather(); const wobj = WEATHERS.find(x => x.id === wId) || { ko: wId };
+    const line = '◆ ' + zone + '  ·  Day ' + G.clock.day + ' ' + String(Math.floor(G.clock.t)).padStart(2, '0') + ':00 · ' + SEASONS[G.seasonIdx].ko + ' · ' + wobj.ko;
+    fillRound(ctx, x0, y0, TW, h, 8, 'rgba(8,10,18,0.92)', 'rgba(255,210,122,0.45)', 1.3);
+    txt(ctx, line, W / 2, y0 + h / 2 + 0.5, 14, '#ffe9b0', 'center', 800, true);
+    VM.hudRects = Object.assign(VM.hudRects || {}, { topBar: { x: x0, y: y0, w: TW, h: h } });
+    let ey = y0 + h + 3;
+    const vbH = G.events.vatBattle;
+    if (G.war && G.war.active) {
+      const ph = G.war.phase; const left = ph === 'clash' ? Math.max(0, G.war.dur - G.war.t) : 0;
+      const line2 = ph === 'summit' ? '◆ 전면전 협상 — ' + Math.max(0, G.war.dur - G.war.t).toFixed(0) + '초' : ph === 'retreat' ? '◆ 양 진영 후퇴 — ' + Math.max(0, G.war.dur - G.war.t).toFixed(0) + '초' : '⚔ 전면전 ' + fmtTime(left) + ' · 흑수저 ' + (G.war.kills ? G.war.kills.rags : 0) + ' : ' + (G.war.kills ? G.war.kills.gold : 0) + ' 금수저';
+      fillRound(ctx, W / 2 - 220, ey, 440, 22, 6, 'rgba(60,26,10,0.92)', '#ff9a5a', 1.2);
+      txt(ctx, line2, W / 2, ey + 11.5, 12, '#ffe0b0', 'center', 800); ey += 25;
+    } else if (vbH && vbH.pending) {
+      fillRound(ctx, W / 2 - 220, ey, 440, 26, 6, 'rgba(60,26,10,0.92)', '#ffb347', 1.3);
+      txt(ctx, '◆ 전면전 예고 — ' + Math.ceil(vbH.warn) + '초 후 개전!', W / 2 - 210, ey + 13.5, 12, '#ffd0a0', 'left', 800);
+      drawButton(ctx, W / 2 + 84, ey + 2, 130, 22, L('전면전 참여', 'JOIN WAR'), 'war_join', null, { size: 11, stroke: '#ff9a5a', bg: 'rgba(110,40,16,0.92)', color: '#fff0d8' });
+      ey += 29;
+    }
+    if (G.disaster) {
+      fillRound(ctx, W / 2 - 220, ey, 440, 24, 6, 'rgba(60,20,10,0.9)', '#ff9a5a', 1.2);
+      txt(ctx, '재해: ' + G.disaster.ko + ' — 합심 구호 ' + Math.floor(G.disaster.prog) + '%', W / 2 - 210, ey + 12.5, 12, '#ffd0b0', 'left', 700);
+      bar(ctx, W / 2 - 40, ey + 8, 170, 8, G.disaster.prog / 100, '#ffb347');
+      drawButton(ctx, W / 2 + 140, ey + 2, 76, 20, G.disaster.done ? '완료✓' : L('구호 참여', 'Join'), G.disaster.done ? null : 'relief_join', null, { disabled: G.disaster.done, size: 10.5, stroke: '#ffb347', active: G.disaster.joined });
+      ey += 27;
+    }
+  }
+
+  /* ── 왼쪽 위: 내 캐릭터 슬림 카드 (가로) ── */
+  {
+    const px = 8, py = 34, pw = 420, ph = 86;
+    fillRound(ctx, px, py, pw, ph, 12, 'rgba(6,8,16,0.86)', 'rgba(255,210,122,0.45)', 1.4);
+    drawHeroTile(ctx, p, px + 8, py + 10, 42, 58);
+    txt(ctx, p.name, px + 58, py + 19, 16, '#fff4d0', 'left', 900, true);
+    txt(ctx, L(c.ko, c.en) + ' · Lv.' + p.level + ' · ' + L('명성 ', 'Fame ') + p.fame, px + 58, py + 37, 12, '#c7cede', 'left', 700);
+    fillRound(ctx, px + 58, py + 46, 128, 20, 6, 'rgba(60,44,14,0.92)', 'rgba(255,210,122,0.6)', 1);
+    txt(ctx, L(RANKS[p.rank].ko, RANKS[p.rank].en) + ' · ' + L('부가세', 'VAT') + ' ' + Math.round(RANKS[p.rank].vat * 100) + '%', px + 122, py + 56.5, 10.5, '#ffe9b0', 'center', 800);
+    // HP · EXP (오른쪽 절반)
+    const hx = px + 206, hw = 206;
+    const hpR = clamp(p.hp / p.maxHp, 0, 1);
+    fillRound(ctx, hx, py + 8, hw, 24, 8, 'rgba(0,0,0,0.55)', 'rgba(255,255,255,0.14)', 1);
+    fillRound(ctx, hx + 2, py + 10, Math.max(4, (hw - 4) * hpR), 20, 6, hpR > 0.5 ? '#3fbf7a' : hpR > 0.25 ? '#d9a12a' : '#d0453a');
+    txt(ctx, 'HP ' + Math.ceil(p.hp) + ' / ' + p.maxHp, hx + hw / 2, py + 20.5, 14, '#ffffff', 'center', 900, true);
+    bar(ctx, hx, py + 36, hw, 5, p.exp / p.expNext, '#8f7bff');
+    txt(ctx, L('공격 ', 'ATK ') + Math.round(playerAtk(p)) + ' · ' + L(WEAPONS[p.weapon].name, WEAPONS[p.weapon].en) + ' (' + WEAPONS[p.weapon].rangeM + 'm)', hx, py + 52, 11.5, '#ffe9b0', 'left', 700);
+    txt(ctx, L('스킬 ', 'Skills ') + VM.unlockedSlots(p) + '/9 · ' + (vm === 'fp' ? '1인칭 360°' : vm === 'cine' ? '시네마틱' : '전지적') + (V3222 && V3222.playMode && V3222.playMode() === 'team' ? ' · 팀플' : ' · 솔로'), hx, py + 70, 11.5, VM.safeIn ? '#9beeb8' : '#9fc0ff', 'left', 700);
+  }
+
+  /* ── 왼쪽 아래: 미니맵(150×84) ── */
+  try {
+    if (typeof TEAM14 !== 'undefined' && TEAM14.drawMinimap) {
+      const oldMini = TEAM14.MINI;
+      TEAM14.MINI = { x: 12, y: 782, w: 150, h: 84 };
+      TEAM14.drawMinimap(ctx, t);
+      TEAM14.MINI = oldMini;
+    }
+  } catch (e) {}
+
+  /* ── 왼쪽 아래: 스킬 9칸 「한 줄」 (Z X C 4 5 6 7 8 9) ── */
+  fillRound(ctx, BX0, BY0, 708, BH, 12, 'rgba(6,8,14,0.90)', 'rgba(255,210,122,0.5)', 1.5);
+  {
+    const slots = VM.slotsOf(p), unlocked = VM.unlockedSlots(p);
+    for (let i = 0; i < 9; i++) {
+      const gx = SKX + i * (CELL + GAP), gy = SKY;
+      const skId = slots[i], sk = skId ? SKILL_BY_ID[skId] : null;
+      const locked = i >= unlocked;
+      const hov = G.mouse.x >= gx && G.mouse.x <= gx + CELL && G.mouse.y >= gy && G.mouse.y <= gy + CELL && !G.modal;
+      if (locked) {
+        const isNext = i === unlocked;
+        fillRound(ctx, gx, gy, CELL, CELL, 9, 'rgba(10,12,20,0.85)', isNext ? 'rgba(255,210,122,0.5)' : 'rgba(90,94,110,0.4)', 1.2);
+        txt(ctx, '잠금', gx + CELL / 2, gy + 24, 18, '#8a90a4', 'center', 700);
+        txt(ctx, L('잠김', 'LOCK'), gx + CELL / 2, gy + 42, 10, '#8a90a4', 'center', 700);
+        if (isNext) txt(ctx, fmtWon(V23_SLOT_COST[i]), gx + CELL / 2, gy + 58, 12, hov ? '#ffe9b0' : '#ffd27a', 'center', 800);
+        hit(gx, gy, CELL, CELL, 'v23_slot_unlock', i);
+        continue;
+      }
+      const cd = sk ? (p.cooldowns[sk.id] || 0) : 0;
+      fillRound(ctx, gx, gy, CELL, CELL, 9, sk ? 'rgba(18,20,32,0.96)' : (hov ? 'rgba(44,38,20,0.95)' : 'rgba(14,16,26,0.9)'), hov ? '#ffd27a' : (sk ? (cd > 0 ? 'rgba(180,150,90,0.55)' : 'rgba(255,210,122,0.7)') : 'rgba(255,210,122,0.3)'), hov ? 2.2 : 1.3);
+      // 키 배지 (좌상단)
+      fillRound(ctx, gx + 2, gy + 2, 22, 18, 4, 'rgba(8,10,18,0.96)', '#ffd27a', 1.3);
+      txt(ctx, V23_SLOT_KEYS[i], gx + 13, gy + 11.5, 12.5, '#fff3c4', 'center', 900);
+      if (sk) {
+        const im = IMG[sk.icon];
+        const isz = 40, ix = gx + (CELL - isz) / 2, iy = gy + 19;
+        if (im && im.complete) { ctx.save(); roundRect(ctx, ix, iy, isz, isz, 6); ctx.clip(); ctx.globalAlpha = cd > 0 ? 0.45 : 1; ctx.drawImage(im, ix, iy, isz, isz); ctx.restore(); ctx.globalAlpha = 1; }
+        if (cd > 0) {
+          const cdr = clamp(cd / Math.max(0.1, sk.cd), 0, 1);
+          ctx.fillStyle = 'rgba(4,6,12,0.6)'; roundRect(ctx, ix, iy, isz, isz, 6); ctx.fill();
+          txt(ctx, cd >= 10 ? Math.ceil(cd) + '초' : cd.toFixed(1) + '초', gx + CELL / 2, iy + 20, 14, '#fff3c4', 'center', 900, true);
+          ctx.fillStyle = '#ffd27a'; ctx.fillRect(ix, iy + isz - 4, isz * (1 - cdr), 4);
+        } else { ctx.fillStyle = '#9beeb8'; ctx.beginPath(); ctx.arc(ix + 4, iy + 4, 3.2, 0, TAU); ctx.fill(); }
+        txt(ctx, fitText(ctx, sk.ko, CELL - 6, 10.5, 800), gx + CELL / 2, gy + CELL - 8, 10.5, '#ffe9b0', 'center', 800);
+        hit(gx, gy, CELL, CELL, 'cast_slot', i);
+      } else {
+        txt(ctx, '＋', gx + CELL / 2, gy + 30, 22, hov ? '#ffe9b0' : '#a8aec0', 'center', 800);
+        txt(ctx, L('빈 칸', 'EMPTY'), gx + CELL / 2, gy + 54, 10.5, '#a8aec0', 'center', 700);
+        hit(gx, gy, CELL, CELL, 'v25_empty_slot', i);
+      }
+    }
+  }
+  VM.hudRects = Object.assign(VM.hudRects || {}, { left: { x: BX0, y: BY0, w: 708, h: BH }, grid: { x: SKX, y: SKY, cell: CELL, gap: GAP } });
+
+  /* ── 오른쪽 아래: 메뉴·소지금·지대·칩 「한 줄」 ── */
+  fillRound(ctx, RX0, BY0, RW, BH, 12, 'rgba(6,8,14,0.90)', 'rgba(255,210,122,0.5)', 1.5);
+  {
+    // 1행 (y 787, h 44): 메뉴 5 + 소지금
+    let mx = RX0 + 8; const my = 787, mh = 44;
+    const chatOn = (typeof CHAT !== 'undefined' && CHAT && CHAT.open);
+    const menus = [
+      ['🎒 I', L('개인', 'Inv'), 'v23_menu_inv', 76],
+      ['🧩 K', L('마켓', 'Shop'), 'v23_menu_market', 82],
+      ['💬 T', L('채팅', 'Chat') + (CHAT && CHAT.unread > 0 ? ' ' + Math.min(99, CHAT.unread) : ''), 'v23_menu_chat', 96, chatOn],
+      ['📋 M', L('미션', 'Quest'), 'v23_menu_missions', 86],
+      ['❓ ?', L('도움', 'Help'), 'v23_menu_help', 60],
+    ];
+    for (const m of menus) {
+      drawButton(ctx, mx, my, m[3], mh, m[0] + ' ' + m[1], m[2], null, { size: 14.5, weight: 900, r: 9, active: !!m[4], stroke: m[2] === 'v23_menu_chat' ? '#ff9ac0' : (m[2] === 'v23_menu_market' ? '#9fc0ff' : 'rgba(255,210,122,0.55)'), color: m[2] === 'v23_menu_market' ? '#dcecff' : '#ffe9b8' });
+      mx += m[3] + 4;
+    }
+    // 소지금 박스 (한 줄)
+    const cx0 = mx, cw = RX0 + RW - 8 - cx0;
+    fillRound(ctx, cx0, my, cw, mh, 9, 'rgba(8,10,18,0.92)', 'rgba(255,210,122,0.55)', 1.3);
+    txt(ctx, L('소지금', 'CASH'), cx0 + 10, my + 13, 11.5, '#a8aec0', 'left', 700);
+    txt(ctx, fmtWonFull(p.money), cx0 + cw - 10, my + 29, 24, '#ffe9b0', 'right', 900, true);
+    txt(ctx, '수정구 ' + G.crystals.total + ' · ' + fmtWon(p.money), cx0 + 10, my + 30, 11, '#c7cede', 'left', 600);
+
+    // 2행 (y 835, h 26): 지대 이동 + 기능 칩 + 팀/솔로
+    let bx = RX0 + 8; const by = 835, bh = 27;
+    [['흑수저', 'map_rags', 60], ['미궁', 'map_maze', 46], ['금수저', 'map_gold', 60]].forEach((b) => {
+      drawButton(ctx, bx, by, b[2], bh, L(b[0], b[0] === '흑수저' ? 'RAGS' : b[0] === '미궁' ? 'MAZE' : 'GOLD'), b[1], null, { size: 12, weight: 800, r: 7, stroke: 'rgba(255,210,122,0.45)' });
+      bx += b[2] + 4;
+    });
+    const chips = [['속도 ' + (G.speedMul || 0.7) + 'x', 'speed_cycle', 68], ['저격 ' + (p.sniperOn ? 'ON' : 'OFF') + (p.ownedSniper.some(v => v) ? ' (Y)' : ''), 'sniper_toggle', 92],
+      [typeof REC !== 'undefined' && REC && REC.isRecording() ? '● 녹화중' : '● 녹화', 'rec_toggle', 62], ['■ 저장', 'rec_save', 52]];
+    for (const ch of chips) {
+      drawButton(ctx, bx, by, ch[2], bh, ch[0], ch[1], null, { size: 11.5, weight: 800, r: 7, stroke: 'rgba(255,210,122,0.4)' });
+      bx += ch[2] + 4;
+    }
+    const team = G.playMode === 'team' && G.squad && G.squad.members && G.squad.members.length;
+    if (team) {
+      drawButton(ctx, bx, by, 118, bh, L('👥 팀원 ' + G.squad.members.length + '명', 'Team ' + G.squad.members.length), 'v25_team_toggle', null, { size: 12, weight: 800, r: 7, stroke: '#9fc0ff', color: '#dcecff' });
+      G.squad.members.forEach((m, i) => { const yy = by - 30 - (G.squad.members.length - 1 - i) * 16; bar(ctx, bx + 4, yy, 110, 8, m.down > 0 ? 0 : m.hp / m.maxHp, m.down > 0 ? '#666' : '#7ee0a8'); txt(ctx, m.short, bx + 118, yy + 4, 10.5, '#e8e0c8', 'right', 700); });
+      bx += 122;
+    } else {
+      fillRound(ctx, bx, by, 96, bh, 7, 'rgba(14,22,38,0.92)', 'rgba(156,192,255,0.5)', 1);
+      txt(ctx, L('👤 솔로', '👤 Solo'), bx + 48, by + 14, 12, '#dcecff', 'center', 800);
+      bx += 100;
+    }
+    txt(ctx, '◆ ' + (G.playMode === 'team' ? L('팀플레이', 'Team') : L('개인 플레이', 'Solo')), bx + 4, by + 14, 11, '#9fc0ff', 'left', 700);
+  }
+  VM.hudRects = Object.assign(VM.hudRects || {}, { right: { x: RX0, y: BY0, w: RW, h: BH } });
+
+  /* ── 하단 띠 위 슬림 상태 줄 (y 746~774): 왼쪽 = 세이프존·버프, 오른쪽 = 미궁 진행/목표 ── */
+  {
+    const buffs = p.buffs.length ? ('▲ ' + p.buffs.map(b => (b.ko || '버프') + ' ' + b.t.toFixed(0) + 's').join(' · ')) : '';
+    let lx = 168; const ly = 760;
+    const parts = [];
+    if (VM.safeIn) parts.push('[방패] ' + VM.safeIn + ' — HP 회복 중 · 공격 불가');
+    if (buffs) parts.push(buffs);
+    if (p.shield > 0) parts.push('◆ 황금 방패 ' + Math.ceil(p.shield) + ' (' + p.shieldT.toFixed(1) + 's)');
+    if (p.counterT > 0) parts.push('★ 반격 창 ' + p.counterT.toFixed(1) + '초');
+    if (parts.length) {
+      const lt = parts.join('  ·  ');
+      const tw = Math.min(720, textWidth(ctx, lt, 12.5, 800) + 24);
+      fillRound(ctx, lx, 746, tw, 28, 8, 'rgba(8,12,20,0.88)', 'rgba(155,235,180,0.55)', 1.1);
+      txt(ctx, lt, lx + 12, ly + 0.5, 12.5, VM.safeIn ? '#9beeb8' : '#9bd0ff', 'left', 800);
+    }
+    if (G.scene === 'maze' && G.maze) {
+      const m = G.maze;
+      fillRound(ctx, 896, 746, 696, 28, 8, 'rgba(12,10,26,0.9)', 'rgba(200,170,255,0.55)', 1.1);
+      const lt = 'B' + m.stageNo + ' ' + m.def.ko + ' · 열쇠 ' + m.keysGot + '/' + m.keysNeed + ' · 문 ' + m.doorsLeft + ' · 수정구 ' + m.crystalsGot + '/' + m.def.crystals;
+      txt(ctx, lt, 906, 761, 12, '#e0d0ff', 'left', 800);
+      const goal = m.bossDead ? L('⬇ 아래층 계단 열림 — 황금 화살표를 따라 출구 [F]', '⬇ Down stairs open — follow the golden arrow [F]')
+        : (m.target ? ('목표: ' + m.target.label + (m.target.kind === 'boss' && m.boss ? ' ' + Math.ceil(m.boss.hp) + '/' + m.boss.maxHp : '')) : '');
+      txt(ctx, goal, 1582, 761, 12, m.bossDead ? '#9beeb8' : '#ffb0a0', 'right', 800);
+    }
+  }
+
+  /* ── 콤보 카운터 (상단 중앙) ── */
+  try { drawComboCounter(ctx, t); } catch (e) {}
+  /* ── 스킬 지목 표시 (내가 커서로 찍은 악당) ── */
+  try { V3225.drawLock(ctx); } catch (e) {}
+  /* ── 미궁 입구 안내 화살표 (필드 · 화면 밖일 때 가장자리) ── */
+  try { V3225.drawFieldGuide(ctx, t); } catch (e) {}
+};
+
+V3223.drawHUD = function (ctx, t) { try { V3225.drawHUD(ctx, t); } catch (e) { try { console.error('v3225 hud', e); } catch (e2) {} } };
+
+/* ── 안내자 말풍선: 하단 띠 위로 올린다 (y 636~720) ── */
+try {
+  V3223.drawGuideBubble = function (ctx, t) {
+    const g = this.guideCur; if (!g) return;
+    const a = Math.min(clamp(g.t * 5, 0, 1), clamp((g.dur - g.t) * 4, 0, 1));
+    if (a <= 0.01) return;
+    ctx.save(); ctx.globalAlpha = a;
+    const bw = Math.min(760, Math.max(420, textWidth(ctx, g.text, 19, 800) + 150)), bh = 84;
+    const bx = VIEW_W / 2 - bw / 2, by = VIEW_H - 264;
+    fillRound(ctx, bx, by, bw, bh, 14, 'rgba(10,12,24,0.95)', '#ffd27a', 2.2);
+    drawFootShadow(ctx, bx + 46, by + bh - 4, 22, 6, 0.5);
+    if (typeof v21DrawCut === 'function') v21DrawCut(ctx, 'cut_kr_1', bx + 46, by + bh - 4, 82, 1, t, {});
+    ctx.fillStyle = 'rgba(10,12,24,0.95)'; ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(bx + bw - 40, by + bh); ctx.lineTo(bx + bw - 24, by + bh + 16); ctx.lineTo(bx + bw - 14, by + bh); ctx.closePath(); ctx.fill(); ctx.stroke();
+    fillRound(ctx, bx + 86, by + 10, 96, 24, 7, 'rgba(70,50,14,0.95)', '#ffd27a', 1.2);
+    txt(ctx, L('안내자', 'Guide'), bx + 134, by + 22.5, 12, '#fff3c4', 'center', 800);
+    txt(ctx, '♪', bx + bw - 26, by + 22, 16, (typeof Sound !== 'undefined' && Sound && Sound.vol() > 0) ? '#9beeb8' : '#8a90a4', 'center', 800);
+    wrapText(ctx, g.text, bx + 92, by + 52, bw - 112, 18, '#fff6dc', 22, 800);
+    ctx.restore();
+  };
+} catch (e) {}
+
+/* v25 handleAction: 로비 채팅 버튼 · 빈 칸 클릭(로비=그 칸 마켓 / 전장=안내) */
+(function () {
+  try {
+    const _ha25 = handleAction;
+    handleAction = function (action, arg) {
+      if (action === 'v25_open_chat') { V3225.toggleChat(); return true; }
+      if (action === 'v25_empty_slot') {
+        try {
+          if (G.state === 'lobby') { openSkillMarket(arg | 0); return true; }
+          const p = G.player;
+          addToast(L('빈 칸 — 「스킬구 마켓」 건물 앞 [F]/[E] 또는 오른쪽 [🧩 K] 버튼으로 사고, 구매 즉시 이 칸에 자동 장착됩니다', 'Empty slot — buy at the Skill Market; auto-equips here'), '#ffd27a', 2.4);
+          return true;
+        } catch (e) {}
+      }
+      if (action === 'v25_team_toggle') { try { V3222.setPlayMode(V3222.playMode() === 'team' ? 'solo' : 'team', false); } catch (e) {} return true; }
+      return _ha25(action, arg);
+    };
+  } catch (e) {}
+})();
+
+window.V3225 = V3225;
+
+/* ============================================================================
+ * ⑥ 스킬 조준: 커서가 지정한 악당에게 · 스킬 모양대로
+ * ============================================================================ */
+V3225.aimGround = function () {
+  const p = G.player; if (!p) return { x: 0, y: 0 };
+  let wx = G.mouse.wx, wy = G.mouse.wy;
+  const fp = (typeof V3222 !== 'undefined' && V3222.isFirstPerson && V3222.isFirstPerson());
+  if (!G.mouse.inside || G.modal) { wx = p.x + Math.cos(p.face) * 200; wy = p.y + Math.sin(p.face) * 200; }
+  const dx = wx - p.x, dy = wy - p.y, d = Math.hypot(dx, dy);
+  const maxD = fp ? 320 : 620;
+  if (d > maxD) { wx = p.x + dx / d * maxD; wy = p.y + dy / d * maxD; }
+  return { x: wx, y: wy };
+};
+
+V3225.pickSkillTarget = function () {
+  const p = G.player; if (!p) return null;
+  const alive = G.enemies.filter(e => !e.dead);
+  if (!alive.length) return null;
+  let mx = G.mouse.wx, my = G.mouse.wy;
+  const fp = (typeof V3222 !== 'undefined' && V3222.isFirstPerson && V3222.isFirstPerson());
+  if (G.modal || !G.mouse.inside) { mx = p.x + Math.cos(p.face) * 240; my = p.y + Math.sin(p.face) * 240; }
+  // 1) 탑다운: 커서 바로 위/근처(반경 r+46px)의 적 — 가장 가까운 한 명
+  if (!fp) {
+    let best = null, bs = 1e9;
+    for (const e of alive) {
+      const d = Math.hypot(e.x - mx, e.y - my);
+      const lim = (e.r || 16) + 46;
+      if (d <= lim && d < bs) { bs = d; best = e; }
+    }
+    if (best) return best;
+  }
+  // 2) 커서 방향(1인칭은 조준 방향) 부채꼴 안에서 가장 잘 맞는 적
+  const a = Math.atan2(my - p.y, mx - p.x);
+  let best = null, bs = 1e9;
+  for (const e of alive) {
+    const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);
+    if (d > (fp ? 900 : 620)) continue;
+    let da = Math.atan2(dy, dx) - a; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU;
+    const ang = Math.atan2((e.r || 16) + 26, Math.max(70, d));
+    if (Math.abs(da) <= ang) { const sc = Math.abs(da) / ang + d / 5000; if (sc < bs) { bs = sc; best = e; } }
+  }
+  return best;
+};
+
+const V25_SHAPE = {
+  r1: { k: 'self', r: 190, c: '#ffd76a' }, r2: { k: 'zone', r: 150, c: '#ff9a4a' }, r3: { k: 'self', r: 80, c: '#9beeb8' },
+  r4: { k: 'self', r: 70, c: '#9beeb8' }, r5: { k: 'zone', r: 120, c: '#ff8a5a' }, r6: { k: 'cone', r: 90, c: '#d8d0c0' },
+  r7: { k: 'zone', r: 118, c: '#ffb347' }, r8: { k: 'cone', r: 150, c: '#e8e0c8' }, r9: { k: 'beam', c: '#5ac878' },
+  r10: { k: 'self', r: 290, c: '#ff5a7a' }, r11: { k: 'zone', r: 138, c: '#c79bff' }, r12: { k: 'cone', r: 170, c: '#7fc8ff' },
+  f1: { k: 'slash', c: '#ffd24a' }, f2: { k: 'zone', r: 120, c: '#ffe07a' }, f3: { k: 'slash', c: '#ffd27a' },
+  f4: { k: 'self', r: 400, c: '#fff3c4' }, f5: { k: 'self', r: 180, c: '#ffe07a' }, f6: { k: 'zone', r: 170, c: '#ffd24a' },
+  f7: { k: 'self', r: 90, c: '#ffe07a' }, f8: { k: 'zone', r: 220, c: '#bfe8ff' }, f9: { k: 'slash', c: '#ffd24a' },
+  f10: { k: 'zone', r: 232, c: '#ffb347' }, f11: { k: 'zone', r: 200, c: '#ffe07a' }, f12: { k: 'zone', r: 320, c: '#d8c0ff' }, s1: { k: 'self', r: 520, c: '#fff3c4' },
+};
+V3225.shapeOf = function (id) { return V25_SHAPE[id] || { k: 'ring', r: 110, c: '#ffd27a' }; };
+
+/* v23SkillGlyph 교체: 스킬 모양(참격·빔·부채꼴·범위·자신)대로 그린다 + 지목한 적에게 자물쇠 표시 */
+v23SkillGlyph = function (skillId, tx, ty) {
+  const p = G.player; if (!p) return;
+  const sh = V3225.shapeOf(skillId);
+  const tg = (V3225.lastTgt && !V3225.lastTgt.dead) ? V3225.lastTgt : null;
+  const ax = tg ? tg.x : tx, ay = tg ? tg.y : ty;
+  const a = Math.atan2(ay - p.y, ax - p.x);
+  const d = Math.hypot(ax - p.x, ay - p.y);
+  if (sh.k === 'slash') addSlash(p.x, p.y - 12, a, clamp(tg ? d + 40 : 200, 120, 600), 1.7, sh.c, 0.3, 16);
+  else if (sh.k === 'beam') { const len = clamp(tg ? d + 40 : 260, 180, 620); addBeam(p.x, p.y - 14, p.x + Math.cos(a) * len, p.y - 14 + Math.sin(a) * len, sh.c, 26, 0.35); }
+  else if (sh.k === 'cone') { for (let i = -2; i <= 2; i++) addSlash(p.x, p.y - 12, a + i * 0.22, clamp(tg ? d : sh.r, 110, 330), 0.5, sh.c, 0.28, 5); }
+  else if (sh.k === 'zone') { addRing(ax, ay, 14, sh.r, sh.c, 0.5, 4); addRing(ax, ay, 6, sh.r * 0.55, sh.c, 0.4, 2); }
+  else { addRing(p.x, p.y, 16, sh.r, sh.c, 0.5, 4); }
+  if (tg) V3225.lock = { t0: G.realT || 0, x: tg.x, y: tg.y, r: tg.r || 16, name: (tg.def && tg.def.ko) || '적', c: sh.c };
+  addFx({ type: 'text', x: ax, y: ay - 74, text: (SKILL_BY_ID[skillId] ? SKILL_BY_ID[skillId].ko : skillId), size: 18, color: sh.c, life: 0.8 });
+};
+
+/* 스킬 지목 자물쇠 (탑다운) */
+V3225.drawLock = function (ctx) {
+  const lk = this.lock; if (!lk) return;
+  const dt = (G.realT || 0) - lk.t0; if (dt > 0.9) { this.lock = null; return; }
+  if (typeof V3222 !== 'undefined' && V3222.isFirstPerson && V3222.isFirstPerson()) return;
+  const zm = (typeof V3222 !== 'undefined' && V3222.zoomEffective) ? V3222.zoomEffective() : 1;
+  const sx = (lk.x - G.cam.x) * zm, sy = (lk.y - G.cam.y) * zm - 14 * zm;
+  const r = (lk.r + 14) * zm * (1 + 0.25 * (1 - clamp(dt / 0.25, 0, 1))), a = clamp(1 - (dt - 0.6) / 0.3, 0, 1) * clamp(dt / 0.08, 0, 1);
+  ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = lk.c || '#ffd27a'; ctx.lineWidth = 3;
+  for (let i = 0; i < 4; i++) { const q = i * Math.PI / 2 + Math.PI / 4; const cx0 = sx + Math.cos(q) * r, cy0 = sy + Math.sin(q) * r; ctx.beginPath(); ctx.arc(cx0, cy0, 5, q - 0.8, q + 0.8); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(sx, sy, r, 0, TAU); ctx.globalAlpha = a * 0.45; ctx.setLineDash([6, 5]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+  txt(ctx, '◆ 지목: ' + lk.name, sx, sy - r - 10, 12, lk.c || '#ffd27a', 'center', 800, true);
+};
+
+/* 필드: 미궁 입구 안내 화살표 (화면 밖이면 가장자리 + 거리 · 1인칭에서도) */
+V3225.drawFieldGuide = function (ctx, t) {
+  if (G.scene !== 'field' || G.zone !== 'rags' || !G.portal || G.modal) return;
+  const p = G.player; if (!p) return;
+  const d = Math.hypot(G.portal.x - p.x, G.portal.y - p.y);
+  const fp = (typeof V3222 !== 'undefined' && V3222.isFirstPerson && V3222.isFirstPerson());
+  const distM = Math.round(d / PX_PER_M);
+  const near = d < 110;
+  // 하단 띠 위 목표 띠 (왼쪽 위 카드 아래)
+  const msg = near ? L('▼ 미궁 입구 앞 — [F] / [E] 를 누르면 지하 B1~B5 로 들어갑니다', '▼ At the maze gate — press [F] / [E] to enter B1~B5') : L('◆ 다음 목적지: 지하 미궁 입구 B1~B5 — 광장 가운데 포탈 · ' + distM + 'm', '◆ Next: Underground Maze B1~B5 — plaza portal, ' + distM + 'm');
+  const tw = textWidth(ctx, msg, 14, 900) + 28;
+  fillRound(ctx, 8, 126, Math.min(tw, 760), 30, 8, near ? 'rgba(64,44,10,0.95)' : 'rgba(8,10,18,0.9)', near ? '#ffe07a' : 'rgba(255,210,122,0.5)', near ? 2 : 1.2);
+  txt(ctx, msg, 22, 141.5, 14, near ? '#fff3c4' : '#ffe9b8', 'left', 900);
+  if (fp) { // 1인칭: 화면 위쪽 방향 화살표 (대상이 시야 밖이면)
+    const dx = G.portal.x - p.x, dy = G.portal.y - p.y, da = Math.atan2(dy, dx);
+    let rel = da - p.face; while (rel > Math.PI) rel -= TAU; while (rel < -Math.PI) rel += TAU;
+    const cx = VIEW_W / 2, cy = VIEW_H / 2;
+    const ex = cx + clamp(rel / 0.9, -1, 1) * 420, ey = 210;
+    if (Math.abs(rel) > 0.5 || d > 110) {
+      ctx.save(); ctx.translate(ex, ey); ctx.fillStyle = '#ffe07a'; ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.lineWidth = 2;
+      ctx.rotate(Math.atan2(G.portal.y - p.y, G.portal.x - p.x) - p.face + Math.PI / 2);
+      ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(-11, 10); ctx.lineTo(0, 4); ctx.lineTo(11, 10); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      txt(ctx, '미궁 입구 ' + distM + 'm', ex, ey + 26, 13, '#ffe07a', 'center', 900, true);
+    }
+  }
+};
+
+/* v3.2.25 handleAction: 로비 채팅 버튼 · 빈 칸 클릭(로비=그 칸 마켓 / 전장=안내) */
+
+/* ============================================================================
+ * ⑦ 1인칭 시점: 자동 회전 제거 — 커서가 화면 가장자리에 있어도 시점이 돌지 않는다
+ *    (R / Tab 시점 전환 직후에도 회전 0 · 방향은 ArrowLeft/Right 로만)
+ *    조준 = 커서가 가리키는 각도(부채꼴 ±atan2(W/2, F)) · 크로스헤어도 커서 자리에 그린다
+ * ============================================================================ */
+if (typeof V3222 !== 'undefined') {
+  V3222.updateMouseWorld = function () {
+    const p = G.player; if (!p) return;
+    const dt = G.dt || 0.016;
+    if (G.viewMode === 'cine') { G.mouse.wx = G.mouse.x + G.cam.x; G.mouse.wy = G.mouse.y + G.cam.y; return; }
+    if (!G.modal) {
+      if (G.keys['ArrowLeft']) p.face -= 2.0 * dt;
+      if (G.keys['ArrowRight']) p.face += 2.0 * dt;
+      if (G.keys['ArrowUp']) G.fpPitch = clamp((G.fpPitch || 0) + 1.1 * dt, -0.55, 0.55);
+      if (G.keys['ArrowDown']) G.fpPitch = clamp((G.fpPitch || 0) - 1.1 * dt, -0.55, 0.55);
+    }
+    p.faceAngT = p.face;
+    // 조준 각도: 시점(p.face) + 커서의 화면 중심 오프셋 (초점거리 F = 900 × 줌)
+    let ang = p.face;
+    if (!G.modal && G.mouse.inside) {
+      const F = 900 * (G.zoom || 1);
+      ang = p.face + Math.atan2(G.mouse.x - VIEW_W / 2, F);
+    }
+    G.fpAimAng = ang;
+    G.mouse.wx = p.x + Math.cos(ang) * 220; G.mouse.wy = p.y + Math.sin(ang) * 220;
+  };
+  // 크로스헤어: 커서 위치에 그리고, 판정은 조준각(fpAimAng) 기준
+  V3222._cross = function (ctx) {
+    const p = G.player; if (!p) return;
+    const useCur = G.mouse.inside && !G.modal;
+    const cx = useCur ? clamp(G.mouse.x, 8, VIEW_W - 8) : VIEW_W / 2;
+    const cy = useCur ? clamp(G.mouse.y, 8, VIEW_H - 8) : VIEW_H / 2 - 6;
+    const aimA = (G.fpAimAng != null) ? G.fpAimAng : p.face;
+    let onT = false, bestD = 1e9;
+    for (const e of G.enemies) {
+      if (e.dead) continue;
+      const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);
+      if (d > 700) continue;
+      let da = Math.atan2(dy, dx) - aimA; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU;
+      if (Math.abs(da) < Math.atan2(e.r + 16, Math.max(40, d)) + 0.035 && d < bestD) { bestD = d; onT = true; }
+    }
+    const col = onT ? '#ff3b30' : '#ffffff', glow = onT ? '#ff8a7a' : '#000000';
+    const s = onT ? 1.22 : 1.0;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.scale(s, s);
+    ctx.lineCap = 'square';
+    const arm = 20, gap = 8, th = 4.2;
+    const drawCross = (color, lw) => {
+      ctx.strokeStyle = color; ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(-gap - arm, 0); ctx.lineTo(-gap, 0); ctx.moveTo(gap, 0); ctx.lineTo(gap + arm, 0);
+      ctx.moveTo(0, -gap - arm); ctx.lineTo(0, -gap); ctx.moveTo(0, gap); ctx.lineTo(0, gap + arm);
+      ctx.stroke();
+    };
+    drawCross('rgba(0,0,0,0.9)', th + 3.4);
+    drawCross(col, th);
+    ctx.fillStyle = 'rgba(0,0,0,0.9)'; ctx.fillRect(-4, -4, 8, 8);
+    ctx.fillStyle = col; ctx.fillRect(-2.2, -2.2, 4.4, 4.4);
+    if (onT) { ctx.strokeStyle = glow; ctx.lineWidth = 2.4; ctx.strokeRect(-gap - arm - 6, -gap - arm - 6, (gap + arm + 6) * 2, (gap + arm + 6) * 2); }
+    ctx.restore();
+    V3223.cross = { on: true, x: cx, y: cy, onTarget: onT, scale: s, color: onT ? '#ff3b30' : '#ffffff' };
+    txt(ctx, (onT ? '◆ 조준 중 ' : '1인칭 360° · ') + 'pitch ' + Math.round((G.fpPitch || 0) * 57) + '° · ' + (G.zoom || 1).toFixed(2) + 'x', cx, cy + 50, 12, onT ? '#ffb0a0' : 'rgba(255,233,180,0.92)', 'center', 800, true);
+  };
+}
+
+/* ============================================================================
+ * ⑤ 스킬 가격: 시작 소지금 5,000원으로 첫 스킬(동전 줍기)을 살 수 있게 · 단계적 상승
+ * ============================================================================ */
+try {
+  Object.assign(SKILL_PRICE, {
+    r1: 3000, r8: 6000, r2: 12000, r7: 15000, r4: 20000, r6: 26000, r5: 36000, r12: 60000, r3: 80000, r9: 110000, r10: 140000, r11: 190000,
+    f1: 260000, f3: 340000, f6: 400000, f7: 420000, f9: 450000, f8: 500000, f2: 560000, f11: 650000, f5: 850000, f10: 2500000, f12: 3500000, f4: 4500000, s1: 5500000,
+  });
+  skillGrade = function (sk) {
+    const pr = skillPrice(sk.id);
+    return pr < 10000 ? 1 : pr < 30000 ? 2 : pr < 100000 ? 3 : pr < 400000 ? 4 : pr < 2000000 ? 5 : 6;
+  };
+} catch (e) {}
+
+/* 구매·장착: 09_v3211 의 구 buySkill/equipSkillSlot 도 9칸 규칙(V3223)으로 통일 · pendingBuy 초기화 */
+try {
+  const _buy9 = V3223.buySkill9.bind(V3223);
+  V3223.buySkill9 = function (skId, slotArg) {
+    const r = _buy9(skId, slotArg);
+    try { if (G.modal && G.modal.kind === 'skillmarket') { G.modal.pendingBuy = null; G.modal.pendingSlot = null; } } catch (e) {}
+    return r;
+  };
+  buySkill = function (skId, slotArg) { return V3223.buySkill9(skId, slotArg); };
+  equipSkillSlot = function (slot, skId, silent) { return V3223.equip9(slot, skId, silent); };
+} catch (e) {}
+
+/* ============================================================================
+ * QA 훅 (v3.2.25)
+ * ============================================================================ */
+try {
+  if (typeof DVG !== 'undefined') {
+    DVG.v25 = () => ({
+      version: V25, chatOpen: (typeof CHAT !== 'undefined' && CHAT) ? CHAT.open : false,
+      lastTgt: V3225.lastTgt ? { name: V3225.lastTgt.def && V3225.lastTgt.def.ko, x: Math.round(V3225.lastTgt.x), y: Math.round(V3225.lastTgt.y) } : null,
+      prices: Object.fromEntries(Object.keys(SKILL_PRICE).map(k => [k, skillPrice(k)])),
+      enDmgMul: (typeof ENEMY_DMG_MUL !== 'undefined') ? ENEMY_DMG_MUL : null,
+      enCdMul: (typeof ENEMY_CD_MUL !== 'undefined') ? ENEMY_CD_MUL : null,
+      slots: G.player ? V3223.slotsOf(G.player).slice(0, 9) : null,
+      ai: { fpAimAng: G.fpAimAng, face: G.player ? G.player.face : null },
+    });
+  }
+} catch (e) {}
+
+/* ============================================================================
+ * ③-2 솔로(개인 플레이)에서는 보이지 않는 크루 5인조가 몰래 공격·스킬·선물하지 않게
+ *    (v3.2.24 에서 솔로는 크루를 숨겼지만 updateCrew5/크루봇 스킬이 계속 적을 때려
+ *     "보이지도 않는데 적이 너무 빨리 죽는다"의 원인)
+ * ============================================================================ */
+try {
+  if (typeof V3215 !== 'undefined' && V3215.updateCrew5) {
+    const _uc5 = V3215.updateCrew5.bind(V3215);
+    const soloNow = () => (typeof V3222 !== 'undefined' && V3222.playMode && V3222.playMode() !== 'team');
+    V3215.updateCrew5 = function (dt) {
+      if (soloNow()) {
+        const v = this.init && this.init(); if (v && v.crew5 && v.crew5.members) for (const m of v.crew5.members) { if (m.bubbleT > 0) m.bubbleT -= dt; }
+        return;
+      }
+      return _uc5(dt);
+    };
+    if (V3215.updateCrewBotSkill) {
+      const _ucbs = V3215.updateCrewBotSkill.bind(V3215);
+      V3215.updateCrewBotSkill = function (dt) {
+        if (soloNow()) { const v = this.init && this.init(); if (v && G.bots && G.bots.length === 0) return; }
+        return _ucbs(dt);
+      };
+    }
+  }
+} catch (e) {}
 
 </script>
 </body>
