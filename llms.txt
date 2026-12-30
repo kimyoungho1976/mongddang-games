@@ -43,7 +43,8 @@
 - [The Art of Letting Go](https://www.amazon.com/dp/B0HY1C84ZJ) — 112 pages · 6 × 9 in · hardcover · essays · $18.99 · 양장본 에세이 4호, 붙잡고 있는 것들을 내려놓는 24편 (Ordinary Days Essays Vol. 4)
 
 ## 무료 게임과 웹 앱
-- [몽땅 게임 (루트)](https://kimyoungho1976.github.io/mongddang-games/): 설치 없이 브라우저에서 바로 하는 PWA 웹 게임 5종
+- [몽땅 게임 (루트)](https://kimyoungho1976.github.io/mongddang-games/): 설치 없이 브라우저에서 바로 하는 무료 웹 게임 6종 (PWA 5종 + 신작 데모 1종)
+- [🔥 《흑수저 vs 금수저 — 돈지랄의 세계》 무료 데모 v3.2.20](https://kimyoungho1976.github.io/mongddang-games/dirt-vs-gold-spoon/) — 흑수저도 인생한방! 돈이 무기인 액션 RPG. 스킬 25종 실사 컷인, 미궁 4단계·금수저 구역·재벌 타워. 설치·회원가입 없이 브라우저에서 바로 (PC 권장 · 15세 이용가 · 약 24MB)
 - [손끝의 왕국](https://kimyoungho1976.github.io/mongddang-games/wasd-strategy-arcade/) — WASD로 움직이는 전략·전술 오락실. 설치 없이 바로.
 - [차도녀 마음 열기 챌린지](https://kimyoungho1976.github.io/mongddang-games/chadonya-heart-rush/) — 대화로 마음을 여는 스토리 게임. 모바일 방향패드 지원.
 - [황금 동전 쌓기](https://kimyoungho1976.github.io/mongddang-games/gold-coin-tower/) — 동전을 쌓아 올리는 키우기 게임. 한 판 1분.
