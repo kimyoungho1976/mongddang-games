@@ -603,7 +603,17 @@
       <a href="chadonya-heart-rush/privacy.html">차도녀 마음 열기</a> ·
       <a href="animal-pilot-mission/privacy.html">동물 비행기</a> ·
       <a href="scissors-king-cut/privacy.html">가위왕</a></p>
-  </footer>
+  <div class="vc-line" style="margin-top:8px;font-size:14px;line-height:1.5;color:#9AA7C7" title="쿠키 없음 · 개인정보 수집 없음 · 페이지가 열린 횟수를 셉니다">
+  <span>👀 오늘 <b class="vc-today" style="color:#EAF0FF">–</b>명 방문 · 누적 <b class="vc-all" style="color:#EAF0FF">–</b>명</span>
+  <a href="visitors/" style="margin-left:8px;text-decoration:underline">방문자 통계</a>
+</div>
+<script>
+(function(){var NS='mongddang-games',B='https://abacus.jasoncameron.dev',P='home';
+var d=new Date(Date.now()+9*3600000).toISOString().slice(0,10).replace(/-/g,'');
+function go(k,sel){fetch(B+'/hit/'+NS+'/'+P+'-'+k).then(function(r){return r.json()}).then(function(j){if(j&&j.value!=null)document.querySelectorAll(sel).forEach(function(e){e.textContent=Number(j.value).toLocaleString('ko-KR')})}).catch(function(){})}
+go('d-'+d,'.vc-today');go('all','.vc-all');})();
+</script>
+</footer>
 </div>
 
 <!-- PC용 QR 모달 -->
