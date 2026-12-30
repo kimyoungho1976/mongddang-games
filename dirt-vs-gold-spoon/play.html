@@ -1067,7 +1067,7 @@ const SFX_GAIN = {
 };
 
 const BGM_TRACKS = { rags: 'bgm_rags', maze: 'bgm_maze', gold: 'bgm_gold' };
-const BGM_GAIN = Math.pow(10, -16 / 20);  // v3.2.3: −16 dB (0.1585) — 효과음·날씨 앰비언스가 또렷이 들리게
+const BGM_GAIN = Math.pow(10, -4 / 20);  // v3.2.24: −4 dB (0.631) — 사용자 「배경음이 전혀 안 들린다」 → −16dB에서 올림
 const BGM_FADE = 1.0;                      // 크로스페이드 1.0초
 const SOUND_STORE_KEY = 'dvg_sound_v1';
 const VOL_LEVELS = [100, 70, 40, 0];
@@ -1381,7 +1381,7 @@ const Sound = {
       buffers: Object.keys(this.buffers).length, loadTotal: this.loadTotal,
       vol: this.vol(), volIdx: this.volIdx, volLabel: this.volLabel(),
       masterGain: this.master ? +this.master.gain.value.toFixed(3) : null,
-      bgm: this.bgmTag, bgmGain: this.bgmGain ? +this.bgmGain.gain.value.toFixed(4) : null, bgmGainDb: -16, bgmTargetGain: +BGM_GAIN.toFixed(4), bgmFade: BGM_FADE, amb: this.ambQA(),
+      bgm: this.bgmTag, bgmGain: this.bgmGain ? +this.bgmGain.gain.value.toFixed(4) : null, bgmGainDb: -4, bgmTargetGain: +BGM_GAIN.toFixed(4), bgmFade: BGM_FADE, amb: this.ambQA(),
       activeVoices: this.active, maxVoices: this.maxVoices,
       played: this.stats.played, skipped: this.stats.skipped, calls: this.stats.calls, unknown: this.stats.unknown, ducks: this.stats.ducks,
       byName: this.stats.byName, byFile: this.stats.byFile, bgmSwitches: this.stats.bgmSwitches, errors: this.stats.errors.slice(0, 20),
@@ -20490,6 +20490,7 @@ const V3222 = {
       if (typeof CANVAS !== 'undefined' && CANVAS && CANVAS.addEventListener) {
         CANVAS.addEventListener('mousedown', () => {
           if (!this.isFirstPerson()) return;
+          if (G.modal) return; /* v3.2.24: 모달(영입 제안 등)이 떠 있으면 포인터 락 금지 — 커서로 버튼 클릭 */
           try { if (document.pointerLockElement !== CANVAS && CANVAS.requestPointerLock) { const pr = CANVAS.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } } catch (e) {}
         });
       }
@@ -21360,6 +21361,8 @@ const V3223 = {
 
   /* ---------------------------------------------------------------- §21 크루 5인조 (전장) */
   drawCrew(ctx, t) {
+    /* v3.2.24: 개인 플레이(솔로)에서는 크루 5인조가 따라다니지 않는다 — 팀플레이에서만 동행 */
+    if (typeof V3222 !== 'undefined' && V3222.playMode && V3222.playMode() !== 'team') return;
     const v = G.v15; if (!v || !v.crew5 || !v.crew5.members) return;
     const zm = (typeof V3222 !== 'undefined' && V3222.zoomEffective) ? V3222.zoomEffective() : 1;
     for (const m of v.crew5.members) {
@@ -22218,6 +22221,65 @@ try {
     DVG.v23RunBossPattern = (name) => { const e = G.enemies.find(x => !x.dead && x.def && !x.def.boss); if (e) { runPattern(e, name || 'zone', 120); return true; } return false; };
   }
 } catch (e) {}
+
+/* ============================================================================
+ * 《흑수저 vs 금수저》 v3.2.24 — 2026-12-31 00:0x 사용자 실플레이 긴급 수정
+ *  ① 1인칭 포인터 락 + 모달: 모달이 뜨면 락 해제, 모달 중엔 락 금지(커서·클릭 복구)
+ *  ② 1인칭 마우스 조준: 커서 방향으로 조준(한쪽 고정 사격 수정)
+ *  ③ (02c_sound.js) BGM −16dB → −4dB  · ④ (20_v3223.js) 솔로에서 크루 5인조 미동행
+ * ============================================================================ */
+const V24 = 'v3.2.24';
+try { if (typeof V3223 !== 'undefined') V3223.VERSION = V24; } catch (e) {}
+try { if (typeof V3222 !== 'undefined') V3222.VERSION = V24; } catch (e) {}
+try {
+  if (typeof V3217 !== 'undefined' && V3217.docTitle) {
+    const _dt24 = V3217.docTitle.bind(V3217);
+    V3217.docTitle = function () { return _dt24().replace(/v3\.2\.23/g, V24); };
+    try { document.title = V3217.docTitle(); } catch (e) {}
+  }
+} catch (e) {}
+
+/* ── ① 모달이 열리면 1인칭 포인터 락을 푼다 (커서가 다시 움직이고 버튼을 누를 수 있게) */
+(function () {
+  try {
+    if (typeof openModal === 'function') {
+      const _open24 = openModal;
+      openModal = function (m) {
+        try { if (typeof document !== 'undefined' && document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); } catch (e) {}
+        try { if (window.Sound && Sound.ctx && Sound.ctx.state === 'suspended') Sound.ctx.resume(); } catch (e) {}
+        return _open24(m);
+      };
+    }
+  } catch (e) {}
+  try {
+    if (typeof closeModal === 'function') {
+      const _close24 = closeModal;
+      closeModal = function () { const r = _close24.apply(this, arguments); try { G.mouse.down = false; } catch (e) {} return r; };
+    }
+  } catch (e) {}
+
+  /* ── ② 1인칭(포인터 락이 아닐 때) 조준은 커서가 가리키는 방향으로 */
+  try {
+    if (typeof V3222 !== 'undefined' && V3222.updateMouseWorld) {
+      const _umw24 = V3222.updateMouseWorld.bind(V3222);
+      V3222.updateMouseWorld = function () {
+        _umw24();
+        const p = G.player; if (!p) return;
+        let locked = false;
+        try { locked = (typeof document !== 'undefined' && typeof CANVAS !== 'undefined' && CANVAS && document.pointerLockElement === CANVAS); } catch (e) {}
+        if (!G.modal && !locked && G.mouse && G.mouse.inside) {
+          const F = 900 * (G.zoom || 1);
+          const ang = (p.face || 0) + Math.atan2(G.mouse.x - VIEW_W / 2, F);
+          G.mouse.wx = p.x + Math.cos(ang) * 220; G.mouse.wy = p.y + Math.sin(ang) * 220;
+          if (G.fpAim != null) { /* noop */ }
+          G.fpAimAng = ang;
+        } else if (locked) {
+          G.fpAimAng = p.face;
+        }
+      };
+    }
+  } catch (e) {}
+})();
 
 </script>
 </body>
