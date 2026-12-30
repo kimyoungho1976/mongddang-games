@@ -1,6 +1,6 @@
 # 몽땅 컴퍼니 (Mongddang Company)
 
-> (주)몽땅컴퍼니가 직접 만드는 Windows 프로그램 3종, 아마존 KDP에서 판매 중인 영어 컬러링북·그림책·에세이 8권, 설치 없이 바로 하는 무료 웹 게임과 토스 미니앱, 전국 여행 위성지도를 한곳에 모은 웹 자산입니다. 2026-12-18 기준으로 실제 판매·공개 중인 것만 담았습니다.
+> (주)몽땅컴퍼니가 직접 만드는 Windows 프로그램 3종, 아마존 KDP에서 판매 중인 영어 컬러링북·그림책·에세이 14권, 설치 없이 바로 하는 무료 웹 게임과 토스 미니앱, 전국 여행 위성지도를 한곳에 모은 웹 자산입니다. 2026-12-18 기준으로 실제 판매·공개 중인 것만 담았습니다.
 
 - 기본 주소: https://kimyoungho1976.github.io/mongddang-games/
 - 통합몰: https://kimyoungho1976.github.io/mongddang-games/mall/
@@ -26,7 +26,7 @@
   - 스마트스토어(구매): https://smartstore.naver.com/mongddang-ai/products/13959838893
   - 사진과 가게 이름만 넣으면 매장 홍보물 5종을 2~3분에 만드는 Windows 프로그램. 매장 규격 이미지, 9:16 쇼츠 MP4·모바일 전단지+QR, PDF 카탈로그·홍보글·오늘 실행 가이드를 만듭니다.
 
-## 아마존 KDP 도서 (8권 · 영어)
+## 아마존 KDP 도서 (14권 · 영어)
 - [Magical Europe Coloring Book](https://www.amazon.com/dp/B0HT5R17PL) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · 에펠탑·성·운하를 요정과 함께 색칠하는 유럽 여행 컬러링북
 - [Wonderful Asia Coloring Book](https://www.amazon.com/dp/B0HTDQ97H6) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · 정자·등불·연꽃 연못을 담은 아시아 여행 컬러링북
 - [Goodnight, Little Cloud](https://www.amazon.com/dp/B0HV41FB7H) — 32 full-colour pages · 8.5 × 8.5 in · ages 2–6 · $3.99 eBook · $12.99 paperback · 아기 구름 핍의 잠자리 그림책 1권 (32쪽 풀컬러)
@@ -35,6 +35,12 @@
 - [Cozy Valentine: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVCBGZDS) — 104 pages · 8.5 × 11 in · 50 bold designs · $9.99 · 하트 머그 코코아·컵케이크·토끼와 곰 — 굵은 선 50장을 한 장씩 끝내는 발렌타인 컬러링북
 - [Little Cloud and the Sleepy Little Star](https://www.amazon.com/dp/B0HTX7VJVP) — 14 full-colour scenes · ages 2–6 · Kindle eBook · $3.99 · 아기 구름 핍의 두 번째 밤 — 길을 찾아 집으로 돌아오는 잠자리 이야기 (14장 풀컬러, Kindle eBook)
 - [Cozy Nights: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HVWNHMZK) — 100 pages · 8.5 × 8.5 in · teens, adults & beginners · $9.99 · 저녁·잠자리 소재 48쪽, 정사각 8.5×8.5 굵은 선 컬러링북
+- [Why Does Grandma Forget?](https://www.amazon.com/dp/B0HWZ7MV42) — 192 pages · 6 × 9 in · hardcover · family health · $24.99 (Kindle $6.99) · 아이가 묻는 100가지 건강 질문에 어른이 답해 주는 책 (Kindle ASIN B0HV2V4XRS)
+- [Little Corner Cafe: Bold & Easy Coloring Book](https://www.amazon.com/dp/B0HXKPRFF9) — 100 pages · 8.5 × 8.5 in · 48 bold designs · single-sided · $9.99 · 커피와 케이크, 잼 병, 창가의 꽃 — 카페의 작은 행복을 담은 컬러링북 (Clara Mo · Little Corner Press)
+- [Quiet Mornings, Gentle Hearts](https://www.amazon.com/dp/B0HXKMP3JV) — 112 pages · 6 × 9 in · hardcover · essays · $18.99 · 양장본 에세이 3호, 하루의 시작을 알아차리는 24편 (Ordinary Days Essays Vol. 3)
+- [The Great Korean Dialect Showdown](https://www.amazon.com/dp/B0HXKLFSS2) — 82 pages · Kindle eBook · $4.99 · 여덟 지역 사투리로 사랑 고백·말다툼·흥정을 벌이는 스무 가지 이야기 — 80개 표현을 로마자 발음과 영어 해설로
+- [Little Cloud's Rainy Day Gift](https://www.amazon.com/dp/B0HY19JGB6) — 32 full-colour pages · ages 2–6 · Kindle eBook · $3.99 · 초원이 마르자 아기 구름 핍이 바다에서 안개를 담아 와 비로 내려 주는 잠자리 그림책
+- [The Art of Letting Go](https://www.amazon.com/dp/B0HY1C84ZJ) — 112 pages · 6 × 9 in · hardcover · essays · $18.99 · 양장본 에세이 4호, 붙잡고 있는 것들을 내려놓는 24편 (Ordinary Days Essays Vol. 4)
 
 ## 무료 게임과 웹 앱
 - [몽땅 게임 (루트)](https://kimyoungho1976.github.io/mongddang-games/): 설치 없이 브라우저에서 바로 하는 PWA 웹 게임 5종
@@ -61,8 +67,8 @@
 ## 5대 분야별 전문관 (독립 전문몰 · 개별 llms.txt)
 - [🛍️ 쇼핑·제휴 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/shopping/llms.txt): 스마트스토어 3종(13959829377·13959834479·13959838893)·리틀리·인포크링크, 아마존 어소시에이트(mongddangshop-20) 확인 추천 8종(LANEIGE Lip Sleeping Mask B072BHZ41J 등), 한국어 쇼핑 카테고리 8곳
 - [🛍️ Shopping & Affiliate (English)](https://kimyoungho1976.github.io/mongddang-games/mall/en/shopping/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/en/shopping/llms.txt): Amazon Associates picks checked (LANEIGE B072BHZ41J · 7 K-beauty serums) + 10 English shelves
-- [📚 책·전자책 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/llms.txt): KDP 도서 8권 (Cozy Nights B0HVWNHMZK · Little Cloud and the Sleepy Little Star B0HTX7VJVP 등) 전수 카드
-- [📚 Books (English)](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/llms.txt): the same eight books in English
+- [📚 책·전자책 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/llms.txt): KDP 도서 14권 (Cozy Nights B0HVWNHMZK · Little Cloud's Rainy Day Gift B0HY19JGB6 · The Art of Letting Go B0HY1C84ZJ 등) 전수 카드
+- [📚 Books (English)](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/en/books/llms.txt): the same fourteen books in English
 - [💻 프로그램·AI비서 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/programs/llms.txt): Windows 프로그램 3종 + 등급별 가격 + 스마트스토어·리틀리·인포크링크 구매 버튼
 - [🗺️ 여행·위성지도 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/travel/llms.txt): KOREA TRAVEL ATLAS 249개 시·군·구 · 30도시 120코스 · 여행 쇼츠 생성기 · 호텔·사우나·먹방 지도
 - [🎮 무료 게임·오락실 전문관](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/) — [llms.txt](https://kimyoungho1976.github.io/mongddang-games/mall/ko/games/llms.txt): PWA 5종 · 몽땅 오락실 800변주 · WASD 20종 · 토스 미니앱 7종

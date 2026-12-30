@@ -56,7 +56,7 @@
   - 주요 기능: 매장 규격 이미지 (1:1 썸네일 2종 · 세로 상세페이지 통이미지 1000px); 9:16 쇼츠 MP4 (1080×1920 H.264, 한국어 더빙·움직이는 자막); 모바일 전단지 HTML + 인쇄용 QR 스티커 PNG (A4 4장); PDF 카탈로그 (표지·소개·메뉴·쿠폰 4쪽); 블로그 제목·본문·인스타 문구·해시태그 30개 + 실행 가이드
   - 스마트스토어 상품명: 올인원 0원 팩토리 PRO 전단지 QR PDF 쇼츠 홍보세트 자동생성 PC 프로그램
 
-## 4. 직접 출간한 아마존 KDP 도서 12권 (영어)
+## 4. 직접 출간한 아마존 KDP 도서 14권 (영어)
 - [Magical Europe Coloring Book](https://www.amazon.com/dp/B0HT5R17PL) — 104 pages · 8.5 × 11 in · ages 4–8 · 가격은 아마존 페이지에서 확인 · ASIN B0HT5R17PL
   - 에펠탑·성·운하를 요정과 함께 색칠하는 유럽 여행 컬러링북
   - A fairy coloring book through Paris, castles and canals
@@ -94,6 +94,12 @@
 - [The Great Korean Dialect Showdown](https://www.amazon.com/dp/B0HXKLFSS2) — 82 pages · Kindle eBook · $4.99 · ASIN B0HXKLFSS2
   - 여덟 지역 사투리로 사랑 고백·말다툼·흥정을 벌이는 스무 가지 이야기 — 80개 표현을 로마자 발음과 영어 해설로 풀어낸 유머 에세이
   - Twenty stories and eighty expressions from eight provinces, with romanised pronunciation and plain-English notes
+- [Little Cloud's Rainy Day Gift](https://www.amazon.com/dp/B0HY19JGB6) — 32 full-colour pages · ages 2–6 · Kindle eBook · $3.99 · ASIN B0HY19JGB6
+  - 초원이 바싹 마르자 아기 구름 핍이 바다로 날아가 안개를 담아 와 조용히 비로 내려 주는 잠자리 그림책 (14장 풀컬러, Kindle eBook)
+  - A gentle rhyming bedtime story about kindness and rain
+- [The Art of Letting Go](https://www.amazon.com/dp/B0HY1C84ZJ) — 112 pages · 6 × 9 in · hardcover · essays · $18.99 · ASIN B0HY1C84ZJ (ISBN 9798151688499)
+  - 양장본 에세이 4호, 붙잡고 있는 것들을 내려놓고 용서하며 다음을 위한 자리를 만드는 24편 (Ordinary Days Essays Vol. 4)
+  - Essays on release, forgiveness, and making room for what comes next
 
 ## 5. 무료 게임·미니앱 (몰 내)
 - 무료 게임 6종: 손끝의 왕국, 차도녀 마음 열기 챌린지, 황금 동전 쌓기, 동물 비행기 임무, 가위왕, 몽땅 오락실
@@ -106,7 +112,7 @@
 ## 6. English Mall
 - 허브: https://kimyoungho1976.github.io/mongddang-games/mall/en/
 - 영어 카테고리 10개: Beauty & Personal Care, Clothing Shoes & Jewelry, Electronics, Grocery & Gourmet Food, Health & Household, Home & Kitchen, Patio Lawn & Garden, Pet Supplies, Sports & Outdoors, Tools & Home Improvement
-- 영어 KDP 도서 12권(3~4장) 및 K-뷰티 추천 7종 수록
+- 영어 KDP 도서 14권(3~4장) 및 K-뷰티 추천 7종 수록
 
 ## 7. 고지
 - 이 몰은 쿠팡 파트너스, 토스쇼핑 쉐어링크, 트립닷컴·마이리얼트립 제휴 활동의 일환으로 일정액의 수수료를 받습니다.

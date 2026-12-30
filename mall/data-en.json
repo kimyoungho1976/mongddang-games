@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-30",
  "brand": "Mongddang",
  "usdRate": 1317.6,
  "notices": {
@@ -427,6 +427,32 @@
    "url": "https://www.amazon.com/dp/B0HXKLFSS2",
    "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/great-korean-dialect-showdown.jpg",
    "brand": "Mongddang",
+   "pairs": []
+  },
+  {
+   "slug": "rainy-day-gift",
+   "vol": 13,
+   "title": "Little Cloud's Rainy Day Gift",
+   "sub": "A Gentle Story About Kindness and Rain",
+   "spec": "32 full-colour pages · ages 2–6 · Kindle eBook",
+   "price": "$3.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HY19JGB6",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/rainy-day-gift.jpg",
+   "brand": "Mongddang",
+   "pairs": []
+  },
+  {
+   "slug": "the-art-of-letting-go",
+   "vol": 14,
+   "title": "The Art of Letting Go",
+   "sub": "Essays on release, forgiveness, and making room for what comes next",
+   "spec": "112 pages · 6 × 9 in · hardcover · essays",
+   "price": "$18.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HY1C84ZJ",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/the-art-of-letting-go.jpg",
+   "brand": "Ordinary Days Essays · Vol. 4",
    "pairs": []
   }
  ],

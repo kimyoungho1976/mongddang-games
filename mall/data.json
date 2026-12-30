@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-30",
  "site": {
   "brand": "몽땅 컴퍼니몰",
   "operator": "(주)몽땅컴퍼니",
@@ -634,6 +634,34 @@
      "brand": "Mongddang",
      "pairs": [],
      "theme": "한국 문화·유머 · 여덟 지역의 말투"
+    },
+    {
+     "slug": "rainy-day-gift",
+     "name": "Little Cloud's Rainy Day Gift",
+     "ko": "잠자리 그림책 — 초원이 바싹 마르고 데이지가 고개를 들지 못하자, 아기 구름 핍이 바다로 날아가 안개를 가득 담아 와 조용히 비로 내려 주는 이야기 (Kindle eBook)",
+     "spec": "32쪽 풀컬러 · 만 2~6세 · Kindle eBook",
+     "price": "$3.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HY19JGB6",
+     "img": "assets/books/rainy-day-gift.jpg",
+     "imgAlt": "Little Cloud's Rainy Day Gift 표지",
+     "brand": "Mongddang",
+     "pairs": [],
+     "theme": "잠자리 그림책 · 아기 구름 핍의 비 오는 날 선물"
+    },
+    {
+     "slug": "the-art-of-letting-go",
+     "name": "The Art of Letting Go",
+     "ko": "양장본 에세이 4호 — 오래 옮겨 다니기만 하고 열어 본 적 없는 상자, 9년째 못 돌려준 빌린 외투, 안전하다고 느끼지 못해 달아 둔 네 개의 자물쇠처럼 붙잡고 있는 것들을 살피는 24편. 편마다 ‘남겨 둘 질문’과 ‘작은 실천’이 따릅니다 (Ordinary Days Essays Vol. 4)",
+     "spec": "112쪽 · 6×9 in · 하드커버 · 영어",
+     "price": "$18.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HY1C84ZJ",
+     "img": "assets/books/the-art-of-letting-go.jpg",
+     "imgAlt": "The Art of Letting Go 표지",
+     "brand": "Ordinary Days Essays · Vol. 4",
+     "pairs": [],
+     "theme": "양장본 에세이 4호 · 내려놓음과 용서"
     }
    ],
    "empty": "책 목록을 준비 중입니다."
