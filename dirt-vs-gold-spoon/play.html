@@ -20675,9 +20675,10 @@ function v23FieldZones() {
     ];
   }
   return [
-    { x: 1030, y: 866, w: 210, h: 112, name: '마을 입구 세이프존' },
-    { x: 1220, y: 400, w: 140, h: 104, name: '골목 세이프존' },
-    { x: 1070, y: 1090, w: 190, h: 96, name: '강변 세이프존' },
+    /* v3.2.24: 사용자 「세이프존이 한곳에 몰려 있다 — 삼각형으로 거리를 벌려라」 → 필드 전역에 삼각형으로 분산 */
+    { x: 900, y: 545, w: 200, h: 110, name: '마을 입구 세이프존' },
+    { x: 4500, y: 150, w: 200, h: 100, name: '중앙 골목 세이프존' },
+    { x: 8500, y: 745, w: 200, h: 110, name: '동쪽 강변 세이프존' },
   ];
 }
 function v23MazeZones() {
@@ -22276,6 +22277,25 @@ try {
         } else if (locked) {
           G.fpAimAng = p.face;
         }
+      };
+    }
+  } catch (e) {}
+})();
+
+/* ── ⑤ 왼쪽 아래 미니맵 복원 (사용자 「왼쪽 아래 미니맵 없어졌어」) ── */
+(function () {
+  try {
+    if (typeof V3223 !== 'undefined' && V3223.drawHUD && typeof TEAM14 !== 'undefined' && TEAM14.drawMinimap) {
+      const _dh24 = V3223.drawHUD.bind(V3223);
+      V3223.drawHUD = function (ctx, t) {
+        _dh24(ctx, t);
+        try {
+          if (G.state !== 'play' || G.modal) return;
+          const old = TEAM14.MINI;
+          TEAM14.MINI = { x: 12, y: VIEW_H - 26 - 8 - 84, w: 150, h: 84 };
+          TEAM14.drawMinimap(ctx, t);
+          TEAM14.MINI = old;
+        } catch (e) {}
       };
     }
   } catch (e) {}
