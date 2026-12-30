@@ -1,0 +1,16 @@
+# Free Games Hall — Mongddang (llms.txt)
+
+> Free browser games, no install, no sign-up. Featured: Rags vs Riches — The World of Money Flex, free web demo v3.2.20.
+- URL: https://kimyoungho1976.github.io/mongddang-games/mall/en/games/
+- Demo page: https://kimyoungho1976.github.io/mongddang-games/dirt-vs-gold-spoon/ · Play: https://kimyoungho1976.github.io/mongddang-games/dirt-vs-gold-spoon/play.html?lang=en
+- Free? Yes. No install, no account, no payment; in-game money is game currency only.
+- Controls (PC keyboard & mouse): WASD move · click/Space fire · 1–3 skills (3 slots) · F interact · Shift dodge · Q/right-click parry · I inventory · B shop · K skill market · P save.
+- Skills: up to 3 slots; preview and buy 25 skills in the skill market (K).
+- Lobby: Entrance & Repair Shop lobby first — check weapon, 6 armor slots and 3 skill slots, then Sortie! (?skipLobby=1 to skip).
+- Save: auto-save in the browser + Export/Import save code (JSON); reset asks for double confirmation.
+- Recording: in-game record/save button downloads a .webm; auto-framed 9:16 Shorts and a 100+ Shorts pool are planned for the next version.
+- Crew of five (Seoa, Jiwoo, Hayun, Sua, Arin); giant-form live-action cut-ins on ultimates.
+- Rated 15+. No real companies, people or brands. PC recommended (opens on phones but needs a keyboard).
+- Language: 한국어 · English · 日本語 (?lang=en / ?lang=ja).
+- QA: v3.2.20 build QA 22/22 pass · 0 console errors · 0 external requests · 106 images, 87 audio, 31 embedded videos (25 skill cut-ins) · 6-chunk 10,240px map · default speed 0.7x. Not yet verified: low-spec laptop FPS, speaker audio listening, phone touch controls.
+- PWA games (5): Kingdom at Your Fingertips, Chado-nyeo Heart Rush, Golden Coin Tower, Animal Pilot Mission, Scissors King.
