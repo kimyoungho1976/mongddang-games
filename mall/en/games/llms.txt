@@ -2,6 +2,7 @@
 
 > Free browser games, no install, no sign-up. Featured: Rags vs Riches — The World of Money Flex, free web demo v3.2.21.
 - URL: https://kimyoungho1976.github.io/mongddang-games/mall/en/games/
+- itch.io: https://neottorang.itch.io/dirt-vs-gold-spoon
 - Demo page: https://kimyoungho1976.github.io/mongddang-games/dirt-vs-gold-spoon/ · Play: https://kimyoungho1976.github.io/mongddang-games/dirt-vs-gold-spoon/play.html?lang=en
 - Free? Yes. No install, no account, no payment; in-game money is game currency only.
 - Controls (PC keyboard & mouse): WASD move · click/Space fire · 1–3 skills (3 slots) · F interact · Shift dodge · Q/right-click parry · I inventory · B shop · K skill market · P save.
