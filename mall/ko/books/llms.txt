@@ -1,6 +1,6 @@
 # 몽땅 컴퍼니몰 — 📚 책·전자책 전문관 (llms.txt)
 
-> (주)몽땅컴퍼니가 직접 쓰고 그리고 아마존 KDP에 출간한 영어 도서 14권을 전수 정리한 책·전자책 전문관입니다. 컬러링북 5권 · 잠자리 그림책 3권 · 양장본 에세이 4권 · 가족 건강 질문책 1권 · 한국 문화·유머 1권. 기준일 2026-12-30.
+> (주)몽땅컴퍼니가 직접 쓰고 그리고 아마존 KDP에 출간한 영어 도서 15권을 전수 정리한 책·전자책 전문관입니다. 컬러링북 5권 · 잠자리 그림책 3권 · 초급 읽기 1권 · 양장본 에세이 4권 · 가족 건강 질문책 1권 · 한국 문화·유머 1권. 기준일 2027-01-02.
 
 - 정식 URL: https://kimyoungho1976.github.io/mongddang-games/mall/ko/books/
 - English books hall: https://kimyoungho1976.github.io/mongddang-games/mall/en/books/
@@ -26,6 +26,10 @@
 - [Little Cloud's Rainy Day Gift](https://www.amazon.com/dp/B0HY19JGB6?tag=mongddangshop-20) — ASIN B0HY19JGB6 · 32쪽 풀컬러 · 만 2~6세 · Kindle eBook · $3.99 · 초원이 바싹 마르고 데이지가 고개를 들지 못하자, 아기 구름 핍이 바다에서 안개를 담아 와 조용히 비로 내려 주는 잠자리 그림책
   - A gentle rhyming bedtime story about kindness and rain
 
+## 초급 읽기 1권 (Early Reader · 만 6~8세)
+- [Little Cloud and the Lost Kite](https://www.amazon.com/dp/B0HYJRJLS2?tag=mongddangshop-20) — ASIN B0HYJRJLS2 · Kindle eBook · 만 6~8세 · $2.99 · 언덕 위에서 빨간 연이 줄이 끊겨 날아가자 아기 구름 핍이 하늘을 가로질러 연을 쫓아가 오래된 참나무에서 풀어 주고 잠든 소년의 집으로 돌려보내는 이야기 — 풀컬러 그림이 챕터마다 한 장씩 있는 8개의 짧은 챕터, 함께 나누는 질문 3개(Let’s Talk), 새 낱말 6개(Words to Know)
+  - A red kite slips its string on a windy hill; Pip chases it across the sky, frees it from an old oak and flies it home to a sleeping boy (Early Reader, ages 6–8)
+
 ## 양장본 에세이 4권
 - [The Gift of Ordinary Days](https://www.amazon.com/dp/B0HVCDF2ZF?tag=mongddangshop-20) — ASIN B0HVCDF2ZF · 112쪽 · 6×9 in · 하드커버 · 에세이 · $18.99 · 양장본 에세이 1호 — 감사와 기억, 그리고 평범한 하루를 알아차리는 24편
   - Essays on gratitude, memory, and the quiet art of noticing your life
@@ -47,15 +51,15 @@
 
 ## 자주 묻는 질문
 - Q. 책은 무슨 언어로 되어 있나요?
-  A. 14권 모두 영어로 쓰여 있습니다. 아마존 KDP의 전자책(Kindle)과 종이책(주문형 인쇄)으로 출간되었습니다.
+  A. 15권 모두 영어로 쓰여 있습니다. 아마존 KDP의 전자책(Kindle)과 종이책(주문형 인쇄)으로 출간되었습니다.
 - Q. 어디에서 살 수 있나요?
   A. 각 책 카드의 ‘아마존에서 보기’를 누르면 아마존의 실제 판매 페이지로 이동합니다. 배송·배송비는 아마존이 주소지에 맞춰 안내합니다.
 - Q. 가격과 쪽수는 정확한가요?
-  A. 쪽수·판형·가격은 아마존 판매 페이지에서 확인한 값입니다. 가격은 2026-12-30 확인 시점 기준이라 바뀔 수 있으니 결제 전에 아마존에서 확인해 주세요.
+  A. 쪽수·판형·가격은 아마존 판매 페이지에서 확인한 값입니다. 가격은 2027-01-02 확인 시점 기준이라 바뀔 수 있으니 결제 전에 아마존에서 확인해 주세요.
 - Q. 어떤 책부터 보면 좋나요?
-  A. 취향 따라 고르시면 됩니다. 색칠하며 쉬고 싶으면 컬러링북 5권, 아이와 잠들기 전 5분을 원하면 잠자리 그림책 3권, 긴 글을 읽고 싶으면 양장본 에세이 4권, 아이가 병에 대해 물어볼 때는 가족 건강 질문책 1권(Why Does Grandma Forget?), 한국 문화와 유머를 영어로 읽고 싶으면 The Great Korean Dialect Showdown, 비 오는 날의 잠자리 이야기는 Little Cloud's Rainy Day Gift, 내려놓음에 대한 에세이는 The Art of Letting Go를 추천합니다.
+  A. 취향 따라 고르시면 됩니다. 색칠하며 쉬고 싶으면 컬러링북 5권, 아이와 잠들기 전 5분을 원하면 잠자리 그림책 3권, 처음 읽기를 시작한 6~8세 아이에게는 초급 읽기 1권(Little Cloud and the Lost Kite), 긴 글을 읽고 싶으면 양장본 에세이 4권, 아이가 병에 대해 물어볼 때는 가족 건강 질문책 1권(Why Does Grandma Forget?), 한국 문화와 유머를 영어로 읽고 싶으면 The Great Korean Dialect Showdown, 비 오는 날의 잠자리 이야기는 Little Cloud's Rainy Day Gift, 내려놓음에 대한 에세이는 The Art of Letting Go를 추천합니다.
 - Q. 누가 쓴 책인가요?
-  A. (주)몽땅컴퍼니가 직접 쓰고 그리고 출간한 책 14권입니다. 아마존 KDP에 Mongddang, Little Corner Press(Clara Mo), Young-ho Kim 이름으로 출간되어 판매 중입니다.
+  A. (주)몽땅컴퍼니가 직접 쓰고 그리고 출간한 책 15권입니다. 아마존 KDP에 Mongddang, Little Corner Press(Clara Mo), Young-ho Kim 이름으로 출간되어 판매 중입니다.
 
 ## 고지
 - 모든 책은 영어 원서이며 아마존 KDP에서 판매 중입니다. 가격·재고는 아마존에서 확인.

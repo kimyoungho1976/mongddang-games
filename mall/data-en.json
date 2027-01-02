@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2027-01-02",
  "brand": "Mongddang",
  "usdRate": 1317.6,
  "notices": {
@@ -453,6 +453,19 @@
    "url": "https://www.amazon.com/dp/B0HY1C84ZJ",
    "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/the-art-of-letting-go.jpg",
    "brand": "Ordinary Days Essays · Vol. 4",
+   "pairs": []
+  },
+  {
+   "slug": "lost-kite",
+   "vol": 15,
+   "title": "Little Cloud and the Lost Kite",
+   "sub": "A Story About Helping Something Find Its Way Home · Early Reader (Ages 6–8)",
+   "spec": "Kindle eBook · ages 6–8 · 8 short chapters, full-colour",
+   "price": "$2.99",
+   "status": "published",
+   "url": "https://www.amazon.com/dp/B0HYJRJLS2",
+   "img": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/books/lost-kite.jpg",
+   "brand": "Mongddang",
    "pairs": []
   }
  ],

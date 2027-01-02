@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2027-01-02",
  "site": {
   "brand": "몽땅 컴퍼니몰",
   "operator": "(주)몽땅컴퍼니",
@@ -662,6 +662,20 @@
      "brand": "Ordinary Days Essays · Vol. 4",
      "pairs": [],
      "theme": "양장본 에세이 4호 · 내려놓음과 용서"
+    },
+    {
+     "slug": "lost-kite",
+     "name": "Little Cloud and the Lost Kite",
+     "ko": "초급 읽기(Early Reader) 6~8세 — 언덕 위에서 빨간 연이 줄이 끊겨 저녁 하늘로 날아가자, 아기 구름 핍이 하늘을 가로질러 연을 쫓아가 오래된 참나무에 걸린 연을 풀어 주고 잠든 소년의 집으로 데려다줍니다. 풀컬러 그림이 챕터마다 한 장씩 있는 8개의 짧은 챕터, 처음 읽기를 시작한 아이를 위한 짧고 쉬운 문장, 함께 나누는 질문 3개(Let’s Talk), 새 낱말 6개와 쉬운 뜻풀이(Words to Know)를 담았습니다 (Kindle eBook)",
+     "spec": "Kindle eBook · 만 6~8세 · 8개 챕터 풀컬러",
+     "price": "$2.99",
+     "status": "published",
+     "url": "https://www.amazon.com/dp/B0HYJRJLS2",
+     "img": "assets/books/lost-kite.jpg",
+     "imgAlt": "Little Cloud and the Lost Kite 표지",
+     "brand": "Mongddang",
+     "pairs": [],
+     "theme": "초급 읽기 · 아기 구름 핍과 잃어버린 연"
     }
    ],
    "empty": "책 목록을 준비 중입니다."
