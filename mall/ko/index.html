@@ -48,6 +48,31 @@
 .cta-btn:hover{filter:brightness(1.06)}
 .cta-btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .trust-line{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+
+/* ── 스마트스토어 새 상품 8종 (2027-01-02) ── */
+.ss-sec{margin:16px 0 0}
+.ss-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ss-head h2{margin:0;font-size:17px;letter-spacing:-.5px}
+.ss-pill{font-size:9.5px;font-weight:900;letter-spacing:.6px;color:#04321F;background:linear-gradient(180deg,#8CF2B9,#22C26E);border-radius:999px;padding:2px 8px}
+.ss-more{margin-left:auto;font-size:11.5px;font-weight:800;color:#0B6B45;background:#E6F9EF;border:1px solid #BDEBD2;border-radius:9px;padding:6px 10px;white-space:nowrap}
+.ss-sub{margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;letter-spacing:-.15px}
+.ss-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:9px;margin:11px 0 0}
+.ss-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ssc,#03C75A);border-radius:13px;padding:10px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:3px 10px;align-items:start;box-shadow:var(--shadow)}
+.ss-card>*:not(.ss-thumb){grid-column:2;min-width:0}
+.ss-card .ss-thumb{grid-column:1;grid-row:1/span 5;display:block;border-radius:10px;overflow:hidden;background:#F4F1EA;aspect-ratio:1/1}
+.ss-card .ss-thumb img{width:100%;height:100%;object-fit:cover}
+.ss-card .ss-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ss-card .ss-cat{font-size:10px;font-weight:800;color:#0B6B45;background:#E6F9EF;border-radius:999px;padding:2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-card .ss-no{font-size:10.5px;font-weight:900;color:var(--ssc,#03C75A);letter-spacing:.4px}
+.ss-card .ss-name{font-size:13px;font-weight:800;letter-spacing:-.35px;line-height:1.38;color:var(--ink)}
+.ss-card .ss-price{margin:0;font-size:16px;font-weight:900;color:var(--accent-d);letter-spacing:-.5px}
+.ss-card .ss-price s{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px}
+.ss-card .ss-price em{font-style:normal;font-size:10.5px;font-weight:800;color:#C2411F;margin-left:3px}
+.ss-card .ss-gift{margin:0;font-size:11px;font-weight:700;color:#8A5A00;line-height:1.4}
+.ss-card .ss-go{margin-top:4px;display:block;text-align:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(180deg,#05CE63,#00A64A);border-radius:9px;padding:8px 10px}
+.ss-note{margin:9px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+@media(min-width:560px){.ss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ss-card{grid-template-columns:116px minmax(0,1fr)}}
+@media(min-width:900px){.ss-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ss-card{grid-template-columns:minmax(0,1fr);gap:5px}.ss-card>*:not(.ss-thumb){grid-column:1}.ss-card .ss-thumb{grid-column:1;grid-row:auto}.ss-card .ss-name{min-height:2.76em}.ss-card .ss-go{margin-top:auto}}
 </style>
 <script type="application/ld+json" id="geo-jsonld">
 {
@@ -211,6 +236,9 @@
 <script type="application/ld+json" id="aeo-faq-jsonld">
 {"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/#faq", "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "몽땅 컴퍼니몰 한국어 카테고리에는 무엇이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "패션·잡화, 뷰티·스킨케어, 식품·간식, 건강·영양제, 생활·주방, 가전·IT 주변기기, 만원 이하 알뜰템, 토스특가·인기템, KDP 도서·동화책, 무료게임·미니앱, 자동차·장기렌트 안내, 너또랑(브랜드)까지 12개 사이트에 한국 상품 183개를 주제별로 나눴습니다."}}, {"@type": "Question", "name": "5대 분야 전문관은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "쇼핑·제휴, 책·전자책, 프로그램·AI비서, 여행·위성지도, 무료 게임·오락실 5개 전문관과 토스 미니앱 49종 전문관이 따로 있습니다."}}, {"@type": "Question", "name": "가격과 재고는 어디서 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상품 가격·재고·혜택은 쿠팡·토스에서 확인하세요. 쿠팡 상품은 2026년 11월 30일, 토스쇼핑 특가는 2026년 12월 7일 조회 값입니다."}}, {"@type": "Question", "name": "쿠팡·토스 링크에는 대가성 고지가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받고, 토스쇼핑 쉐어링크 활동의 일환으로 링크를 통한 구매가 발생하면 일정 수수료를 지급받습니다."}}, {"@type": "Question", "name": "토스 주력 미니앱은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "「오늘의 돈 정보」·「꿀꿀이 다이어트」·「차도녀 마음 열기」 3종입니다. 토스 앱 검색창에 이름을 입력하거나 전문관에서 바로 열어 볼 수 있습니다."}}]}
 </script>
+<script type="application/ld+json" id="smartstore-itemlist">
+{"@context": "https://schema.org", "@type": "ItemList", "@id": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/#smartstore", "name": "몽땅 컴퍼니 스마트스토어 새 상품 8종", "url": "https://kimyoungho1976.github.io/mongddang-games/mall/ko/#smartstore", "numberOfItems": 8, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "먼지털이 정전기 흡착 틈새 청소솔 2IN1 차량 침구 돌돌이 가정", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992168174.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992168174", "offers": {"@type": "Offer", "price": "14460", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992168174"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "돌돌이 클리너 롤러 먼지제거 3종 핸드 청소 밀대 길이조절 휴대", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992167700.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992167700", "offers": {"@type": "Offer", "price": "19590", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992167700"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "무릎보호대 다이얼 압박 러닝 등산 농구 아대 헬스 쿠션", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992167325.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992167325", "offers": {"@type": "Offer", "price": "19590", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992167325"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "등받이방석 메모리폼 사무 의자 허리 좌식 쿠션 시트 직장 바른", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992166808.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992166808", "offers": {"@type": "Offer", "price": "23010", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992166808"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "슬라이드 보드 실내 홈트 스케이트 매트 코어 유산소 운동 복근", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992166344.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992166344", "offers": {"@type": "Offer", "price": "15490", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992166344"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "공구세트 셀프 정비 공구함 렌치 줄자 드라이버 수리 가정 펜치", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992165908.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992165908", "offers": {"@type": "Offer", "price": "15490", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992165908"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "쌀통 대용량 계량형 잡곡 보관함 항아리 밀폐 원터치 쌀독 수납", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992165124.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992165124", "offers": {"@type": "Offer", "price": "26430", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992165124"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "에어 스텝퍼 밸런스 쿠션 지압 워킹 유산소 홈트 패드 코어", "image": "https://kimyoungho1976.github.io/mongddang-games/mall/assets/smartstore/13992164408.jpg", "url": "https://smartstore.naver.com/mongddang-ai/products/13992164408", "offers": {"@type": "Offer", "price": "26430", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://smartstore.naver.com/mongddang-ai/products/13992164408"}}}]}
+</script>
 </head>
 <body>
 <header class="hd">
@@ -265,6 +293,75 @@
     <p><b>🏬 5대 분야별 전문관</b> 쇼핑·제휴 / 책·전자책 / 프로그램·AI비서 / 여행·위성지도 / 무료 게임·오락실 + 📱 토스 미니앱 49종 — 분야별 독립 전문몰로 정리했습니다.</p>
     <a href="./shopping/">쇼핑·제휴 전문관 →</a>
   </div>
+  <section class="ss-sec" id="smartstore" aria-label="스마트스토어 새 상품 8종">
+  <div class="ss-head">
+    <h2>🛒 스마트스토어 새 상품 8종</h2>
+    <span class="ss-pill">NEW</span>
+    <a class="ss-more" href="https://smartstore.naver.com/mongddang-ai" target="_blank" rel="noopener">스마트스토어 전체 보기 ↗</a>
+  </div>
+  <p class="ss-sub">2027-01-02 스마트스토어(<b>mongddang-ai</b>)에 새로 올린 생활·청소·홈트 상품 8종입니다. 사진이나 상품명을 누르면 스마트스토어 상품 페이지가 바로 열립니다. 가격·재고·배송비는 스마트스토어에서 확인하세요.</p>
+  <div class="ss-grid">
+<article class="ss-card" style="--ssc:#00A8C6">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992168174" target="_blank" rel="noopener" aria-label="먼지털이 정전기 흡착 틈새 청소솔 2IN1 차량 침구 돌돌이 가정"><img src="../assets/smartstore/13992168174.jpg" alt="먼지털이 정전기 흡착 틈새 청소솔 2IN1 차량 침구 돌돌이 가정" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">청소용품 · 먼지떨이</span><span class="ss-no">01</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992168174" target="_blank" rel="noopener">먼지털이 정전기 흡착 틈새 청소솔 2IN1 차량 침구 돌돌이 가정</a>
+  <p class="ss-price">14,460원 <s>15,220원</s> <em>4% 할인</em></p>
+  <p class="ss-gift">🎁 사은품: 수동 보풀제거기(색상·디자인 랜덤)</p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992168174" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+<article class="ss-card" style="--ssc:#E0A100">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992167700" target="_blank" rel="noopener" aria-label="돌돌이 클리너 롤러 먼지제거 3종 핸드 청소 밀대 길이조절 휴대"><img src="../assets/smartstore/13992167700.jpg" alt="돌돌이 클리너 롤러 먼지제거 3종 핸드 청소 밀대 길이조절 휴대" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">청소용품 · 테이프클리너</span><span class="ss-no">02</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992167700" target="_blank" rel="noopener">돌돌이 클리너 롤러 먼지제거 3종 핸드 청소 밀대 길이조절 휴대</a>
+  <p class="ss-price">19,590원 <s>20,620원</s> <em>4% 할인</em></p>
+  <p class="ss-gift">🎁 사은품: 수동 보풀제거기(색상·디자인 랜덤)</p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992167700" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+<article class="ss-card" style="--ssc:#E4572E">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992167325" target="_blank" rel="noopener" aria-label="무릎보호대 다이얼 압박 러닝 등산 농구 아대 헬스 쿠션"><img src="../assets/smartstore/13992167325.jpg" alt="무릎보호대 다이얼 압박 러닝 등산 농구 아대 헬스 쿠션" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">스포츠 · 무릎보호대</span><span class="ss-no">03</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992167325" target="_blank" rel="noopener">무릎보호대 다이얼 압박 러닝 등산 농구 아대 헬스 쿠션</a>
+  <p class="ss-price">19,590원 <s>20,620원</s> <em>4% 할인</em></p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992167325" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+<article class="ss-card" style="--ssc:#7B3F8C">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992166808" target="_blank" rel="noopener" aria-label="등받이방석 메모리폼 사무 의자 허리 좌식 쿠션 시트 직장 바른"><img src="../assets/smartstore/13992166808.jpg" alt="등받이방석 메모리폼 사무 의자 허리 좌식 쿠션 시트 직장 바른" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">가구 · 쿠션/방석</span><span class="ss-no">04</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992166808" target="_blank" rel="noopener">등받이방석 메모리폼 사무 의자 허리 좌식 쿠션 시트 직장 바른</a>
+  <p class="ss-price">23,010원 <s>24,220원</s> <em>4% 할인</em></p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992166808" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+<article class="ss-card" style="--ssc:#2E7D4F">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992166344" target="_blank" rel="noopener" aria-label="슬라이드 보드 실내 홈트 스케이트 매트 코어 유산소 운동 복근"><img src="../assets/smartstore/13992166344.jpg" alt="슬라이드 보드 실내 홈트 스케이트 매트 코어 유산소 운동 복근" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">헬스 · 홈트 소품</span><span class="ss-no">05</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992166344" target="_blank" rel="noopener">슬라이드 보드 실내 홈트 스케이트 매트 코어 유산소 운동 복근</a>
+  <p class="ss-price">15,490원 <s>16,300원</s> <em>4% 할인</em></p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992166344" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+<article class="ss-card" style="--ssc:#1F4E8C">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992165908" target="_blank" rel="noopener" aria-label="공구세트 셀프 정비 공구함 렌치 줄자 드라이버 수리 가정 펜치"><img src="../assets/smartstore/13992165908.jpg" alt="공구세트 셀프 정비 공구함 렌치 줄자 드라이버 수리 가정 펜치" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">생활 · 공구세트</span><span class="ss-no">06</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992165908" target="_blank" rel="noopener">공구세트 셀프 정비 공구함 렌치 줄자 드라이버 수리 가정 펜치</a>
+  <p class="ss-price">15,490원 <s>16,300원</s> <em>4% 할인</em></p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992165908" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+<article class="ss-card" style="--ssc:#00A8C6">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992165124" target="_blank" rel="noopener" aria-label="쌀통 대용량 계량형 잡곡 보관함 항아리 밀폐 원터치 쌀독 수납"><img src="../assets/smartstore/13992165124.jpg" alt="쌀통 대용량 계량형 잡곡 보관함 항아리 밀폐 원터치 쌀독 수납" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">주방 · 쌀통</span><span class="ss-no">07</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992165124" target="_blank" rel="noopener">쌀통 대용량 계량형 잡곡 보관함 항아리 밀폐 원터치 쌀독 수납</a>
+  <p class="ss-price">26,430원 <s>27,820원</s> <em>4% 할인</em></p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992165124" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+<article class="ss-card" style="--ssc:#E4572E">
+  <a class="ss-thumb" href="https://smartstore.naver.com/mongddang-ai/products/13992164408" target="_blank" rel="noopener" aria-label="에어 스텝퍼 밸런스 쿠션 지압 워킹 유산소 홈트 패드 코어"><img src="../assets/smartstore/13992164408.jpg" alt="에어 스텝퍼 밸런스 쿠션 지압 워킹 유산소 홈트 패드 코어" width="640" height="640" loading="lazy" /></a>
+  <div class="ss-top"><span class="ss-cat">헬스 · 스텝퍼</span><span class="ss-no">08</span></div>
+  <a class="ss-name" href="https://smartstore.naver.com/mongddang-ai/products/13992164408" target="_blank" rel="noopener">에어 스텝퍼 밸런스 쿠션 지압 워킹 유산소 홈트 패드 코어</a>
+  <p class="ss-price">26,430원 <s>27,820원</s> <em>4% 할인</em></p>
+  <a class="ss-go" href="https://smartstore.naver.com/mongddang-ai/products/13992164408" target="_blank" rel="noopener">스마트스토어에서 보기 ↗</a>
+</article>
+  </div>
+  <p class="ss-note">표시 가격은 2027-01-02 스마트스토어 상품 페이지에서 확인한 판매가(할인 적용)입니다. 재고·배송비는 스마트스토어에서 확인하세요. · 판매·배송·문의: 네이버 스마트스토어 몽땅 컴퍼니</p>
+</section>
   <section class="tiles"><a class="tile" href="./shopping/" style="--accent:#D64A28">
   <span class="tn">🛍️ 쇼핑·제휴 전문관</span>
   <span class="tc">NEW</span>
